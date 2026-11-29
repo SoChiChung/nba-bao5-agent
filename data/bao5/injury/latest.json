@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28T22:16:20.246Z",
+  "updatedAt": "2026-11-29T00:59:08.660Z",
   "serverDate": "2026-11-28",
   "requestedDate": "2026-11-29",
   "available": true,
@@ -8,10 +8,10 @@
   "sourceLabel": "NBA官方伤病报告",
   "counts": {
     "total": 732,
-    "out": 140,
-    "available": 581,
-    "questionable": 8,
-    "probable": 3
+    "out": 141,
+    "available": 577,
+    "questionable": 12,
+    "probable": 2
   },
   "provenance": {
     "officialCount": 30,
@@ -22,8 +22,8 @@
   "snapshotFile": "snapshots/injuries_2026-11-28.json",
   "changesFile": "changes/changes_2026-11-28.json",
   "previousDate": "2026-11-27",
-  "changeCount": 141,
-  "restrictedCount": 151,
+  "changeCount": 147,
+  "restrictedCount": 155,
   "restricted": [
     {
       "id": "2544",
@@ -740,6 +740,20 @@
       "energy": null
     },
     {
+      "id": "1630581",
+      "key": "out",
+      "label": "缺阵",
+      "probability": "0%",
+      "detail": "ESPN伤病名单：Giddey (ankle) won't play in Saturday's game against the Pacers.",
+      "source": "ESPN",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
       "id": "1630590",
       "key": "out",
       "label": "缺阵",
@@ -912,7 +926,7 @@
       "key": "out",
       "label": "缺阵",
       "probability": "0%",
-      "detail": "ESPN伤病名单：Williams (back) is listed as out for Wednesday's game against Minnesota.",
+      "detail": "ESPN伤病名单：Williams (back) is listed as out for Saturday's game against Milwaukee.",
       "source": "ESPN",
       "name": null,
       "englishName": null,
@@ -1986,26 +2000,12 @@
       "energy": null
     },
     {
-      "id": "203484",
+      "id": "1628404",
       "key": "questionable",
       "label": "每日观察",
       "probability": "50%",
-      "detail": "ESPN伤病名单：Caldwell-Pope (hand) is listed as questionable for Saturday's game against the Rockets.",
+      "detail": "ESPN伤病名单：Hart (calf) is questionable for Sunday's game against the Hawks.",
       "source": "ESPN",
-      "name": null,
-      "englishName": null,
-      "team": null,
-      "teamName": null,
-      "position": null,
-      "energy": null
-    },
-    {
-      "id": "1628960",
-      "key": "questionable",
-      "label": "出战成疑",
-      "probability": "50%",
-      "detail": "NBA官方伤病报告：出战成疑（脑震荡）",
-      "source": "NBA官方",
       "name": null,
       "englishName": null,
       "team": null,
@@ -2028,11 +2028,39 @@
       "energy": null
     },
     {
-      "id": "1630581",
+      "id": "1629004",
       "key": "questionable",
       "label": "每日观察",
       "probability": "50%",
-      "detail": "ESPN伤病名单：Giddey is listed as questionable for Saturday's game against the Pacers due to right ankle soreness, Joel Lorenzi of The Athletic reports.",
+      "detail": "ESPN伤病名单：Mykhailiuk (calf) is questionable for Sunday's game against Phoenix.",
+      "source": "ESPN",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
+      "id": "1629640",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：Johnson (knee) is questionable to play in Sunday's game against the Celtics.",
+      "source": "ESPN",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
+      "id": "1630193",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：Quickley (foot) is questionable to play Sunday's game against Denver, Josh Lewenberg of TSN.ca reports.",
       "source": "ESPN",
       "name": null,
       "englishName": null,
@@ -2056,6 +2084,20 @@
       "energy": null
     },
     {
+      "id": "1631217",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：Diabate (illness) is questionable to play Saturday's game against the Nets.",
+      "source": "ESPN",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
       "id": "1641710",
       "key": "questionable",
       "label": "出战成疑",
@@ -2070,11 +2112,39 @@
       "energy": null
     },
     {
+      "id": "1641744",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：Edey is doubtful for Sunday's game against the Lakers due to left ankle soreness.",
+      "source": "ESPN",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
       "id": "1642266",
       "key": "questionable",
       "label": "每日观察",
       "probability": "50%",
-      "detail": "ESPN伤病名单：Walter won't return to Friday's game against Brooklyn due to a right quad contusion, Josh Lewenberg of TSN.ca reports.",
+      "detail": "ESPN伤病名单：Walter (quadriceps) is questionable to play Sunday's game against the Nuggets, Josh Lewenberg of TSN.ca reports.",
+      "source": "ESPN",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
+      "id": "1642867",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：Murray-Boyles is questionable for Sunday's game against the Nuggets due to a left knee contusion, Josh Lewenberg of TSN.ca reports.",
       "source": "ESPN",
       "name": null,
       "englishName": null,
@@ -2112,20 +2182,6 @@
       "energy": null
     },
     {
-      "id": "1641750",
-      "key": "probable",
-      "label": "大概率出战",
-      "probability": "75%",
-      "detail": "NBA官方伤病报告：大概率出战（左髋部紧张/酸痛）",
-      "source": "NBA官方",
-      "name": null,
-      "englishName": null,
-      "team": null,
-      "teamName": null,
-      "position": null,
-      "energy": null
-    },
-    {
       "id": "1642855",
       "key": "probable",
       "label": "大概率出战",
@@ -2140,5 +2196,5 @@
       "energy": null
     }
   ],
-  "message": "已读取官方伤病报告（11月28日 03:15 发布）：列出30人，今日出战的另外124人未被列入（视为可出战）；其余球队按各自最近一次官方结论显示。"
+  "message": "已读取官方伤病报告（11月28日 00:15 发布）：列出30人，今日出战的另外124人未被列入（视为可出战）；其余球队按各自最近一次官方结论显示。"
 }

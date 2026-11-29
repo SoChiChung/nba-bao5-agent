@@ -297,13 +297,13 @@
       "t": "黄蜂"
     },
     "203484": {
-      "key": "questionable",
-      "label": "每日观察",
-      "probability": "50%",
-      "detail": "ESPN伤病名单：Caldwell-Pope (hand) is listed as questionable for Saturday's game against the Rockets.",
-      "source": "ESPN",
-      "asOf": "2026-11-28",
-      "carry": false,
+      "key": "available",
+      "label": "可以出战",
+      "probability": "100%",
+      "detail": "上次官方报告 11月27日：名单里没有他，视为可以出战",
+      "source": "NBA官方",
+      "asOf": "2026-11-27",
+      "carry": true,
       "n": "肯塔维厄斯·考德威尔·波普",
       "t": "76人"
     },
@@ -454,12 +454,13 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "上次官方报告 11月27日：名单里没有他，视为可以出战",
+      "detail": "今天已经上场（实时技术统计）",
       "source": "NBA官方",
-      "asOf": "2026-11-27",
-      "carry": true,
+      "asOf": "2026-11-28",
+      "carry": false,
       "n": "朱利叶斯·兰德尔",
-      "t": "篮网"
+      "t": "篮网",
+      "st": "c:2026-11-29:nba"
     },
     "203952": {
       "key": "available",
@@ -591,7 +592,8 @@
       "asOf": "2026-11-27",
       "carry": true,
       "n": "小凯利·乌布雷",
-      "t": "步行者"
+      "t": "步行者",
+      "st": "c:2026-11-29:rw"
     },
     "1626164": {
       "key": "available",
@@ -612,7 +614,8 @@
       "source": "NBA官方",
       "asOf": "2026-11-28",
       "n": "迈尔斯·特纳",
-      "t": "雄鹿"
+      "t": "雄鹿",
+      "st": "c:2026-11-29:rw"
     },
     "1626168": {
       "key": "available",
@@ -739,7 +742,8 @@
       "source": "NBA官方",
       "asOf": "2026-11-28",
       "n": "巴迪·希尔德",
-      "t": "公牛"
+      "t": "公牛",
+      "st": "c:2026-11-29:rw"
     },
     "1627742": {
       "key": "available",
@@ -858,7 +862,8 @@
       "asOf": "2026-11-27",
       "carry": true,
       "n": "帕斯卡尔·西亚卡姆",
-      "t": "步行者"
+      "t": "步行者",
+      "st": "c:2026-11-29:rw"
     },
     "1627826": {
       "key": "available",
@@ -869,7 +874,8 @@
       "asOf": "2026-11-27",
       "carry": true,
       "n": "伊维察·祖巴茨",
-      "t": "步行者"
+      "t": "步行者",
+      "st": "c:2026-11-29:rw"
     },
     "1627827": {
       "key": "available",
@@ -1062,7 +1068,8 @@
       "source": "NBA官方",
       "asOf": "2026-11-28",
       "n": "以赛亚·哈尔滕施泰因",
-      "t": "雷霆"
+      "t": "雷霆",
+      "st": "c:2026-11-29:rw"
     },
     "1628396": {
       "key": "available",
@@ -1098,13 +1105,13 @@
       "t": "凯尔特人"
     },
     "1628404": {
-      "key": "available",
-      "label": "可以出战",
-      "probability": "100%",
-      "detail": "上次官方报告 11月27日：名单里没有他，视为可以出战",
-      "source": "NBA官方",
-      "asOf": "2026-11-27",
-      "carry": true,
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：Hart (calf) is questionable for Sunday's game against the Hawks.",
+      "source": "ESPN",
+      "asOf": "2026-11-28",
+      "carry": false,
       "n": "约什·哈特",
       "t": "尼克斯"
     },
@@ -1142,11 +1149,13 @@
       "t": "马刺"
     },
     "1628960": {
-      "key": "questionable",
-      "label": "出战成疑",
-      "probability": "50%",
-      "detail": "NBA官方伤病报告：出战成疑（脑震荡）",
+      "key": "available",
+      "label": "可以出战",
+      "probability": "100%",
+      "detail": "今天已经上场（实时技术统计）",
       "source": "NBA官方",
+      "asOf": "2026-11-28",
+      "carry": false,
       "n": "格雷森·阿伦",
       "t": "黄蜂"
     },
@@ -1235,7 +1244,7 @@
       "asOf": "2026-11-28",
       "n": "小温德尔·卡特",
       "t": "魔术",
-      "st": "c:2026-11-29:nba"
+      "st": "c:2026-11-29:rw"
     },
     "1628978": {
       "key": "out",
@@ -1256,7 +1265,8 @@
       "source": "NBA官方",
       "asOf": "2026-11-28",
       "n": "谢伊·吉尔杰斯-亚历山大",
-      "t": "雷霆"
+      "t": "雷霆",
+      "st": "c:2026-11-29:rw"
     },
     "1628989": {
       "key": "available",
@@ -1313,13 +1323,13 @@
       "t": "勇士"
     },
     "1629004": {
-      "key": "available",
-      "label": "可以出战",
-      "probability": "100%",
-      "detail": "上次官方报告 11月27日：名单里没有他，视为可以出战",
-      "source": "NBA官方",
-      "asOf": "2026-11-27",
-      "carry": true,
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：Mykhailiuk (calf) is questionable for Sunday's game against Phoenix.",
+      "source": "ESPN",
+      "asOf": "2026-11-28",
+      "carry": false,
       "n": "斯维亚托斯拉夫·米哈伊柳克",
       "t": "爵士"
     },
@@ -1338,12 +1348,13 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "上次官方报告 11月27日：名单里没有他，视为可以出战",
+      "detail": "今天已经上场（实时技术统计）",
       "source": "NBA官方",
-      "asOf": "2026-11-27",
-      "carry": true,
+      "asOf": "2026-11-28",
+      "carry": false,
       "n": "小迈克尔·波特",
-      "t": "篮网"
+      "t": "篮网",
+      "st": "c:2026-11-29:nba"
     },
     "1629011": {
       "key": "out",
@@ -1407,7 +1418,8 @@
       "source": "NBA官方",
       "asOf": "2026-11-28",
       "n": "小加里·特伦特",
-      "t": "雄鹿"
+      "t": "雄鹿",
+      "st": "c:2026-11-29:rw"
     },
     "1629020": {
       "key": "available",
@@ -1472,7 +1484,7 @@
       "asOf": "2026-11-28",
       "n": "特雷·杨",
       "t": "奇才",
-      "st": "c:2026-11-29:nba"
+      "st": "c:2026-11-29:rw"
     },
     "1629028": {
       "key": "available",
@@ -1504,7 +1516,7 @@
       "asOf": "2026-11-28",
       "n": "戈加·比塔泽",
       "t": "魔术",
-      "st": "c:2026-11-29:nba"
+      "st": "c:2026-11-29:rw"
     },
     "1629057": {
       "key": "available",
@@ -1635,7 +1647,8 @@
       "asOf": "2026-11-27",
       "carry": true,
       "n": "安德鲁·内姆布哈德",
-      "t": "步行者"
+      "t": "步行者",
+      "st": "c:2026-11-29:rw"
     },
     "1629618": {
       "key": "out",
@@ -1711,7 +1724,8 @@
       "source": "NBA官方",
       "asOf": "2026-11-28",
       "n": "科比·怀特",
-      "t": "黄蜂"
+      "t": "黄蜂",
+      "st": "c:2026-11-29:nba"
     },
     "1629636": {
       "key": "available",
@@ -1758,13 +1772,13 @@
       "t": "雄鹿"
     },
     "1629640": {
-      "key": "available",
-      "label": "可以出战",
-      "probability": "100%",
-      "detail": "上次官方报告 11月27日：名单里没有他，视为可以出战",
-      "source": "NBA官方",
-      "asOf": "2026-11-27",
-      "carry": true,
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：Johnson (knee) is questionable to play in Sunday's game against the Celtics.",
+      "source": "ESPN",
+      "asOf": "2026-11-28",
+      "carry": false,
       "n": "凯尔登·约翰逊",
       "t": "马刺"
     },
@@ -1894,7 +1908,8 @@
       "source": "NBA官方",
       "asOf": "2026-11-28",
       "n": "纳兹·里德",
-      "t": "黄蜂"
+      "t": "黄蜂",
+      "st": "c:2026-11-29:nba"
     },
     "1629680": {
       "key": "available",
@@ -2057,7 +2072,8 @@
       "source": "NBA官方",
       "asOf": "2026-11-28",
       "n": "艾萨克·奥科罗",
-      "t": "公牛"
+      "t": "公牛",
+      "st": "c:2026-11-29:rw"
     },
     "1630172": {
       "key": "available",
@@ -2089,7 +2105,8 @@
       "asOf": "2026-11-27",
       "carry": true,
       "n": "阿隆·内史密斯",
-      "t": "步行者"
+      "t": "步行者",
+      "st": "c:2026-11-29:rw"
     },
     "1630178": {
       "key": "available",
@@ -2153,7 +2170,8 @@
       "detail": "NBA官方伤病报告：大概率出战（疾病）",
       "source": "NBA官方",
       "n": "杰伦·史密斯",
-      "t": "公牛"
+      "t": "公牛",
+      "st": "c:2026-11-29:rw"
     },
     "1630191": {
       "key": "out",
@@ -2178,13 +2196,13 @@
       "t": "掘金"
     },
     "1630193": {
-      "key": "available",
-      "label": "可以出战",
-      "probability": "100%",
-      "detail": "上次官方报告 11月27日：名单里没有他，视为可以出战",
-      "source": "NBA官方",
-      "asOf": "2026-11-27",
-      "carry": true,
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：Quickley (foot) is questionable to play Sunday's game against Denver, Josh Lewenberg of TSN.ca reports.",
+      "source": "ESPN",
+      "asOf": "2026-11-29",
+      "carry": false,
       "n": "伊曼纽尔·奎克利",
       "t": "猛龙"
     },
@@ -2218,7 +2236,8 @@
       "source": "NBA官方",
       "asOf": "2026-11-28",
       "n": "特雷·琼斯",
-      "t": "公牛"
+      "t": "公牛",
+      "st": "c:2026-11-29:rw"
     },
     "1630202": {
       "key": "available",
@@ -2251,7 +2270,7 @@
       "asOf": "2026-11-28",
       "n": "德斯蒙德·贝恩",
       "t": "魔术",
-      "st": "c:2026-11-29:nba"
+      "st": "c:2026-11-29:rw"
     },
     "1630224": {
       "key": "available",
@@ -2436,7 +2455,7 @@
       "asOf": "2026-11-28",
       "n": "弗朗茨·瓦格纳",
       "t": "魔术",
-      "st": "c:2026-11-29:nba"
+      "st": "c:2026-11-29:rw"
     },
     "1630533": {
       "key": "available",
@@ -2529,12 +2548,13 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "上次官方报告 11月27日：名单里没有他，视为可以出战",
+      "detail": "今天已经上场（实时技术统计）",
       "source": "NBA官方",
-      "asOf": "2026-11-27",
-      "carry": true,
+      "asOf": "2026-11-28",
+      "carry": false,
       "n": "戴罗恩·夏普",
-      "t": "篮网"
+      "t": "篮网",
+      "st": "c:2026-11-29:nba"
     },
     "1630551": {
       "key": "out",
@@ -2710,10 +2730,10 @@
       "t": "雄鹿"
     },
     "1630581": {
-      "key": "questionable",
-      "label": "每日观察",
-      "probability": "50%",
-      "detail": "ESPN伤病名单：Giddey is listed as questionable for Saturday's game against the Pacers due to right ankle soreness, Joel Lorenzi of The Athletic reports.",
+      "key": "out",
+      "label": "缺阵",
+      "probability": "0%",
+      "detail": "ESPN伤病名单：Giddey (ankle) won't play in Saturday's game against the Pacers.",
       "source": "ESPN",
       "asOf": "2026-11-28",
       "carry": false,
@@ -2761,7 +2781,7 @@
       "asOf": "2026-11-28",
       "n": "杰伦·萨格斯",
       "t": "魔术",
-      "st": "c:2026-11-29:nba"
+      "st": "c:2026-11-29:rw"
     },
     "1630592": {
       "key": "out",
@@ -3188,9 +3208,9 @@
       "key": "out",
       "label": "缺阵",
       "probability": "0%",
-      "detail": "ESPN伤病名单：Williams (back) is listed as out for Wednesday's game against Minnesota.",
+      "detail": "ESPN伤病名单：Williams (back) is listed as out for Saturday's game against Milwaukee.",
       "source": "ESPN",
-      "asOf": "2026-11-24",
+      "asOf": "2026-11-28",
       "carry": false,
       "n": "杰林·威廉姆斯",
       "t": "雷霆"
@@ -3312,7 +3332,8 @@
       "source": "NBA官方",
       "asOf": "2026-11-28",
       "n": "瑞安·罗林斯",
-      "t": "雄鹿"
+      "t": "雄鹿",
+      "st": "c:2026-11-29:rw"
     },
     "1631159": {
       "key": "available",
@@ -3328,10 +3349,10 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "上次官方报告 11月27日：名单里没有他，视为可以出战",
+      "detail": "今天已经上场（实时技术统计）",
       "source": "NBA官方",
-      "asOf": "2026-11-27",
-      "carry": true,
+      "asOf": "2026-11-28",
+      "carry": false,
       "n": "基恩·埃利斯",
       "t": "篮网"
     },
@@ -3497,12 +3518,13 @@
       "t": "鹈鹕"
     },
     "1631217": {
-      "key": "available",
-      "label": "可以出战",
-      "probability": "100%",
-      "detail": "未出现在NBA官方伤病报告中",
-      "source": "NBA官方",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：Diabate (illness) is questionable to play Saturday's game against the Nets.",
+      "source": "ESPN",
       "asOf": "2026-11-28",
+      "carry": false,
       "n": "穆萨·迪亚巴特",
       "t": "黄蜂"
     },
@@ -3750,7 +3772,8 @@
       "source": "NBA官方",
       "asOf": "2026-11-28",
       "n": "布兰登·米勒",
-      "t": "黄蜂"
+      "t": "黄蜂",
+      "st": "c:2026-11-29:nba"
     },
     "1641707": {
       "key": "available",
@@ -3950,10 +3973,10 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "上次官方报告 11月27日：名单里没有他，视为可以出战",
+      "detail": "今天已经上场（实时技术统计）",
       "source": "NBA官方",
-      "asOf": "2026-11-27",
-      "carry": true,
+      "asOf": "2026-11-28",
+      "carry": false,
       "n": "诺阿·克洛尼",
       "t": "篮网"
     },
@@ -3966,7 +3989,7 @@
       "asOf": "2026-11-28",
       "n": "比拉尔·库利巴利",
       "t": "奇才",
-      "st": "c:2026-11-29:nba"
+      "st": "c:2026-11-29:rw"
     },
     "1641736": {
       "key": "out",
@@ -4032,13 +4055,13 @@
       "t": "魔术"
     },
     "1641744": {
-      "key": "available",
-      "label": "可以出战",
-      "probability": "100%",
-      "detail": "上次官方报告 11月27日：可以出战（左脚踝酸痛）",
-      "source": "NBA官方",
-      "asOf": "2026-11-27",
-      "carry": true,
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：Edey is doubtful for Sunday's game against the Lakers due to left ankle soreness.",
+      "source": "ESPN",
+      "asOf": "2026-11-28",
+      "carry": false,
       "n": "扎克·埃迪",
       "t": "灰熊"
     },
@@ -4087,13 +4110,16 @@
       "t": "猛龙"
     },
     "1641750": {
-      "key": "probable",
-      "label": "大概率出战",
-      "probability": "75%",
-      "detail": "NBA官方伤病报告：大概率出战（左髋部紧张/酸痛）",
+      "key": "available",
+      "label": "可以出战",
+      "probability": "100%",
+      "detail": "今天已经上场（实时技术统计）",
       "source": "NBA官方",
+      "asOf": "2026-11-28",
+      "carry": false,
       "n": "瑞安·卡尔克布伦纳",
-      "t": "黄蜂"
+      "t": "黄蜂",
+      "st": "c:2026-11-29:nba"
     },
     "1641751": {
       "key": "available",
@@ -4164,10 +4190,10 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "上次官方报告 11月27日：名单里没有他，视为可以出战",
+      "detail": "今天已经上场（实时技术统计）",
       "source": "NBA官方",
-      "asOf": "2026-11-27",
-      "carry": true,
+      "asOf": "2026-11-28",
+      "carry": false,
       "n": "格兰特·尼尔森",
       "t": "篮网"
     },
@@ -4475,7 +4501,8 @@
       "source": "NBA官方",
       "asOf": "2026-11-28",
       "n": "马塔斯·布泽利斯",
-      "t": "公牛"
+      "t": "公牛",
+      "st": "c:2026-11-29:rw"
     },
     "1641825": {
       "key": "available",
@@ -4693,7 +4720,7 @@
       "asOf": "2026-11-28",
       "n": "亚历克斯·萨尔",
       "t": "奇才",
-      "st": "c:2026-11-29:nba"
+      "st": "c:2026-11-29:rw"
     },
     "1642260": {
       "key": "out",
@@ -4762,9 +4789,9 @@
       "key": "questionable",
       "label": "每日观察",
       "probability": "50%",
-      "detail": "ESPN伤病名单：Walter won't return to Friday's game against Brooklyn due to a right quad contusion, Josh Lewenberg of TSN.ca reports.",
+      "detail": "ESPN伤病名单：Walter (quadriceps) is questionable to play Sunday's game against the Nuggets, Josh Lewenberg of TSN.ca reports.",
       "source": "ESPN",
-      "asOf": "2026-11-28",
+      "asOf": "2026-11-29",
       "carry": false,
       "n": "贾科比·沃尔特",
       "t": "猛龙"
@@ -4842,7 +4869,7 @@
       "asOf": "2026-11-28",
       "n": "凯肖恩·乔治",
       "t": "奇才",
-      "st": "c:2026-11-29:nba"
+      "st": "c:2026-11-29:rw"
     },
     "1642274": {
       "key": "available",
@@ -5004,7 +5031,8 @@
       "source": "NBA官方",
       "asOf": "2026-11-28",
       "n": "阿杰·米切尔",
-      "t": "雷霆"
+      "t": "雷霆",
+      "st": "c:2026-11-29:rw"
     },
     "1642350": {
       "key": "available",
@@ -5678,10 +5706,10 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "上次官方报告 11月27日：名单里没有他，视为可以出战",
+      "detail": "今天已经上场（实时技术统计）",
       "source": "NBA官方",
-      "asOf": "2026-11-27",
-      "carry": true,
+      "asOf": "2026-11-28",
+      "carry": false,
       "n": "叶戈尔·杰明",
       "t": "篮网"
     },
@@ -5771,13 +5799,13 @@
       "t": "森林狼"
     },
     "1642867": {
-      "key": "available",
-      "label": "可以出战",
-      "probability": "100%",
-      "detail": "上次官方报告 11月27日：名单里没有他，视为可以出战",
-      "source": "NBA官方",
-      "asOf": "2026-11-27",
-      "carry": true,
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：Murray-Boyles is questionable for Sunday's game against the Nuggets due to a left knee contusion, Josh Lewenberg of TSN.ca reports.",
+      "source": "ESPN",
+      "asOf": "2026-11-29",
+      "carry": false,
       "n": "科林·穆雷·博伊尔斯",
       "t": "猛龙"
     },
@@ -5827,12 +5855,13 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "上次官方报告 11月27日：名单里没有他，视为可以出战",
+      "detail": "今天已经上场（实时技术统计）",
       "source": "NBA官方",
-      "asOf": "2026-11-27",
-      "carry": true,
+      "asOf": "2026-11-28",
+      "carry": false,
       "n": "丹尼·沃尔夫",
-      "t": "篮网"
+      "t": "篮网",
+      "st": "c:2026-11-29:nba"
     },
     "1642875": {
       "key": "out",
@@ -5864,7 +5893,8 @@
       "source": "NBA官方",
       "asOf": "2026-11-28",
       "n": "迈卡·皮维",
-      "t": "雷霆"
+      "t": "雷霆",
+      "st": "c:2026-11-29:rw"
     },
     "1642878": {
       "key": "available",
@@ -5927,7 +5957,8 @@
       "source": "NBA官方",
       "asOf": "2026-11-28",
       "n": "西翁·詹姆斯",
-      "t": "黄蜂"
+      "t": "黄蜂",
+      "st": "c:2026-11-29:nba"
     },
     "1642884": {
       "key": "out",
@@ -5981,7 +6012,8 @@
       "source": "NBA官方",
       "asOf": "2026-11-28",
       "n": "本内特·斯特茨",
-      "t": "雷霆"
+      "t": "雷霆",
+      "st": "c:2026-11-29:rw"
     },
     "1642893": {
       "key": "available",
@@ -6690,7 +6722,7 @@
       "asOf": "2026-11-28",
       "n": "AJ·迪班萨",
       "t": "奇才",
-      "st": "c:2026-11-29:nba"
+      "st": "c:2026-11-29:rw"
     },
     "1643408": {
       "key": "available",
@@ -6760,12 +6792,13 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "上次官方报告 11月27日：名单里没有他，视为可以出战",
+      "detail": "今天已经上场（实时技术统计）",
       "source": "NBA官方",
-      "asOf": "2026-11-27",
-      "carry": true,
+      "asOf": "2026-11-28",
+      "carry": false,
       "n": "小迈克尔·布朗",
-      "t": "篮网"
+      "t": "篮网",
+      "st": "c:2026-11-29:nba"
     },
     "1643415": {
       "key": "available",
@@ -6775,7 +6808,8 @@
       "source": "NBA官方",
       "asOf": "2026-11-28",
       "n": "布雷登·伯里斯",
-      "t": "雄鹿"
+      "t": "雄鹿",
+      "st": "c:2026-11-29:rw"
     },
     "1643416": {
       "key": "available",
@@ -6796,7 +6830,8 @@
       "source": "NBA官方",
       "asOf": "2026-11-28",
       "n": "内特·阿门特",
-      "t": "雄鹿"
+      "t": "雄鹿",
+      "st": "c:2026-11-29:rw"
     },
     "1643418": {
       "key": "available",
@@ -7894,16 +7929,16 @@
   "officialCount": 30,
   "projectedCount": 124,
   "filledCount": 0,
-  "espnCount": 21,
+  "espnCount": 27,
   "manualCount": 0,
   "fallbackSource": "none",
   "officialOnly": true,
   "carriedCount": 577,
-  "updatedAt": "2026-11-28T03:15:00",
-  "updatedAtLabel": "11月28日 03:15",
+  "updatedAt": "2026-11-28T00:15:00",
+  "updatedAtLabel": "11月28日 00:15",
   "source": "ak-static.cms.nba.com",
   "sourceLabel": "NBA官方伤病报告",
-  "reportUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-28_03_15AM.pdf",
-  "message": "已读取官方伤病报告（11月28日 03:15 发布）：列出30人，今日出战的另外124人未被列入（视为可出战）；其余球队按各自最近一次官方结论显示。",
+  "reportUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-28_12_15AM.pdf",
+  "message": "已读取官方伤病报告（11月28日 00:15 发布）：列出30人，今日出战的另外124人未被列入（视为可出战）；其余球队按各自最近一次官方结论显示。",
   "requestedDate": "2026-11-29"
 }
