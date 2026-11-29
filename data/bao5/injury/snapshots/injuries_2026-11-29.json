@@ -640,11 +640,13 @@
       "t": "太阳"
     },
     "1626167": {
-      "key": "available",
-      "label": "可以出战",
-      "probability": "100%",
-      "detail": "未出现在伤病名单中",
-      "source": "公开名单",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：Turner (leg) exited Saturday's game versus the Thunder, Steve McGehee of News 9 Oklahoma City reports.",
+      "source": "ESPN",
+      "asOf": "2026-11-29",
+      "carry": false,
       "n": "迈尔斯·特纳",
       "t": "雄鹿",
       "st": "c:2026-11-29:nba"
@@ -4114,12 +4116,17 @@
     },
     "1641771": {
       "key": "questionable",
-      "label": "每日观察",
+      "label": "出战成疑",
       "probability": "50%",
-      "detail": "ESPN伤病名单：Slawson (abdomen) is questionable to return to Saturday's game against Chicago.",
+      "detail": "ESPN伤病名单：出战成疑",
       "source": "ESPN",
-      "asOf": "2026-11-29",
-      "carry": false,
+      "others": [
+        {
+          "source": "Sleeper",
+          "label": "出战成疑",
+          "detail": "Sleeper伤病名单：出战成疑"
+        }
+      ],
       "n": "杰伦·斯劳森",
       "t": "步行者"
     },
@@ -7417,8 +7424,8 @@
     }
   },
   "officialCount": 0,
-  "projectedCount": 614,
-  "filledCount": 115,
+  "projectedCount": 613,
+  "filledCount": 116,
   "espnCount": 3,
   "manualCount": 0,
   "fallbackSource": "mixed",
@@ -7429,6 +7436,6 @@
   "source": "ak-static.cms.nba.com",
   "sourceLabel": "ESPN、RotoWire、Sleeper伤病名单",
   "reportUrl": null,
-  "message": "暂无官方伤病报告（当天还没发布），当前以ESPN、RotoWire、Sleeper名单为准：列出115人，其余614人未被列入（视为可出战）。",
+  "message": "暂无官方伤病报告（当天还没发布），当前以ESPN、RotoWire、Sleeper名单为准：列出116人，其余613人未被列入（视为可出战）。",
   "requestedDate": "2026-11-30"
 }

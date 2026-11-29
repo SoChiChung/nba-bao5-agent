@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T02:53:10.178Z",
+  "updatedAt": "2026-11-29T02:58:46.428Z",
   "serverDate": "2026-11-29",
   "requestedDate": "2026-11-30",
   "available": false,
@@ -9,20 +9,20 @@
   "counts": {
     "total": 732,
     "out": 92,
-    "available": 614,
-    "questionable": 26
+    "available": 613,
+    "questionable": 27
   },
   "provenance": {
     "officialCount": 0,
-    "projectedCount": 614,
-    "filledCount": 115,
+    "projectedCount": 613,
+    "filledCount": 116,
     "fallbackSource": "mixed"
   },
   "snapshotFile": "snapshots/injuries_2026-11-29.json",
   "changesFile": "changes/changes_2026-11-29.json",
   "previousDate": "2026-11-28",
-  "changeCount": 164,
-  "restrictedCount": 118,
+  "changeCount": 165,
+  "restrictedCount": 119,
   "restricted": [
     {
       "id": "2544",
@@ -1355,6 +1355,20 @@
       "energy": null
     },
     {
+      "id": "1626167",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：Turner (leg) exited Saturday's game versus the Thunder, Steve McGehee of News 9 Oklahoma City reports.",
+      "source": "ESPN",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
       "id": "1628404",
       "key": "questionable",
       "label": "出战成疑",
@@ -1539,9 +1553,9 @@
     {
       "id": "1641771",
       "key": "questionable",
-      "label": "每日观察",
+      "label": "出战成疑",
       "probability": "50%",
-      "detail": "ESPN伤病名单：Slawson (abdomen) is questionable to return to Saturday's game against Chicago.",
+      "detail": "ESPN伤病名单：出战成疑",
       "source": "ESPN",
       "name": null,
       "englishName": null,
@@ -1677,5 +1691,5 @@
       "energy": null
     }
   ],
-  "message": "暂无官方伤病报告（当天还没发布），当前以ESPN、RotoWire、Sleeper名单为准：列出115人，其余614人未被列入（视为可出战）。"
+  "message": "暂无官方伤病报告（当天还没发布），当前以ESPN、RotoWire、Sleeper名单为准：列出116人，其余613人未被列入（视为可出战）。"
 }
