@@ -1,26 +1,26 @@
 {
-  "generatedAt": "2026-11-29T18:24:17.729Z",
+  "generatedAt": "2026-11-29T19:06:00.966Z",
   "modelVersion": "2026.11.fantasy.1",
-  "samples": 4222,
-  "events": 21,
+  "samples": 4354,
+  "events": 22,
   "global": 0.9131,
   "groups": {
     "1": {
-      "all": 0.9164,
-      "top": 1.0265,
-      "rest": 0.8999
+      "all": 0.9177,
+      "top": 1.0192,
+      "rest": 0.9044
     },
     "2": {
-      "all": 0.9112,
-      "top": 1.0613,
-      "rest": 0.9
+      "all": 0.9083,
+      "top": 1.0492,
+      "rest": 0.8991
     }
   },
   "metrics": {
-    "mae": 8.198,
-    "rmse": 10.673,
-    "bias": 0.543,
-    "corr": 0.7646
+    "mae": 8.25,
+    "rmse": 10.753,
+    "bias": 0.535,
+    "corr": 0.759
   },
   "byEvent": [
     {
@@ -232,6 +232,16 @@
       "rmse": 9.552,
       "bias": -0.349,
       "corr": 0.8205811308914355
+    },
+    {
+      "eventId": 38,
+      "name": "Gameweek 6 - Day 5",
+      "coverage": 1,
+      "n": 132,
+      "mae": 9.908,
+      "rmse": 13.039,
+      "bias": 0.283,
+      "corr": 0.5625358383906182
     }
   ],
   "note": "由 evaluate-predictions.mjs 生成；样本 = 已结算比赛日的球员×比赛。未出场按 0 分计入。"
