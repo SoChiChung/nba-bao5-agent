@@ -252,23 +252,90 @@ function renderLineupView(slate){
  const back=positionsKnown?players.filter(player=>player.position==='back').length:null;
  $('formation').textContent=positionsKnown?front+'前'+back+'后':'—';
  $('total-score').textContent=scoreKnown?Number(scoreValues.reduce((sum,value)=>sum+value,0).toFixed(1)):'—';
- $('energy-used').innerHTML=(energyKnown?energyValues.reduce((sum,value)=>sum+value,0):'—')+'<i> / 150</i>';
- $('remaining-energy').textContent=energyKnown?'剩余 '+(150-energyValues.reduce((sum,value)=>sum+value,0))+' 能量':'—';
+ const totalEnergy=energyKnown?energyValues.reduce((sum,value)=>sum+value,0):null;
+ $('energy-used').innerHTML=(totalEnergy!=null?totalEnergy:'—')+'<i> / 150</i>';
+ $('remaining-energy').textContent=totalEnergy==null?'—':totalEnergy>150?`超出 ${totalEnergy-150} 能量 · 锁价生效`:`剩余 ${150-totalEnergy} 能量`;
  $('shape').textContent=positionsKnown?front+' 前 · '+back+' 后':'—';
   $('lineup-list').innerHTML=ids.map((id,index)=>submittedPlayerCard(id,index,players[index])).join('')||'<div class="empty-state">每日一阵暂无已提交阵容。</div>';scheduleLineupNameMarquees();
+}
+function computeLineupComparison(slate,entry){
+ if(!slate||!entry||entry.loading||entry.error||!entry.exists||slate.recommendationUnavailable||!slate.lineup?.players?.length)return null;
+ const ids=(entry.playerIds??[]).map(String);
+ if(ids.length!==5)return null;
+ const modelPlayers=slate.lineup.players;
+ const modelIds=modelPlayers.map(player=>String(player.id));
+ const same=[...ids].sort().every((id,index)=>id===[...modelIds].sort()[index]);
+ const playerMap=new Map([...(slate.players??[]),...modelPlayers].map(player=>[String(player.id),player]));
+ const resolved=ids.map(id=>playerMap.get(id)??null);
+ const missingIds=ids.filter((_,index)=>!resolved[index]);
+ const incomplete=missingIds.length>0;
+ const known=resolved.filter(Boolean);
+ const submittedExpected=Number(known.reduce((sum,player)=>sum+Number(player.projected||0),0).toFixed(1));
+ const submittedEnergy=known.reduce((sum,player)=>sum+Number(player.energy||0),0);
+ const modelExpected=Number(slate.lineup.expected??modelPlayers.reduce((sum,player)=>sum+Number(player.projected||0),0));
+ const modelEnergy=Number(slate.lineup.energy??modelPlayers.reduce((sum,player)=>sum+Number(player.energy||0),0));
+ const overCap=Math.max(0,submittedEnergy-150);
+ const priceLockedBonus=!incomplete&&overCap>0;
+ const delta=Number((modelExpected-submittedExpected).toFixed(1));
+ const lockedAt=Number(slate.lockedAt);
+ const minsToLock=Number.isFinite(lockedAt)?(lockedAt-Date.now())/60_000:null;
+ const inPreDdlWindow=minsToLock==null?true:(minsToLock>0&&minsToLock<=65);
+ const warnings=[];
+ for(const player of known){
+  const name=player.name??player.englishName??String(player.id);
+  if(player.injury?.hardExclude)warnings.push(`${name}（${player.injury.label??'缺阵'}）`);
+  else if(player.noCurrentSeasonMinutes)warnings.push(`${name}（本季零出场）`);
+ }
+ if(incomplete)warnings.push(`有 ${missingIds.length} 人不在当日候选池`);
+ let action='replace';
+ if(same)action='same';
+ else if(!incomplete&&modelExpected<=submittedExpected)action='keep';
+ else if(!incomplete&&priceLockedBonus&&!inPreDdlWindow&&minsToLock!=null&&minsToLock>65)action='defer-price-lock';
+ return {same,action,priceLockedBonus,overCap,submittedExpected,submittedEnergy,modelExpected,modelEnergy,delta,incomplete,warnings,inPreDdlWindow,minsToLock:minsToLock==null?null:Math.round(minsToLock)};
+}
+function renderLineupCompareBanner(slate){
+ const banner=$('lineup-compare-banner');
+ if(!banner)return;
+ const entry=slate?lineupStatusByDate.get(slate.dateKey):null;
+ const cmp=computeLineupComparison(slate,entry);
+ if(!cmp||cmp.same){banner.classList.add('hidden');banner.innerHTML='';return;}
+ const modeClass=cmp.action==='keep'?'is-keep':cmp.action==='defer-price-lock'?'is-defer':'is-replace';
+ const badgeText=cmp.action==='keep'?'建议不动 · 保留已提交':cmp.action==='defer-price-lock'?'锁价保护 · DDL 前 1 小时裁决':'建议换阵 · 今日推荐更高';
+ const lockPill=cmp.priceLockedBonus?`<span class="compare-lock-pill">锁价红利 +${cmp.overCap} 能量</span>`:'';
+ const deltaText=cmp.delta>0?`今日高 +${cmp.delta.toFixed(1)} 分`:cmp.delta<0?`已提交高 +${Math.abs(cmp.delta).toFixed(1)} 分`:'预计分持平';
+ const hint=cmp.action==='keep'
+  ?`按最新伤病与盘口重算，已提交阵容预计分不低于今日模型，继续保留更划算${cmp.priceLockedBonus?'，且保住周一调价前的超额身价':''}。`
+  :cmp.action==='defer-price-lock'
+   ?`今日模型暂高出 +${cmp.delta.toFixed(1)} 分，但已提交阵容当前享 +${cmp.overCap} 锁价红利；距 DDL 还有 ${cmp.minsToLock} 分钟，自动流程会在 DDL 前 1 小时拿到最新伤病后再决定是否同步替换。`
+   :`按最新数据重算，今日模型推荐高出 +${cmp.delta.toFixed(1)} 分，建议同步到「每日一阵」覆盖原阵容。`;
+ const warnHtml=cmp.warnings.length?`<div class="compare-warning">⚠ 原阵容关注：${escapeHtml(cmp.warnings.join('、'))}</div>`:'';
+ banner.className=`lineup-compare-banner ${modeClass}`;
+ banner.innerHTML=`<div class="compare-head"><div class="compare-badges"><span class="compare-badge">${badgeText}</span>${lockPill}</div><span class="compare-delta">${deltaText}</span></div><div class="compare-scores"><div><small>已提交阵容（最新重算）</small><b>${cmp.submittedExpected.toFixed(1)} 分</b><span>实时能量 ${cmp.submittedEnergy}/150</span></div><i class="compare-vs">VS</i><div><small>今日模型新选</small><b>${cmp.modelExpected.toFixed(1)} 分</b><span>能量 ${cmp.modelEnergy}/150</span></div></div><p class="compare-note">${escapeHtml(hint)}</p>${warnHtml}`;
 }
 function renderLineupSyncStatus(slate){
  const button=$('submit-lineup'),box=$('lineup-sync-status'),label=$('lineup-sync-status-text'),retry=$('retry-lineup-status');
  box.className='lineup-sync-status';retry.hidden=true;button.disabled=false;button.innerHTML='同步到每日一阵账号 <span>→</span>';
+ renderLineupCompareBanner(slate);
  if(!slate||slate.recommendationUnavailable||!slate.lineup?.players||slate.lineup.players.length!==5){box.classList.add('is-empty');label.textContent='当前没有可提交的完整阵容';button.disabled=true;return;}
  const entry=lineupStatusByDate.get(slate.dateKey);
  if(!entry||entry.loading){box.classList.add('is-loading');label.textContent='正在查询每日一阵阵容…';button.disabled=true;return;}
  if(entry.error){box.classList.add('is-error');label.textContent='暂时无法确认账号阵容，当前一致状态未知。';retry.hidden=false;return;}
  if(!entry.exists){box.classList.add('is-empty');label.textContent='每日一阵尚未提交当日阵容';return;}
- const wanted=slate.lineup.players.map(player=>String(player.id)).sort(),current=(entry.playerIds??[]).map(String).sort();
- const matches=wanted.length===5&&current.length===5&&wanted.every((id,index)=>id===current[index]);
- if(matches){box.classList.add('is-synced');label.textContent='当前推荐阵容与每日一阵一致，无需重复提交';button.disabled=true;button.innerHTML='已同步到每日一阵 <span>✓</span>';return;}
- box.classList.add('is-mismatch');label.textContent='当前推荐阵容与每日一阵不一致，账号中已有其他阵容';
+ const cmp=computeLineupComparison(slate,entry);
+ if(cmp?.same){box.classList.add('is-synced');label.textContent='当前推荐阵容与每日一阵一致，无需重复提交';button.disabled=true;button.innerHTML='已同步到每日一阵 <span>✓</span>';return;}
+ if(cmp?.action==='keep'){
+  box.classList.add('is-synced');
+  label.textContent=`已提交阵容最新预计 ${cmp.submittedExpected} 分 ≥ 今日模型 ${cmp.modelExpected} 分${cmp.priceLockedBonus?`（锁价 +${cmp.overCap}）`:''}，建议不要动`;
+  button.innerHTML='仍要覆盖为今日推荐 <span>→</span>';
+  return;
+ }
+ if(cmp?.action==='defer-price-lock'){
+  box.classList.add('is-mismatch');
+  label.textContent=`已提交阵容享 +${cmp.overCap} 锁价红利，将在 DDL 前 1 小时自动做最终比对`;
+  button.innerHTML='手动提前覆盖为今日推荐 <span>→</span>';
+  return;
+ }
+ box.classList.add('is-mismatch');label.textContent=cmp?`今日推荐最新预计 ${cmp.modelExpected} 分高出已提交阵容 +${cmp.delta} 分，建议同步替换`:'当前推荐阵容与每日一阵不一致，账号中已有其他阵容';
 }
 async function refreshLineupStatus(dateKey=selectedDate,{force=false}={}){
  if(!dateKey)return;
@@ -572,9 +639,9 @@ $('close-dialog').onclick=()=>$('reason-dialog').close();$('refresh').onclick=()
     if(btn)btn.disabled=false;
   }
 };
-$('lineup-tab-recommended').onclick=()=>{lineupView='recommended';const slate=state?.slates.find(item=>item.dateKey===selectedDate);if(slate)renderLineupView(slate);};$('lineup-tab-submitted').onclick=()=>{lineupView='submitted';const slate=state?.slates.find(item=>item.dateKey===selectedDate);if(slate)renderLineupView(slate);};$('retry-lineup-status').onclick=()=>refreshLineupStatus(selectedDate,{force:true});$('refresh').addEventListener('click',()=>lineupStatusByDate.delete(selectedDate),{capture:true});$('submit-lineup').onclick=()=>{const slate=state?.slates.find(s=>s.dateKey===selectedDate);if(!slate?.lineup||slate.recommendationUnavailable)return toast('当前没有可提交的推荐阵容');const summary=`将 ${selectedDate} 的阵容提交到你的“每日一阵”账号：${slate.lineup.players.map(p=>p.name).join('、')}。预计 ${slate.lineup.expected} 分，能量 ${slate.lineup.energy}/${slate.lineup.energyCap??150}。`;openSubmitDialog('single','确认同步到每日一阵',summary);};
-$('sync-week').onclick=()=>{const slates=(state?.slates??[]).filter(s=>s.lineup&&!s.recommendationUnavailable).slice(0,7);if(!slates.length)return toast('当前没有可同步的阵容');const preview=slates.map(s=>`${s.dateKey}：${s.lineup.players.map(p=>p.name).join('、')}（预期 ${s.lineup.expected} 分，能量 ${s.lineup.energy}/${s.lineup.energyCap??150}）`).join('\n');openSubmitDialog('week',`确认同步未来 ${slates.length} 天`,`将逐日同步以下阵容：\n${preview}\n\n已锁定或比赛已开始的日期会自动跳过。`);};
-async function submitFromDialog(){const token=$('submit-token').value.trim();if(!token){$('submit-token-error').textContent='请输入网页提交口令后再继续。';$('submit-token').focus();return;}const mode=submitDialogMode,button=mode==='week'?$('sync-week'):$('submit-lineup'),confirmButton=$('confirm-submit-lineup');const slate=mode==='single'?state?.slates.find(s=>s.dateKey===selectedDate):null;if(mode==='single'&&(!slate?.lineup||slate.recommendationUnavailable)){closeSubmitDialog();return toast('当前没有可提交的阵容');}button.disabled=true;confirmButton.disabled=true;confirmButton.textContent='正在提交…';try{const endpoint=mode==='week'?'/api/submit-week':'/api/submit';const options={method:'POST',headers:{...(mode==='single'?{'Content-Type':'application/json'}:{}),'x-bao5-submit-token':token},...(mode==='single'?{body:JSON.stringify({dateKey:selectedDate,playerIds:slate.lineup.players.map(p=>p.id)})}:{body:'{}'})};const response=await fetch(endpoint,options);const result=await response.json();if(!response.ok)throw new Error(result.error??result.summary??'提交失败');if(mode==='single'){closeSubmitDialog();toast(result.message);await refreshLineupStatus(selectedDate,{force:true});return;}const details=(result.results??[]).map(x=>`${x.dateKey}：${x.status==='submitted'?'已提交':x.status==='unchanged'?'已一致':x.status==='skipped'?'已跳过':'失败'}${x.message?`（${x.message}）`:''}`).join('\n');$('submit-confirm-title').textContent='未来日期同步结果';$('submit-confirm-summary').textContent=`${result.summary??'同步处理完成'}\n\n${details}`;$('submit-token-label').hidden=true;$('submit-token').hidden=true;$('cancel-submit-lineup-bottom').hidden=true;confirmButton.disabled=false;confirmButton.textContent='关闭结果';confirmButton.onclick=closeSubmitDialog;submitDialogMode='result';lineupStatusByDate.delete(selectedDate);await load(true);}catch(error){$('submit-token-error').textContent=error.message;}finally{button.disabled=false;if(mode==='single')renderLineupSyncStatus(state?.slates.find(item=>item.dateKey===selectedDate));if(submitDialogMode!=='result'){confirmButton.disabled=false;confirmButton.textContent='确认并提交';}}}
+$('lineup-tab-recommended').onclick=()=>{lineupView='recommended';const slate=state?.slates.find(item=>item.dateKey===selectedDate);if(slate)renderLineupView(slate);};$('lineup-tab-submitted').onclick=()=>{lineupView='submitted';const slate=state?.slates.find(item=>item.dateKey===selectedDate);if(slate)renderLineupView(slate);};$('retry-lineup-status').onclick=()=>refreshLineupStatus(selectedDate,{force:true});$('refresh').addEventListener('click',()=>lineupStatusByDate.delete(selectedDate),{capture:true});$('submit-lineup').onclick=()=>{const slate=state?.slates.find(s=>s.dateKey===selectedDate);if(!slate?.lineup||slate.recommendationUnavailable)return toast('当前没有可提交的推荐阵容');const cmp=computeLineupComparison(slate,lineupStatusByDate.get(selectedDate));let warn='';if(cmp?.action==='keep')warn=`\n\n⚠ 提醒：账号当前已提交阵容按最新数据预计 ${cmp.submittedExpected} 分 ≥ 今日推荐 ${cmp.modelExpected} 分${cmp.priceLockedBonus?`（且享 +${cmp.overCap} 能量锁价红利）`:''}，模型建议不要动。如仍要覆盖，请在下方输入口令确认。`;else if(cmp?.action==='defer-price-lock')warn=`\n\n⚠ 提醒：账号已提交阵容当前享 +${cmp.overCap} 能量锁价红利（实时 ${cmp.submittedEnergy}/150），一旦覆盖将无法改回超额阵容；自动流程会在 DDL 前 1 小时做最终比对。`;const summary=`将 ${selectedDate} 的阵容提交到你的“每日一阵”账号：${slate.lineup.players.map(p=>p.name).join('、')}。预计 ${slate.lineup.expected} 分，能量 ${slate.lineup.energy}/${slate.lineup.energyCap??150}。${warn}`;openSubmitDialog('single','确认同步到每日一阵',summary);};
+$('sync-week').onclick=()=>{const slates=(state?.slates??[]).filter(s=>s.lineup&&!s.recommendationUnavailable).slice(0,7);if(!slates.length)return toast('当前没有可同步的阵容');const preview=slates.map(s=>`${s.dateKey}：${s.lineup.players.map(p=>p.name).join('、')}（预期 ${s.lineup.expected} 分，能量 ${s.lineup.energy}/${s.lineup.energyCap??150}）`).join('\n');openSubmitDialog('week',`确认同步未来 ${slates.length} 天`,`将逐日同步以下阵容：\n${preview}\n\n保护机制：已锁定日期会自动跳过；账号中已提交且最新预计分更高（或享周一调价锁价红利）的日期会自动保留不覆盖，并在每天 DDL 前 1 小时由自动流程做最终比对。`);};
+async function submitFromDialog(){const token=$('submit-token').value.trim();if(!token){$('submit-token-error').textContent='请输入网页提交口令后再继续。';$('submit-token').focus();return;}const mode=submitDialogMode,button=mode==='week'?$('sync-week'):$('submit-lineup'),confirmButton=$('confirm-submit-lineup');const slate=mode==='single'?state?.slates.find(s=>s.dateKey===selectedDate):null;if(mode==='single'&&(!slate?.lineup||slate.recommendationUnavailable)){closeSubmitDialog();return toast('当前没有可提交的阵容');}button.disabled=true;confirmButton.disabled=true;confirmButton.textContent='正在提交…';try{const endpoint=mode==='week'?'/api/submit-week':'/api/submit';const options={method:'POST',headers:{...(mode==='single'?{'Content-Type':'application/json'}:{}),'x-bao5-submit-token':token},...(mode==='single'?{body:JSON.stringify({dateKey:selectedDate,playerIds:slate.lineup.players.map(p=>p.id),force:true})}:{body:'{}'})};const response=await fetch(endpoint,options);const result=await response.json();if(!response.ok)throw new Error(result.error??result.summary??'提交失败');if(mode==='single'){closeSubmitDialog();toast(result.message);await refreshLineupStatus(selectedDate,{force:true});return;}const details=(result.results??[]).map(x=>`${x.dateKey}：${x.status==='submitted'?'已提交':x.status==='kept'?'已保留':x.status==='unchanged'?'已一致':x.status==='skipped'?'已跳过':'失败'}${x.message?`（${x.message}）`:''}`).join('\n');$('submit-confirm-title').textContent='未来日期同步结果';$('submit-confirm-summary').textContent=`${result.summary??'同步处理完成'}\n\n${details}`;$('submit-token-label').hidden=true;$('submit-token').hidden=true;$('cancel-submit-lineup-bottom').hidden=true;confirmButton.disabled=false;confirmButton.textContent='关闭结果';confirmButton.onclick=closeSubmitDialog;submitDialogMode='result';lineupStatusByDate.delete(selectedDate);await load(true);}catch(error){$('submit-token-error').textContent=error.message;}finally{button.disabled=false;if(mode==='single')renderLineupSyncStatus(state?.slates.find(item=>item.dateKey===selectedDate));if(submitDialogMode!=='result'){confirmButton.disabled=false;confirmButton.textContent='确认并提交';}}}
 $('cancel-submit-lineup').onclick=closeSubmitDialog;$('cancel-submit-lineup-bottom').onclick=closeSubmitDialog;$('submit-confirm-dialog').addEventListener('close',resetSubmitDialog);for(const id of ['filter-name','filter-team','filter-opponent'])$(id).addEventListener(id==='filter-name'?'input':'change',()=>{window.candidatePage=0;const slate=state?.slates.find(s=>s.dateKey===selectedDate);if(slate)renderTable(slate);});$('candidate-sort').onchange=()=>setSortPending(true);$('candidate-sort-apply').onclick=()=>{setSortPending(false);window.candidatePage=0;const slate=state?.slates.find(s=>s.dateKey===selectedDate);if(!slate)return;renderTable(slate);const label=$('candidate-sort').selectedOptions?.[0]?.text??'所选方式';toast('候选球员池已按「'+label+'」重新排序');};$('candidate-prev').onclick=()=>{window.candidatePage=Math.max(0,(window.candidatePage??0)-1);const slate=state?.slates.find(s=>s.dateKey===selectedDate);if(slate)renderTable(slate);};$('candidate-next').onclick=()=>{window.candidatePage=(window.candidatePage??0)+1;const slate=state?.slates.find(s=>s.dateKey===selectedDate);if(slate)renderTable(slate);};$('model-mode').onchange=()=>{const mode=$('model-mode').value;if(mode==='custom'){for(const key of ['recent','history','matchup','odds','crowd']){const value=Math.round(Number((state?.weights??{})[key]??0)*100);$(`weight-${key}`).value=value;$(`weight-${key}-number`).value=value;$(`weight-${key}-value`).textContent=`${value}%`;}updateWeightTotal();markModelPending(true);}else saveModelMode();};$('rank-metric')?.addEventListener('change',e=>{rankMetric=e.target.value;renderMyRank();});$('apply-model').onclick=()=>saveModelMode();for(const key of ['recent','history','matchup','odds','crowd']){$(`weight-${key}`).oninput=e=>setWeightValue(key,e.target.value);$(`weight-${key}-number`).oninput=e=>{if(e.target.value==='')return;setWeightValue(key,e.target.value);};$(`weight-${key}-number`).onchange=e=>{if(e.target.value==='')setWeightValue(key,0);};}function markModelPending(on){$('apply-model').classList.toggle('is-pending',on);$('model-pending').classList.toggle('hidden',!on);}function setSortPending(on){$('candidate-sort-apply').disabled=!on;$('candidate-sort').classList.toggle('is-pending',on);$('sort-pending').classList.toggle('hidden',!on);}async function saveModelMode(){markModelPending(false);const apply=$('apply-model'),label=apply.innerHTML;apply.disabled=true;apply.textContent='正在重算…';try{const mode=$('model-mode').value;const customWeights=Object.fromEntries(['recent','history','matchup','odds','crowd'].map(k=>[k,Number($(`weight-${k}`).value)/100]));if(mode==='custom'&&Object.values(customWeights).reduce((a,b)=>a+b,0)>1){toast('五项比例合计不能超过 100%');markModelPending(true);return;}const r=await fetch('/api/preferences',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode,customWeights:mode==='custom'?customWeights:null})});if(!r.ok)return toast('模式保存失败');await load(true);const slate=state?.slates.find(s=>s.dateKey===selectedDate);if(slate&&(playerConstraints.mustHave.length||playerConstraints.notInclude.length)){$('constraint-message').textContent='模式重算不会改变当前约束阵容，请点击“应用约束并选人”更新';}toast('决策设置已保存，模型阵容已重新计算');}finally{apply.disabled=false;apply.innerHTML=label;}}async function applyModelAndConstraints(){
  const apply=$('apply-model'),label=apply.innerHTML,mode=$('model-mode').value,keys=['recent','history','matchup','odds','crowd'];
  const customWeights=Object.fromEntries(keys.map(k=>[k,Number($(`weight-${k}`).value)/100]));

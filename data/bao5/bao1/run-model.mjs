@@ -5,7 +5,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { Bao5, loadConfig } from './bao5.mjs';
 import { loadPlaySportOdds } from '../../odds/playsport/loader.mjs';
-import { attachPlayerActualsFromLogs, buildDashboardData, deriveCalibration, optimizeLineup, playerForecastSnapshot, prepareHistoryForCalibration, ROOT, writePicks, selectAutoMode } from '../../../src/model.mjs';
+import { attachPlayerActualsFromLogs, buildDashboardData, compareSubmittedWithModel, deriveCalibration, optimizeLineup, playerForecastSnapshot, prepareHistoryForCalibration, ROOT, writePicks, selectAutoMode } from '../../../src/model.mjs';
 import { attachPreseasonStats, currentNBASeasonLabel, isPreseasonGame } from '../../../src/preseason-stats.mjs';
 import { refreshCurrentSeasonLogs } from '../../history-player/refresh-current-season.mjs';
 
@@ -391,23 +391,40 @@ try {
       if(Date.now()>=lineupLocksAt)throw new Error('处理期间已进入当日首场 BAO5 锁定时间');
       if(lineup.players.length!==5||lineup.energy>150||!['2前3后','3前2后'].includes(lineup.formation))throw new Error(`模型阵容校验失败：人数 ${lineup.players.length}、能量 ${lineup.energy}、阵型 ${lineup.formation}`);
       const picksPath=writePicks(slate.dateKey,lineupIds());
+      const forecastSlate=modeResult.slates.find(item=>item.dateKey===slate.dateKey)??slate;
+      // 若在赛前窗口核对过首发，将 starterConfirmed 同步到 forecastSlate，确保比对已提交阵容时也能识别未首发
+      const starterMap=new Map((slate.players??[]).filter(p=>typeof p.starterConfirmed==='boolean').map(p=>[String(p.id),p.starterConfirmed]));
+      if(starterMap.size){
+        for(const p of forecastSlate.players??[]){
+          if(starterMap.has(String(p.id)))p.starterConfirmed=starterMap.get(String(p.id));
+        }
+      }
       const current=await api.getLineup(slate.dateKey);
-      const oldIds=current.json?.lineup?.playerIds??[];
-      const same=oldIds.length===5&&oldIds.every(id=>lineup.players.some(p=>String(p.id)===String(id)));
-      if(same)say(`${slate.dateKey} 当前阵容与模型结果一致，无需重复提交`);
-      else{
-        say(`${slate.dateKey} 模型阵容 ${lineup.formation}、能量 ${lineup.energy}/150、预期 ${lineup.expected} 分；提交更新`);
+      const oldIds=(current.json?.lineup?.playerIds??[]).map(String);
+      const comparison=compareSubmittedWithModel(forecastSlate,oldIds,lineup,{nowMs:Date.now()});
+      const same=comparison.same;
+      let submissionStatus='submitted-verified';
+      let expectedSubmittedIds=lineup.players.map(p=>String(p.id));
+      if(same){
+        submissionStatus='unchanged-verified';
+        say(`${slate.dateKey} 当前阵容与模型结果一致，无需重复提交`);
+      }else if(!comparison.shouldReplace){
+        submissionStatus=comparison.action==='defer-price-lock'?'deferred-price-lock':'kept-higher-submitted';
+        expectedSubmittedIds=oldIds;
+        say(`${slate.dateKey} [锁价/比对保护] ${comparison.reason}${comparison.warnings.length?`；注意：${comparison.warnings.join('、')}`:''}`);
+      }else{
+        say(`${slate.dateKey} ${comparison.hasSubmitted?`[比对换阵] ${comparison.reason}；`:''}模型阵容 ${lineup.formation}、能量 ${lineup.energy}/150、预期 ${lineup.expected} 分；提交更新`);
         run('auto-lineup.mjs',['--picks',path.relative(ROOT,picksPath),'--date',slate.dateKey,'--commit']);
       }
       const verification=await api.getLineup(slate.dateKey);
-      const submitted=verification.json?.lineup?.playerIds??[];
-      if(lineup.players.length!==submitted.length||!lineup.players.every(p=>submitted.map(String).includes(String(p.id))))throw new Error('提交后回读阵容与模型结果不一致');
+      const submitted=(verification.json?.lineup?.playerIds??[]).map(String);
+      if(expectedSubmittedIds.length!==submitted.length||!expectedSubmittedIds.every(id=>submitted.includes(id)))throw new Error('提交后回读阵容与预期结果不一致');
       const verifiedAt=new Date().toISOString();
-      const forecastSlate=modeResult.slates.find(item=>item.dateKey===slate.dateKey)??slate;
-      const row={...prior,dateKey:slate.dateKey,phase:slate.phase==='Preseason'?'preseason':'regular',settled:prior?.settled===true,updatedAt:verifiedAt,players:lineup.players.map(p=>p.id),expected:lineup.expected,energy:lineup.energy,formation:lineup.formation,source:'scheduled-model',selectedMode,weights:modeResult.weights,playerForecasts:playerForecastSnapshot(forecastSlate,players),playerForecastAt:verifiedAt,oddsFetchedAt:oddsMeta.fetchedAt,injuryDate:injuries.serverDate,injuryUpdatedAt:injuries.updatedAt,submission:{status:same?'unchanged-verified':'submitted-verified',verifiedAt,playerIds:submitted.map(String)},updates:[...(prior?.updates??[]),{at:verifiedAt,reason:dailyRefresh?'daily-refresh':windowGames.length&&windowGames.every(g=>Date.parse(g.utc)-Date.now()<=25*60_000)?'pre-tip-25m-final':windowGames.length?'pre-tip-starters':'schedule-window',games:windowGames.map(g=>g.gameId??g.id??g.game_id),players:lineup.players.map(p=>p.id),expected:lineup.expected,energy:lineup.energy,formation:lineup.formation,mode:selectedMode,weights:modeResult.weights,submission:same?'unchanged-verified':'submitted-verified'}],...(prior?.lockedPlayerForecasts?{lockedPlayerForecasts:prior.lockedPlayerForecasts,lockedPlayerForecastAt:prior.lockedPlayerForecastAt}:{}),...(prior?.settled===true&&prior.actualTotal!=null?{actualTotal:prior.actualTotal,scoreDelta:Number((prior.actualTotal-lineup.expected).toFixed(1)),resultSource:prior.resultSource}:{})};
+      const row={...prior,dateKey:slate.dateKey,phase:slate.phase==='Preseason'?'preseason':'regular',settled:prior?.settled===true,updatedAt:verifiedAt,players:lineup.players.map(p=>p.id),expected:lineup.expected,energy:lineup.energy,formation:lineup.formation,source:'scheduled-model',selectedMode,weights:modeResult.weights,playerForecasts:playerForecastSnapshot(forecastSlate,players),playerForecastAt:verifiedAt,oddsFetchedAt:oddsMeta.fetchedAt,injuryDate:injuries.serverDate,injuryUpdatedAt:injuries.updatedAt,lineupComparison:comparison,submission:{status:submissionStatus,verifiedAt,playerIds:submitted,comparison:{action:comparison.action,submittedExpected:comparison.submittedExpected,submittedEnergy:comparison.submittedEnergy,modelExpected:comparison.modelExpected,modelEnergy:comparison.modelEnergy,delta:comparison.delta,priceLockedBonus:comparison.priceLockedBonus,overCap:comparison.overCap,reason:comparison.reason}},updates:[...(prior?.updates??[]),{at:verifiedAt,reason:dailyRefresh?'daily-refresh':windowGames.length&&windowGames.every(g=>Date.parse(g.utc)-Date.now()<=25*60_000)?'pre-tip-25m-final':windowGames.length?'pre-tip-starters':'schedule-window',games:windowGames.map(g=>g.gameId??g.id??g.game_id),players:lineup.players.map(p=>p.id),expected:lineup.expected,energy:lineup.energy,formation:lineup.formation,mode:selectedMode,weights:modeResult.weights,submission:submissionStatus,comparisonAction:comparison.action,submittedExpected:comparison.submittedExpected,submittedEnergy:comparison.submittedEnergy}],...(prior?.lockedPlayerForecasts?{lockedPlayerForecasts:prior.lockedPlayerForecasts,lockedPlayerForecastAt:prior.lockedPlayerForecastAt}:{}),...(prior?.settled===true&&prior.actualTotal!=null?{actualTotal:prior.actualTotal,scoreDelta:Number((prior.actualTotal-lineup.expected).toFixed(1)),resultSource:prior.resultSource}:{})};
       runHistory=[...runHistory.filter(x=>x.dateKey!==row.dateKey),row].sort((a,b)=>a.dateKey.localeCompare(b.dateKey));
       historyDirty=true;
-      say(`${slate.dateKey} 已确认 BAO5 阵容：${lineup.players.map(p=>p.name).join('、')}`);
+      const finalNames=submissionStatus==='submitted-verified'||submissionStatus==='unchanged-verified'?lineup.players.map(p=>p.name):(comparison.submittedNames??submitted);
+      say(`${slate.dateKey} 已确认 BAO5 阵容（${submissionStatus}）：${finalNames.join('、')}`);
     }catch(error){failures.push(`${slate.dateKey}: ${error.message}`);say(`${slate.dateKey} 处理失败：${error.message}`);}
   }
   // Prefer the platform's settled daily score; retain official NBA box scores as a fallback.

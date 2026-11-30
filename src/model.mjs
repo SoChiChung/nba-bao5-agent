@@ -957,4 +957,135 @@ export function writePicks(dateKey, ids) {
   return target;
 }
 
+/**
+ * 对比「账号当前已提交阵容（用当前最新数据重算预计分）」与「今日模型新选阵容」。
+ * 针对 BAO5 每周一调价机制：提前 7 天提交的阵容即使调价后超过 150 能量仍然有效，
+ * 只要不动阵就能保留超额身价（锁价红利）。
+ *
+ * 决策规则：
+ * - 未提交（人数不足 5 人） -> submit
+ * - 与模型推荐 5 人完全一致 -> same
+ * - 已提交阵容 5 人完整且最新预计分 >= 模型今日预计分 -> keep（建议不动）
+ * - 模型今日预计分更高，但已提交阵容享锁价红利（实时能量 > 150）且距 DDL > 1 小时 -> defer-price-lock（暂不动，等 DDL 前 1 小时最终比对）
+ * - 其余情况（模型分更高且已进入 DDL 前 1 小时 / 无锁价红利 / 原阵容有失效球员） -> replace（建议同步替换）
+ */
+export function compareSubmittedWithModel(slate, submittedIds = [], candidateLineup = null, { nowMs = Date.now(), preDdlWindowMs = 65 * 60_000, energyCap = 150 } = {}) {
+  const lineup = candidateLineup ?? slate?.lineup ?? null;
+  const ids = Array.isArray(submittedIds) ? submittedIds.map(String).filter(Boolean) : [];
+  const modelPlayers = lineup?.players ?? [];
+  const modelIds = modelPlayers.map(p => String(p.id));
+  const modelExpected = Number.isFinite(Number(lineup?.expected))
+    ? round(Number(lineup.expected))
+    : round(modelPlayers.reduce((sum, p) => sum + Number(p.projected || 0), 0));
+  const modelEnergy = Number.isFinite(Number(lineup?.energy))
+    ? Number(lineup.energy)
+    : modelPlayers.reduce((sum, p) => sum + Number(p.energy || 0), 0);
+  const lockedAt = Number(slate?.lockedAt);
+  const minsToLock = Number.isFinite(lockedAt) ? (lockedAt - nowMs) / 60_000 : null;
+  const inPreDdlWindow = minsToLock == null ? true : (minsToLock > 0 && minsToLock <= preDdlWindowMs / 60_000);
+
+  if (ids.length !== 5) {
+    return {
+      hasSubmitted: false,
+      same: false,
+      action: 'submit',
+      shouldReplace: true,
+      priceLockedBonus: false,
+      overCap: 0,
+      submittedExpected: null,
+      submittedEnergy: null,
+      modelExpected,
+      modelEnergy,
+      delta: null,
+      incomplete: false,
+      missingIds: [],
+      warnings: [],
+      inPreDdlWindow,
+      minsToLock: minsToLock == null ? null : Math.round(minsToLock),
+      reason: '账号尚未提交当日阵容，建议直接同步今日推荐',
+    };
+  }
+
+  const sortedSubmitted = [...ids].sort();
+  const sortedModel = [...modelIds].sort();
+  const same = sortedModel.length === 5 && sortedSubmitted.every((id, index) => id === sortedModel[index]);
+
+  const playerMap = new Map([...(slate?.players ?? []), ...modelPlayers].map(p => [String(p.id), p]));
+  const resolved = ids.map(id => playerMap.get(id) ?? null);
+  const missingIds = ids.filter((_, index) => !resolved[index]);
+  const incomplete = missingIds.length > 0;
+  const knownPlayers = resolved.filter(Boolean);
+  const submittedExpected = round(knownPlayers.reduce((sum, p) => sum + Number(p.projected || 0), 0));
+  const submittedEnergy = knownPlayers.reduce((sum, p) => sum + Number(p.energy || 0), 0);
+  const overCap = Math.max(0, submittedEnergy - energyCap);
+  const priceLockedBonus = !incomplete && overCap > 0;
+  const delta = round(modelExpected - submittedExpected);
+
+  const warnings = [];
+  for (const player of knownPlayers) {
+    const name = player.name ?? player.englishName ?? String(player.id);
+    if (player.starterConfirmed === false) warnings.push(`${name}（已确认未首发）`);
+    else if (player.injury?.hardExclude) warnings.push(`${name}（${player.injury.label ?? '缺阵/高风险'}）`);
+    else if (player.noCurrentSeasonMinutes) warnings.push(`${name}（本季零出场）`);
+  }
+  if (incomplete) warnings.push(`有 ${missingIds.length} 名已提交球员不在当日赛程候选池`);
+
+  const base = {
+    hasSubmitted: true,
+    same,
+    priceLockedBonus,
+    overCap,
+    submittedIds: ids,
+    submittedNames: ids.map((id, index) => resolved[index]?.name ?? resolved[index]?.englishName ?? `球员 ${id}`),
+    submittedExpected,
+    submittedEnergy,
+    modelExpected,
+    modelEnergy,
+    delta,
+    incomplete,
+    missingIds,
+    warnings,
+    inPreDdlWindow,
+    minsToLock: minsToLock == null ? null : Math.round(minsToLock),
+  };
+
+  if (same) {
+    return {
+      ...base,
+      action: 'same',
+      shouldReplace: false,
+      reason: '账号当前已提交阵容与今日模型推荐完全一致，无需重复提交',
+    };
+  }
+
+  if (!incomplete && modelExpected <= submittedExpected) {
+    const gap = round(submittedExpected - modelExpected);
+    const lockNote = priceLockedBonus ? `，且原阵容实时能量 ${submittedEnergy}/${energyCap}（享 +${overCap} 锁价红利）` : '';
+    return {
+      ...base,
+      action: 'keep',
+      shouldReplace: false,
+      reason: `已提交阵容最新预计 ${submittedExpected} 分 ≥ 今日模型 ${modelExpected} 分（高出 ${gap} 分）${lockNote}，建议保留不动`,
+    };
+  }
+
+  if (!incomplete && priceLockedBonus && !inPreDdlWindow && minsToLock != null && minsToLock > preDdlWindowMs / 60_000) {
+    return {
+      ...base,
+      action: 'defer-price-lock',
+      shouldReplace: false,
+      reason: `今日模型 ${modelExpected} 分暂高于已提交阵容 ${submittedExpected} 分（+${delta} 分），但原阵容享 +${overCap} 锁价红利（${submittedEnergy}/${energyCap}）；距 DDL 仍有 ${Math.round(minsToLock)} 分钟，暂保留至 DDL 前 1 小时自动做最终比对`,
+    };
+  }
+
+  const lockNote = priceLockedBonus ? `（即使原阵容享 +${overCap} 锁价红利 ${submittedEnergy}/${energyCap}）` : '';
+  const incompleteNote = incomplete ? `（原阵容有 ${missingIds.length} 人不在当日候选池）` : '';
+  return {
+    ...base,
+    action: 'replace',
+    shouldReplace: true,
+    reason: `今日模型最新预计 ${modelExpected} 分高于已提交阵容 ${submittedExpected} 分（+${delta} 分）${lockNote}${incompleteNote}，建议同步替换到每日一阵`,
+  };
+}
+
 export { ROOT };

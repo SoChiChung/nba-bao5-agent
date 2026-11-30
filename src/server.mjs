@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { Bao5, loadConfig } from '../data/bao5/bao1/bao5.mjs';
 import { loadPlaySportOdds } from '../data/odds/playsport/loader.mjs';
-import { buildDashboardData, deriveCalibration, playerForecastSnapshot, prepareHistoryForCalibration, ROOT, RUNTIME_ROOT, writePicks, selectAutoMode } from './model.mjs';
+import { buildDashboardData, compareSubmittedWithModel, deriveCalibration, playerForecastSnapshot, prepareHistoryForCalibration, ROOT, RUNTIME_ROOT, writePicks, selectAutoMode } from './model.mjs';
 import { attachPreseasonStats, currentNBASeasonLabel, isPreseasonGame } from './preseason-stats.mjs';
 import { datasetHealth, matchupSignal } from '../data/history-player/matchup.mjs';
 import { buildFantasyPayload, fetchFantasyJson, getSystemHttpsProxy as detectHttpsProxy } from './fantasy-data.mjs';
@@ -910,7 +910,7 @@ function submitAuthError(req) {
   if(origin&&new URL(origin).host!==requestHost)return {status:403,error:'请求来源与当前站点不匹配'};
   return null;
 }
-async function syncSlate(api,slate,playerIds) {
+async function syncSlate(api,slate,playerIds,{ force = false } = {}) {
   const dateKey=slate.dateKey;
   if(Date.now()>=slate.lockedAt||slate.games.some(g=>g.status===2||g.status===3))throw new Error('已锁定或比赛已开始');
   if(!slate.lineup)throw new Error('该比赛日没有可提交的合法阵容');
@@ -925,16 +925,31 @@ async function syncSlate(api,slate,playerIds) {
   if(![2,3].includes(front)||back!==5-front||energy>150)throw new Error(`阵容规则不满足（前场 ${front}、后场 ${back}、能量 ${energy}/150）`);
   const expected=Number(chosen.reduce((sum,p)=>sum+Number(p.projected||0),0).toFixed(1));
   const current=await api.getLineup(dateKey);
-  const oldIds=(current.json?.lineup?.playerIds??[]).map(String).sort();
+  const oldIdsRaw=(current.json?.lineup?.playerIds??[]).map(String);
+  const oldIds=[...oldIdsRaw].sort();
   const sortedIds=[...ids].sort();
   if(oldIds.length===5&&oldIds.every((id,i)=>id===sortedIds[i]))return {dateKey,status:'unchanged',players:chosen.map(p=>p.name),expected,energy,formation:`${front}前${back}后`,message:'账号阵容已一致'};
+  const candidateLineup={players:chosen,expected,energy,formation:`${front}前${back}后`};
+  const comparison=compareSubmittedWithModel(slate,oldIdsRaw,candidateLineup,{nowMs:Date.now()});
+  if(!force&&oldIdsRaw.length===5&&!comparison.shouldReplace){
+    return {
+      dateKey,
+      status:'kept',
+      players:comparison.submittedNames??oldIdsRaw,
+      expected:comparison.submittedExpected,
+      energy:comparison.submittedEnergy,
+      modelExpected:expected,
+      comparison,
+      message:comparison.reason,
+    };
+  }
   if(Date.now()>=slate.lockedAt)throw new Error('提交过程中已进入锁定时间');
   const result=await api.post('/api/lineups',{dateKey,playerIds:chosen.map(p=>p.id),salaryUsed:energy});
   if(!result.ok)throw new Error(`每日一阵拒绝提交（HTTP ${result.status}）：${result.json?.message??result.text.slice(0,180)}`);
   const verify=await api.getLineup(dateKey);
   const verified=(verify.json?.lineup?.playerIds??[]).map(String).sort();
   if(verified.length!==sortedIds.length||verified.some((id,i)=>id!==sortedIds[i]))throw new Error('提交后回读校验不一致');
-  return {dateKey,status:'submitted',players:chosen.map(p=>p.name),expected,energy,formation:`${front}前${back}后`,message:'已提交并回读确认'};
+  return {dateKey,status:'submitted',players:chosen.map(p=>p.name),expected,energy,formation:`${front}前${back}后`,comparison,message:'已提交并回读确认'};
 }
 
 const server = http.createServer(async (req,res) => {
@@ -1023,12 +1038,15 @@ const server = http.createServer(async (req,res) => {
       const api=new Bao5({baseUrl:cfg.baseUrl});
       await api.login(cfg.email,cfg.password);
       const current=await api.getLineup(dateKey);
-      if(current.status===404)return send(res,200,{dateKey,exists:false,playerIds:[]});
+      if(current.status===404)return send(res,200,{dateKey,exists:false,playerIds:[],comparison:null});
       if(!current.ok)return send(res,502,{error:`每日一阵阵容读取失败（HTTP ${current.status}）`});
-      if(current.json?.submitted===false||current.json?.lineup==null)return send(res,200,{dateKey,exists:false,playerIds:[]});
+      if(current.json?.submitted===false||current.json?.lineup==null)return send(res,200,{dateKey,exists:false,playerIds:[],comparison:null});
       const playerIds=current.json?.lineup?.playerIds;
       if(!Array.isArray(playerIds))return send(res,502,{error:'每日一阵返回的阵容格式无法识别'});
-      return send(res,200,{dateKey,exists:playerIds.length>0,playerIds:playerIds.map(String)});
+      const ids=playerIds.map(String);
+      const slate=cache?.slates?.find(s=>s.dateKey===dateKey)??null;
+      const comparison=slate?compareSubmittedWithModel(slate,ids,slate.lineup,{nowMs:Date.now()}):null;
+      return send(res,200,{dateKey,exists:ids.length>0,playerIds:ids,comparison});
     }
     if (url.pathname === '/api/preferences' && req.method === 'POST') {
       const input=await body(req);const modeKeys=['auto','lowRisk','highRisk','crowdFocus','matchupFocus','balanced','custom'];if(!modeKeys.includes(input.mode))return send(res,400,{error:'未知的决策模式'});
@@ -1088,7 +1106,7 @@ const server = http.createServer(async (req,res) => {
     }
     if (url.pathname === '/api/submit' && req.method === 'POST') {
       const auth=submitAuthError(req);if(auth)return send(res,auth.status,{error:auth.error});
-      const {dateKey,playerIds}=await body(req);
+      const {dateKey,playerIds,force=true}=await body(req);
       if(!/^\d{4}-\d\d-\d\d$/.test(dateKey))return send(res,400,{error:'请提供有效的比赛日期'});
       const data=await getDashboard({refresh:true});
       const slate=data.slates.find(s=>s.dateKey===dateKey);
@@ -1096,7 +1114,7 @@ const server = http.createServer(async (req,res) => {
       const cfg=loadConfig();
       const api=new Bao5({baseUrl:cfg.baseUrl});
       await api.login(cfg.email,cfg.password);
-      const result=await syncSlate(api,slate,playerIds);
+      const result=await syncSlate(api,slate,playerIds,{force:Boolean(force)});
       return send(res,200,{ok:true,...result,message:result.status==='unchanged'?'该阵容已在每日一阵账号中，无需重复提交':result.message});
     }
     if (url.pathname === '/api/submit-week' && req.method === 'POST') {
@@ -1111,11 +1129,12 @@ const server = http.createServer(async (req,res) => {
         if(Date.now()>=slate.lockedAt||slate.games.some(g=>g.status===2||g.status===3)){
           results.push({dateKey:slate.dateKey,status:'skipped',message:'已锁定或比赛已开始'});continue;
         }
-        try{results.push(await syncSlate(api,slate,slate.lineup.players.map(p=>p.id)));}
+        try{results.push(await syncSlate(api,slate,slate.lineup.players.map(p=>p.id),{force:false}));}
         catch(error){results.push({dateKey:slate.dateKey,status:'failed',message:error.message});}
       }
       const failed=results.filter(x=>x.status==='failed').length;
-      return send(res,failed?207:200,{ok:failed===0,results,summary:`${results.filter(x=>x.status==='submitted').length} 天已提交，${results.filter(x=>x.status==='unchanged').length} 天无需更新，${results.filter(x=>x.status==='skipped').length} 天跳过，${failed} 天失败`});
+      const kept=results.filter(x=>x.status==='kept').length;
+      return send(res,failed?207:200,{ok:failed===0,results,summary:`${results.filter(x=>x.status==='submitted').length} 天已提交，${kept} 天保留更优/锁价阵容，${results.filter(x=>x.status==='unchanged').length} 天无需更新，${results.filter(x=>x.status==='skipped').length} 天跳过，${failed} 天失败`});
     }
     const resolved=path.resolve(webRoot, `.${decodeURIComponent(url.pathname==='/'?'/index.html':url.pathname)}`);
     if (!resolved.startsWith(webRoot)) return send(res,404,{error:'not found'});
