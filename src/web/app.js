@@ -65,7 +65,15 @@ initFantasy();
 const teamNames={ATL:'老鹰',BOS:'凯尔特人',BKN:'篮网',CHA:'黄蜂',CHI:'公牛',CLE:'骑士',DAL:'独行侠',DEN:'掘金',DET:'活塞',GSW:'勇士',HOU:'火箭',IND:'步行者',LAC:'快船',LAL:'湖人',MEM:'灰熊',MIA:'热火',MIL:'雄鹿',MIN:'森林狼',NOP:'鹈鹕',NYK:'尼克斯',OKC:'雷霆',ORL:'魔术',PHI:'76人',PHX:'太阳',POR:'开拓者',SAC:'国王',SAS:'马刺',TOR:'猛龙',UTA:'爵士',WAS:'奇才'};
 function team(t){return teamNames[t]??t;}
 function toast(s){const el=$('toast');el.textContent=s;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2600);}
-async function load(refresh=false){$('loading').classList.remove('hidden');$('dashboard').classList.add('hidden');$('live-state').textContent='正在同步比赛数据';$('live-detail').textContent='安全读取球员库、赛程和本地统计';try{const r=await fetch(`/api/dashboard${refresh?'?refresh=1':''}`);const d=await r.json();if(!r.ok)throw new Error(d.error);state=d;selectedDate=selectedDate??d.slates[0]?.dateKey;render();$('live-state').textContent='数据已同步';$('live-detail').textContent=`${d.live.players} 名球员 · ${d.live.games} 场赛程`;loadAutomationLog();applyRefreshBanner(d);}catch(e){$('live-state').textContent='数据读取失败';$('live-detail').textContent=e.message;toast(e.message);}finally{$('loading').classList.add('hidden');$('dashboard').classList.remove('hidden');scheduleDashboardFlow();scheduleLineupNameMarquees();}}
+async function readJsonSafe(response){
+  const text=await response.text();
+  try{return JSON.parse(text);}
+  catch{
+    const hint=response.status===413?'响应体超出平台限制':response.status===504?'云端计算超时，请稍后重试':`服务返回非 JSON 响应（HTTP ${response.status}）`;
+    throw new Error(hint);
+  }
+}
+async function load(refresh=false){$('loading').classList.remove('hidden');$('dashboard').classList.add('hidden');$('live-state').textContent='正在同步比赛数据';$('live-detail').textContent='安全读取球员库、赛程和本地统计';try{const r=await fetch(`/api/dashboard${refresh?'?refresh=1':''}`);const d=await readJsonSafe(r);if(!r.ok)throw new Error(d.error);state=d;selectedDate=selectedDate??d.slates[0]?.dateKey;render();$('live-state').textContent='数据已同步';$('live-detail').textContent=`${d.live.players} 名球员 · ${d.live.games} 场赛程`;loadAutomationLog();applyRefreshBanner(d);}catch(e){$('live-state').textContent='数据读取失败';$('live-detail').textContent=e.message;toast(e.message);}finally{$('loading').classList.add('hidden');$('dashboard').classList.remove('hidden');scheduleDashboardFlow();scheduleLineupNameMarquees();}}
 
 // 后台刷新 / 重新计算进度条：先快后慢指数缓动（渐近停在 95%，不停在 99%），
 // 完成时切为 100% 绿色，并让百分比轻微弹跳后淡出收起。
@@ -627,7 +635,7 @@ $('close-dialog').onclick=()=>$('reason-dialog').close();$('refresh').onclick=()
   startProgressBanner({title:'正在重新计算阵容',detail:'正在拉取最新伤病、赔率与球员数据并重算最优五人阵容'});
   try{
     const r=await fetch('/api/recalculate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({dateKey:selectedDate})});
-    const d=await r.json();
+    const d=await readJsonSafe(r);
     if(!r.ok)throw new Error(d.error);
     state=d;render();
     completeProgressBanner('重新计算完成','已用最新数据更新阵容并记录版本');

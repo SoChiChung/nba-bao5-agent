@@ -882,7 +882,19 @@ function analyzeTopFive(row,score,players=[]){
 function aggregateTopFivePicks(lineups,playerNames=new Map()){const byPlayer=new Map();for(const lineup of lineups)for(const id of lineup.playerIds??[]){const key=String(id);const detail=lineup.players?.find(p=>String(p.id??p.playerId)===key);const name=playerNames.get(key)??lineup.playerNames?.[key]??detail?.name??detail?.playerName??`球员 ${key}`;const item=byPlayer.get(key)??{id:key,name,selections:0,points:0};item.name=name;item.selections++;item.points+=Number(lineup.playerScores?.[key]??lineup.scores?.[key]??detail?.score??detail?.points??0);byPlayer.set(key,item);}return [...byPlayer.values()].map(x=>({...x,averagePoints:Number((x.points/x.selections).toFixed(1))})).sort((a,b)=>b.selections-a.selections||b.averagePoints-a.averagePoints);}
 function saveHistory(rows) { fs.mkdirSync(path.dirname(historyPath),{recursive:true});fs.writeFileSync(historyPath, JSON.stringify(rows,null,2)+'\n','utf8'); }
 function calibration(rows){const trained=prepareHistoryForCalibration(rows,[],dateKey=>readJson(`data/bao5/scores/rankings_${dateKey}.json`,null));return deriveCalibration(trained).regular.factor;}
-function send(res, status, body, type='application/json; charset=utf-8') { res.writeHead(status, {'Content-Type':type,'Cache-Control':'no-store'}); res.end(type.startsWith('application/json') ? JSON.stringify(body) : body); }
+function send(res, status, body, type='application/json; charset=utf-8') {
+  const payload = type.startsWith('application/json') ? JSON.stringify(body) : body;
+  const buf = Buffer.isBuffer(payload) ? payload : Buffer.from(String(payload ?? ''), 'utf8');
+  const acceptEnc = String(res._acceptEncoding ?? '');
+  const compressible = /^(application\/json|text\/)/i.test(type);
+  if (compressible && buf.length >= 16_384 && /\bgzip\b/i.test(acceptEnc)) {
+    const gz = zlib.gzipSync(buf, { level: 6 });
+    res.writeHead(status, { 'Content-Type': type, 'Content-Encoding': 'gzip', 'Vary': 'Accept-Encoding', 'Cache-Control': 'no-store' });
+    return res.end(gz);
+  }
+  res.writeHead(status, {'Content-Type':type,'Cache-Control':'no-store'});
+  res.end(buf);
+}
 
 // 代理探测与上游请求已抽到 src/fantasy-data.mjs，与 data/fantasy/record-predictions.mjs 共用。
 function getSystemHttpsProxy() { return detectHttpsProxy(); }
@@ -953,6 +965,7 @@ async function syncSlate(api,slate,playerIds,{ force = false } = {}) {
 }
 
 const server = http.createServer(async (req,res) => {
+  res._acceptEncoding = req.headers['accept-encoding'] ?? '';
   const url = new URL(req.url, 'http://localhost');
   try {
     if (url.pathname === '/api/nba-fantasy' && req.method === 'GET') {
@@ -1069,16 +1082,17 @@ const server = http.createServer(async (req,res) => {
       const slate = data.slates.find(s=>s.dateKey===input.dateKey);
       if (!slate?.lineup) return send(res,422,{error:'该比赛日没有符合规则的可行阵容'});
       if(Date.now()>=slate.lockedAt||slate.games.some(game=>game.status===2||game.status===3))return send(res,409,{error:'该比赛日已过 DDL，回测模型推荐已冻结，不会用锁定后的阵容覆盖。'});
-      const prior=readHistory().find(x=>x.dateKey===slate.dateKey);
+      const allHistory=readHistory();
+      const prior=allHistory.find(x=>x.dateKey===slate.dateKey);
       const updatedAt=new Date().toISOString(),players=slate.lineup.players.map(p=>p.id),expected=slate.lineup.expected,energy=slate.lineup.energy,formation=slate.lineup.formation;
       const forecasts=playerForecastSnapshot(slate,modelRoster);
       const row={...prior,dateKey:slate.dateKey,phase:slate.phase==='Preseason'?'preseason':'regular',settled:prior?.settled===true,updatedAt,players,expected,energy,formation,source:'model',weights:data.weights??prior?.weights??null,playerForecasts:forecasts,playerForecastSignature:createHash('sha256').update(JSON.stringify(forecasts)).digest('hex'),playerForecastAt:updatedAt,updates:[...(prior?.updates??[]),{at:updatedAt,reason:'manual-recalculate',games:slate.games.map(game=>game.gameId??game.id??game.game_id),players,expected,energy,formation,mode:data.selectedMode??data.mode}],...(prior?.lockedPlayerForecasts?{lockedPlayerForecasts:prior.lockedPlayerForecasts,lockedPlayerForecastAt:prior.lockedPlayerForecastAt}:{}),...(prior?.settled===true&&prior.actualTotal!=null?{scoreDelta:Number((prior.actualTotal-expected).toFixed(1))}:{})};
-      const history=readHistory().filter(x=>x.dateKey!==row.dateKey); history.push(row); history.sort((a,b)=>a.dateKey.localeCompare(b.dateKey)); saveHistory(history);
+      const history=allHistory.filter(x=>x.dateKey!==row.dateKey); history.push(row); history.sort((a,b)=>a.dateKey.localeCompare(b.dateKey));
       const merged=mergeDailyResult(history,data.dailyScore,data.slates.flatMap(s=>s.players));
       saveHistory(merged);
-      data.history=merged;
-      exposePlayerForecastHistory(data);
-      return send(res,200,data);
+      const responseData={...data,history:merged};
+      exposePlayerForecastHistory(responseData);
+      return send(res,200,responseData);
     }
     if (url.pathname === '/api/result' && req.method === 'POST') {
       const {dateKey,actualTotal}=await body(req);
