@@ -282,6 +282,8 @@ try {
   const preseasonOddsFile=oddsMeta?.tournaments?.nbaPreseason?.file??'nba-preseason/odds_2026-10-02.json';
   const nbaOddsFile=oddsMeta?.tournaments?.nba?.file??'nba/odds_2026-10-02.json';
   const odds=[...readJson(path.join('data/odds',preseasonOddsFile)),...readJson(path.join('data/odds',nbaOddsFile))];
+  try{run('../../odds/playsport/fetch-playsport.mjs',['--min-interval-minutes=30']);}
+  catch(error){say(`公开盘口快照补抓失败，沿用现有盘口快照：${error.message}`);}
   const playsportOdds=loadPlaySportOdds(ROOT);
   const defenseData=readJson('data/position/defense_vs_position.json');
   const playerPositionData=readJson('data/player-position/positions.json');
