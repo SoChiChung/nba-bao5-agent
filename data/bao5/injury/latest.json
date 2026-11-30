@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T03:20:02.858Z",
+  "updatedAt": "2026-11-30T10:38:10.489Z",
   "serverDate": "2026-11-30",
   "requestedDate": "2026-12-01",
   "available": true,
@@ -8,10 +8,10 @@
   "sourceLabel": "NBA官方伤病报告",
   "counts": {
     "total": 732,
-    "out": 133,
+    "out": 132,
     "available": 596,
     "doubtful": 1,
-    "questionable": 2
+    "questionable": 3
   },
   "provenance": {
     "officialCount": 28,
@@ -1314,20 +1314,6 @@
       "energy": null
     },
     {
-      "id": "1642461",
-      "key": "out",
-      "label": "缺阵",
-      "probability": "0%",
-      "detail": "ESPN伤病名单：Jones (thumb) has been ruled out for the remainder of Sunday's game against the Raptors, Bennett Durando of The Denver Post reports.",
-      "source": "ESPN",
-      "name": null,
-      "englishName": null,
-      "team": null,
-      "teamName": null,
-      "position": null,
-      "energy": null
-    },
-    {
       "id": "1642849",
       "key": "out",
       "label": "缺阵",
@@ -1928,7 +1914,21 @@
       "teamName": null,
       "position": null,
       "energy": null
+    },
+    {
+      "id": "1642461",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：Jones (thumb) has been ruled out for the remainder of Sunday's game against the Raptors, Bennett Durando of The Denver Post reports.",
+      "source": "ESPN",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
     }
   ],
-  "message": "已读取官方伤病报告（11月29日 22:00 发布）：列出28人，今日出战的另外142人未被列入（视为可出战）；其余球队按各自最近一次官方结论显示。"
+  "message": "已读取官方伤病报告（11月30日 02:45 发布）：列出28人，今日出战的另外142人未被列入（视为可出战）；其余球队按各自最近一次官方结论显示。"
 }
