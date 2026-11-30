@@ -349,8 +349,9 @@ try {
         }
         const needsSwap=lineup.players.some(p=>p.starterConfirmed===false);
         if(needsSwap){
-          const { optimizeLineup }=await import('../../../src/model.mjs');
-          const optimized=optimizeLineup(slate.players.filter(p=>p.starterConfirmed!==false&&!['out','questionable','doubtful'].includes(p.injury?.key)));
+          const swapPool=slate.players.filter(p=>p.starterConfirmed!==false&&!p.injury?.hardExclude&&!['out','questionable','doubtful'].includes(p.injury?.key)&&!p.noCurrentSeasonMinutes&&Number(p.baseScore)>0);
+          const swapOptions=slate.diversification?.enabled?{maxPerGame:slate.diversification.maxPerGame}:null;
+          const optimized=(swapOptions?optimizeLineup(swapPool,150,swapOptions):null)??optimizeLineup(swapPool);
           if(!optimized)throw new Error('已确认首发不足以组成合法阵容；为避免空缺，不自动提交');
           lineup=optimized;
           say(`首发过滤后新阵容：${lineup.players.map(p=>p.name).join('、')}；预期 ${lineup.expected} 分`);

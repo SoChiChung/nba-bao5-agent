@@ -137,7 +137,8 @@ const TEAM_CN = { ATL:'老鹰',BOS:'凯尔特人',BKN:'篮网',CHA:'黄蜂',CHI:
 export const MODEL_MODES = {
   lowRisk: { label:'稳健优先', recent:0.18, history:0.08, matchup:0.04, odds:0.04, injury:1.25, replacement:0.14, crowd:0.08 },
   highRisk: { label:'近期冲刺', recent:0.42, history:0.24, matchup:0.06, odds:0.08, injury:1, replacement:0.28, crowd:0.12 },
-  crowdFocus: { label:'前五趋势', recent:0.45, history:0.12, matchup:0.04, odds:0.04, injury:1.1, replacement:0.18, crowd:0.3 },
+  // 方案 C：温和化前五趋势模式的近期与热度权重，避免过度追逐 6 场小样本热手与赢家偏差
+  crowdFocus: { label:'前五趋势', recent:0.30, history:0.12, matchup:0.04, odds:0.04, injury:1.1, replacement:0.18, crowd:0.18 },
   matchupFocus: { label:'对位优先', recent:0.2, history:0.1, matchup:0.1, odds:0.08, injury:1.15, replacement:0.18, crowd:0.12 },
   balanced: { label:'均衡探索', recent:0.28, history:0.16, matchup:0.06, odds:0.08, injury:1.1, replacement:0.2, crowd:0.18 },
 };
@@ -331,7 +332,8 @@ export function deriveCalibration(history = []) {
   return { preseason: summarize('preseason'), regular: summarize('regular') };
 }
 
-// 自动模式只比较同一套五人阵容的预测与实际，避免把账号临时更换阵容的分数算给模型。
+// 方案 C：自动模式以「实际阵容得分与稳定性综合表现」为主目标（而非仅按 MAPE 最小），
+// 避免因预测误差口径而长期锁定实际得分偏低的高噪声模式。
 export function selectAutoMode(history = []) {
   const keys=Object.keys(MODEL_MODES);
   const samples=history.map(row=>({...row,modelCalibrationActualTotal:row.modelCalibrationActualTotal??modelForecastActual(row)}))
@@ -344,10 +346,16 @@ export function selectAutoMode(history = []) {
   if(leastSamples<2){const underused=keys.filter(key=>rowsByMode[key].length===leastSamples);return underused[total%underused.length];}
   const stats=keys.map(key=>{
     const rows=rowsByMode[key];
+    const actuals=rows.map(row=>Number(row.modelCalibrationActualTotal));
+    const meanActual=actuals.reduce((sum,v)=>sum+v,0)/rows.length;
+    const variance=rows.length>1?actuals.reduce((sum,v)=>sum+(v-meanActual)**2,0)/rows.length:0;
+    const stdActual=Math.sqrt(variance);
     const meanAbsolutePercentageError=rows.reduce((sum,row)=>sum+Math.abs(Number(row.modelCalibrationActualTotal)-Number(row.expected))/Number(row.expected),0)/rows.length;
-    return {key,count:rows.length,loss:meanAbsolutePercentageError};
+    // 综合分：实际均分 - 0.15×波动标准差，兼顾得分高度与稳定性
+    const utility=meanActual-0.15*stdActual;
+    return {key,count:rows.length,meanActual,stdActual,utility,loss:meanAbsolutePercentageError};
   });
-  return stats.sort((a,b)=>a.loss-b.loss||b.count-a.count)[0]?.key??'balanced';
+  return stats.sort((a,b)=>b.utility-a.utility||a.loss-b.loss||b.count-a.count)[0]?.key??'balanced';
 }
 
 export function buildDashboardData({ players, schedule, injuries, odds, playsportOdds = [], defense, calibrationFactor = 1, mode = 'lowRisk', customWeights = null, lineupFeedback = null }) {
@@ -507,12 +515,12 @@ function scorePlayer(p, { dateKey, dayGames, gameOdds, injuries, siteInjuries, d
   const replacementBoost=minutesFactor;
   const energy=Number(p.energy);
   const noCurrentSeasonMinutes=!preseason&&Boolean(priorTeamGameDate)&&Number(p.gamesPlayed??0)===0&&!(hasCurrentSeasonLog&&currentSeasonMinutes>0);
-  // A tiny current-season role is a real availability signal. Shrink the
-  // projection when recent logged minutes are low, with the adjustment growing
-  // as more games confirm the role; one short appearance should not dominate.
-  const lowMinutesRatio=hasCurrentSeasonLog?clamp((10-projectedMinutes)/10,0,0.5)*Math.min(1,Number(currentSeasonStats.recentGames??currentSeasonStats.games)/3):0;
+  // 方案 B：低分钟轮换风险门槛放宽至 16 分钟（此前 <15 分钟组 DNP 率 46.5%），并接入背靠背(B2B)折损
+  const lowMinutesRatio=hasCurrentSeasonLog?clamp((16-projectedMinutes)/16,0,0.5)*Math.min(1,Number(currentSeasonStats.recentGames??currentSeasonStats.games)/3):0;
   const rotationFactor=1-lowMinutesRatio;
-  const projectionTailFactor=totalFactor*injuryFactor*minutesFactor*popularityFactor*rotationFactor*(preseason?0.84:1)*(noCurrentSeasonMinutes?0:1);
+  const isBackToBack=!preseason&&Boolean(priorTeamGameDate)&&Math.round((Date.parse(`${dateKey}T00:00:00Z`)-Date.parse(`${priorTeamGameDate}T00:00:00Z`))/86_400_000)===1;
+  const b2bFactor=isBackToBack?0.95:1;
+  const projectionTailFactor=totalFactor*injuryFactor*minutesFactor*popularityFactor*rotationFactor*b2bFactor*(preseason?0.84:1)*(noCurrentSeasonMinutes?0:1);
   const rawControlProjected=personalized*matchupBaseFactor*projectionTailFactor;
   const rawProjected=personalized*matchupFactor*projectionTailFactor;
   const recentCv=Number(currentSeasonStats?.recentCoefficientOfVariation);
@@ -530,7 +538,8 @@ function scorePlayer(p, { dateKey, dayGames, gameOdds, injuries, siteInjuries, d
     matchup.teams ? `${opponent} 对 ${matchupPositionLabel||matchup.positions.join('/')} 的 PTS 防守位次 ${round(matchup.rank)}（按球员位置分钟占比加权，${round((matchup.teams+1)/2)} 为中性）按 ${Math.round(matchupWeight*100)}% 权重调整${matchupExperimentActive?`；一周试验权重 ${Math.round(matchupBaseWeight*100)}%→${Math.round(matchupWeight*100)}%，未加倍对照 ${round(controlProjected)} 分`:''}` : '对位样本未匹配，按中性值处理',
     hasCurrentSeasonLog?`本赛季 ${currentSeasonStats.season} 已有 ${currentSeasonStats.games} 场日志；最近 ${currentSeasonStats.recentGames} 场均分 ${round(currentSeasonStats.recentAverageFantasy)}、样本标准差 ${Number.isFinite(Number(currentSeasonStats.recentStdDevFantasy))?round(currentSeasonStats.recentStdDevFantasy):'—'}、CV ${Number.isFinite(recentCv)?`${Math.round(recentCv*100)}%`:'—'}、均分钟 ${round(currentSeasonStats.recentAverageMinutes)}，近期权重 ${Math.round(recentWeight*100)}%`:noCurrentSeasonMinutes?`球队已于 ${priorTeamGameDate} 打过本赛季比赛，但球员本赛季累计出场仍为 0；上赛季均分不再用于推荐，待出现本赛季上场记录后恢复`:'本赛季还没有可用的近期逐场日志',
     stableHighEnergy?`高能量低波动观察：能量门槛 ${round(highEnergyThreshold)}、近六场 CV ${Math.round(recentCv*100)}%（方案 A 已关闭单边 +2% 上提下限）`:'未触发高能量低波动保护（未达能量前 25%、近六场不足或 CV 高于 20%）',
-    lowMinutesRatio>0?`近期上场时间偏少（约 ${round(currentSeasonMinutes)} 分钟/场，${currentSeasonStats.recentGames??currentSeasonStats.games} 场样本），预计分按轮换风险下调 ${Math.round(lowMinutesRatio*100)}%`:'近期上场时间未触发轮换风险下调',
+    lowMinutesRatio>0?`近期上场时间偏少（约 ${round(currentSeasonMinutes)} 分钟/场，低于 16 分钟门槛，${currentSeasonStats.recentGames??currentSeasonStats.games} 场样本），预计分按轮换风险下调 ${Math.round(lowMinutesRatio*100)}%`:'近期上场时间未触发轮换风险下调',
+    isBackToBack?`球队背靠背作战（前一日 ${priorTeamGameDate} 已比赛），应用 5% 体能与轮休风险折损`:'非背靠背比赛，无体能折损',
     totalLine ? `盘口总分 ${totalLine}，仅作小幅比赛环境修正` : '没有可用总分盘口',
     injury ? `BAO5 网站伤病状态：${injury.label ?? injury.key}；${injuryHardExclude(injury)?'健康风险过高，禁止入选阵容':`折算出场概率约 ${Math.round(chance*100)}%`}` : siteInjuries ? 'BAO5 网站报告未限制该球员，按可出战处理' : '没有近期 BAO5 网站伤病报告，按默认可出战概率处理',
     opportunity.addedMinutes>0?`队友缺阵预计释放 ${round(opportunity.addedMinutes)} 分钟，本人预计上场 ${round(projectedMinutes)} 分钟，按边际递减弹性(0.65)修正 +${Math.round((minutesFactor-1)*100)}%（最多 +18%）`:'没有同队缺阵球员释放出可分配的相近位置分钟',
@@ -547,7 +556,7 @@ function scorePlayer(p, { dateKey, dayGames, gameOdds, injuries, siteInjuries, d
     matchupFactor:Number(matchupFactor.toFixed(3)),matchupBaseFactor:Number(matchupBaseFactor.toFixed(3)),matchupWeight,matchupBaseWeight,matchupPositions:matchup.positions,matchupPositionWeights:matchup.positionWeights??{},matchupPositionSource:matchup.positionSource??null,matchupPositionBasis:matchup.positionBasis??null,matchupPrimaryPosition:matchup.primaryPosition??null,matchupPositionConfidence:matchup.positionConfidence??null,matchupRank:matchup.rank==null?null:Number(matchup.rank.toFixed(2)),matchupSignal:Number(matchup.signal.toFixed(3)),positionMatchupExperiment:matchupExperimentActive?{id:POSITION_MATCHUP_EXPERIMENT.id,startDate:POSITION_MATCHUP_EXPERIMENT.startDate,endDate:POSITION_MATCHUP_EXPERIMENT.endDate,reviewDate:POSITION_MATCHUP_EXPERIMENT.reviewDate,position:primaryPosition,multiplier:POSITION_MATCHUP_EXPERIMENT.multiplier,controlProjected:round(controlProjected)}:null,totalFactor:round(totalFactor),injuryFactor:round(injuryFactor),
     recentStdDevFantasy:Number.isFinite(Number(currentSeasonStats?.recentStdDevFantasy))?round(currentSeasonStats.recentStdDevFantasy):null,recentCoefficientOfVariation:Number.isFinite(recentCv)?Number(recentCv.toFixed(3)):null,highEnergyThreshold:round(highEnergyThreshold),stabilityFloor:stabilityFloor==null?null:round(stabilityFloor),stabilityFloorMargin:stableHighEnergy?STABLE_RECENT_FLOOR_MARGIN:null,stabilityFloorApplied,
     replacementBoost:round(replacementBoost),opportunityMinutes:round(opportunity.addedMinutes),projectedMinutes:projectedMinutes>0?round(projectedMinutes):null,missingTeammates:opportunity.missingTeammates,
-    minutesFactor:round(minutesFactor),popularityFactor:round(popularityFactor),rotationFactor:round(rotationFactor),
+    minutesFactor:round(minutesFactor),popularityFactor:round(popularityFactor),rotationFactor:round(rotationFactor),isBackToBack,b2bFactor,
     calibrationFactor:1,lineupCalibrationReference:Number(calibrationFactor.toFixed(3)),phaseFactor:preseason?0.84:1,
   };
   return { ...p, positionEstimate:positionEstimate??null, gameId, opponent, baseScore:round(statBase), baselineSource, regularBaselineAvailable:hasRegularBaseline, noCurrentSeasonMinutes, rotationFactor:round(rotationFactor), projectedMinutes:projectedMinutes>0?round(projectedMinutes):null, opportunityMinutes:round(opportunity.addedMinutes), scoreComponents, statForecast, rawProjected:round(rawProjected), rawControlProjected:round(rawControlProjected), projected:round(projected), controlProjected:round(controlProjected), selectionScore:round(selectionScore), upsideBoost:round(upsideBoost), value:round(projected / Math.max(1, Number(p.energy))), chance:round(chance), matchupFactor:round(matchupFactor), totalLine, crowdPick, historyMatchupAvailable:historyMatchup.available, historyMatchupReason:historyMatchup.reason??null, injury: injury ? { label:injury.label ?? injury.key, detail:injury.detail, source:injury.source, hardExclude:injuryHardExclude(injury) } : null, healthLabel:injury?.label ?? '无伤病报告', reasons };
