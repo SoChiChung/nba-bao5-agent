@@ -503,7 +503,7 @@ function scorePlayer(p, { dateKey, dayGames, gameOdds, injuries, siteInjuries, d
   const currentSeasonMinutes=Number(currentSeasonStats?.recentAverageMinutes??currentSeasonStats?.averageMinutes??0);
   const opportunity=siteInjuries?replacementOpportunity(p,players,injuries,positionIndex,weights.replacement,replacementIndex):{addedMinutes:0,missingTeammates:0};
   const projectedMinutes=currentSeasonMinutes>0?Math.min(40,currentSeasonMinutes+opportunity.addedMinutes):0;
-  const minutesFactor=currentSeasonMinutes>0?clamp(projectedMinutes/currentSeasonMinutes,1,1.35):1;
+  const minutesFactor=currentSeasonMinutes>0?clamp(1+(projectedMinutes/currentSeasonMinutes-1)*0.65,1,1.18):1;
   const replacementBoost=minutesFactor;
   const energy=Number(p.energy);
   const noCurrentSeasonMinutes=!preseason&&Boolean(priorTeamGameDate)&&Number(p.gamesPlayed??0)===0&&!(hasCurrentSeasonLog&&currentSeasonMinutes>0);
@@ -517,10 +517,11 @@ function scorePlayer(p, { dateKey, dayGames, gameOdds, injuries, siteInjuries, d
   const rawProjected=personalized*matchupFactor*projectionTailFactor;
   const recentCv=Number(currentSeasonStats?.recentCoefficientOfVariation);
   const stableHighEnergy=hasCurrentSeasonLog&&Number(currentSeasonStats?.recentGames)>=6&&Number(highEnergyThreshold)>0&&energy>=Number(highEnergyThreshold)&&Number.isFinite(recentCv)&&recentCv<=STABLE_RECENT_CV_MAX&&!preseason&&!injuryHardExclude(injury)&&chance>=0.75;
-  const stabilityFloor=stableHighEnergy&&recentSignal!=null&&Number.isFinite(Number(recentSignal))?Number(recentSignal)*(1+STABLE_RECENT_FLOOR_MARGIN):null;
-  const controlProjected=stabilityFloor==null?rawControlProjected:Math.max(rawControlProjected,stabilityFloor);
-  const projected=stabilityFloor==null?rawProjected:Math.max(rawProjected,stabilityFloor);
-  const stabilityFloorApplied=stabilityFloor!=null&&projected>rawProjected+1e-9;
+  // 方案 A：关闭单边向上截断保护（此前 44 条触发样本 Bias 达 -8.40），避免人为虚抬预测分
+  const stabilityFloor=null;
+  const controlProjected=rawControlProjected;
+  const projected=rawProjected;
+  const stabilityFloorApplied=false;
   const statForecast=projectStatForecast({currentSeasonStats,statBase,baselineWeight,activeSignals,personalized,projected:round(projected)});
   const upsideBoost=0;
   const selectionScore=projected;
@@ -528,11 +529,11 @@ function scorePlayer(p, { dateKey, dayGames, gameOdds, injuries, siteInjuries, d
 `球员基准 ${round(statBase)} 分（${baselineSource}）；${hasPreseasonSample?`季前赛 ${preseasonStats.games} 场场均 ${round(preseasonStats.averageFantasy)} 分${preseasonStats.recentAverageFantasy!=null?`，最近 3 场均值 ${round(preseasonStats.recentAverageFantasy)} 分`:''}${preseasonStats.averageMinutes!=null?`、场均 ${round(preseasonStats.averageMinutes)} 分钟`:''}${preseasonStats.source?`（${preseasonStats.source}）`:''}${useRookiePrior?'，无常规赛记录，季前赛高权重参考':hasCurrentSeasonSample?'，本季样本优先':'，本季尚无数据，近期表现加权参考'}，近期权重 ${Math.round(recentWeight*100)}%`:recentSignal==null?'BAO5 未提供近期逐场样本，近期权重暂回落到场均':`近期状态 ${round(recentSignal)} 分，权重 ${Math.round(recentWeight*100)}%`}；${historyMatchup.available?`历史对阵 ${Math.round(historyMatchup.signal*100)}%，${historyMatchup.games} 场有效样本，${historyMatchup.detail}；按 ${Math.round(weights.history*100)}% 权重参与`:`历史对阵数据暂不可用（${historyMatchup.reason}），按中性值处理`}`,
     matchup.teams ? `${opponent} 对 ${matchupPositionLabel||matchup.positions.join('/')} 的 PTS 防守位次 ${round(matchup.rank)}（按球员位置分钟占比加权，${round((matchup.teams+1)/2)} 为中性）按 ${Math.round(matchupWeight*100)}% 权重调整${matchupExperimentActive?`；一周试验权重 ${Math.round(matchupBaseWeight*100)}%→${Math.round(matchupWeight*100)}%，未加倍对照 ${round(controlProjected)} 分`:''}` : '对位样本未匹配，按中性值处理',
     hasCurrentSeasonLog?`本赛季 ${currentSeasonStats.season} 已有 ${currentSeasonStats.games} 场日志；最近 ${currentSeasonStats.recentGames} 场均分 ${round(currentSeasonStats.recentAverageFantasy)}、样本标准差 ${Number.isFinite(Number(currentSeasonStats.recentStdDevFantasy))?round(currentSeasonStats.recentStdDevFantasy):'—'}、CV ${Number.isFinite(recentCv)?`${Math.round(recentCv*100)}%`:'—'}、均分钟 ${round(currentSeasonStats.recentAverageMinutes)}，近期权重 ${Math.round(recentWeight*100)}%`:noCurrentSeasonMinutes?`球队已于 ${priorTeamGameDate} 打过本赛季比赛，但球员本赛季累计出场仍为 0；上赛季均分不再用于推荐，待出现本赛季上场记录后恢复`:'本赛季还没有可用的近期逐场日志',
-    stableHighEnergy?`高能量低波动保护：能量门槛 ${round(highEnergyThreshold)}、近六场 CV ${Math.round(recentCv*100)}%；预测下限为近六场均分 +2%（${round(stabilityFloor)} 分）${stabilityFloorApplied?'，本次已触发':''}`:'未触发高能量低波动保护（未达能量前 25%、近六场不足或 CV 高于 20%）',
+    stableHighEnergy?`高能量低波动观察：能量门槛 ${round(highEnergyThreshold)}、近六场 CV ${Math.round(recentCv*100)}%（方案 A 已关闭单边 +2% 上提下限）`:'未触发高能量低波动保护（未达能量前 25%、近六场不足或 CV 高于 20%）',
     lowMinutesRatio>0?`近期上场时间偏少（约 ${round(currentSeasonMinutes)} 分钟/场，${currentSeasonStats.recentGames??currentSeasonStats.games} 场样本），预计分按轮换风险下调 ${Math.round(lowMinutesRatio*100)}%`:'近期上场时间未触发轮换风险下调',
     totalLine ? `盘口总分 ${totalLine}，仅作小幅比赛环境修正` : '没有可用总分盘口',
     injury ? `BAO5 网站伤病状态：${injury.label ?? injury.key}；${injuryHardExclude(injury)?'健康风险过高，禁止入选阵容':`折算出场概率约 ${Math.round(chance*100)}%`}` : siteInjuries ? 'BAO5 网站报告未限制该球员，按可出战处理' : '没有近期 BAO5 网站伤病报告，按默认可出战概率处理',
-    opportunity.addedMinutes>0?`队友缺阵预计释放 ${round(opportunity.addedMinutes)} 分钟，本人预计上场 ${round(projectedMinutes)} 分钟，按个人本季每分钟产出修正 +${Math.round((minutesFactor-1)*100)}%（最多 +35%）`:'没有同队缺阵球员释放出可分配的相近位置分钟',
+    opportunity.addedMinutes>0?`队友缺阵预计释放 ${round(opportunity.addedMinutes)} 分钟，本人预计上场 ${round(projectedMinutes)} 分钟，按边际递减弹性(0.65)修正 +${Math.round((minutesFactor-1)*100)}%（最多 +18%）`:'没有同队缺阵球员释放出可分配的相近位置分钟',
     `球员分预测直接使用逐球员统计与角色分钟，不套用个人阵容总分校准；当前阵容校准参考值 ${Number(calibrationFactor).toFixed(3)}`,
     crowdPick.selections?`总榜前五历史选人偏好：${crowdPick.selections} 次入选，平均贡献 ${crowdPick.averagePoints} 分；轻量修正 ${Math.round(crowdPick.signal*weights.crowd*100)}%`:'暂无已揭晓前五阵容样本，不应用选人偏好修正',
     '低能量性价比修正按当日候选池计算；预计得分仍独立展示',
@@ -702,7 +703,7 @@ function buildReplacementIndex(players, injuries, positionIndex) {
   const unavailableByTeam=new Map();
   for(const [id,status] of statuses){
     const key=String(status?.key??'').toLowerCase();
-    if(!['out','doubtful','questionable','probable'].includes(key))continue;
+    if(!['out','doubtful','questionable'].includes(key))continue;
     const teammate=rosterById.get(id);
     if(!teammate||teammate.active===false)continue;
     const absenceShare=1-probability(status),minutes=minutesById.get(id)??0,role=roles.get(id);
@@ -759,7 +760,7 @@ function replacementOpportunity(player, players, injuries, positionIndex, weight
   const unavailable=[];
   for(const [id,status] of statuses){
     const key=String(status?.key??'').toLowerCase();
-    if(!['out','doubtful','questionable','probable'].includes(key))continue;
+    if(!['out','doubtful','questionable'].includes(key))continue;
     const teammate=rosterById.get(id);
     if(!teammate||id===playerId||String(teammate.team??'')!==team||teammate.active===false)continue;
     const absenceShare=1-probability(status),minutes=playerMinuteBaseline(teammate),role=roles.get(id);

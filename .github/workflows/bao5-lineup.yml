@@ -9,20 +9,19 @@ on:
         default: false
         type: boolean
   schedule:
-    # Poll around game-day locks; the dedicated 06:00 run handles odds refresh.
-    - cron: '*/5 4-5,7-13 * * *'
-      timezone: Asia/Shanghai
-    - cron: '5-59/5 6 * * *'
-      timezone: Asia/Shanghai
-    # Daily model run; 19:00 also refreshes player positions before lineup calculation.
-    - cron: '0 19 * * *'
-      timezone: Asia/Shanghai
-    - cron: '0 18 * * *'
-      timezone: Asia/Shanghai
-    - cron: '0 0 * * *'
-      timezone: Asia/Shanghai
-    - cron: '0 6 * * *'
-      timezone: Asia/Shanghai
+    # GitHub Actions cron runs strictly in UTC (Asia/Shanghai = UTC+8).
+    # Poll every 5m around game-day locks: 04:00–13:59 BJT = 20:00–05:59 UTC (06:00 BJT = 22:00 UTC handled below).
+    - cron: '*/5 20-21 * * *'
+    - cron: '5-59/5 22 * * *'
+    - cron: '*/5 23,0-5 * * *'
+    # 19:00 BJT (11:00 UTC): daily model run + player-position refresh + odds refresh
+    - cron: '0 11 * * *'
+    # 18:00 BJT (10:00 UTC): position defense data refresh only
+    - cron: '0 10 * * *'
+    # 00:00 BJT (16:00 UTC): midnight odds + model refresh
+    - cron: '0 16 * * *'
+    # 06:00 BJT (22:00 UTC): morning odds + model + daily league rankings refresh
+    - cron: '0 22 * * *'
 
 permissions:
   contents: write
@@ -41,7 +40,7 @@ jobs:
         with:
           node-version: 22
       - name: Restore private runtime configuration
-        if: github.event.schedule != '0 18 * * *'
+        if: github.event.schedule != '0 10 * * *'
         env:
           BAO5_EMAIL: ${{ secrets.BAO5_EMAIL }}
           BAO5_PASSWORD: ${{ secrets.BAO5_PASSWORD }}
@@ -51,7 +50,7 @@ jobs:
           test -n "$BAO5_PASSWORD" || (echo "Missing BAO5_PASSWORD secret" && exit 1)
           node -e "const fs=require('fs'); fs.writeFileSync('data/bao5/bao1/config.json', JSON.stringify({email:process.env.BAO5_EMAIL,password:process.env.BAO5_PASSWORD,baseUrl:'https://nbabao5.cn'})); if(process.env.ODDSPAPI_API_KEY) fs.writeFileSync('data/odds/config.json', JSON.stringify({apiKey:process.env.ODDSPAPI_API_KEY,baseUrl:'https://api.oddspapi.io',bookmaker:'pinnacle',language:'en',verbosity:3,tournamentIds:{nba:132,nbaPreseason:2382},monthlyQuota:200}));"
       - name: Restore non-secret odds usage counter
-        if: github.event.schedule != '0 18 * * *'
+        if: github.event.schedule != '0 10 * * *'
         run: |
           if [ ! -f data/odds/usage-log.json ]; then echo '{"monthlyQuota":200,"calls":[]}' > data/odds/usage-log.json; fi
       # GitHub may expose a timezone-aware 19:00 Asia/Shanghai schedule as its UTC equivalent (11:00).
@@ -79,10 +78,10 @@ jobs:
           echo "::warning::Player-position refresh did not pass the Basketball-Reference browser check; the model will use the last saved snapshot."
           exit 1
       - name: Refresh position defense data
-        if: github.event_name == 'schedule' && github.event.schedule == '0 18 * * *'
+        if: github.event_name == 'schedule' && github.event.schedule == '0 10 * * *'
         run: python3 data/position/fetch_hb.py --if-stale
       - name: Refresh model data and update lineup when enabled
-        if: github.event.schedule != '0 18 * * *'
+        if: github.event.schedule != '0 10 * * *'
         env:
           BAO5_EMAIL: ${{ secrets.BAO5_EMAIL }}
           BAO5_PASSWORD: ${{ secrets.BAO5_PASSWORD }}
@@ -104,7 +103,7 @@ jobs:
         # 生成 brotli 快照（约 190KB）并提交进仓库，供 Vercel 部署包携带。
         # Vercel 上 /tmp 不持久、每次部署都是新实例，没有仓库内快照就会干等全量计算。
         # 必须排在「Remove runtime secrets」之前：快照需要账号密码访问 BAO5。
-        if: always() && github.event.schedule != '0 18 * * *'
+        if: always() && github.event.schedule != '0 10 * * *'
         env:
           BAO5_EMAIL: ${{ secrets.BAO5_EMAIL }}
           BAO5_PASSWORD: ${{ secrets.BAO5_PASSWORD }}

@@ -2,9 +2,8 @@ name: Refresh PlaySport NBA odds
 
 on:
   schedule:
-    # 每半小时检查一次；距上次快照满 30 分钟才启动抓取。
+    # 每半小时检查一次（UTC 与北京时间每小时的 15、45 分一致）；距上次快照满 30 分钟才启动抓取。
     - cron: '15,45 * * * *'
-      timezone: Asia/Shanghai
 
 permissions:
   contents: write

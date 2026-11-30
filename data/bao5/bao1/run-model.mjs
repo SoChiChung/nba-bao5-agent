@@ -267,7 +267,7 @@ try {
   const oddsRefreshInterval=8*60*60*1000;
   const priorOddsAt=Date.parse(oddsMeta.fetchedAt??'');
   let refreshedOdds=false;
-  const scheduledOddsRefresh=process.env.GITHUB_EVENT_NAME==='schedule'&&['0 19 * * *','0 0 * * *','0 6 * * *'].includes(process.env.GITHUB_EVENT_SCHEDULE);
+  const scheduledOddsRefresh=process.env.GITHUB_EVENT_NAME==='schedule'&&['0 11 * * *','0 16 * * *','0 22 * * *','0 19 * * *','0 0 * * *','0 6 * * *'].includes(process.env.GITHUB_EVENT_SCHEDULE);
   if(scheduledOddsRefresh||!Number.isFinite(priorOddsAt)||Date.now()-priorOddsAt>=oddsRefreshInterval){
     if(process.env.ODDSPAPI_API_KEY||fs.existsSync(path.join(ROOT,'data','odds','config.json'))){
       try{run('../../odds/fetch-odds.mjs',['--commit','--force']);oddsMeta=readJson('data/odds/latest.json');refreshedOdds=true;}catch(error){throw new Error(`${scheduledOddsRefresh?'定时赔率刷新':'赔率已达到 8 小时刷新间隔'}但抓取失败，停止自动提交：${error.message}`);}
