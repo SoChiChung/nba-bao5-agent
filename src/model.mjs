@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { currentNBASeasonLabel, isPreseasonGame } from './preseason-stats.mjs';
 import { matchupSignal } from '../data/history-player/matchup.mjs';
+import { buildAdvancedContextForSlate } from './advanced-context.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // Vercel bundles the project under /var/task, which is read-only at runtime.
@@ -504,10 +505,11 @@ export function buildDashboardData({ players, schedule, injuries, odds, playspor
     const scoredGames=dayGames.map(g=>({...g,...getGameLines(findOddsWithFallback(allOdds,fallbackOdds,g),g)}));
     const siteInjuries = siteInjuryReportUsable(injuries,dateKey);
     const starReturnIndex=preseason?null:buildStarReturnIndex(players,injuries,siteInjuries);
+    const advancedContextIndex=preseason?null:buildAdvancedContextForSlate({dateKey,players,injuries,siteInjuries,scoredGames});
     const slatePlayers=players.filter(p=>p.active!==false&&teams.has(p.team));
     const highEnergyThreshold=quantile(slatePlayers.map(p=>Number(p.energy)).filter(value=>Number.isFinite(value)&&value>0),HIGH_ENERGY_QUANTILE);
     const candidates = slatePlayers.map(p =>
-      scorePlayer(p, { dateKey, dayGames, gameOdds, injuries, siteInjuries, defenseRows, defenseIndex, positionEstimate:playerPositionIndex.get(String(p.id))??null, positionIndex:playerPositionIndex, replacementIndex, starReturnIndex, playersById, popularityIndex, calibrationFactor:calibrationForPhase(preseason?'preseason':'regular'), preseason, priorTeamGameDate:priorGameByTeam.get(p.team)??null, weights, players, lineupFeedback, positionBaselines, highEnergyThreshold })
+      scorePlayer(p, { dateKey, dayGames, gameOdds, injuries, siteInjuries, defenseRows, defenseIndex, positionEstimate:playerPositionIndex.get(String(p.id))??null, positionIndex:playerPositionIndex, replacementIndex, starReturnIndex, advancedContextIndex, playersById, popularityIndex, calibrationFactor:calibrationForPhase(preseason?'preseason':'regular'), preseason, priorTeamGameDate:priorGameByTeam.get(p.team)??null, weights, players, lineupFeedback, positionBaselines, highEnergyThreshold })
     );
     // Compare <=20-energy players with this slate's own low-energy pool. This
     // bounded adjustment affects lineup choices, not displayed projections.
@@ -543,7 +545,7 @@ export function buildDashboardData({ players, schedule, injuries, odds, playspor
   return { slates, mode, modeLabel:weights.label, weights, modes:MODEL_MODES, positionMatchupExperiment:POSITION_MATCHUP_EXPERIMENT };
 }
 
-function scorePlayer(p, { dateKey, dayGames, gameOdds, injuries, siteInjuries, defenseRows, defenseIndex, positionEstimate, positionIndex, replacementIndex, starReturnIndex=null, playersById, popularityIndex, calibrationFactor, preseason, priorTeamGameDate, weights, players, lineupFeedback, positionBaselines, highEnergyThreshold }) {
+function scorePlayer(p, { dateKey, dayGames, gameOdds, injuries, siteInjuries, defenseRows, defenseIndex, positionEstimate, positionIndex, replacementIndex, starReturnIndex=null, advancedContextIndex=null, playersById, popularityIndex, calibrationFactor, preseason, priorTeamGameDate, weights, players, lineupFeedback, positionBaselines, highEnergyThreshold }) {
   const currentStatBase = statScore(p);
   const currentSeasonStats=p.currentSeasonStats;
   const currentSeasonAverage=Number(currentSeasonStats?.averageFantasy);
@@ -597,8 +599,9 @@ function scorePlayer(p, { dateKey, dayGames, gameOdds, injuries, siteInjuries, d
       ? 0.65*Number(preseasonStats.recentAverageFantasy)+0.35*Number(preseasonStats.averageFantasy)
       : Number(preseasonStats.averageFantasy)
   ):(p.recentAverage!=null&&Number.isFinite(Number(p.recentAverage))?Number(p.recentAverage):null);
+  const advCtx=!preseason?(advancedContextIndex?.get(String(p.id))??null):null;
   const starReturn=hasCurrentSeasonLog&&!preseason?(starReturnIndex?.get(String(p.id))??null):null;
-  const starReturnFactor=starReturn?.factor??1;
+  const starReturnFactor=advCtx?.recentDilutionFactor!=null&&advCtx.recentDilutionFactor<1?advCtx.recentDilutionFactor:(starReturn?.factor??1);
   const recentSignal=rawRecentSignal==null?null:rawRecentSignal*starReturnFactor;
   const preseasonGames=Number(preseasonStats?.games??0);
   // Use the selected mode's recent weight for every player. The front-five
@@ -615,12 +618,16 @@ function scorePlayer(p, { dateKey, dayGames, gameOdds, injuries, siteInjuries, d
   const replacementBoost=minutesFactor;
   const energy=Number(p.energy);
   const noCurrentSeasonMinutes=!preseason&&Boolean(priorTeamGameDate)&&Number(p.gamesPlayed??0)===0&&!(hasCurrentSeasonLog&&currentSeasonMinutes>0);
-  // 方案 B：低分钟轮换风险门槛放宽至 16 分钟（此前 <15 分钟组 DNP 率 46.5%），并接入背靠背(B2B)折损
+  // 方案 B + 高阶情境：16 分钟轮换门槛 + 个人化背靠背趋势（核心轮休接管球权时豁免常规 B2B 扣分）+ 首发组合/核心缺阵球权趋势 + 让分胜负趋势
   const lowMinutesRatio=hasCurrentSeasonLog?clamp((16-projectedMinutes)/16,0,0.5)*Math.min(1,Number(currentSeasonStats.recentGames??currentSeasonStats.games)/3):0;
   const rotationFactor=1-lowMinutesRatio;
   const isBackToBack=!preseason&&Boolean(priorTeamGameDate)&&Math.round((Date.parse(`${dateKey}T00:00:00Z`)-Date.parse(`${priorTeamGameDate}T00:00:00Z`))/86_400_000)===1;
-  const b2bFactor=isBackToBack?0.95:1;
-  const projectionTailFactor=totalFactor*injuryFactor*minutesFactor*popularityFactor*rotationFactor*b2bFactor*(preseason?0.84:1)*(noCurrentSeasonMinutes?0:1);
+  const b2bFactor=!isBackToBack?1:advCtx?.alphaOutTakeover?1:(advCtx?.customB2bFactor??0.95);
+  // 核心缺阵球权爆发红利：扣除 minutesFactor 已给过的分钟增幅，只补足纯球权/助攻率跃升趋势（最高额外 +16%），再叠加常规首发搭档协同微调
+  const extraTakeoverBoost=advCtx?.lineupTakeoverBoost>0?clamp(advCtx.lineupTakeoverBoost-Math.max(0,minutesFactor-1),0,0.16):0;
+  const lineupContextFactor=Number(((1+extraTakeoverBoost)*(advCtx?.comboSynergyFactor??1)).toFixed(3));
+  const gameScriptFactor=advCtx?.gameScriptFactor??1;
+  const projectionTailFactor=totalFactor*injuryFactor*minutesFactor*lineupContextFactor*gameScriptFactor*popularityFactor*rotationFactor*b2bFactor*(preseason?0.84:1)*(noCurrentSeasonMinutes?0:1);
   const rawControlProjected=personalized*matchupBaseFactor*projectionTailFactor;
   const rawProjected=personalized*matchupFactor*projectionTailFactor;
   const recentCv=Number(currentSeasonStats?.recentCoefficientOfVariation);
@@ -639,8 +646,9 @@ function scorePlayer(p, { dateKey, dayGames, gameOdds, injuries, siteInjuries, d
     hasCurrentSeasonLog?`本赛季 ${currentSeasonStats.season} 已有 ${currentSeasonStats.games} 场日志；最近 ${currentSeasonStats.recentGames} 场均分 ${round(currentSeasonStats.recentAverageFantasy)}、样本标准差 ${Number.isFinite(Number(currentSeasonStats.recentStdDevFantasy))?round(currentSeasonStats.recentStdDevFantasy):'—'}、CV ${Number.isFinite(recentCv)?`${Math.round(recentCv*100)}%`:'—'}、均分钟 ${round(currentSeasonStats.recentAverageMinutes)}，近期权重 ${Math.round(recentWeight*100)}%`:noCurrentSeasonMinutes?`球队已于 ${priorTeamGameDate} 打过本赛季比赛，但球员本赛季累计出场仍为 0；上赛季均分不再用于推荐，待出现本赛季上场记录后恢复`:'本赛季还没有可用的近期逐场日志',
     stableHighEnergy?`高能量低波动观察：能量门槛 ${round(highEnergyThreshold)}、近六场 CV ${Math.round(recentCv*100)}%（方案 A 已关闭单边 +2% 上提下限）`:'未触发高能量低波动保护（未达能量前 25%、近六场不足或 CV 高于 20%）',
     lowMinutesRatio>0?`近期上场时间偏少（约 ${round(currentSeasonMinutes)} 分钟/场，低于 16 分钟门槛，${currentSeasonStats.recentGames??currentSeasonStats.games} 场样本），预计分按轮换风险下调 ${Math.round(lowMinutesRatio*100)}%`:'近期上场时间未触发轮换风险下调',
-    isBackToBack?`球队背靠背作战（前一日 ${priorTeamGameDate} 已比赛），应用 5% 体能与轮休风险折损`:'非背靠背比赛，无体能折损',
-    starReturn?`核心队友回归球权回调：${starReturn.starName}本场健康出战，近 6 场含 ${starReturn.missedInLast6} 场其缺阵样本（无核心均分 ${starReturn.avgWithout} vs 同场均分 ${starReturn.avgWith}），近期状态折算 ${Math.round((starReturnFactor-1)*100)}%`:'未触发核心队友回归球权回调',
+    isBackToBack?(advCtx?.alphaOutTakeover?`球队背靠背作战（前一日 ${priorTeamGameDate} 已赛），但因同队头号核心轮休缺阵、本人承担主攻球权，豁免常规背靠背折损`:`球队背靠背作战（前一日 ${priorTeamGameDate} 已赛）${advCtx?.b2bNote?`（${advCtx.b2bNote}）`:''}，应用背靠背系数 ${Math.round(b2bFactor*100)}%`):'非背靠背比赛，无体能折损',
+    advCtx?.lineupNote?`${advCtx.lineupNote}${extraTakeoverBoost>0?`；扣除分钟增幅后额外计入球权接管趋势 +${Math.round(extraTakeoverBoost*100)}%`:''}`:(starReturn?`核心队友回归球权回调：${starReturn.starName}本场健康出战，近 6 场含 ${starReturn.missedInLast6} 场其缺阵样本（无核心均分 ${starReturn.avgWithout} vs 同场均分 ${starReturn.avgWith}），近期状态折算 ${Math.round((starReturnFactor-1)*100)}%`:'首发组合与核心在场状态正常，无异常小样本偏移'),
+    advCtx?.gameScriptNote??'盘口让分与历史胜负分距未触发额外偏移',
     totalLine ? `盘口总分 ${totalLine}，仅作小幅比赛环境修正` : '没有可用总分盘口',
     injury ? `BAO5 网站伤病状态：${injury.label ?? injury.key}；${injuryHardExclude(injury)?'健康风险过高，禁止入选阵容':`折算出场概率约 ${Math.round(chance*100)}%`}` : siteInjuries ? 'BAO5 网站报告未限制该球员，按可出战处理' : '没有近期 BAO5 网站伤病报告，按默认可出战概率处理',
     opportunity.addedMinutes>0?`队友缺阵预计释放 ${round(opportunity.addedMinutes)} 分钟，本人预计上场 ${round(projectedMinutes)} 分钟，按边际递减弹性(0.65)修正 +${Math.round((minutesFactor-1)*100)}%（最多 +18%）`:'没有同队缺阵球员释放出可分配的相近位置分钟',
@@ -657,7 +665,7 @@ function scorePlayer(p, { dateKey, dayGames, gameOdds, injuries, siteInjuries, d
     matchupFactor:Number(matchupFactor.toFixed(3)),matchupBaseFactor:Number(matchupBaseFactor.toFixed(3)),matchupWeight,matchupBaseWeight,matchupPositions:matchup.positions,matchupPositionWeights:matchup.positionWeights??{},matchupPositionSource:matchup.positionSource??null,matchupPositionBasis:matchup.positionBasis??null,matchupPrimaryPosition:matchup.primaryPosition??null,matchupPositionConfidence:matchup.positionConfidence??null,matchupRank:matchup.rank==null?null:Number(matchup.rank.toFixed(2)),matchupSignal:Number(matchup.signal.toFixed(3)),positionMatchupExperiment:matchupExperimentActive?{id:POSITION_MATCHUP_EXPERIMENT.id,startDate:POSITION_MATCHUP_EXPERIMENT.startDate,endDate:POSITION_MATCHUP_EXPERIMENT.endDate,reviewDate:POSITION_MATCHUP_EXPERIMENT.reviewDate,position:primaryPosition,multiplier:POSITION_MATCHUP_EXPERIMENT.multiplier,controlProjected:round(controlProjected)}:null,totalFactor:round(totalFactor),injuryFactor:round(injuryFactor),
     recentStdDevFantasy:Number.isFinite(Number(currentSeasonStats?.recentStdDevFantasy))?round(currentSeasonStats.recentStdDevFantasy):null,recentCoefficientOfVariation:Number.isFinite(recentCv)?Number(recentCv.toFixed(3)):null,highEnergyThreshold:round(highEnergyThreshold),stabilityFloor:stabilityFloor==null?null:round(stabilityFloor),stabilityFloorMargin:stableHighEnergy?STABLE_RECENT_FLOOR_MARGIN:null,stabilityFloorApplied,
     replacementBoost:round(replacementBoost),opportunityMinutes:round(opportunity.addedMinutes),projectedMinutes:projectedMinutes>0?round(projectedMinutes):null,missingTeammates:opportunity.missingTeammates,
-    minutesFactor:round(minutesFactor),popularityFactor:round(popularityFactor),rotationFactor:round(rotationFactor),isBackToBack,b2bFactor,starReturnFactor,starReturn,
+    minutesFactor:round(minutesFactor),lineupContextFactor,gameScriptFactor,popularityFactor:round(popularityFactor),rotationFactor:round(rotationFactor),isBackToBack,b2bFactor,starReturnFactor,starReturn,advancedContext:advCtx?{sampleGames:advCtx.sampleGames,overallBao5Avg:advCtx.overallBao5Avg,lineupTakeoverBoost:advCtx.lineupTakeoverBoost,comboSynergyFactor:advCtx.comboSynergyFactor,alphaOutTakeover:advCtx.alphaOutTakeover,spreadToday:advCtx.spreadToday}:null,
     calibrationFactor:1,lineupCalibrationReference:Number(calibrationFactor.toFixed(3)),phaseFactor:preseason?0.84:1,
   };
   return { ...p, positionEstimate:positionEstimate??null, gameId, opponent, baseScore:round(statBase), baselineSource, regularBaselineAvailable:hasRegularBaseline, noCurrentSeasonMinutes, rotationFactor:round(rotationFactor), projectedMinutes:projectedMinutes>0?round(projectedMinutes):null, opportunityMinutes:round(opportunity.addedMinutes), scoreComponents, statForecast, rawProjected:round(rawProjected), rawControlProjected:round(rawControlProjected), projected:round(projected), controlProjected:round(controlProjected), selectionScore:round(selectionScore), upsideBoost:round(upsideBoost), value:round(projected / Math.max(1, Number(p.energy))), chance:round(chance), matchupFactor:round(matchupFactor), totalLine, crowdPick, historyMatchupAvailable:historyMatchup.available, historyMatchupReason:historyMatchup.reason??null, injury: injury ? { label:injury.label ?? injury.key, detail:injury.detail, source:injury.source, hardExclude:injuryHardExclude(injury) } : null, healthLabel:injury?.label ?? '无伤病报告', reasons };
@@ -959,7 +967,8 @@ function getGameLines(fixture,game){
     const spread=finiteLine(market.spread);
     const favorite=market.spreadFavorite==='home'?game.home:market.spreadFavorite==='away'?game.away:null;
     const favoriteSign=market.spreadFavorite==='home'?'-':market.spreadFavorite==='away'?'+':null;
-    return {oddsTotal:total,totalMarketId:total==null?null:'playsport:international:totals',spread:spread==null?null:Number(Math.abs(spread).toFixed(1)),spreadFavorite:favorite,spreadText:spread==null?null:`${favorite??'主队'} ${favoriteSign??''}${Math.abs(spread).toFixed(1)}`,oddsSource:'playsport'};
+    const spreadFromHome=finiteLine(market.spreadFromHome)??(spread==null?null:(market.spreadFavorite==='home'?-Math.abs(spread):market.spreadFavorite==='away'?Math.abs(spread):null));
+    return {oddsTotal:total,totalMarketId:total==null?null:'playsport:international:totals',spread:spread==null?null:Number(Math.abs(spread).toFixed(1)),spreadFavorite:favorite,spreadFromHome,spreadText:spread==null?null:`${favorite??'主队'} ${favoriteSign??''}${Math.abs(spread).toFixed(1)}`,oddsSource:'playsport'};
   }
   const total=marketLine(fixture,'totals');
   const home=marketLine(fixture,'spreads');
@@ -967,7 +976,7 @@ function getGameLines(fixture,game){
   const spread=home.line??away.line;
   const homeAbbr=fixture?.participant1Abbr;
   const favorite=spread==null?null:(spread<0?homeAbbr:fixture?.participant2Abbr);
-  return {oddsTotal:total.line,totalMarketId:total.marketId,spread:spread==null?null:Number(Math.abs(spread).toFixed(1)),spreadFavorite:favorite,spreadText:spread==null?null:`${favorite??'主队'} ${spread<0?'-':'+'}${Math.abs(spread).toFixed(1)}`,oddsSource:fixture?'oddspapi':null};
+  return {oddsTotal:total.line,totalMarketId:total.marketId,spread:spread==null?null:Number(Math.abs(spread).toFixed(1)),spreadFavorite:favorite,spreadFromHome:spread==null?null:Number(spread),spreadText:spread==null?null:`${favorite??'主队'} ${spread<0?'-':'+'}${Math.abs(spread).toFixed(1)}`,oddsSource:fixture?'oddspapi':null};
 }
 
 function findOdds(fixtures, game) {

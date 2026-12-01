@@ -9,6 +9,7 @@ import { promisify } from 'node:util';
 import { Bao5, loadConfig } from '../data/bao5/bao1/bao5.mjs';
 import { loadPlaySportOdds } from '../data/odds/playsport/loader.mjs';
 import { buildDashboardData, compareSubmittedWithModel, deriveCalibration, playerForecastSnapshot, prepareHistoryForCalibration, ROOT, RUNTIME_ROOT, writePicks, selectAutoMode } from './model.mjs';
+import { appendLineupChangeLog, buildLineupChangeDiff } from './advanced-context.mjs';
 import { attachPreseasonStats, currentNBASeasonLabel, isPreseasonGame } from './preseason-stats.mjs';
 import { datasetHealth, matchupSignal } from '../data/history-player/matchup.mjs';
 import { buildFantasyPayload, fetchFantasyJson, getSystemHttpsProxy as detectHttpsProxy } from './fantasy-data.mjs';
@@ -38,6 +39,7 @@ const FINGERPRINT_FILES = [
   'data/position/defense_vs_position.json',
   'data/player-position/positions.json',
   'data/history-player/current-season-logs.json',
+  'data/history-player/season-scoreboxes.json',
   'data/bao5/league/latest.json',
 ];
 function computeDataFingerprint() {
@@ -961,7 +963,9 @@ async function syncSlate(api,slate,playerIds,{ force = false } = {}) {
   const verify=await api.getLineup(dateKey);
   const verified=(verify.json?.lineup?.playerIds??[]).map(String).sort();
   if(verified.length!==sortedIds.length||verified.some((id,i)=>id!==sortedIds[i]))throw new Error('提交后回读校验不一致');
-  return {dateKey,status:'submitted',players:chosen.map(p=>p.name),expected,energy,formation:`${front}前${back}后`,comparison,message:'已提交并回读确认'};
+  const changeLog=oldIdsRaw.length===5?buildLineupChangeDiff(oldIdsRaw,candidateLineup,slate,force?'web-manual-submit':'web-week-sync'):null;
+  if(changeLog)appendLineupChangeLog(RUNTIME_ROOT,{...changeLog,source:'web-submit'});
+  return {dateKey,status:'submitted',players:chosen.map(p=>p.name),expected,energy,formation:`${front}前${back}后`,comparison,changeLog,message:'已提交并回读确认'};
 }
 
 const server = http.createServer(async (req,res) => {
@@ -1085,8 +1089,10 @@ const server = http.createServer(async (req,res) => {
       const allHistory=readHistory();
       const prior=allHistory.find(x=>x.dateKey===slate.dateKey);
       const updatedAt=new Date().toISOString(),players=slate.lineup.players.map(p=>p.id),expected=slate.lineup.expected,energy=slate.lineup.energy,formation=slate.lineup.formation;
+      const changeLog=prior?.players?.length?buildLineupChangeDiff(prior.players,slate.lineup,slate,'manual-recalculate'):null;
+      if(changeLog)appendLineupChangeLog(RUNTIME_ROOT,{...changeLog,source:'manual-recalculate',mode:data.selectedMode??data.mode});
       const forecasts=playerForecastSnapshot(slate,modelRoster);
-      const row={...prior,dateKey:slate.dateKey,phase:slate.phase==='Preseason'?'preseason':'regular',settled:prior?.settled===true,updatedAt,players,expected,energy,formation,source:'model',weights:data.weights??prior?.weights??null,playerForecasts:forecasts,playerForecastSignature:createHash('sha256').update(JSON.stringify(forecasts)).digest('hex'),playerForecastAt:updatedAt,updates:[...(prior?.updates??[]),{at:updatedAt,reason:'manual-recalculate',games:slate.games.map(game=>game.gameId??game.id??game.game_id),players,expected,energy,formation,mode:data.selectedMode??data.mode}],...(prior?.lockedPlayerForecasts?{lockedPlayerForecasts:prior.lockedPlayerForecasts,lockedPlayerForecastAt:prior.lockedPlayerForecastAt}:{}),...(prior?.settled===true&&prior.actualTotal!=null?{scoreDelta:Number((prior.actualTotal-expected).toFixed(1))}:{})};
+      const row={...prior,dateKey:slate.dateKey,phase:slate.phase==='Preseason'?'preseason':'regular',settled:prior?.settled===true,updatedAt,players,expected,energy,formation,source:'model',weights:data.weights??prior?.weights??null,playerForecasts:forecasts,playerForecastSignature:createHash('sha256').update(JSON.stringify(forecasts)).digest('hex'),playerForecastAt:updatedAt,updates:[...(prior?.updates??[]),{at:updatedAt,reason:'manual-recalculate',games:slate.games.map(game=>game.gameId??game.id??game.game_id),players,expected,energy,formation,mode:data.selectedMode??data.mode,...(changeLog?{changeLog}:{})}],...(prior?.lockedPlayerForecasts?{lockedPlayerForecasts:prior.lockedPlayerForecasts,lockedPlayerForecastAt:prior.lockedPlayerForecastAt}:{}),...(prior?.settled===true&&prior.actualTotal!=null?{scoreDelta:Number((prior.actualTotal-expected).toFixed(1))}:{})};
       const history=allHistory.filter(x=>x.dateKey!==row.dateKey); history.push(row); history.sort((a,b)=>a.dateKey.localeCompare(b.dateKey));
       const merged=mergeDailyResult(history,data.dailyScore,data.slates.flatMap(s=>s.players));
       saveHistory(merged);
