@@ -141,10 +141,10 @@ jobs:
           # dashboard 全量快照（brotli，约 190KB）：Vercel 上 /tmp 不持久，
           # 冷启动必须靠随部署打包的仓库内快照才能秒开。
           if [ -f data/bao5/snapshots/dashboard-latest.json ]; then git add data/bao5/snapshots/dashboard-latest.json; fi
-          git add -f data/bao5/bao1/hourly-operations.jsonl
+          if [ -f data/bao5/bao1/hourly-operations.jsonl ]; then git add -f data/bao5/bao1/hourly-operations.jsonl; fi
           if ! git diff --cached --quiet; then
             git commit -m "chore: update NBA model data"
-            git pull --rebase origin main
+            git pull --rebase -X theirs origin main
             git push origin HEAD:main
           else
             echo "No public model data changed; nothing to commit."

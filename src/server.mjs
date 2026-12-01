@@ -145,11 +145,14 @@ function hashString(text) {
   return hash.toString(36);
 }
 const mime = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.json':'application/json; charset=utf-8', '.svg':'image/svg+xml', '.png':'image/png', '.ico':'image/x-icon', '.webp':'image/webp' };
+const IS_SERVERLESS = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+const CACHE_MAX_AGE_MS = 20 * 60_000;
 let cache = null;
 let cacheFingerprint = null;
 let refreshing = null;
 let refreshingStartedAt = 0;
 let modelRoster = [];
+let modelSchedule = [];
 let fantasyCache = null;
 let fantasyRefreshing = null;
 let systemHttpsProxy;
@@ -158,21 +161,46 @@ let injuriesRuntimeCache = null;
 let injuriesRuntimeFetchedAt = 0;
 let lastRecordedDashboardAt = null;
 
+function firstUnlockedGameDate(games, now = Date.now()) {
+  const upcoming = (games ?? []).filter(g => g.status !== 3 && Date.parse(g.utc) > now);
+  const dates = [...new Set(upcoming.map(g => g.date))].sort();
+  for (const dateKey of dates) {
+    const tips = games.filter(g => g.date === dateKey).map(g => Date.parse(g.utc)).filter(Number.isFinite);
+    if (tips.length && Math.min(...tips) - 15 * 60_000 > now) return dateKey;
+  }
+  return dates[0] ?? null;
+}
+
+// 剔除已过首场 DDL（lockedAt <= now）的过期比赛日：
+// 无论是冷启动快照还是实例内存缓存，只要某日已过 DDL（例如 12/01 已锁定），
+// 绝不能再把它作为「今日待选阵容」返回给前端，避免准备 12/02 时仍展示 12/01 阵容。
+function pruneLockedSlates(data, now = Date.now()) {
+  if (!data || !Array.isArray(data.slates)) return null;
+  const unlocked = data.slates.filter(slate => Number(slate?.lockedAt) > now);
+  if (!unlocked.length) return null;
+  if (unlocked.length === data.slates.length) return data;
+  return { ...data, slates: unlocked };
+}
+
 async function refreshInjuryReport(schedule = null, { force = false } = {}) {
   if (injuryRefresh) return injuryRefresh;
   injuryRefresh = (async () => {
     const now = Date.now();
-    // force=true：用于「探针已确认站上伤病变了」的重算 —— 必须绕过 30 分钟缓存，
-    // 否则重算仍会用旧伤病算，探针白探、模型照错。
-    if (!force && now - injuriesRuntimeFetchedAt < 30 * 60_000 && injuriesRuntimeCache) return injuriesRuntimeCache;
+    const knownTargetDate = schedule ? firstUnlockedGameDate(schedule, now) : null;
+    // 若伤病缓存对应的目标比赛日已经推进（如跨过 12/01 DDL 进入 12/02），即使未满 30 分钟也必须拉新日期伤病
+    const cacheTargetMatches = !knownTargetDate || !injuriesRuntimeCache?.requestedDate || injuriesRuntimeCache.requestedDate === knownTargetDate;
+    if (!force && cacheTargetMatches && now - injuriesRuntimeFetchedAt < 30 * 60_000 && injuriesRuntimeCache) return injuriesRuntimeCache;
     const games = schedule ?? await (async () => {
       const cfg = loadConfig();
       const api = new Bao5({ baseUrl: cfg.baseUrl });
       await api.login(cfg.email, cfg.password);
       return api.getSchedule();
     })();
-    const targetDate = games.filter(g => g.status !== 3 && Date.parse(g.utc) > now).map(g => g.date).sort()[0];
+    const targetDate = firstUnlockedGameDate(games, now);
     const requestedDate = targetDate ?? new Date().toISOString().slice(0, 10);
+    if (!force && injuriesRuntimeCache && injuriesRuntimeCache.requestedDate === requestedDate && now - injuriesRuntimeFetchedAt < 30 * 60_000) {
+      return injuriesRuntimeCache;
+    }
     const response = await fetch(`https://nbabao5.cn/api/nba/injuries?date=${requestedDate}`, {
       headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(15_000),
     });
@@ -218,60 +246,66 @@ async function refreshInjuryReport(schedule = null, { force = false } = {}) {
 }
 
 async function getDashboard({ refresh = false, forceInjury = false } = {}) {
+  const now = Date.now();
+  // 防御挂死（例如 Serverless 冻结恢复后遗留的陈旧 Promise）：超过 45 秒视为已失效
+  if (refreshing && now - refreshingStartedAt > 45_000) {
+    refreshing = null;
+  }
   if (cache && !refresh) {
-    // 缓存有效性判定 = 文件指纹 + 实时探针（日榜 / 伤病分开处理）。
-    //
-    // ① 文件指纹：CI 提交了新数据（伤病/赔率/位置对位/联赛/日榜快照）→ 指纹变 → 重算。
-    // ② 日榜探针：结算后分数会变 → 任何时候变了都重算。
-    // ③ 伤病探针：一天内变多次，但平时用 30 分钟缓存即可；
-    //    **只有临近 DDL 才「有变化就改」**（见 isNearDeadline）。
-    //
-    // 三者都没变 ⇒ 上游数据没动 ⇒ 直接复用缓存，不做无谓的全量计算。
-    const currentFingerprint = computeDataFingerprint();
-    const probe = await probeLiveData();
-    // probe 为 null = 探测失败，无法确认上游是否变化 ⇒ 不复用缓存，强制重算。
-    if (probe === null) {
-      cache.refreshing = true;
-      cache.staleData = true;
-      getDashboard({ refresh: true, forceInjury: true }).catch(error => console.error('探测失败后重算出错:', error));
-      return cache;
+    // 铁律 ①：任何已过首场 DDL 的比赛日（lockedAt <= now）绝不能再作为当前可编排阵容返回。
+    const hasExpiredSlate = (cache.slates ?? []).some(slate => !(Number(slate?.lockedAt) > now));
+    const prunedCache = pruneLockedSlates(cache, now);
+    if (!prunedCache) {
+      cache = null;
+    } else {
+      const fetchedAtMs = Date.parse(cache.live?.fetchedAt ?? '');
+      const ageExpired = !Number.isFinite(fetchedAtMs) || now - fetchedAtMs > CACHE_MAX_AGE_MS;
+      const currentFingerprint = computeDataFingerprint();
+      const probe = await probeLiveData();
+      const fileChanged = currentFingerprint !== cacheFingerprint?.files;
+      const rankChanged = probe === null || probe.rank !== cacheFingerprint?.rank;
+      const nearDdl = isNearDeadline(now);
+      const injuryTriggers = probe === null || (probe.injury !== cacheFingerprint?.injury && nearDdl);
+      const needsRecompute = hasExpiredSlate || ageExpired || fileChanged || rankChanged || injuryTriggers;
+      if (!needsRecompute) {
+        return { ...prunedCache, refreshing: false, needsClientRefresh: false, isSnapshot: false };
+      }
+      // 数据已变或跨过某日 DDL：先把已剔除过期 DDL 的结果秒回给前端展示，
+      // 再由前端直连 ?refresh=1 触发带完整请求生命周期的重算（避免 Vercel 在 res.end() 后冻结后台任务）。
+      if (!IS_SERVERLESS && !refreshing) {
+        getDashboard({ refresh: true, forceInjury: true }).catch(error => console.error('数据变更后重算失败:', error));
+      }
+      const cacheAgeMs = Number.isFinite(fetchedAtMs) ? Math.max(0, now - fetchedAtMs) : null;
+      return {
+        ...prunedCache,
+        staleData: true,
+        refreshing: true,
+        needsClientRefresh: true,
+        isSnapshot: false,
+        snapshotAgeMs: cacheAgeMs,
+      };
     }
-    const fileChanged = currentFingerprint !== cacheFingerprint?.files;
-    const rankChanged = probe.rank !== cacheFingerprint?.rank;
-    const injuryChanged = probe.injury !== cacheFingerprint?.injury;
-    // 伤病变化：只有临近 DDL 才立即重算；平时交给 30 分钟缓存处理
-    const nearDdl = isNearDeadline();
-    const injuryTriggers = injuryChanged && nearDdl;
-    if (!fileChanged && !rankChanged && !injuryTriggers) return cache;
-
-    // 数据变了：先把旧缓存交出去（前端立即可渲染），后台重算。
-    cache.refreshing = true;
-    cache.staleData = true;
-    // 临近 DDL 时强制绕过伤病缓存，确保重算用站上最新伤病；
-    // 平时不强制，保持 30 分钟缓存语义
-    getDashboard({ refresh: true, forceInjury: injuryTriggers || nearDdl })
-      .catch(error => console.error('数据变更后重算失败:', error));
-    return cache;
   }
   if (refreshing) return refreshing;
-  // 冷启动（进程刚重启、内存无缓存）：若磁盘上有上次的完整快照，先把它交出去，
-  // 让前端立刻渲染，同时在后台继续全量计算。前端据此提示「正在后台刷新」。
-  //
-  // ⚠️ Vercel 上 RUNTIME_ROOT=/tmp/nba-agent 并不持久，且每次部署都是全新实例，
-  // 所以「缓存」只能是随部署打包进仓库的 data/ 快照（由 CI 提交）。
-  // refresh=1（用户手动点刷新）时不做快照先行，必须等真实新数据。
+  // 冷启动（进程刚重启、内存无缓存）：若磁盘上有上次的快照，先剔除已过 DDL 的旧日期再交出去，
+  // 并标记 needsClientRefresh=true 让前端立即发起一次真实的 ?refresh=1 请求（Vercel 不会中途冻结）。
   if (!refresh) {
-    const snapshot=readDashboardSnapshot();
+    const rawSnapshot = readDashboardSnapshot();
+    const snapshot = pruneLockedSlates(rawSnapshot, now);
     if (snapshot) {
-      // 标记快照来源与年龄，供前端显示提示和预计时间
-      snapshot.isSnapshot=true;
-      snapshot.snapshotAt=snapshot.live?.fetchedAt??null;
-      snapshot.snapshotAgeMs=Number.isFinite(Date.parse(snapshot.snapshotAt))?Math.max(0,Date.now()-Date.parse(snapshot.snapshotAt)):null;
-      snapshot.refreshing=true;
-      // 后台继续全量计算（不 await），完成后 cache 就绪
-      // 冷启动的快照可能带着旧伤病 ⇒ 强制取站上最新伤病重算
-      getDashboard({refresh:true,forceInjury:true}).catch(error=>console.error('后台全量刷新失败:',error));
-      return snapshot;
+      const snapshotAt = snapshot.live?.fetchedAt ?? null;
+      const snapshotAgeMs = Number.isFinite(Date.parse(snapshotAt)) ? Math.max(0, now - Date.parse(snapshotAt)) : null;
+      if (!IS_SERVERLESS) {
+        getDashboard({ refresh: true, forceInjury: true }).catch(error => console.error('后台全量刷新失败:', error));
+      }
+      return {
+        ...snapshot,
+        isSnapshot: true,
+        snapshotAt,
+        snapshotAgeMs,
+        refreshing: true,
+        needsClientRefresh: true,
+      };
     }
   }
   refreshingStartedAt = Date.now();
@@ -281,10 +315,17 @@ async function getDashboard({ refresh = false, forceInjury = false } = {}) {
     const api = new Bao5({ baseUrl: cfg.baseUrl });
     await api.login(cfg.email, cfg.password);
     let [players, games] = await Promise.all([api.getPlayers(), api.getSchedule()]);
+    modelSchedule = games;
     const tAuth = Date.now();
-    const upcomingGames = games.filter(game => game.status !== 3 && Date.parse(game.utc) > Date.now());
+    const nowRun = Date.now();
+    const upcomingGames = games.filter(game => game.status !== 3 && Date.parse(game.utc) > nowRun);
     const statsPhaseIsPreseason = upcomingGames.some(isPreseasonGame);
-    const statsDates = [...new Set(upcomingGames.filter(game => isPreseasonGame(game) === statsPhaseIsPreseason).map(game => game.date))].sort().slice(0,7);
+    const phaseUpcomingDates = [...new Set(upcomingGames.filter(game => isPreseasonGame(game) === statsPhaseIsPreseason).map(game => game.date))].sort();
+    const unlockedPhaseDates = phaseUpcomingDates.filter(dateKey => {
+      const tips = games.filter(g => g.date === dateKey && isPreseasonGame(g) === statsPhaseIsPreseason).map(g => Date.parse(g.utc)).filter(Number.isFinite);
+      return tips.length && Math.min(...tips) - 15 * 60_000 > nowRun;
+    });
+    const statsDates = (unlockedPhaseDates.length ? unlockedPhaseDates : phaseUpcomingDates).slice(0, 7);
     let playerStatsMeta = { fetched: 0, preseasonCovered: 0, historicalCovered: 0, staleFailures: 0, failures: [] };
     const backendWarnings = [];
     const teamCodes = new Set(games.filter(game => statsDates.includes(game.date) && isPreseasonGame(game) === statsPhaseIsPreseason).flatMap(game => [game.home, game.away]));
@@ -578,11 +619,23 @@ async function getAccountAvatar(avatarKey){
 }
 function readJson(relative, fallback) { try { return JSON.parse(fs.readFileSync(path.join(ROOT, relative), 'utf8')); } catch { return fallback; } }
 function readHistory() { for(const file of [historyPath,sourceHistoryPath]){try{return JSON.parse(fs.readFileSync(file,'utf8'));}catch{}} return []; }
-function recordDashboardRecommendations(data,roster=[]){
+function recordDashboardRecommendations(data,roster=[],schedule=[]){
   const history=readHistory();
   const now=Date.now();
   const at=new Date(now).toISOString();
   const changed=[];
+  // 对刚刚跨过 DDL（已不再出现在未锁定 slates 中）的历史记录，自动冻结其 DDL 前球员预测快照
+  for(const prior of history){
+    if(!prior?.playerForecasts?.length||prior.lockedPlayerForecasts)continue;
+    const dayGames=(schedule??[]).filter(game=>game.date===prior.dateKey);
+    const tips=dayGames.map(game=>Date.parse(game.utc)).filter(Number.isFinite);
+    const lockAt=tips.length?Math.min(...tips)-15*60_000:NaN;
+    if((Number.isFinite(lockAt)&&now>=lockAt)||dayGames.some(game=>[2,3].includes(Number(game.status)))){
+      prior.lockedPlayerForecasts=prior.playerForecasts;
+      prior.lockedPlayerForecastAt=prior.playerForecastAt??prior.updatedAt??null;
+      changed.push({row:prior,slate:{games:dayGames,players:roster},forecastChanged:true,lineupChanged:false});
+    }
+  }
   for(const slate of data.slates??[]){
     const lineup=slate.lineup;
     if(!Number.isFinite(Number(slate.lockedAt)))continue;
@@ -1033,19 +1086,26 @@ const server = http.createServer(async (req,res) => {
     }
     if (url.pathname === '/api/dashboard' && req.method === 'GET') {
       const reqStart=Date.now();
-      const data = await getDashboard({refresh:url.searchParams.get('refresh')==='1'});
+      const forceRefresh = url.searchParams.get('refresh') === '1';
+      const rawData = await getDashboard({ refresh: forceRefresh, forceInjury: forceRefresh });
+      const data = { ...rawData };
       // 仅在产生新计算结果（非冷启动快照、非重复命中同一份缓存）时写入历史，避免每次请求同步读写 33MB
-      if(!data.isSnapshot&&data.live?.fetchedAt&&data.live.fetchedAt!==lastRecordedDashboardAt){
-        recordDashboardRecommendations(data,modelRoster);
+      if(!data.isSnapshot&&!data.needsClientRefresh&&data.live?.fetchedAt&&data.live.fetchedAt!==lastRecordedDashboardAt){
+        recordDashboardRecommendations(data,modelRoster,modelSchedule);
         lastRecordedDashboardAt=data.live.fetchedAt;
       }
       exposePlayerForecastHistory(data);
       res.setHeader('Cache-Control','no-store, no-cache, must-revalidate');
       res.setHeader('Server-Timing',`dashboard;dur=${Date.now()-reqStart}`);
-      // 前端据此显示「正在后台刷新」与预计剩余时间。
-      // refreshing=true 表示后台仍有全量计算在跑，数据可能即将更新。
-      const stillRefreshing=Boolean(refreshing);
-      return send(res,200,{...data,refreshing:stillRefreshing,isSnapshot:Boolean(data.isSnapshot),snapshotAgeMs:data.snapshotAgeMs??null,estimatedRefreshMs:stillRefreshing?Math.max(0,Math.round((refreshingStartedAt?Date.now()-refreshingStartedAt:0))):0});
+      const stillRefreshing = Boolean(data.needsClientRefresh || (!forceRefresh && refreshing));
+      return send(res,200,{
+        ...data,
+        refreshing: stillRefreshing,
+        needsClientRefresh: Boolean(data.needsClientRefresh),
+        isSnapshot: Boolean(data.isSnapshot),
+        snapshotAgeMs: data.snapshotAgeMs ?? null,
+        estimatedRefreshMs: stillRefreshing ? Math.max(0, Math.round((refreshingStartedAt ? Date.now() - refreshingStartedAt : 0))) : 0,
+      });
     }
     if (url.pathname === '/api/lineup-status' && req.method === 'GET') {
       res.setHeader('Cache-Control','no-store, no-cache, must-revalidate');
@@ -1075,17 +1135,22 @@ const server = http.createServer(async (req,res) => {
       }
       savePreferences({mode:input.mode,...(input.mode==='custom'?{customWeights}:{})});cache=null;return send(res,200,{ok:true});
     }
-    if (url.pathname === '/api/refresh' && req.method === 'POST') { cache=null; const data=await getDashboard({refresh:true});recordDashboardRecommendations(data,modelRoster);exposePlayerForecastHistory(data);return send(res,200,data); }
+    if (url.pathname === '/api/refresh' && req.method === 'POST') { cache=null; const rawData=await getDashboard({refresh:true,forceInjury:true});const data={...rawData};recordDashboardRecommendations(data,modelRoster,modelSchedule);exposePlayerForecastHistory(data);return send(res,200,data); }
     if (url.pathname === '/api/automation-log' && req.method === 'GET') {
       const file=path.join(ROOT,'data','bao5','bao1','automation-runs.json');
       try{return send(res,200,JSON.parse(fs.readFileSync(file,'utf8')));}catch{return send(res,200,{runs:[]});}
     }
     if (url.pathname === '/api/recalculate' && req.method === 'POST') {
-      const data = await getDashboard({refresh:true});
       const input = await body(req);
-      const slate = data.slates.find(s=>s.dateKey===input.dateKey);
-      if (!slate?.lineup) return send(res,422,{error:'该比赛日没有符合规则的可行阵容'});
-      if(Date.now()>=slate.lockedAt||slate.games.some(game=>game.status===2||game.status===3))return send(res,409,{error:'该比赛日已过 DDL，回测模型推荐已冻结，不会用锁定后的阵容覆盖。'});
+      const rawData = await getDashboard({refresh:true,forceInjury:true});
+      const data = { ...rawData };
+      // 若前端传入的日期已过首场 DDL（例如 12/01 已锁定而现在应准备 12/02），自动无缝切到下一个未锁定比赛日重算
+      const requestedSlate = data.slates.find(s=>s.dateKey===input.dateKey);
+      const slate = (requestedSlate && Date.now() < Number(requestedSlate.lockedAt) && !requestedSlate.games.some(game=>game.status===2||game.status===3))
+        ? requestedSlate
+        : data.slates[0];
+      if (!slate?.lineup) return send(res,422,{error:'当前没有符合规则的可行未锁定比赛阵容'});
+      const switchedFromDateKey = input.dateKey && input.dateKey !== slate.dateKey ? input.dateKey : null;
       const allHistory=readHistory();
       const prior=allHistory.find(x=>x.dateKey===slate.dateKey);
       const updatedAt=new Date().toISOString(),players=slate.lineup.players.map(p=>p.id),expected=slate.lineup.expected,energy=slate.lineup.energy,formation=slate.lineup.formation;
@@ -1096,7 +1161,7 @@ const server = http.createServer(async (req,res) => {
       const history=allHistory.filter(x=>x.dateKey!==row.dateKey); history.push(row); history.sort((a,b)=>a.dateKey.localeCompare(b.dateKey));
       const merged=mergeDailyResult(history,data.dailyScore,data.slates.flatMap(s=>s.players));
       saveHistory(merged);
-      const responseData={...data,history:merged};
+      const responseData={...data,history:merged,activeDateKey:slate.dateKey,switchedFromDateKey,refreshing:false,needsClientRefresh:false,isSnapshot:false};
       exposePlayerForecastHistory(responseData);
       return send(res,200,responseData);
     }

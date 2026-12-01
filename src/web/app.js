@@ -40,16 +40,46 @@ const fmtDate=d=>{const x=new Date(`${d}T12:00:00Z`);return `${x.getUTCMonth()+1
 function formatTimestamp(value){const date=new Date(value??'');return Number.isNaN(date.getTime())?'暂无':date.toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});}
 function shortTimestamp(value){return formatTimestamp(value).replace(/^\d{4}[\/-]/,'');}
 const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+function slateLockMs(slate){
+ if(!slate)return NaN;
+ let deadline=Number(slate.lockedAt);
+ if(!Number.isFinite(deadline)||deadline<1e12)deadline=Date.parse(slate.lockedAt??'');
+ if(!Number.isFinite(deadline)&&Number.isFinite(Number(slate.startMs)))deadline=Number(slate.startMs)-15*60_000;
+ return deadline;
+}
+function syncSelectedDate(data=state,preferredDateKey=null){
+ const now=Date.now();
+ const allSlates=data?.slates??[];
+ // 只在尚未过 DDL 的有效比赛日中选择；若已过旧日期 DDL（如 12/01 已锁定），自动推进到下一比赛日（如 12/02）
+ const unlocked=allSlates.filter(slate=>{const dl=slateLockMs(slate);return !Number.isFinite(dl)||dl>now;});
+ const validPool=unlocked.length?unlocked:allSlates;
+ if(!validPool.length){selectedDate=null;return null;}
+ const targetKey=preferredDateKey??selectedDate;
+ const matched=validPool.find(slate=>slate.dateKey===targetKey);
+ if(matched){selectedDate=matched.dateKey;return matched;}
+ selectedDate=validPool[0].dateKey;
+ return validPool[0];
+}
 function updateDdlCountdown(){
  const container=$('ddl-countdown'),valueEl=$('ddl-countdown-value'),dateEl=$('ddl-countdown-date');
  if(!container||!valueEl||!dateEl)return;
  const now=Date.now();
- const next=(state?.slates??[]).map(slate=>{
-  let deadline=Number(slate.lockedAt);
-  if(!Number.isFinite(deadline)||deadline<1e12)deadline=Date.parse(slate.lockedAt??'');
-  if(!Number.isFinite(deadline)&&Number.isFinite(Number(slate.startMs)))deadline=Number(slate.startMs)-15*60_000;
-  return {dateKey:slate.dateKey,deadline};
- }).filter(item=>Number.isFinite(item.deadline)&&item.deadline>now).sort((a,b)=>a.deadline-b.deadline)[0];
+ // 若用户挂着页面跨过了当前选中日期的 DDL，自动剔除已锁定日期并切到下一比赛日
+ if(state?.slates?.length&&selectedDate){
+  const currentSlate=state.slates.find(s=>s.dateKey===selectedDate);
+  const currentDeadline=slateLockMs(currentSlate);
+  if(Number.isFinite(currentDeadline)&&currentDeadline<=now){
+   const remainingSlates=state.slates.filter(s=>{const dl=slateLockMs(s);return !Number.isFinite(dl)||dl>now;});
+   if(remainingSlates.length){
+    const oldDate=selectedDate;
+    state={...state,slates:remainingSlates};
+    syncSelectedDate(state);
+    render();
+    toast(`${fmtDate(oldDate)} 已过 DDL 锁定，已自动切换至 ${fmtDate(selectedDate)}`);
+   }
+  }
+ }
+ const next=(state?.slates??[]).map(slate=>({dateKey:slate.dateKey,deadline:slateLockMs(slate)})).filter(item=>Number.isFinite(item.deadline)&&item.deadline>now).sort((a,b)=>a.deadline-b.deadline)[0];
  if(!next){
   valueEl.textContent='暂无待锁定赛程';dateEl.textContent='';container.classList.remove('is-urgent');
   container.setAttribute('aria-label','暂无待锁定赛程');return;
@@ -73,7 +103,38 @@ async function readJsonSafe(response){
     throw new Error(hint);
   }
 }
-async function load(refresh=false){$('loading').classList.remove('hidden');$('dashboard').classList.add('hidden');$('live-state').textContent='正在同步比赛数据';$('live-detail').textContent='安全读取球员库、赛程和本地统计';try{const r=await fetch(`/api/dashboard${refresh?'?refresh=1':''}`);const d=await readJsonSafe(r);if(!r.ok)throw new Error(d.error);state=d;selectedDate=selectedDate??d.slates[0]?.dateKey;render();$('live-state').textContent='数据已同步';$('live-detail').textContent=`${d.live.players} 名球员 · ${d.live.games} 场赛程`;loadAutomationLog();applyRefreshBanner(d);}catch(e){$('live-state').textContent='数据读取失败';$('live-detail').textContent=e.message;toast(e.message);}finally{$('loading').classList.add('hidden');$('dashboard').classList.remove('hidden');scheduleDashboardFlow();scheduleLineupNameMarquees();}}
+let manualActionSeq=0;
+let bgRefreshController=null;
+function cancelBackgroundRefresh(){
+  if(refreshPollTimer){clearTimeout(refreshPollTimer);refreshPollTimer=null;}
+  refreshPollAttempts=0;
+  if(bgRefreshController){bgRefreshController.abort();bgRefreshController=null;}
+}
+async function load(refresh=false){
+  const actionId=++manualActionSeq;
+  if(refresh)cancelBackgroundRefresh();
+  $('loading').classList.remove('hidden');$('dashboard').classList.add('hidden');
+  $('live-state').textContent='正在同步比赛数据';$('live-detail').textContent='安全读取球员库、赛程和本地统计';
+  try{
+    const r=await fetch(`/api/dashboard${refresh?`?refresh=1&_t=${Date.now()}`:`?_t=${Date.now()}`}`,{cache:'no-store'});
+    const d=await readJsonSafe(r);
+    if(!r.ok)throw new Error(d.error);
+    if(actionId!==manualActionSeq)return;
+    state=d;
+    syncSelectedDate(d);
+    render();
+    $('live-state').textContent='数据已同步';
+    $('live-detail').textContent=`${d.live.players} 名球员 · ${d.live.games} 场赛程`;
+    loadAutomationLog();
+    applyRefreshBanner(d);
+  }catch(e){
+    if(actionId!==manualActionSeq)return;
+    $('live-state').textContent='数据读取失败';$('live-detail').textContent=e.message;toast(e.message);
+  }finally{
+    $('loading').classList.add('hidden');$('dashboard').classList.remove('hidden');
+    scheduleDashboardFlow();scheduleLineupNameMarquees();
+  }
+}
 
 // 后台刷新 / 重新计算进度条：先快后慢指数缓动（渐近停在 95%，不停在 99%），
 // 完成时切为 100% 绿色，并让百分比轻微弹跳后淡出收起。
@@ -169,8 +230,8 @@ function hideProgressBannerImmediate(){
 function applyRefreshBanner(d){
   const banner=$('refresh-banner');
   if(!banner)return;
-  if(!d?.refreshing){
-    clearTimeout(refreshPollTimer);refreshPollTimer=null;refreshPollAttempts=0;
+  if(!d?.refreshing&&!d?.needsClientRefresh){
+    cancelBackgroundRefresh();
     if(progressActive)completeProgressBanner();
     else hideProgressBannerImmediate();
     return;
@@ -185,30 +246,48 @@ function applyRefreshBanner(d){
   startProgressBanner({
     title:stale?'数据较旧，正在重新计算':'正在后台刷新数据',
     detail:stale
-      ?`当前展示的是 ${ageMinutes} 分钟前的缓存数据，全量计算完成后会立即更新`
+      ?`当前展示的是 ${ageMinutes} 分钟前的缓存数据，正在实时拉取最新赛程与伤病重算`
       :`当前展示缓存快照（${ageText}），全量计算完成后自动更新`,
     initialElapsedMs:Number(d.estimatedRefreshMs??0),
   });
-  scheduleRefreshPoll();
+  triggerBackgroundRefresh();
 }
-function scheduleRefreshPoll(){
-  if(refreshPollTimer)return;
-  refreshPollAttempts+=1;
-  if(refreshPollAttempts>40){clearTimeout(refreshPollTimer);refreshPollTimer=null;return;}
-  refreshPollTimer=setTimeout(async()=>{
+function triggerBackgroundRefresh(){
+  if(bgRefreshController||refreshPollTimer)return;
+  const startSeq=manualActionSeq;
+  const runRefresh=async()=>{
     refreshPollTimer=null;
+    if(startSeq!==manualActionSeq)return;
+    refreshPollAttempts+=1;
+    const controller=new AbortController();
+    bgRefreshController=controller;
     try{
-      const r=await fetch('/api/dashboard');
-      if(!r.ok)return;
-      const d=await r.json();
-      if(d.refreshing){applyRefreshBanner(d);return;}
-      // 后台计算完成：换上新数据并触发绿色完成动画
-      state=d;selectedDate=selectedDate??d.slates[0]?.dateKey;render();
+      // 直接发起带 ?refresh=1 的完整请求，保证 Vercel Serverless 在重算完成前不会冻结实例，也不会在多实例间反复读到旧快照
+      const r=await fetch(`/api/dashboard?refresh=1&_t=${Date.now()}`,{cache:'no-store',signal:controller.signal});
+      const d=await readJsonSafe(r);
+      if(!r.ok)throw new Error(d.error??`HTTP ${r.status}`);
+      if(controller.signal.aborted||startSeq!==manualActionSeq)return;
+      bgRefreshController=null;
+      lineupStatusByDate.clear();
+      state=d;
+      syncSelectedDate(d);
+      render();
       $('live-state').textContent='数据已同步';
       $('live-detail').textContent=`${d.live.players} 名球员 · ${d.live.games} 场赛程`;
-      applyRefreshBanner(d);
-    }catch{/* 轮询失败静默重试 */}
-  },1500);
+      completeProgressBanner('计算完成，已更新最新数据',`已同步 ${fmtDate(selectedDate??d.slates?.[0]?.dateKey??'')} 最新赛程、伤病与推荐阵容`);
+    }catch(err){
+      if(controller.signal.aborted||startSeq!==manualActionSeq)return;
+      bgRefreshController=null;
+      if(refreshPollAttempts<2){
+        refreshPollTimer=setTimeout(runRefresh,2000);
+        return;
+      }
+      refreshPollAttempts=0;
+      hideProgressBannerImmediate();
+      toast(`后台实时重算暂未完成（${err.message??'网络波动'}），可点击右上角 ↻ 手动重试`);
+    }
+  };
+  refreshPollTimer=setTimeout(runRefresh,120);
 }
 async function loadAutomationLog(){const el=$('automation-log');if(!el)return;try{const r=await fetch('/api/automation-log');const d=await r.json();el.innerHTML=(d.runs??[]).slice(0,5).map(run=>`<details class="history-day"><summary><span><b>${new Date(run.startedAt).toLocaleString('zh-CN',{hour12:false})}</b> · ${run.event==='schedule'?'定时运行':run.event==='workflow_dispatch'?'手动运行':'本地运行'}</span><small>${run.status==='success'?'完成':'失败'} · ${run.processedDates?.length??0} 个日期 <i>⌄</i></small></summary><div class="history-day-body"><p>${run.summary}</p><p>${run.learning?`前五选人学习：${run.learning}`:'本次无新增学习样本'}</p><p>赛果回填：${run.settledDates?.join('、')||'无'} · 前五阵容：${(run.topFiveDates??[]).map(x=>`${x.dateKey} ${x.lineups}/5`).join('、')||'无'}</p>${run.messages?.map(x=>`<p>${x}</p>`).join('')??''}</div></details>`).join('')||'<div class="empty-state">暂无自动运行记录。</div>';}catch{el.innerHTML='<div class="empty-state">自动更新日志暂时不可用。</div>';}}
 
@@ -365,7 +444,7 @@ async function refreshLineupStatus(dateKey=selectedDate,{force=false}={}){
  }
  if(dateKey===selectedDate){const slate=state?.slates.find(slate=>slate.dateKey===dateKey);renderLineupSyncStatus(slate);if(slate)renderLineupView(slate);}
 }
-function render(){if(!state)return;$('account-name').textContent=state.account?.displayName??'BAO5';const accountAvatar=$('account-avatar');if(state.account?.avatar){accountAvatar.innerHTML=`<img src="${state.account.avatar}" alt="账号头像">`;accountAvatar.classList.add('has-avatar');}renderTabs();renderPreferences();const slate=state.slates.find(s=>s.dateKey===selectedDate);if(!slate)return;renderConstraintOptions(slate);renderDataNotices(slate);renderDataFreshness();renderLineupSyncStatus(slate);if(!lineupStatusByDate.has(slate.dateKey))refreshLineupStatus(slate.dateKey);$('selected-date').textContent=selectedDate;$('slate-meta').textContent=`${slate.games.length} 场比赛 · ${slate.candidates} 名候选`;renderLineupView(slate);$('confidence-text').textContent=slate.injuryMeta.available?'官方伤病报告已接入':'官方报告暂不可用 · 聚合伤病采用保守筛选';$('games-list').innerHTML=slate.games.map(g=>`<div class="game-row"><div><div class="matchup">${team(g.away)} <span style="color:#9ba2b1">@</span> ${team(g.home)}</div><div class="game-time">${g.statusText??g.time} ET · ${g.label}</div></div><div class="game-lines"><span><small>总分</small><b>${g.oddsTotal??'—'}</b></span><span><small>让分</small><b>${g.spreadText??'—'}</b></span></div></div>`).join('')||'<div class="empty-state">暂无季前赛</div>';$('source-list').innerHTML=`<div class="source-row"><span>赔率额度</span><b>${state.sources?.odds?.monthlyUsed??0}/${state.sources?.odds?.monthlyQuota??200}（余 ${state.sources?.odds?.monthlyRemaining??'—'}）</b></div><div class="source-row"><span>伤病报告</span><b>${state.sources?.injuries?.available?'官方可用':'季前赛未发布'}</b></div><div class="source-row"><span>位置对位</span><b>${state.sources?.defense?.season??'缺失'} 赛季</b></div>`;$('thinking').innerHTML=[`当前模式：${state.modeLabel??'偏低风险'}；近期 ${Math.round((state.weights?.recent??0)*100)}%、历史 ${Math.round((state.weights?.history??0)*100)}%、对位 ${Math.round((state.weights?.matchup??0)*100)}%、赔率 ${Math.round((state.weights?.odds??0)*100)}%、前五选人 ${Math.round((state.weights?.crowd??0)*100)}%`,`候选池限定为当日有比赛的 ${slate.games.flatMap(g=>[g.away,g.home]).map(team).join('、')} 球员`,`常规赛已有样本时只按 0.25 场位置先验轻量收缩；逐球员预测不使用阵容总分校准`,`队友缺阵时按位置重合和轮换分钟分配预计时间，分数按个人每分钟产出调整`,`5 人阵容必须满足 150 能量上限及 3前2后 / 2前3后`,`季前赛预计分钟波动明显，预测统一保留轮换不确定性折扣`].map((x,i)=>`<div class="think-row"><span class="think-no">0${i+1}</span><span>${x}</span></div>`).join('');renderTop20(slate);renderValueTop10(state.slates?.[0]);renderTable(slate);renderHistory();$('updated-at').textContent=new Date(state.live.fetchedAt).toLocaleString('zh-CN',{hour12:false});scheduleDashboardFlow();scheduleLineupNameMarquees();}
+function render(){if(!state)return;$('account-name').textContent=state.account?.displayName??'BAO5';const accountAvatar=$('account-avatar');if(state.account?.avatar){accountAvatar.innerHTML=`<img src="${state.account.avatar}" alt="账号头像">`;accountAvatar.classList.add('has-avatar');}const slate=syncSelectedDate(state);renderTabs();renderPreferences();if(!slate){$('selected-date').textContent='—';$('slate-meta').textContent='暂无未锁定比赛日';$('lineup-list').innerHTML='<div class="empty-state">当前暂无待锁定的未来比赛日。</div>';renderHistory();return;}renderConstraintOptions(slate);renderDataNotices(slate);renderDataFreshness();renderLineupSyncStatus(slate);if(!lineupStatusByDate.has(slate.dateKey))refreshLineupStatus(slate.dateKey);$('selected-date').textContent=selectedDate;$('slate-meta').textContent=`${slate.games.length} 场比赛 · ${slate.candidates} 名候选`;renderLineupView(slate);$('confidence-text').textContent=slate.injuryMeta.available?'官方伤病报告已接入':'官方报告暂不可用 · 聚合伤病采用保守筛选';$('games-list').innerHTML=slate.games.map(g=>`<div class="game-row"><div><div class="matchup">${team(g.away)} <span style="color:#9ba2b1">@</span> ${team(g.home)}</div><div class="game-time">${g.statusText??g.time} ET · ${g.label}</div></div><div class="game-lines"><span><small>总分</small><b>${g.oddsTotal??'—'}</b></span><span><small>让分</small><b>${g.spreadText??'—'}</b></span></div></div>`).join('')||'<div class="empty-state">暂无季前赛</div>';$('source-list').innerHTML=`<div class="source-row"><span>赔率额度</span><b>${state.sources?.odds?.monthlyUsed??0}/${state.sources?.odds?.monthlyQuota??200}（余 ${state.sources?.odds?.monthlyRemaining??'—'}）</b></div><div class="source-row"><span>伤病报告</span><b>${state.sources?.injuries?.available?'官方可用':'季前赛未发布'}</b></div><div class="source-row"><span>位置对位</span><b>${state.sources?.defense?.season??'缺失'} 赛季</b></div>`;$('thinking').innerHTML=[`当前模式：${state.modeLabel??'偏低风险'}；近期 ${Math.round((state.weights?.recent??0)*100)}%、历史 ${Math.round((state.weights?.history??0)*100)}%、对位 ${Math.round((state.weights?.matchup??0)*100)}%、赔率 ${Math.round((state.weights?.odds??0)*100)}%、前五选人 ${Math.round((state.weights?.crowd??0)*100)}%`,`候选池限定为当日有比赛的 ${slate.games.flatMap(g=>[g.away,g.home]).map(team).join('、')} 球员`,`常规赛已有样本时只按 0.25 场位置先验轻量收缩；逐球员预测不使用阵容总分校准`,`队友缺阵时按位置重合和轮换分钟分配预计时间，分数按个人每分钟产出调整`,`5 人阵容必须满足 150 能量上限及 3前2后 / 2前3后`,`季前赛预计分钟波动明显，预测统一保留轮换不确定性折扣`].map((x,i)=>`<div class="think-row"><span class="think-no">0${i+1}</span><span>${x}</span></div>`).join('');renderTop20(slate);renderValueTop10(state.slates?.[0]);renderTable(slate);renderHistory();$('updated-at').textContent=new Date(state.live.fetchedAt).toLocaleString('zh-CN',{hour12:false});scheduleDashboardFlow();scheduleLineupNameMarquees();}
 
 function updateWeightTotal(){const keys=['recent','history','matchup','odds','crowd'];const total=keys.reduce((n,k)=>n+Number($(`weight-${k}`).value),0);$('weight-total').textContent=`合计 ${total}%${total>100?' · 已超出上限':''}`;$('weight-total').classList.toggle('weight-error',total>100);return total;}
 function setWeightValue(key,value){const bounded=Math.max(0,Math.min(100,Math.round(Number(value)||0)));$(`weight-${key}`).value=bounded;$(`weight-${key}-number`).value=bounded;$(`weight-${key}-value`).textContent=`${bounded}%`;updateWeightTotal();$('model-mode').value='custom';markModelPending(true);}
@@ -633,17 +712,28 @@ function resetSubmitDialog(){submitDialogMode='single';$('submit-token').value='
 let submitDialogMode='single';
 function openSubmitDialog(mode,title,summary){submitDialogMode=mode;$('submit-confirm-title').textContent=title;$('submit-confirm-summary').textContent=summary;$('submit-token').value='';$('submit-token-error').textContent='';$('submit-token-label').hidden=false;$('submit-token').hidden=false;$('cancel-submit-lineup-bottom').hidden=false;$('confirm-submit-lineup').disabled=false;$('confirm-submit-lineup').textContent='确认并提交';$('confirm-submit-lineup').onclick=submitFromDialog;$('submit-confirm-dialog').showModal();$('submit-token').focus();}
 $('close-dialog').onclick=()=>$('reason-dialog').close();$('refresh').onclick=()=>load(true);$('recalculate').onclick=async()=>{
+  const actionId=++manualActionSeq;
+  cancelBackgroundRefresh();
   const btn=$('recalculate');
   if(btn)btn.disabled=true;
-  startProgressBanner({title:'正在重新计算阵容',detail:'正在拉取最新伤病、赔率与球员数据并重算最优五人阵容'});
+  const targetBefore=selectedDate;
+  startProgressBanner({title:'正在重新计算阵容',detail:'正在拉取最新赛程、伤病与赔率并重算最优五人阵容'});
   try{
-    const r=await fetch('/api/recalculate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({dateKey:selectedDate})});
+    const r=await fetch('/api/recalculate',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({dateKey:selectedDate})});
     const d=await readJsonSafe(r);
     if(!r.ok)throw new Error(d.error);
-    state=d;render();
-    completeProgressBanner('重新计算完成','已用最新数据更新阵容并记录版本');
-    toast('已用最新数据重新计算并记录版本');
+    if(actionId!==manualActionSeq)return;
+    state=d;
+    syncSelectedDate(d,d.activeDateKey??targetBefore);
+    if(selectedDate)lineupStatusByDate.delete(selectedDate);
+    render();
+    $('live-state').textContent='数据已同步';
+    $('live-detail').textContent=`${d.live.players} 名球员 · ${d.live.games} 场赛程`;
+    const switchedMsg=d.switchedFromDateKey?`${fmtDate(d.switchedFromDateKey)} 已过 DDL，已自动切换并重算 ${fmtDate(selectedDate)} 阵容`:`已用最新数据重新计算 ${fmtDate(selectedDate)} 阵容并记录版本`;
+    completeProgressBanner('重新计算完成',switchedMsg);
+    toast(switchedMsg);
   }catch(e){
+    if(actionId!==manualActionSeq)return;
     hideProgressBannerImmediate();
     toast(e.message);
   }finally{

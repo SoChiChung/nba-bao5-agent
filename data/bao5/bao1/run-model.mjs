@@ -307,7 +307,13 @@ try {
   say(`常规赛校准：${regular.count} 个已结算样本，近期 MAE ${regular.recentLoss.mae??'暂无'} 分、MAPE ${regular.recentLoss.mape??'暂无'}%、偏差 ${regular.recentLoss.bias??'暂无'} 分、得分比 ${regular.recentRatio?.toFixed(3)??'暂无'}，系数 ${regular.factor.toFixed(3)}。季前赛：${preseason.count} 个已结算样本，近期 MAE ${preseason.recentLoss.mae??'暂无'} 分，系数 ${preseason.factor.toFixed(3)}`);
   const preferences=(()=>{try{return JSON.parse(fs.readFileSync(path.join(here,'preferences.json'),'utf8'));}catch{return {mode:'auto'};}})();
   const result=buildDashboardData({players,schedule:fullSchedule,injuries,odds,playsportOdds,defense,calibrationFactor:factors,mode:preferences.mode==='auto'?selectAutoMode(previous):preferences.mode,customWeights:preferences.mode==='custom'?preferences.customWeights:null,lineupFeedback:{...lineupFeedback,weight:preferences.crowdWeight??0.04}});
-  const nowMs=Date.now();const upcomingDates=[...new Set(gamesToWatch.map(g=>g.date))].sort().slice(0,1);
+  const nowMs=Date.now();
+  const allWatchDates=[...new Set(gamesToWatch.map(g=>g.date))].sort();
+  const firstUnlockedDate=allWatchDates.find(dateKey=>{
+    const tips=games.filter(g=>g.date===dateKey).map(g=>Date.parse(g.utc)).filter(Number.isFinite);
+    return tips.length&&Math.min(...tips)-15*60_000>nowMs;
+  });
+  const upcomingDates=[...new Set([allWatchDates[0],firstUnlockedDate].filter(Boolean))].sort();
   const slates=upcomingDates.map(dateKey=>{const dayGames=games.filter(g=>g.date===dateKey);const dashboard=result.slates.find(s=>s.dateKey===dateKey);if(dashboard)return dashboard;const teams=new Set(dayGames.flatMap(g=>[g.home,g.away]));const preseason=dayGames.some(isPreseasonGame);const phaseFactor=preseason?0.84:1;const candidates=players.filter(p=>p.active!==false&&teams.has(p.team)).map(p=>{const injury=injuries.statuses?.[String(p.id)]??injuries.restricted?.find(x=>String(x.id)===String(p.id))??null;const baseScore=Number(p.average??0),projected=baseScore*phaseFactor,game=dayGames.find(g=>g.home===p.team||g.away===p.team);return {...p,injury,gameId:String(game?.gameId??game?.id??game?.game_id??''),opponent:game?(game.home===p.team?game.away:game.home):null,baseScore,projected,selectionScore:projected,value:projected/Math.max(1,Number(p.energy))};});const lineup=optimizeLineup(candidates.filter(p=>!['out','questionable','doubtful'].includes(p.injury?.key)));const startMs=Math.min(...dayGames.map(g=>Date.parse(g.utc)));return {dateKey,games:dayGames,players:candidates,lineup,startMs,lockedAt:startMs-15*60_000};});
   if(!slates.length)throw new Error('没有找到未来 7 天内可用的比赛阵容');
   const lastBaseline=Date.parse(schedulerState.lastBaselineAt??'');

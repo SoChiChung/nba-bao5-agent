@@ -465,7 +465,15 @@ export function buildDashboardData({ players, schedule, injuries, odds, playspor
   const upcoming=games.filter(g=>g.status!==3&&new Date(g.utc).getTime()>now);
   const usePreseason=upcoming.some(isPreseasonGame);
   const phaseGames=upcoming.filter(g=>isPreseasonGame(g)===usePreseason);
-  const slateKeys = [...new Set(phaseGames.map(g => g.date))].sort().slice(0, 7);
+  const candidateDates=[...new Set(phaseGames.map(g=>g.date))].sort();
+  // BAO5 以当日首场比赛开赛前 15 分钟作为整日 DDL；一旦已过首场 DDL，当日阵容已冻结不可改，
+  // 直接从下一个尚未进入 DDL 的比赛日（如 12/02）开始计算与推荐。
+  const unlockedDates=candidateDates.filter(dateKey=>{
+    const dayGames=games.filter(g=>g.date===dateKey&&isPreseasonGame(g)===usePreseason);
+    const firstTipMs=Math.min(...dayGames.map(g=>new Date(g.utc).getTime()));
+    return Number.isFinite(firstTipMs)&&firstTipMs-15*60_000>now;
+  });
+  const slateKeys = (unlockedDates.length ? unlockedDates : candidateDates).slice(0, 7);
   const allOdds = Array.isArray(odds) ? odds : odds.fixtures ?? odds;
   const fallbackOdds = Array.isArray(playsportOdds) ? playsportOdds : [];
   const defenseRows = Array.isArray(defense)
