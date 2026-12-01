@@ -2,13 +2,10 @@
 /**
  * 记录 NBA Fantasy 预测得分快照。
  *
- * 目的：为后续的 loss 计算留下「截止前最后一次预测」的真凭实据。
  * 规则：
- *   1. 比赛日 deadline 未到 → 每轮覆盖为最新预测（用户当时看到的就是这一版）
+ *   1. 比赛日 deadline 未到 → 每轮覆盖为最新预测（同时保存 rawPlayers 未校准原始分与 players 已校准展示分）
  *   2. deadline 已过 → 冻结，不再改写
  *   3. 只保留最近 PRUNE_DAYS 天已截止的比赛日
- *
- * 用法：node data/fantasy/record-predictions.mjs [--dry-run]
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -27,7 +24,6 @@ function readJson(relative, fallback) {
   try { return JSON.parse(fs.readFileSync(path.join(ROOT, relative), 'utf8')); } catch { return fallback; }
 }
 
-/** 与 src/server.mjs 的 combineDefense 保持一致：优先当季，退回最新一季。 */
 function combineDefense(json) {
   const currentKey = `season_${currentNBASeasonLabel()}`;
   const latestKey = Object.keys(json ?? {}).filter(key => /^season_\d{4}_\d{2}$/.test(key)).sort().at(-1);
@@ -50,10 +46,9 @@ async function main() {
   const now = Date.now();
   let changed = false;
 
-  log.version = 1;
+  log.version = 2;
   log.scoring = payload.scoring;
   log.modelVersion = MODEL_VERSION;
-  // 名册只存一份：t=球队 / g=位置组 / c=NBA 官方球员 ID（对接逐场日志）/ s=持有率 / n=姓名
   const roster = Object.fromEntries(payload.players.map(player => [player.id, {
     t: player.team,
     g: Number(player.position) === 1 ? 1 : 2,
@@ -72,13 +67,17 @@ async function main() {
       continue;
     }
     const players = {};
+    const rawPlayers = {};
     for (const player of payload.players) {
       const projection = projector.forEvent(player, event);
       if (!(projection.points > 0)) continue;
       players[player.id] = Number(projection.points.toFixed(2));
+      rawPlayers[player.id] = Number((projection.rawPoints ?? projection.points).toFixed(2));
     }
-    // 预测没变就不重写：CI 每 5 分钟跑一次，否则会凭空造出一串无意义的提交。
-    if (existing && JSON.stringify(existing.players) === JSON.stringify(players)) { frozen++; continue; }
+    if (existing && JSON.stringify(existing.players) === JSON.stringify(players) && JSON.stringify(existing.rawPlayers ?? {}) === JSON.stringify(rawPlayers)) {
+      frozen++;
+      continue;
+    }
     log.events[event.id] = {
       id: event.id,
       name: event.name,
@@ -88,7 +87,9 @@ async function main() {
       games: (event.games ?? []).map(game => ({ home: game.home, away: game.away, dateET: game.dateET, finished: game.finished === true })),
       predictedAt: new Date().toISOString(),
       modelVersion: MODEL_VERSION,
+      appliedCalibration: payload.calibration ? { global: payload.calibration.global, groups: payload.calibration.groups } : null,
       players,
+      rawPlayers,
     };
     changed = true;
     written++;

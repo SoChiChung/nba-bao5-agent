@@ -1,11 +1,12 @@
 /**
- * NBA Fantasy 数据构建：把官方 bootstrap / fixtures / 逐场日志 / 位置防守合成前端与脚本共用的载荷。
+ * NBA Fantasy 数据构建：把官方 bootstrap / fixtures / 逐场日志 / 五位置防守合成前端与脚本共用的载荷。
  *
  * 抽出来的原因：/api/nba-fantasy 与 data/fantasy/record-predictions.mjs 必须用**同一份**逻辑，
  * 否则「落盘记录」与「界面上看到的预测」不是同一个模型，后面的 loss 就没有意义。
  */
 import { execFileSync, execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { normEn } from '../data/history-player/name-map.mjs';
 
 const execFileAsync = promisify(execFile);
 
@@ -61,6 +62,7 @@ export function median(values) {
 }
 
 export const STAT_KEYS = ['pts', 'reb', 'ast', 'blk', 'stl'];
+const FIVE_POSITIONS = ['PG', 'SG', 'SF', 'PF', 'C'];
 /** 位置组：1 = Back Court（PG/SG），2 = Front Court（SF/PF/C）。 */
 const GROUP_BY_POSITION_NAME = { PG: 1, SG: 1, SF: 2, PF: 2, C: 2 };
 /**
@@ -86,37 +88,67 @@ export function scoringWeights(gameConfig) {
   };
 }
 
-/** 由位置防守表构建分项防守强度：ratio = 该队该位置组让出的场均 / 全联盟同组场均。 */
+/**
+ * 由位置防守表同时构建：
+ * 1) 精细 5 位置（PG/SG/SF/PF/C）分项防守强度：byPosRatios.get(`${TEAM}:${POS}`)
+ * 2) 兜底 2 位置组（1=后场, 2=前场）分项防守强度：ratios.get(`${TEAM}:${group}`)
+ */
 export function buildOpponentDefense(rows) {
   const byTeamGroup = new Map();
+  const byTeamPos = new Map();
   for (const row of rows ?? []) {
-    const group = GROUP_BY_POSITION_NAME[String(row.Position).toUpperCase()];
+    const pos = String(row.Position ?? '').toUpperCase();
+    const group = GROUP_BY_POSITION_NAME[pos];
     if (!group) continue;
-    const key = `${normalizeDefenseTeam(row.Team)}:${group}`;
-    const bucket = byTeamGroup.get(key) ?? { pts: [], reb: [], ast: [], blk: [], stl: [] };
+    const teamAbbr = normalizeDefenseTeam(row.Team);
+    const gKey = `${teamAbbr}:${group}`;
+    const pKey = `${teamAbbr}:${pos}`;
+    const gBucket = byTeamGroup.get(gKey) ?? { pts: [], reb: [], ast: [], blk: [], stl: [] };
+    const pBucket = byTeamPos.get(pKey) ?? { pts: [], reb: [], ast: [], blk: [], stl: [] };
     for (const stat of STAT_KEYS) {
       const source = { pts: 'PTS', reb: 'REB', ast: 'AST', blk: 'BLK', stl: 'STL' }[stat];
       const value = Number(row[source]);
-      if (Number.isFinite(value)) bucket[stat].push(value);
+      if (Number.isFinite(value)) {
+        gBucket[stat].push(value);
+        pBucket[stat].push(value);
+      }
     }
-    byTeamGroup.set(key, bucket);
+    byTeamGroup.set(gKey, gBucket);
+    byTeamPos.set(pKey, pBucket);
   }
-  const averaged = new Map();
-  for (const [key, bucket] of byTeamGroup) {
-    const entry = {};
-    for (const stat of STAT_KEYS) entry[stat] = bucket[stat].length ? bucket[stat].reduce((sum, value) => sum + value, 0) / bucket[stat].length : null;
-    averaged.set(key, entry);
-  }
+
+  const averageMap = sourceMap => {
+    const out = new Map();
+    for (const [key, bucket] of sourceMap) {
+      const entry = {};
+      for (const stat of STAT_KEYS) entry[stat] = bucket[stat].length ? bucket[stat].reduce((s, v) => s + v, 0) / bucket[stat].length : null;
+      out.set(key, entry);
+    }
+    return out;
+  };
+
+  const averagedGroup = averageMap(byTeamGroup);
+  const averagedPos = averageMap(byTeamPos);
+
   const league = {};
   for (const group of [1, 2]) {
     league[group] = {};
     for (const stat of STAT_KEYS) {
-      const values = [...averaged.entries()].filter(([key]) => key.endsWith(`:${group}`)).map(([, entry]) => entry[stat]).filter(value => Number.isFinite(value));
-      league[group][stat] = values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
+      const values = [...averagedGroup.entries()].filter(([key]) => key.endsWith(`:${group}`)).map(([, entry]) => entry[stat]).filter(Number.isFinite);
+      league[group][stat] = values.length ? values.reduce((s, v) => s + v, 0) / values.length : null;
     }
   }
+  const leagueByPos = {};
+  for (const pos of FIVE_POSITIONS) {
+    leagueByPos[pos] = {};
+    for (const stat of STAT_KEYS) {
+      const values = [...averagedPos.entries()].filter(([key]) => key.endsWith(`:${pos}`)).map(([, entry]) => entry[stat]).filter(Number.isFinite);
+      leagueByPos[pos][stat] = values.length ? values.reduce((s, v) => s + v, 0) / values.length : null;
+    }
+  }
+
   const ratios = new Map();
-  for (const [key, entry] of averaged) {
+  for (const [key, entry] of averagedGroup) {
     const group = Number(key.split(':')[1]);
     const ratio = {};
     for (const stat of STAT_KEYS) {
@@ -125,7 +157,48 @@ export function buildOpponentDefense(rows) {
     }
     ratios.set(key, ratio);
   }
-  return { ratios, league };
+
+  const byPosRatios = new Map();
+  for (const [key, entry] of averagedPos) {
+    const pos = key.split(':')[1];
+    const ratio = {};
+    for (const stat of STAT_KEYS) {
+      const baseline = leagueByPos[pos]?.[stat];
+      ratio[stat] = Number.isFinite(entry[stat]) && baseline ? clamp(entry[stat] / baseline, 0.6, 1.5) : 1;
+    }
+    byPosRatios.set(key, ratio);
+  }
+
+  return { ratios, byPosRatios, league, leagueByPos };
+}
+
+/** 读取球员真实五位置出场分布（按归一化英文名或 NBA 官方 code 索引）。 */
+function loadPositionShareIndex(readJson) {
+  const byCode = new Map();
+  const byName = new Map();
+  try {
+    const doc = readJson('data/player-position/positions.json', null);
+    for (const item of doc?.players ?? []) {
+      const dist = item?.distribution;
+      if (!dist || typeof dist !== 'object') continue;
+      const clean = {};
+      let sum = 0;
+      for (const pos of FIVE_POSITIONS) {
+        const val = Math.max(0, Number(dist[pos] ?? 0));
+        if (val > 0) { clean[pos] = val; sum += val; }
+      }
+      if (sum <= 0) continue;
+      const normalized = Object.fromEntries(Object.entries(clean).map(([p, v]) => [p, v / sum]));
+      const primary = item.primary && FIVE_POSITIONS.includes(String(item.primary).toUpperCase())
+        ? String(item.primary).toUpperCase()
+        : Object.entries(normalized).sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
+      const record = { distribution: normalized, primary };
+      if (item.bao5Id != null) byCode.set(String(item.bao5Id), record);
+      const en = normEn(item.name ?? item.englishName ?? '');
+      if (en) byName.set(en, record);
+    }
+  } catch { /* 若缺失则平稳回退到前后场两组对位 */ }
+  return { byCode, byName };
 }
 
 /**
@@ -156,10 +229,6 @@ export function recentGamesByCode(logPayload, limit = 6) {
 
 /**
  * 预估分的标尺：已结算比赛日里「当天实际最高 5 人分数」。
- *
- * 为什么需要它：一个 21 个比赛日的方案合计 3000–4200 分，单看绝对值没有参照，
- * 很容易被误读为「模型高估」。把模型对全池日最佳 5 人的预估放在这个实测数旁边，
- * 就能立刻判断偏高还是偏保守——实测值来自官方 fixtures 的逐场分项，口径与游戏完全一致。
  */
 function buildBenchmarks(fixtures) {
   const weights = { points_scored: 1, rebounds: 1, assists: 2, blocks: 3, steals: 3 };
@@ -202,11 +271,6 @@ function groupOf(position) {
 
 /**
  * 构建 /api/nba-fantasy 的完整载荷。
- * @param {object} deps
- * @param {(relative:string, fallback:any)=>any} deps.readJson
- * @param {(json:any)=>{rows:any[]}} deps.combineDefense
- * @param {(nameEn:string, opp:string, opts:object)=>{available:boolean, signal:number}} deps.matchupSignal
- * @param {()=>string} deps.seasonLabel
  */
 export async function buildFantasyPayload(deps, { fetchJson = fetchFantasyJson } = {}) {
   const [bootstrap, fixturePayload, currentPayload] = await Promise.all([
@@ -219,15 +283,26 @@ export async function buildFantasyPayload(deps, { fetchJson = fetchFantasyJson }
   if (!source?.elements?.length || !Array.isArray(fixtures)) throw new Error('NBA Fantasy 数据格式不完整');
 
   const currentEvent = Number(currentPayload?.event ?? source.events?.find(event => event.is_current)?.id ?? 1);
-  /**
-   * 未来赛事窗口：以前硬截 21 个比赛日，用户想「规划到 GW9.x」时直接看不到选项。
-   * 现在放到 60 个（约 8 个 Gameweek）——再往上拉，optimize 的 beam search 会从
-   * 秒级掉到几十秒，而球员库和转会额度也撑不住更长周期的规划精度。
-   */
   const allEvents = (source.events ?? []).filter(event => Number(event.id) >= currentEvent).slice(0, FUTURE_EVENT_LIMIT);
   const futureEventIds = new Set(allEvents.map(event => Number(event.id)));
   const teams = (source.teams ?? []).map(team => ({ id: String(team.id), name: team.name, shortName: team.short_name }));
   const teamById = new Map(teams.map(team => [team.id, team]));
+
+  const etDate = iso => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date(iso));
+
+  // 记录最近已打过/正在打的比赛日期（解决窗口第 1 个比赛日查不到昨天比赛导致 B2B 恒为 false 的漏判）
+  const recentTeamDatesObj = {};
+  for (const fixture of fixtures) {
+    if (!fixture?.kickoff_time) continue;
+    const d = etDate(fixture.kickoff_time);
+    for (const tid of [String(fixture.team_h), String(fixture.team_a)]) {
+      recentTeamDatesObj[tid] ??= [];
+      if (!recentTeamDatesObj[tid].includes(d)) recentTeamDatesObj[tid].push(d);
+    }
+  }
+  for (const tid of Object.keys(recentTeamDatesObj)) {
+    recentTeamDatesObj[tid].sort();
+  }
 
   const opponentsByTeam = new Map();
   for (const fixture of fixtures) {
@@ -241,6 +316,7 @@ export async function buildFantasyPayload(deps, { fetchJson = fetchFantasyJson }
 
   const defenseRows = deps.combineDefense(deps.readJson('data/position/defense_vs_position.json', {})).rows ?? [];
   const defense = buildOpponentDefense(defenseRows);
+  const posShareIndex = loadPositionShareIndex(deps.readJson);
   const logPayload = deps.readJson('data/history-player/current-season-logs.json', {});
   const recentByCode = recentGamesByCode(logPayload);
   const weights = scoringWeights(source.game_config);
@@ -297,27 +373,52 @@ export async function buildFantasyPayload(deps, { fetchJson = fetchFantasyJson }
     };
     const source_ = games >= 3 ? 'official-aggregate' : games > 0 ? 'official-partial' : 'position-prior';
 
+    const posShare = (code && posShareIndex.byCode.get(code)) ?? posShareIndex.byName.get(normEn(fullName)) ?? null;
     const historyByOpponent = {};
     const opponentDefense = {};
     for (const opponentId of opponentsByTeam.get(teamId) ?? []) {
       const opponent = teamById.get(opponentId);
       if (!opponent) continue;
-      const history = deps.matchupSignal(fullName, opponent.shortName, { nameEn: fullName });
+      const history = deps.matchupSignal(fullName, opponent.shortName, { nameEn: fullName, ...(code ? { bao5Id: code } : {}) });
       if (history?.available) historyByOpponent[opponentId] = round(history.signal, 2);
-      const ratio = defense.ratios.get(`${String(opponent.shortName).toUpperCase()}:${group}`);
-      if (ratio) opponentDefense[opponentId] = Object.fromEntries(STAT_KEYS.map(stat => [stat, round(ratio[stat], 3)]));
+
+      const oppShort = String(opponent.shortName).toUpperCase();
+      // 优先使用 5 位置真实出场占比加权防守比率；若无位置分布再回退到前/后场两组比率
+      let blendedRatio = null;
+      if (posShare?.distribution && defense.byPosRatios?.size) {
+        const acc = { pts: 0, reb: 0, ast: 0, blk: 0, stl: 0 };
+        let wSum = 0;
+        for (const [pos, share] of Object.entries(posShare.distribution)) {
+          const pRatio = defense.byPosRatios.get(`${oppShort}:${pos}`);
+          if (!pRatio || !(share > 0)) continue;
+          for (const stat of STAT_KEYS) acc[stat] += Number(pRatio[stat] ?? 1) * share;
+          wSum += share;
+        }
+        if (wSum > 0) {
+          blendedRatio = Object.fromEntries(STAT_KEYS.map(stat => [stat, round(acc[stat] / wSum, 3)]));
+        }
+      }
+      if (!blendedRatio) {
+        const fallbackRatio = defense.ratios.get(`${oppShort}:${group}`);
+        if (fallbackRatio) blendedRatio = Object.fromEntries(STAT_KEYS.map(stat => [stat, round(fallbackRatio[stat], 3)]));
+      }
+      if (blendedRatio) opponentDefense[opponentId] = blendedRatio;
     }
 
     return {
       id: String(element.id), name: element.web_name, fullName, code,
-      photoUrl: element.code ? `https://cdn.nba.com/headshots/nba/latest/1040x760/${element.code}.png` : null,
-      team: teamId, position, cost: Number(element.now_cost),
+      // 统一走本地头像代理，避免外链 cdn.nba.com 在部分网络裂图
+      photoUrl: code ? `/api/player-headshot?ids=${encodeURIComponent(code)}` : null,
+      team: teamId, position,
+      primaryPos: posShare?.primary ?? (group === 1 ? 'G' : 'F'),
+      cost: Number(element.now_cost),
       ppg: number(element.points_per_game) / 10,
       form: number(element.form) / 10,
       officialEp: number(element.ep_next) / 10,
       status: element.status ?? 'a',
       chance_of_playing_next_round: element.chance_of_playing_next_round,
       news: element.news ?? '',
+      newsAdded: element.news_added ?? null,
       selectedBy: number(element.selected_by_percent),
       minutesTotal: number(element.minutes),
       removed: element.removed === true,
@@ -333,7 +434,6 @@ export async function buildFantasyPayload(deps, { fetchJson = fetchFantasyJson }
   });
 
   const gameweekOf = event => event.name?.match(/Gameweek\s+(\d+)/i)?.[1] ?? String(event.id);
-  const etDate = iso => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date(iso));
   const events = allEvents.map(event => {
     const games = fixtures.filter(game => Number(game.event) === Number(event.id)).map(game => ({
       id: String(game.id), home: String(game.team_h), away: String(game.team_a), kickoff: game.kickoff_time, finished: game.finished === true,
@@ -351,8 +451,6 @@ export async function buildFantasyPayload(deps, { fetchJson = fetchFantasyJson }
   }]));
   const rulesConfig = source.game_config?.rules ?? {};
 
-  // chip 窗口：wildcard 是三次独立窗口（2–39 / 40–103 / 104–159），不是同一张卡的三段。
-  // 这里只透传窗口信息，具体「还剩几张」无法从公开接口读取，由用户输入。
   const chips = (source.chips ?? [])
     .filter(chip => chip?.name)
     .map(chip => ({
@@ -361,7 +459,7 @@ export async function buildFantasyPayload(deps, { fetchJson = fetchFantasyJson }
     }));
 
   return {
-    currentEvent, events, eventDirectory, players, teams, chips,
+    currentEvent, events, eventDirectory, recentTeamDates: recentTeamDatesObj, players, teams, chips,
     benchmarks: buildBenchmarks(fixtures),
     scoring: weights,
     positionPriors: priors,

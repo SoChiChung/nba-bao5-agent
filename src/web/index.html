@@ -143,7 +143,7 @@
             <button id="fantasy-generate" class="button button-blue fantasy-generate">计算 4 个阵容方案 <span>↗</span></button>
             <button id="fantasy-refresh" class="fantasy-refresh">刷新球员和赛程数据</button>
           </article>
-          <article class="fantasy-card fantasy-method"><p class="eyebrow">HOW IT CHOOSES</p><p>默认推荐结合近期状态、球员对未来对手的历史表现、对手位置防守数据和球队赛程；伤病或出战存疑球员不会作为默认候选。优先最大化预测净得分（总分减扣分），再按比赛日安排转会。预算、位置和每队人数始终遵守官方规则。免费转会每个 Gameweek 重置为 2 次、不结转，所以本周用光不影响下周；也正因为不结转，模型每周都会把剩下的名额花掉：优先用来补满后面原本只能上 3–4 人的比赛日（换人只看「剩余赛程」整体是否更好，不会为了一周牺牲整个窗口），实在找不到让剩余赛程变好的组合时才留着，并在方案里写明原因。付费转会的上限按周计。Wildcard 会让开卡那天的所有转会免费且阵容保留：勾选后可以自己指定开卡比赛日（现实里已经开了就选上），留空则由模型在候选比赛日里挑净得分最高的那天，再据此重排后续；All-Star 是单日租借整队，只在「那天怎么排都缺人」时动用，全季 1 次。手动指定的球员优先级高于分数：想要的人一定会被排进十人阵容（账号模式下会主动买入），不要的人不会出现在任何候选里，模型也不会为了多拿分而违背这两条——只有在资金、球队人数或转会额度确实不允许时才会放弃，并在方案里标出没兑现的那几条。</p></article>
+          <article class="fantasy-card fantasy-method"><p class="eyebrow">HOW IT CHOOSES</p><p>四套差异化策略同时覆盖「得分优先、稳健排满、赛程拉满、保值机动」：分项投影结合近期状态、历史对阵、5 位置真实防守占比、背靠背与伤病恢复时间轴（短期 GTD/小伤按比赛日逐步恢复，不会误当成长期报销贱卖）。每周重置 2 个免费转会（不结转），手握 2 个 FT 时自动搜索同日「2 换 2 一降一升凑超巨」联动方案，并对已涨价球员计入 50% 锁价增值保护。点击方案内任意球员或赛程格即可查看完整预测依据。</p></article>
         </aside>
         <div class="fantasy-results-column">
           <div id="fantasy-results" class="fantasy-results"><div class="fantasy-empty fantasy-start"><b>先锁定你想保留的球员</b><span>模型会根据官方逐日赛程、球员身价和未来每队比赛场次补齐阵容。</span></div></div>
@@ -153,6 +153,7 @@
     </section>
   </div>
   <dialog id="reason-dialog"><div class="dialog-head"><div><p class="eyebrow">PLAYER MODEL NOTES</p><h3 id="reason-name">球员判断</h3></div><button id="close-dialog" class="icon-button">×</button></div><div id="reason-body" class="reason-body"></div></dialog>
+  <dialog id="fantasy-explain-dialog" aria-labelledby="fantasy-explain-name"><div class="dialog-head"><div><p class="eyebrow">NBA FANTASY PROJECTION</p><h3 id="fantasy-explain-name">球员预测拆解</h3></div><button id="close-fantasy-explain" class="icon-button" type="button" aria-label="关闭">×</button></div><div id="fantasy-explain-body" class="reason-body fantasy-explain-body"></div></dialog>
   <dialog id="submit-confirm-dialog" aria-labelledby="submit-confirm-title"><div class="dialog-head"><div><p class="eyebrow">SYNC LINEUP</p><h3 id="submit-confirm-title">确认同步到每日一阵</h3></div><button id="cancel-submit-lineup" class="icon-button" type="button" aria-label="关闭">×</button></div><p id="submit-confirm-summary" class="submit-confirm-summary"></p><label id="submit-token-label" class="submit-token-label" for="submit-token">网页提交口令</label><input id="submit-token" class="submit-token-input" type="password" autocomplete="off" placeholder="输入 BAO5_WEB_SUBMIT_TOKEN"><div id="submit-token-error" class="submit-token-error" role="alert"></div><div class="submit-dialog-actions"><button id="cancel-submit-lineup-bottom" class="button" type="button">取消</button><button id="confirm-submit-lineup" class="button button-blue" type="button">确认并提交</button></div></dialog>
   <div id="toast" class="toast"></div>
   <script type="module" src="/app.js"></script>

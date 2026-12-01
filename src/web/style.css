@@ -874,6 +874,63 @@ dialog{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 .fantasy-plan.recommended,.fantasy-wildcard-card.is-adopted{border-color:var(--accent)}
 .fantasy-score-anchor{border-left-color:var(--accent);background:var(--accent-soft)}
 .fantasy-metrics .is-primary{background:var(--accent-soft)}
+
+/* ── NBA Fantasy 全面升级：下一截止日行动卡、2FT 联动打包、周赛程热力与预测拆解弹窗 ── */
+.is-clickable{cursor:pointer;transition:transform .14s ease,border-color .16s ease,color .16s ease}
+.is-clickable:hover{border-color:var(--accent)!important}
+.fantasy-next-action{margin:14px 0 16px;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--surface);display:grid;gap:12px}
+.fantasy-next-action.is-hold{border-color:rgba(21,115,71,.36);background:linear-gradient(135deg,rgba(21,115,71,.07),var(--surface) 78%)}
+.fantasy-next-action.is-transfer{border-color:rgba(217,84,30,.42);background:linear-gradient(135deg,rgba(217,84,30,.09),var(--surface) 78%)}
+.fantasy-next-action.is-chip{border-color:rgba(161,98,7,.42);background:linear-gradient(135deg,rgba(161,98,7,.09),var(--surface) 78%)}
+.fantasy-next-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.fantasy-next-head h3{margin:4px 0 0;font-size:18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--ink)}
+.fantasy-action-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--accent);color:#FAF7F0}
+.fantasy-action-badge.is-hold{background:#157347}
+.fantasy-action-badge.is-chip{background:#a16207}
+.fantasy-next-meta{text-align:right;display:grid;gap:3px}
+.fantasy-next-meta small{font-size:12px;color:var(--muted)}
+.fantasy-countdown{justify-self:end;display:inline-block;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;padding:3px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.fantasy-countdown.is-urgent{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.fantasy-action-hint{margin:0;font-size:13px;color:var(--muted);line-height:1.55}
+.fantasy-action-moves{display:grid;gap:7px}
+.fantasy-action-move{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:13px}
+.fantasy-action-move i{font-style:normal;font-weight:700;color:var(--accent)}
+.fantasy-action-move em{margin-left:auto;font-style:normal;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--surface);color:var(--ink)}
+.fantasy-action-move em.is-package{background:var(--accent-soft);color:var(--accent)}
+.fantasy-action-move em.is-paid{background:rgba(194,65,63,.12);color:#c2413f}
+.fantasy-next-lineup{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;padding-top:8px;border-top:1px dashed var(--line)}
+.fantasy-next-lineup small{display:block;margin-bottom:6px;font-size:12px;color:var(--muted);font-weight:600}
+.fantasy-chip-row{display:flex;flex-wrap:wrap;gap:6px}
+.fantasy-lineup-chip{display:inline-flex;flex-direction:column;align-items:flex-start;gap:1px;padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-align:left;font-family:inherit}
+.fantasy-lineup-chip b{font-size:12px;line-height:1.25}
+.fantasy-lineup-chip small{margin:0;font-size:11px;color:var(--muted);font-weight:500}
+.fantasy-lineup-chip.is-starter{border-color:rgba(217,84,30,.34);background:rgba(217,84,30,.05)}
+.fantasy-lineup-chip.is-starter small{color:var(--accent);font-weight:700}
+.fantasy-lineup-chip.is-bench{opacity:.82}
+@media(max-width:780px){.fantasy-next-lineup{grid-template-columns:1fr}.fantasy-next-meta{text-align:left}.fantasy-countdown{justify-self:start}}
+
+/* 2-for-2 联动打包转会 & 周赛程热力 & Gameweek 边界线 */
+.fantasy-transfer-meta small.is-package{color:var(--accent);font-weight:800}
+.fantasy-transfer-list>div.fantasy-transfer-row.is-package{border-color:rgba(217,84,30,.38);background:rgba(217,84,30,.05)}
+.fantasy-team-chips>span.is-hot-schedule{border-color:rgba(21,115,71,.38);background:rgba(21,115,71,.09);color:#157347}
+.fantasy-team-chips>span.is-hot-schedule b{color:#157347}
+.fantasy-team-chips>span.is-cold-schedule{opacity:.68}
+:root[data-theme="dark"] .fantasy-team-chips>span.is-hot-schedule{background:rgba(34,197,94,.14);border-color:rgba(34,197,94,.35);color:#86efac}
+:root[data-theme="dark"] .fantasy-team-chips>span.is-hot-schedule b{color:#86efac}
+.planner-event-head.is-week-start,.planner-event-cell.is-week-start{border-left:2px solid var(--accent)!important}
+.planner-event-cell.has-game.is-starting{font-weight:700;box-shadow:inset 0 -2px 0 var(--accent)}
+.planner-event-cell.has-game.is-starting small{color:var(--accent);font-weight:700}
+.planner-event-cell.has-game.is-benched{opacity:.66}
+.planner-summary-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.planner-summary-cell small{font-size:10px;color:var(--muted)}
+
+/* Fantasy 球员预测拆解弹窗 */
+#fantasy-explain-dialog{max-width:560px;width:calc(100% - 28px)}
+.fantasy-explain-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.fantasy-explain-stats>div{padding:8px 6px;border-radius:9px;background:var(--surface);border:1px solid var(--line);text-align:center}
+.fantasy-explain-stats small{display:block;font-size:11px;color:var(--muted);margin-bottom:2px}
+.fantasy-explain-stats b{font-size:15px;color:var(--accent);font-variant-numeric:tabular-nums}
+@media(max-width:540px){.fantasy-explain-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 footer{border-top:1px solid var(--line);margin-top:26px;color:var(--subtle)}
 footer b{color:var(--ink)}
 
