@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-01T11:21:01.089Z",
-  "modelVersion": "2026.11.fantasy.1",
-  "samples": 3663,
-  "events": 19,
+  "generatedAt": "2026-12-02T07:46:41.576Z",
+  "modelVersion": "2026.12.fantasy.2",
+  "samples": 4354,
+  "events": 22,
   "global": 0.9205,
   "groups": {
     "1": {
@@ -17,10 +17,10 @@
     }
   },
   "metrics": {
-    "mae": 8.312,
-    "rmse": 10.861,
-    "bias": 0.654,
-    "corr": 0.7541
+    "mae": 8.25,
+    "rmse": 10.753,
+    "bias": 0.535,
+    "corr": 0.759
   },
   "byEvent": [
     {
@@ -47,11 +47,11 @@
       "eventId": 19,
       "name": "Gameweek 3 - Day 6",
       "coverage": 1,
-      "n": 195,
-      "mae": 8.505,
-      "rmse": 10.99,
-      "bias": -1.463,
-      "corr": 0.7321027545944703
+      "n": 194,
+      "mae": 8.521,
+      "rmse": 11.011,
+      "bias": -1.443,
+      "corr": 0.730378962201898
     },
     {
       "eventId": 20,
@@ -197,21 +197,51 @@
       "eventId": 34,
       "name": "Gameweek 6 - Day 1",
       "coverage": 1,
-      "n": 265,
-      "mae": 8.071,
-      "rmse": 10.677,
-      "bias": 1.063,
-      "corr": 0.7586962689108535
+      "n": 267,
+      "mae": 8.022,
+      "rmse": 10.378,
+      "bias": 1.177,
+      "corr": 0.7828558711436577
     },
     {
       "eventId": 35,
       "name": "Gameweek 6 - Day 2",
       "coverage": 1,
-      "n": 82,
-      "mae": 7.143,
-      "rmse": 10.305,
-      "bias": -0.56,
-      "corr": 0.7935232577348798
+      "n": 83,
+      "mae": 7.038,
+      "rmse": 9.444,
+      "bias": -0.042,
+      "corr": 0.8396954234749285
+    },
+    {
+      "eventId": 36,
+      "name": "Gameweek 6 - Day 3",
+      "coverage": 1,
+      "n": 249,
+      "mae": 7.619,
+      "rmse": 9.735,
+      "bias": -0.313,
+      "corr": 0.8118604220916096
+    },
+    {
+      "eventId": 37,
+      "name": "Gameweek 6 - Day 4",
+      "coverage": 1,
+      "n": 308,
+      "mae": 7.38,
+      "rmse": 9.552,
+      "bias": -0.349,
+      "corr": 0.8205811308914355
+    },
+    {
+      "eventId": 38,
+      "name": "Gameweek 6 - Day 5",
+      "coverage": 1,
+      "n": 132,
+      "mae": 9.908,
+      "rmse": 13.039,
+      "bias": 0.283,
+      "corr": 0.5625358383906182
     }
   ],
   "note": "由 evaluate-predictions.mjs 生成；基于 rawPredicted 的贝叶斯收缩期望值均值比校准，未出场按 0 分计入。"
