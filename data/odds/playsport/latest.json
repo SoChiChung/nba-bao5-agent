@@ -1,7 +1,7 @@
 {
   "source": "playsport",
   "sourceLabel": "ESPN / DraftKings 盘口",
-  "capturedAt": "2026-12-01T07:18:19.133Z",
+  "capturedAt": "2026-12-02T04:59:48.232Z",
   "timezone": "Asia/Shanghai",
   "files": {
     "2026-11-22": {
@@ -27,6 +27,11 @@
     "2026-12-02": {
       "file": "odds_2026-12-02.json",
       "games": 8,
+      "status": "upcoming"
+    },
+    "2026-12-03": {
+      "file": "odds_2026-12-03.json",
+      "games": 9,
       "status": "upcoming"
     }
   },

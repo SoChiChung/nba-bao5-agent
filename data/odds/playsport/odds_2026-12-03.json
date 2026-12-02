@@ -1,0 +1,191 @@
+{
+  "source": "playsport",
+  "upstream": "espn-scoreboard",
+  "league": "NBA",
+  "scheduleDate": "2026-12-03",
+  "scheduleTimezone": "Asia/Shanghai",
+  "capturedAt": "2026-12-02T04:59:48.232Z",
+  "marketLabel": "ESPN / DraftKings",
+  "games": [
+    {
+      "gameId": "401910076",
+      "startTimeLocal": "2026-12-03T08:00:00+08:00",
+      "startTime": "2026-12-03T00:00:00.000Z",
+      "away": "MEM",
+      "home": "DET",
+      "awayName": "Memphis Grizzlies",
+      "homeName": "Detroit Pistons",
+      "statusAtCapture": "upcoming",
+      "provider": "DraftKings",
+      "international": {
+        "spreadFavorite": "home",
+        "spread": 7.5,
+        "spreadFromHome": -7.5,
+        "spreadText": "DET -7.5",
+        "total": 217.5,
+        "totalText": "O/U 217.5"
+      },
+      "url": "https://www.espn.com/nba/game/_/gameId/401910076"
+    },
+    {
+      "gameId": "401910078",
+      "startTimeLocal": "2026-12-03T08:30:00+08:00",
+      "startTime": "2026-12-03T00:30:00.000Z",
+      "away": "CHA",
+      "home": "BOS",
+      "awayName": "Charlotte Hornets",
+      "homeName": "Boston Celtics",
+      "statusAtCapture": "upcoming",
+      "provider": "DraftKings",
+      "international": {
+        "spreadFavorite": "home",
+        "spread": 12.5,
+        "spreadFromHome": -12.5,
+        "spreadText": "BOS -12.5",
+        "total": 206.5,
+        "totalText": "O/U 206.5"
+      },
+      "url": "https://www.espn.com/nba/game/_/gameId/401910078"
+    },
+    {
+      "gameId": "401910079",
+      "startTimeLocal": "2026-12-03T09:00:00+08:00",
+      "startTime": "2026-12-03T01:00:00.000Z",
+      "away": "ORL",
+      "home": "DAL",
+      "awayName": "Orlando Magic",
+      "homeName": "Dallas Mavericks",
+      "statusAtCapture": "upcoming",
+      "provider": "DraftKings",
+      "international": {
+        "spreadFavorite": "home",
+        "spread": 1.5,
+        "spreadFromHome": -1.5,
+        "spreadText": "DAL -1.5",
+        "total": 219.5,
+        "totalText": "O/U 219.5"
+      },
+      "url": "https://www.espn.com/nba/game/_/gameId/401910079"
+    },
+    {
+      "gameId": "401910080",
+      "startTimeLocal": "2026-12-03T09:00:00+08:00",
+      "startTime": "2026-12-03T01:00:00.000Z",
+      "away": "NYK",
+      "home": "MIL",
+      "awayName": "New York Knicks",
+      "homeName": "Milwaukee Bucks",
+      "statusAtCapture": "upcoming",
+      "provider": "DraftKings",
+      "international": {
+        "spreadFavorite": "away",
+        "spread": 8.5,
+        "spreadFromHome": 8.5,
+        "spreadText": "NY -8.5",
+        "total": 220.5,
+        "totalText": "O/U 220.5"
+      },
+      "url": "https://www.espn.com/nba/game/_/gameId/401910080"
+    },
+    {
+      "gameId": "401910081",
+      "startTimeLocal": "2026-12-03T09:00:00+08:00",
+      "startTime": "2026-12-03T01:00:00.000Z",
+      "away": "LAL",
+      "home": "NOP",
+      "awayName": "Los Angeles Lakers",
+      "homeName": "New Orleans Pelicans",
+      "statusAtCapture": "upcoming",
+      "provider": "DraftKings",
+      "international": {
+        "spreadFavorite": "away",
+        "spread": 9.5,
+        "spreadFromHome": 9.5,
+        "spreadText": "LAL -9.5",
+        "total": 230.5,
+        "totalText": "O/U 230.5"
+      },
+      "url": "https://www.espn.com/nba/game/_/gameId/401910081"
+    },
+    {
+      "gameId": "401910082",
+      "startTimeLocal": "2026-12-03T09:00:00+08:00",
+      "startTime": "2026-12-03T01:00:00.000Z",
+      "away": "BKN",
+      "home": "OKC",
+      "awayName": "Brooklyn Nets",
+      "homeName": "Oklahoma City Thunder",
+      "statusAtCapture": "upcoming",
+      "provider": "DraftKings",
+      "international": {
+        "spreadFavorite": "home",
+        "spread": 11.5,
+        "spreadFromHome": -11.5,
+        "spreadText": "OKC -11.5",
+        "total": 222.5,
+        "totalText": "O/U 222.5"
+      },
+      "url": "https://www.espn.com/nba/game/_/gameId/401910082"
+    },
+    {
+      "gameId": "401910088",
+      "startTimeLocal": "2026-12-03T09:00:00+08:00",
+      "startTime": "2026-12-03T01:00:00.000Z",
+      "away": "TOR",
+      "home": "SAS",
+      "awayName": "Toronto Raptors",
+      "homeName": "San Antonio Spurs",
+      "statusAtCapture": "upcoming",
+      "provider": "DraftKings",
+      "international": {
+        "spreadFavorite": "home",
+        "spread": 12.5,
+        "spreadFromHome": -12.5,
+        "spreadText": "SA -12.5",
+        "total": 217.5,
+        "totalText": "O/U 217.5"
+      },
+      "url": "https://www.espn.com/nba/game/_/gameId/401910088"
+    },
+    {
+      "gameId": "401910083",
+      "startTimeLocal": "2026-12-03T10:00:00+08:00",
+      "startTime": "2026-12-03T02:00:00.000Z",
+      "away": "SAC",
+      "home": "PHX",
+      "awayName": "Sacramento Kings",
+      "homeName": "Phoenix Suns",
+      "statusAtCapture": "upcoming",
+      "provider": "DraftKings",
+      "international": {
+        "spreadFavorite": "home",
+        "spread": 10.5,
+        "spreadFromHome": -10.5,
+        "spreadText": "PHX -10.5",
+        "total": 225.5,
+        "totalText": "O/U 225.5"
+      },
+      "url": "https://www.espn.com/nba/game/_/gameId/401910083"
+    },
+    {
+      "gameId": "401910084",
+      "startTimeLocal": "2026-12-03T11:30:00+08:00",
+      "startTime": "2026-12-03T03:30:00.000Z",
+      "away": "MIN",
+      "home": "LAC",
+      "awayName": "Minnesota Timberwolves",
+      "homeName": "LA Clippers",
+      "statusAtCapture": "upcoming",
+      "provider": "DraftKings",
+      "international": {
+        "spreadFavorite": "away",
+        "spread": 4.5,
+        "spreadFromHome": 4.5,
+        "spreadText": "MIN -4.5",
+        "total": 216.5,
+        "totalText": "O/U 216.5"
+      },
+      "url": "https://www.espn.com/nba/game/_/gameId/401910084"
+    }
+  ]
+}
