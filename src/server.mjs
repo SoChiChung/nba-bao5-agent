@@ -160,6 +160,101 @@ let injuryRefresh = null;
 let injuriesRuntimeCache = null;
 let injuriesRuntimeFetchedAt = 0;
 let lastRecordedDashboardAt = null;
+let sharedBao5Api = null;
+let sharedBao5ApiAt = 0;
+const playerLogsCache = new Map();
+let seasonLogsDiskCache = null;
+
+async function getSharedBao5Api() {
+  const now = Date.now();
+  if (sharedBao5Api && now - sharedBao5ApiAt < 25 * 60_000) return sharedBao5Api;
+  const cfg = loadConfig();
+  const api = new Bao5({ baseUrl: cfg.baseUrl });
+  await api.login(cfg.email, cfg.password);
+  sharedBao5Api = api;
+  sharedBao5ApiAt = now;
+  return api;
+}
+
+function normalizeRecentLogRow(game) {
+  const date = String(game?.date ?? '').slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+  const numVal = (...keys) => {
+    for (const k of keys) {
+      const v = Number(game?.[k]);
+      if (game?.[k] != null && game?.[k] !== '' && Number.isFinite(v)) return v;
+    }
+    return null;
+  };
+  const points = numVal('points', 'pts');
+  const rebounds = numVal('rebounds', 'reb');
+  const assists = numVal('assists', 'ast');
+  const steals = numVal('steals', 'stl');
+  const blocks = numVal('blocks', 'blk');
+  const turnovers = numVal('turnovers', 'tov');
+  const minutes = numVal('minutes', 'min');
+  const computed = [points, rebounds, assists, steals, blocks, turnovers].every(v => v != null)
+    ? Number((points + 1.2 * rebounds + 1.5 * assists + 3 * steals + 3 * blocks - turnovers).toFixed(1))
+    : null;
+  const fantasy = numVal('fantasy', 'bao5') ?? computed;
+  if (fantasy == null) return null;
+  const rawOpp = String(game?.opponent ?? game?.oppAbbr ?? game?.opp ?? '').trim();
+  const oppMatch = rawOpp.match(/([A-Z]{2,3})/);
+  const opponent = oppMatch ? oppMatch[1] : rawOpp;
+  const rawRes = String(game?.result ?? game?.wl ?? '').trim().toUpperCase();
+  const result = rawRes.startsWith('W') ? 'W' : rawRes.startsWith('L') ? 'L' : '';
+  return {
+    date,
+    opponent: opponent || '—',
+    opponentCn: game?.oppCn ?? null,
+    result,
+    minutes: minutes == null ? null : Math.round(minutes),
+    points: points ?? 0,
+    rebounds: rebounds ?? 0,
+    assists: assists ?? 0,
+    steals: steals ?? 0,
+    blocks: blocks ?? 0,
+    turnovers: turnovers ?? 0,
+    fantasy: Number(Number(fantasy).toFixed(1)),
+    seasonLabel: game?.seasonLabel ?? null,
+    seasonType: String(game?.seasonType ?? game?.season_type ?? '').toLowerCase().replace(/[\s_-]/g, ''),
+  };
+}
+
+async function fetchPlayerRecentLogs(playerId, limit = 10) {
+  const key = String(playerId);
+  const now = Date.now();
+  const cached = playerLogsCache.get(key);
+  if (cached && now - cached.at < 15 * 60_000) {
+    return { ...cached.data, games: cached.data.games.slice(0, limit) };
+  }
+  const currentSeason = currentNBASeasonLabel();
+  try {
+    const api = await getSharedBao5Api();
+    const response = await api.get(`/api/nba/player-log?id=${encodeURIComponent(key)}&recent=25`);
+    if (response.ok && Array.isArray(response.json?.recent)) {
+      const normalized = response.json.recent.map(normalizeRecentLogRow).filter(Boolean);
+      const regular = normalized.filter(g => (!g.seasonType || g.seasonType === 'regular' || g.seasonType === 'regularseason') && (!g.seasonLabel || g.seasonLabel === currentSeason));
+      const picked = (regular.length ? regular : normalized).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 15);
+      const data = { playerId: key, season: currentSeason, source: 'live-bao5', games: picked };
+      playerLogsCache.set(key, { at: now, data });
+      return { ...data, games: picked.slice(0, limit) };
+    }
+  } catch (error) {
+    console.warn(`读取球员 ${key} 实时逐场日志失败，回退本地缓存:`, error.message);
+  }
+  if (!seasonLogsDiskCache) {
+    seasonLogsDiskCache = readJson('data/history-player/current-season-logs.json', { players: {} });
+  }
+  const localRows = (seasonLogsDiskCache?.players?.[key]?.logs ?? [])
+    .map(normalizeRecentLogRow)
+    .filter(Boolean)
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, 15);
+  const fallback = { playerId: key, season: currentSeason, source: 'local-cache', games: localRows };
+  playerLogsCache.set(key, { at: now, data: fallback });
+  return { ...fallback, games: localRows.slice(0, limit) };
+}
 
 function firstUnlockedGameDate(games, now = Date.now()) {
   const upcoming = (games ?? []).filter(g => g.status !== 3 && Date.parse(g.utc) > now);
@@ -1066,6 +1161,14 @@ const server = http.createServer(async (req,res) => {
       const transfersPayload=await fetchFantasyJson(`${appApi}/team-transfers?teamid=${encodeURIComponent(teamId)}&eventid=${eventId}`).catch(()=>null);
       const history=payload?.entry_history??{};
       return send(res,200,{teamId,eventId,anchorEventId,picks,bank:Number(history.bank??0),teamValue:Number(history.value??0),transfers:Array.isArray(transfersPayload?.data)?transfersPayload.data:[],transfersAvailable:Array.isArray(transfersPayload?.data)});
+    }
+    if (url.pathname === '/api/player-logs' && req.method === 'GET') {
+      const playerId = String(url.searchParams.get('id') ?? '').trim();
+      if (!/^\d+$/.test(playerId)) return send(res, 400, { error: '球员 ID 无效' });
+      const limit = Math.max(3, Math.min(15, Number(url.searchParams.get('limit') ?? 10) || 10));
+      const data = await fetchPlayerRecentLogs(playerId, limit);
+      res.setHeader('Cache-Control', 'no-store');
+      return send(res, 200, data);
     }
     if (url.pathname === '/api/player-headshot' && req.method === 'GET') {
       const playerIds=[...new Set(String(url.searchParams.get('ids')??url.searchParams.get('id')??'').split(',').filter(id=>/^\d+$/.test(id)))].slice(0,4);
