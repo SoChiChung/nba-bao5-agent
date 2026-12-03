@@ -634,12 +634,12 @@ function scorePlayer(p, { dateKey, dayGames, gameOdds, injuries, siteInjuries, d
   const b2bFactor=!isBackToBack?1:advCtx?.alphaOutTakeover?1:(advCtx?.customB2bFactor??0.95);
   // 核心缺阵球权爆发红利：扣除 minutesFactor 已给过的分钟增幅，只补足纯球权/助攻率跃升趋势（最高额外 +16%），再叠加常规首发搭档协同微调
   const extraTakeoverBoost=advCtx?.lineupTakeoverBoost>0?clamp(advCtx.lineupTakeoverBoost-Math.max(0,minutesFactor-1),0,0.16):0;
-  // 跨位置核心球权释放（Usage Redistribution）：同队高产球星（如前场/侧翼核心）Q 或 Out 时，
-  // 即使与本球员位置不重合且上场时间已满，剩余持球/进攻核心仍会承接额外球权与出手数；
-  // 扣除 minutesFactor（×0.6）与 extraTakeoverBoost 已计入部分，严防双重叠加。
+  // 跨位置核心球权释放（Usage Redistribution）：按球队主力总产出占比（vacatedTeamShare）与
+  // 队内剩余健康全明星人数（activeStarCount）自适应调节幅度：
+  // 单核队（如马刺缺文班）释出占比高、剩余核少 → 涨幅大；多核队（如 76 人四巨头仅缺 1 人）→ 涨幅收敛。
   const usageInfo=(!preseason&&siteInjuries&&usageRedistributionIndex)?(usageRedistributionIndex.get(String(p.id))??null):null;
   const rawUsageBoost=usageInfo?.rawBoost??0;
-  const usageCap=usageInfo?(usageInfo.confirmedOutCount>=2?0.22:usageInfo.confirmedOutCount>=1?0.16:0.14):0;
+  const usageCap=usageInfo?.dynamicCap??0;
   const netUsageBoost=rawUsageBoost>0?clamp(rawUsageBoost-Math.max(0,minutesFactor-1)*0.6-extraTakeoverBoost,0,usageCap):0;
   const usageFactor=Number((1+netUsageBoost).toFixed(3));
   const lineupContextFactor=Number(((1+extraTakeoverBoost)*(advCtx?.comboSynergyFactor??1)).toFixed(3));
@@ -669,7 +669,7 @@ function scorePlayer(p, { dateKey, dayGames, gameOdds, injuries, siteInjuries, d
     totalLine ? `盘口总分 ${totalLine}，仅作小幅比赛环境修正` : '没有可用总分盘口',
     injury ? `BAO5 网站伤病状态：${injury.label ?? injury.key}；${injuryHardExclude(injury)?'健康风险过高，禁止入选阵容':`折算出场概率约 ${Math.round(chance*100)}%`}` : siteInjuries ? 'BAO5 网站报告未限制该球员，按可出战处理' : '没有近期 BAO5 网站伤病报告，按默认可出战概率处理',
     opportunity.addedMinutes>0?`队友缺阵预计释放 ${round(opportunity.addedMinutes)} 分钟，本人预计上场 ${round(projectedMinutes)} 分钟，按边际递减弹性(0.65)修正 +${Math.round((minutesFactor-1)*100)}%（最多 +18%）`:'没有同队缺阵球员释放出可分配的相近位置分钟',
-    netUsageBoost>0.004?`跨位置核心球权释放：同队高产核心 ${usageInfo.missingStars.map(s=>`${s.name}(${s.label})`).join('、')} 预计释出进攻球权，本人作为队内主攻核心承接约 ${Math.round(usageInfo.share*100)}% 份额，球权红利 +${Math.round(netUsageBoost*100)}%（已扣除分钟与接管重叠）`:'未触发同队高产核心跨位置球权释放',
+    netUsageBoost>0.004?`跨位置核心球权释放（${usageInfo.archetypeLabel} · 剩余${usageInfo.activeStarCount}核）：同队 ${usageInfo.missingStars.map(s=>`${s.name}(${s.label})`).join('、')} 释出全队主力 ${Math.round(usageInfo.vacatedTeamShare*100)}% 产出，本人承接约 ${Math.round(usageInfo.share*100)}% 份额，球权红利 +${Math.round(netUsageBoost*100)}%（已扣除分钟与接管重叠）`:'未触发同队高产核心跨位置球权释放',
     `球员分预测直接使用逐球员统计与角色分钟，不套用个人阵容总分校准；当前阵容校准参考值 ${Number(calibrationFactor).toFixed(3)}`,
     crowdPick.selections?`总榜前五历史选人偏好：${crowdPick.selections} 次入选，平均贡献 ${crowdPick.averagePoints} 分；轻量修正 ${Math.round(crowdPick.signal*weights.crowd*100)}%`:'暂无已揭晓前五阵容样本，不应用选人偏好修正',
     '低能量性价比修正按当日候选池计算；预计得分仍独立展示',
@@ -933,6 +933,33 @@ function buildUsageRedistributionIndex(players, injuries) {
     const confirmedOutCount = missingStars.filter(s => s.key === 'out' || s.key === 'doubtful').length;
     const missingIdSet = new Set(missingStars.map(s => s.id));
 
+    // 计算球队前 5 主力核心总产出，用以衡量本次缺阵带走了全队多少进攻占比（单核队 vs 四巨头队核心区分）
+    const topFiveRotation = teamPlayers
+      .filter(p => p.mins >= 18)
+      .sort((a, b) => b.baseline - a.baseline)
+      .slice(0, 5);
+    const teamCoreLoad = Math.max(90, topFiveRotation.reduce((sum, p) => sum + p.baseline, 0));
+    const vacatedTeamShare = clamp(totalVacatedLoad / teamCoreLoad, 0, 0.85);
+
+    // 统计队内当前健康（可出战 >= 75%）的高产核心人数（>= 28 分）：
+    // 剩余 0–1 核 = 单核/无核高集中接管（如马刺缺文班、或 76 人三核全缺只剩马克西）；
+    // 剩余 3+ 核 = 多核深度分摊（如 76 人四巨头只缺 1 人），单人涨幅自动收敛。
+    const activeStarCount = teamPlayers.filter(p => {
+      if (missingIdSet.has(p.id)) return false;
+      const st = statuses.get(p.id);
+      const avail = st ? probability(st) : 1;
+      return avail >= 0.75 && (p.baseline >= 28 || p.energy >= 28) && p.mins >= 22;
+    }).length;
+
+    const concentrationMult = activeStarCount === 0 ? 1.28
+      : activeStarCount === 1 ? 1.12
+      : activeStarCount === 2 ? 0.92
+      : 0.68;
+    const archetypeLabel = activeStarCount === 0 ? '单核缺阵高集中'
+      : activeStarCount === 1 ? '单核主攻接管'
+      : activeStarCount === 2 ? '双核均衡分摊'
+      : '多核深度分摊';
+
     // 承接球权的必须是队内健康（非 Out/D/Q）且具备稳定球权的核心轮换（场均 >= 18 分、出场 >= 20 分钟）
     const recipients = teamPlayers
       .filter(p => {
@@ -953,17 +980,29 @@ function buildUsageRedistributionIndex(players, injuries) {
     const totalWeight = recipients.reduce((sum, r) => sum + r.weight, 0);
     if (totalWeight <= 0) continue;
 
-    // 约 28% 的缺阵核心产出以纯球权/出手率红利形式转移给队内剩余主力（其余由替补上场时间承接）
-    const TRANSFER_RATE = 0.28;
+    // 球权转化率与封顶上限均由「缺阵全队产出占比 × 剩余核心集中度」动态决定
+    const effectiveTransferRate = clamp(0.24 * (0.72 + vacatedTeamShare * 1.15) * concentrationMult, 0.12, 0.44);
+    const confirmedCapScale = confirmedOutCount >= 1 ? 1.0 : 0.82;
+    const dynamicCap = Number(clamp(
+      (0.05 + vacatedTeamShare * 0.38 * (activeStarCount <= 1 ? 1.12 : activeStarCount === 2 ? 0.90 : 0.68)) * confirmedCapScale,
+      0.06,
+      0.24
+    ).toFixed(3));
+
     for (const r of recipients) {
       const share = r.weight / totalWeight;
-      const addedPts = totalVacatedLoad * TRANSFER_RATE * share;
+      const addedPts = totalVacatedLoad * effectiveTransferRate * share;
       const linearRatio = addedPts / Math.max(18, r.baseline);
       // 温和边际递减曲线，避免多核同时缺阵时线性失控
-      const rawBoost = 0.26 * (1 - Math.exp(-linearRatio / 0.22));
+      const rawBoost = 0.28 * (1 - Math.exp(-linearRatio / 0.22));
       result.set(r.id, {
         rawBoost,
+        dynamicCap,
         share,
+        vacatedTeamShare: Number(vacatedTeamShare.toFixed(3)),
+        teamCoreLoad: round(teamCoreLoad),
+        activeStarCount,
+        archetypeLabel,
         totalVacatedLoad: round(totalVacatedLoad),
         confirmedOutCount,
         missingStars,
