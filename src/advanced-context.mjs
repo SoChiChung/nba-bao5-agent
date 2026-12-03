@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { assessPlayerInjury, evaluateStarReturnDilution, injuryForPlayer } from './model.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SCOREBOX_PATH = path.join(ROOT, 'data', 'history-player', 'season-scoreboxes.json');
@@ -24,29 +25,13 @@ export function loadScoreboxStoreCached() {
   }
 }
 
-function isHardExcludedInjury(injury) {
-  if (!injury) return false;
-  const key = String(injury.key ?? '').toLowerCase();
-  const label = String(injury.label ?? '');
-  return Boolean(injury.hardExclude)
-    || ['out', 'doubtful', 'questionable'].includes(key)
-    || /缺阵|出战成疑|存疑|大概率缺阵/.test(label);
-}
-
-function injuryLookup(injuries, playerId) {
-  const id = String(playerId);
-  return injuries?.statuses?.[id]
-    ?? (injuries?.restricted ?? []).find(x => String(x?.id) === id)
-    ?? null;
-}
-
 /**
  * 构建指定比赛日（仅使用 game.date < dateKey 的已完成历史比赛，杜绝未来泄露）的四大高阶情境画像：
  * 1. 首发组合 & 球队老大在/不在双向趋势（Starting Lineup & Alpha Presence Trend）
  * 2. 个人背靠背表现趋势（Player-Specific B2B Trend）
  * 3. 分距赔率（让分深浅/大分差局）与球队预计胜负趋势（Spread & Win/Loss Game Script Trend）
  */
-export function buildAdvancedContextForSlate({ dateKey, players = [], injuries = null, siteInjuries = false, scoredGames = [] }) {
+export function buildAdvancedContextForSlate({ dateKey, players = [], injuries = null, siteInjuries = false, scoredGames = [], injuryPlayProfiles = null }) {
   const byPlayerId = new Map();
   const store = loadScoreboxStoreCached();
   if (!store?.games || !store?.fnbaToBao5) return byPlayerId;
@@ -58,23 +43,10 @@ export function buildAdvancedContextForSlate({ dateKey, players = [], injuries =
   // 今日各队让分盘口（负数 = 本队让分/热门，正数 = 本队受让/冷门）
   const teamSpreadToday = new Map();
   for (const g of scoredGames ?? []) {
-    // getGameLines 产出 spreadValue & spreadText（如 "CHA -3.5" 或 "OKC -8.5"）或 international.spreadFromHome
-    let spreadFromHome = null;
-    if (Number.isFinite(Number(g?.spreadFromHome))) {
-      spreadFromHome = Number(g.spreadFromHome);
-    } else if (typeof g?.spreadText === 'string' && g.spreadText.trim()) {
-      const m = g.spreadText.trim().match(/^([A-Z]{2,4})\s*([+-]?\d+(?:\.\d+)?)/i);
-      if (m) {
-        const teamCode = m[1].toUpperCase();
-        const val = Number(m[2]);
-        if (Number.isFinite(val)) {
-          // 若写的是 "OKC -8.5" 且 OKC 是客队，则主队视角 spreadFromHome = +8.5
-          if (teamCode === g.home) spreadFromHome = val;
-          else if (teamCode === g.away) spreadFromHome = -val;
-        }
-      }
-    }
-    if (spreadFromHome != null && Number.isFinite(spreadFromHome)) {
+    const spreadFromHome = g?.spreadFromHome != null && Number.isFinite(Number(g.spreadFromHome))
+      ? Number(g.spreadFromHome)
+      : null;
+    if (spreadFromHome != null) {
       teamSpreadToday.set(g.home, spreadFromHome);
       teamSpreadToday.set(g.away, -spreadFromHome);
     }
@@ -153,22 +125,31 @@ export function buildAdvancedContextForSlate({ dateKey, players = [], injuries =
     const avg = teamRecs.reduce((s, r) => s + r.bao5, 0) / teamRecs.length;
     if (avg < 36) continue;
     const name = rosterById.get(pid)?.name ?? pid;
-    const inj = siteInjuries ? injuryLookup(injuries, pid) : null;
-    const outToday = isHardExcludedInjury(inj);
+    const inj = siteInjuries ? injuryForPlayer(injuries, pid) : null;
+    const assess = siteInjuries ? assessPlayerInjury(inj, pid, injuryPlayProfiles) : { chance: 0.97, absenceShare: 0.03 };
     if (!teamAlphas.has(latestTeam)) teamAlphas.set(latestTeam, []);
-    teamAlphas.get(latestTeam).push({ id: pid, name, avg, games: teamRecs.length, outToday, injuryLabel: inj?.label ?? null });
+    teamAlphas.get(latestTeam).push({
+      id: pid,
+      name,
+      avg,
+      games: teamRecs.length,
+      avail: assess.chance,
+      absenceShare: assess.absenceShare,
+      injuryLabel: inj?.label ?? null,
+    });
   }
   for (const list of teamAlphas.values()) {
     list.sort((a, b) => b.avg - a.avg);
   }
 
-  // 今日各队预计健康可打的主力集合（用于对比常规首发搭档重合度）
+  // 今日各队预计健康可打的主力集合（出战率 >= 65% 即视为预计在场主力，包含惯性挂Q铁人）
   const healthyStartersByTeam = new Map();
   for (const [pid, recs] of playerRecords) {
     const team = String(rosterById.get(pid)?.team ?? recs.at(-1)?.team ?? '').toUpperCase();
     if (!team) continue;
-    const inj = siteInjuries ? injuryLookup(injuries, pid) : null;
-    if (isHardExcludedInjury(inj)) continue;
+    const inj = siteInjuries ? injuryForPlayer(injuries, pid) : null;
+    const assess = siteInjuries ? assessPlayerInjury(inj, pid, injuryPlayProfiles) : { chance: 0.97 };
+    if (assess.chance < 0.65) continue;
     const recent = recs.slice(-6);
     const startRate = recent.length ? recent.filter(r => r.starter).length / recent.length : 0;
     if (startRate >= 0.5) {
@@ -211,63 +192,97 @@ export function buildAdvancedContextForSlate({ dateKey, players = [], injuries =
     const combos = [...comboStats.values()].map(c => ({ ...c, avg: c.sum / c.count })).sort((a, b) => b.avg - a.avg);
     const topCombo = combos[0] ?? null;
 
-    // 检查是否存在核心缺阵（可能不止头号核心，看队内场均 >=36 的核心谁今天缺阵/回归）
-    const outAlpha = alphas.find(a => a.outToday) ?? null;
-    const activeAlphas = alphas.filter(a => !a.outToday);
+    // 检查队内核心今日的缺阵比例与在场比例（支持多核同时缺阵，且不再因二核缺阵而短路大核复出回调）
+    const missingAlphas = alphas.filter(a => a.absenceShare >= 0.15);
+    const activeAlphas = alphas.filter(a => a.avail >= 0.65);
+    const lineupNotes = [];
 
-    if (outAlpha) {
-      // 场景 1：今日核心老大缺阵！（如今天文班亚马 Out 时的卡斯尔）
-      const withA = recs.filter(r => r.activeSet.has(outAlpha.id)).map(r => r.bao5);
-      const withoutA = recs.filter(r => !r.activeSet.has(outAlpha.id)).map(r => r.bao5);
-      if (withoutA.length >= 1 && withA.length >= 3) {
-        const avgWith = withA.reduce((s, v) => s + v, 0) / withA.length;
-        const avgWithout = withoutA.reduce((s, v) => s + v, 0) / withoutA.length;
-        if (avgWithout > avgWith * 1.08 && avgWith > 12) {
-          const shrink = withoutA.length / (withoutA.length + 2.2);
-          lineupTakeoverBoost = clamp((avgWithout / avgWith - 1) * shrink, 0, 0.22);
-          alphaOutTakeover = lineupTakeoverBoost >= 0.04;
-          lineupNote = `首发/核心缺阵爆发趋势：${outAlpha.name}今日缺阵，此前无其同场的 ${withoutA.length} 场均分 ${round(avgWithout)}（同场 ${withA.length} 场均分 ${round(avgWith)}，趋势 +${Math.round((avgWithout / avgWith - 1) * 100)}%）`;
+    if (missingAlphas.length) {
+      // 场景 1：今日存在缺阵或出战成疑的核心（按推断后的真实缺阵比例 absenceShare 折算涨幅）
+      let combinedApplied = false;
+      if (missingAlphas.length >= 2) {
+        const allPresent = recs.filter(r => missingAlphas.every(a => r.activeSet.has(a.id))).map(r => r.bao5);
+        const allAbsent = recs.filter(r => missingAlphas.every(a => !r.activeSet.has(a.id))).map(r => r.bao5);
+        if (allAbsent.length >= 1 && allPresent.length >= 3) {
+          const avgWith = allPresent.reduce((s, v) => s + v, 0) / allPresent.length;
+          const avgWithout = allAbsent.reduce((s, v) => s + v, 0) / allAbsent.length;
+          if (avgWithout > avgWith * 1.08 && avgWith > 12) {
+            const shrink = allAbsent.length / (allAbsent.length + 2.2);
+            const meanAbsence = missingAlphas.reduce((s, a) => s + a.absenceShare, 0) / missingAlphas.length;
+            lineupTakeoverBoost = clamp((avgWithout / avgWith - 1) * shrink * meanAbsence, 0, 0.22);
+            combinedApplied = lineupTakeoverBoost > 0;
+            if (combinedApplied) {
+              lineupNotes.push(`多核缺阵爆发趋势：${missingAlphas.map(a => `${a.name}(缺阵率${Math.round(a.absenceShare * 100)}%)`).join('、')}，此前同缺 ${allAbsent.length} 场均分 ${round(avgWithout)} vs 齐整 ${round(avgWith)}，折算趋势 +${Math.round(lineupTakeoverBoost * 100)}%`);
+            }
+          }
         }
-      } else if (withoutA.length === 0 && outAlpha.avg >= 46 && starterRate >= 0.7 && overallAvg >= 26) {
-        // 超巨首次缺阵且无历史缺阵样本时，给同队主力首发温和先验接管趋势 +5%
-        lineupTakeoverBoost = 0.05;
-        alphaOutTakeover = true;
-        lineupNote = `核心缺阵先验球权接管：头号核心 ${outAlpha.name}（场均 ${round(outAlpha.avg)} 分）今日缺阵，本季尚无其缺阵样本，作为主力首发预估球权小幅上浮`;
+      }
+
+      if (!combinedApplied) {
+        let totalBoost = 0;
+        const boostParts = [];
+        for (const outAlpha of missingAlphas) {
+          const withA = recs.filter(r => r.activeSet.has(outAlpha.id)).map(r => r.bao5);
+          const withoutA = recs.filter(r => !r.activeSet.has(outAlpha.id)).map(r => r.bao5);
+          if (withoutA.length >= 1 && withA.length >= 3) {
+            const avgWith = withA.reduce((s, v) => s + v, 0) / withA.length;
+            const avgWithout = withoutA.reduce((s, v) => s + v, 0) / withoutA.length;
+            if (avgWithout > avgWith * 1.08 && avgWith > 12) {
+              const shrink = withoutA.length / (withoutA.length + 2.2);
+              const scaled = clamp((avgWithout / avgWith - 1) * shrink * outAlpha.absenceShare, 0, 0.22);
+              if (scaled >= 0.008) {
+                totalBoost += scaled;
+                boostParts.push(`${outAlpha.name}(缺阵率${Math.round(outAlpha.absenceShare * 100)}%，无其 ${withoutA.length} 场均 ${round(avgWithout)} vs 同场 ${round(avgWith)})`);
+              }
+            }
+          } else if (withoutA.length === 0 && outAlpha.avg >= 46 && starterRate >= 0.7 && overallAvg >= 26) {
+            const priorBoost = 0.05 * outAlpha.absenceShare;
+            if (priorBoost >= 0.015) {
+              totalBoost += priorBoost;
+              boostParts.push(`${outAlpha.name}(场均 ${round(outAlpha.avg)}，缺阵率${Math.round(outAlpha.absenceShare * 100)}%先验接管)`);
+            }
+          }
+        }
+        lineupTakeoverBoost = clamp(totalBoost, 0, 0.22);
+        if (boostParts.length) {
+          lineupNotes.push(`核心缺阵/存疑球权趋势：${boostParts.join('；')}，折算接管趋势 +${Math.round(lineupTakeoverBoost * 100)}%`);
+        }
+      }
+
+      // 仅当至少一位核心大概率真正缺阵（缺阵率 >= 65%，即 Out / Doubtful / 高缺阵率真伤 Q）时才豁免队友背靠背折损
+      const hasLikelyOutAlpha = missingAlphas.some(a => a.absenceShare >= 0.65);
+      alphaOutTakeover = hasLikelyOutAlpha && lineupTakeoverBoost >= 0.04;
+    }
+
+    if (activeAlphas.length) {
+      // 场景 2：今日预计在场的核心（含惯性挂Q铁人）—— 即使另一位二当家缺阵，也照常挤掉近 6 场因该在场核心此前缺阵产生的虚高水分
+      let bestDilution = null;
+      for (const alpha of activeAlphas) {
+        const candidate = evaluateStarReturnDilution({
+          records: recs,
+          recent6,
+          recent6Avg,
+          isStarPresent: r => r.activeSet.has(alpha.id),
+          starId: alpha.id,
+          starName: alpha.name,
+        });
+        if (!candidate) continue;
+        const scaledFactor = Number((1 - (1 - candidate.factor) * clamp(alpha.avail, 0, 1)).toFixed(3));
+        const weighted = { ...candidate, factor: scaledFactor, avail: alpha.avail, inflation: candidate.inflation * alpha.avail };
+        if (!bestDilution || weighted.inflation > bestDilution.inflation) {
+          bestDilution = weighted;
+        }
+      }
+      if (bestDilution && bestDilution.factor < 0.995) {
+        recentDilutionFactor = bestDilution.factor;
+        lineupNotes.push(`首发组合球权回归校验：此前无 ${bestDilution.starName} 的 ${bestDilution.withoutCount} 场小样本均分达 ${bestDilution.avgWithout}（同场均分 ${bestDilution.avgWith}），今日 ${bestDilution.starName} 预计在列（${Math.round(bestDilution.avail * 100)}%），近 6 场信号回调 ${Math.round((recentDilutionFactor - 1) * 100)}%`);
+      } else if (!missingAlphas.length && topCombo && topCombo.count <= 2 && primaryAlpha && !topCombo.ids.includes(primaryAlpha.id) && topCombo.avg > overallAvg * 1.18) {
+        lineupNotes.push(`首发组合观察：最高分首发组合（${topCombo.count} 场均 ${round(topCombo.avg)} 分）发生在无 ${primaryAlpha.name} 期间，今日核心在列，按常规同场基准评估`);
       }
     }
 
-    if (!outAlpha && activeAlphas.length) {
-      // 场景 2：今日球队老大健康出战！（如乔治在塔图姆回归后 / 卡斯尔在文班回归后）
-      let bestDilution = null;
-      for (const alpha of activeAlphas) {
-        const missedIn6 = recent6.filter(r => !r.activeSet.has(alpha.id)).length;
-        if (missedIn6 < 1) continue;
-        const withA = recs.filter(r => r.activeSet.has(alpha.id)).map(r => r.bao5);
-        const withoutA = recs.filter(r => !r.activeSet.has(alpha.id)).map(r => r.bao5);
-        if (withA.length < 3 || withoutA.length < 1) continue;
-        const avgWith = withA.reduce((s, v) => s + v, 0) / withA.length;
-        const avgWithout = withoutA.reduce((s, v) => s + v, 0) / withoutA.length;
-        if (!(avgWithout > avgWith && avgWith > 10)) continue;
-        const inflation = (missedIn6 / 6) * (avgWithout - avgWith) / Math.max(15, recent6Avg);
-        if (inflation >= 0.02 && (!bestDilution || inflation > bestDilution.inflation)) {
-          bestDilution = {
-            alphaName: alpha.name,
-            missedIn6,
-            withoutCount: withoutA.length,
-            avgWith: round(avgWith),
-            avgWithout: round(avgWithout),
-            inflation,
-            factor: Number(clamp(1 - inflation * 0.65, 0.90, 1).toFixed(3)),
-          };
-        }
-      }
-      if (bestDilution) {
-        recentDilutionFactor = bestDilution.factor;
-        lineupNote = `首发组合球权回归校验：此前无 ${bestDilution.alphaName} 的 ${bestDilution.withoutCount} 场小样本均分达 ${bestDilution.avgWithout}（同场均分 ${bestDilution.avgWith}），今日 ${bestDilution.alphaName} 健康在列，近 6 场信号回调 ${Math.round((recentDilutionFactor - 1) * 100)}%`;
-      } else if (topCombo && topCombo.count <= 2 && primaryAlpha && !topCombo.ids.includes(primaryAlpha.id) && topCombo.avg > overallAvg * 1.18) {
-        // 即使不在近 6 场，若最高分首发组合仅打 1-2 场且当时老大不在，也在说明中提示不外推该异常高分组合
-        lineupNote = `首发组合观察：最高分首发组合（${topCombo.count} 场均 ${round(topCombo.avg)} 分）发生在无 ${primaryAlpha.name} 期间，今日核心在列，按常规同场基准评估`;
-      }
+    if (lineupNotes.length) {
+      lineupNote = lineupNotes.join('；');
     }
 
     // 常规首发搭档协同趋势（仅在样本 >= 3 场且与今日可用主力高度匹配时做 ±3% 内微调）

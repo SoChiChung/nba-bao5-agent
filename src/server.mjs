@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { Bao5, loadConfig } from '../data/bao5/bao1/bao5.mjs';
 import { loadPlaySportOdds } from '../data/odds/playsport/loader.mjs';
-import { buildDashboardData, compareSubmittedWithModel, deriveCalibration, playerForecastSnapshot, prepareHistoryForCalibration, ROOT, RUNTIME_ROOT, writePicks, selectAutoMode } from './model.mjs';
+import { buildDashboardData, calcBao5Score, compareSubmittedWithModel, deriveCalibration, filterTodayInjuryChanges, mergeTodayInjuryChanges, playerForecastSnapshot, prepareHistoryForCalibration, ROOT, RUNTIME_ROOT, writePicks, selectAutoMode } from './model.mjs';
 import { appendLineupChangeLog, buildLineupChangeDiff } from './advanced-context.mjs';
 import { attachPreseasonStats, currentNBASeasonLabel, isPreseasonGame } from './preseason-stats.mjs';
 import { datasetHealth, matchupSignal } from '../data/history-player/matchup.mjs';
@@ -100,9 +100,7 @@ async function probeLiveData() {
       });
       if (injuryResponse.ok) {
         const feed = await injuryResponse.json();
-        const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
-        const todayET = Date.parse(`${today}T00:00:00-04:00`);
-        const changes = (feed.changes ?? []).filter(change => Number(change.detectedAt) >= todayET);
+        const changes = filterTodayInjuryChanges(feed);
         // 摘要：条数 + 最新变更时间 + 各球员最终状态（乱序无关，按球员 id 排序保证稳定）
         const latestAt = changes.reduce((max, change) => Math.max(max, Number(change.detectedAt ?? 0)), 0);
         const summary = changes
@@ -194,7 +192,7 @@ function normalizeRecentLogRow(game) {
   const turnovers = numVal('turnovers', 'tov');
   const minutes = numVal('minutes', 'min');
   const computed = [points, rebounds, assists, steals, blocks, turnovers].every(v => v != null)
-    ? Number((points + 1.2 * rebounds + 1.5 * assists + 3 * steals + 3 * blocks - turnovers).toFixed(1))
+    ? Number(calcBao5Score({ points, rebounds, assists, steals, blocks, turnovers }).toFixed(1))
     : null;
   const fantasy = numVal('fantasy', 'bao5') ?? computed;
   if (fantasy == null) return null;
@@ -306,28 +304,7 @@ async function refreshInjuryReport(schedule = null, { force = false } = {}) {
       headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(15_000),
     });
     if (changesResponse.ok) {
-      const changeFeed = await changesResponse.json();
-      const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
-      const todayET = Date.parse(`${today}T00:00:00-04:00`);
-      const currentChanges = (changeFeed.changes ?? []).filter(change => Number(change.detectedAt) >= todayET);
-      currentChanges.sort((a,b) => Number(a.detectedAt ?? 0) - Number(b.detectedAt ?? 0));
-      for (const change of currentChanges) {
-        const id = String(change.playerId ?? '');
-        if (!id) continue;
-        const status = change.to ?? {};
-        const old = report.statuses?.[id] ?? {};
-        const merged = {
-          ...old, key: status.key ?? old.key,
-          label: status.label ?? old.label,
-          probability: status.probability ?? old.probability,
-          detail: change.detail ?? old.detail,
-          source: 'injury-changes',
-        };
-        report.statuses ??= {};
-        report.statuses[id] = merged;
-        report.restricted = (report.restricted ?? []).filter(item => String(item.id) !== id);
-        if (!['available', 'probable'].includes(merged.key)) report.restricted.push({ id, ...merged });
-      }
+      mergeTodayInjuryChanges(report, await changesResponse.json());
     }
     const snapshot = {
       ...report, serverDate: report.date, requestedDate, updatedAt: new Date().toISOString(),

@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { currentNBASeasonLabel, isPreseasonGame } from './preseason-stats.mjs';
 import { matchupSignal } from '../data/history-player/matchup.mjs';
-import { buildAdvancedContextForSlate } from './advanced-context.mjs';
+import { buildAdvancedContextForSlate, loadScoreboxStoreCached } from './advanced-context.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // Vercel bundles the project under /var/task, which is read-only at runtime.
@@ -11,11 +11,16 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const RUNTIME_ROOT = process.env.VERCEL ? path.join('/tmp', 'nba-agent') : ROOT;
 const readJson = p => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
-const quantile = (values,q) => {
-  const sorted=[...values].sort((a,b)=>a-b);
-  return sorted.length?sorted[Math.max(0,Math.min(sorted.length-1,Math.floor((sorted.length-1)*q)))]:0;
-};
 const round = x => Math.round((x + Number.EPSILON) * 10) / 10;
+
+export function calcBao5Score(stats) {
+  return Number(stats?.points ?? 0)
+    + 1.2 * Number(stats?.rebounds ?? 0)
+    + 1.5 * Number(stats?.assists ?? 0)
+    + 3 * Number(stats?.steals ?? 0)
+    + 3 * Number(stats?.blocks ?? 0)
+    - Number(stats?.turnovers ?? 0);
+}
 const DEFENSE_TEAM_ALIAS = { GS:'GSW', NO:'NOP', NY:'NYK', PHO:'PHX', SA:'SAS' };
 const normalizeDefenseTeam = team => {
   const key = String(team ?? '').toUpperCase();
@@ -128,9 +133,71 @@ function siteInjuryReportUsable(injuries,dateKey){
   return hasReport&&Number.isFinite(ageDays)&&ageDays>=0;
 }
 
-function injuryForPlayer(injuries, playerId) {
-  const id=String(playerId);
-  return injuries?.statuses?.[id] ?? injuries?.restricted?.find(item=>String(item.id)===id) ?? null;
+export function injuryForPlayer(injuries, playerId) {
+  const id = String(playerId);
+  return injuries?.statuses?.[id] ?? injuries?.restricted?.find(item => String(item?.id) === id) ?? null;
+}
+
+export function collectInjuryStatuses(injuries) {
+  const statuses = new Map(Object.entries(injuries?.statuses ?? {}).map(([id, status]) => [String(id), status]));
+  for (const status of injuries?.restricted ?? []) {
+    if (status?.id != null && !statuses.has(String(status.id))) statuses.set(String(status.id), status);
+  }
+  return statuses;
+}
+
+export function injuryHardExclude(item) {
+  if (!item) return false;
+  const key = String(item.key ?? '').toLowerCase();
+  const label = String(item.label ?? '');
+  return Boolean(item.hardExclude)
+    || ['out', 'questionable', 'doubtful'].includes(key)
+    || /缺阵|出战成疑|存疑|大概率缺阵/.test(label);
+}
+
+export function easternDayStartMs(now = new Date()) {
+  const date = now instanceof Date ? now : new Date(now);
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/New_York',
+      year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
+    }).formatToParts(date).map(p => [p.type, p.value]),
+  );
+  const asUtc = Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour, +parts.minute, +parts.second);
+  const offsetMs = asUtc - Math.floor(date.getTime() / 1000) * 1000;
+  return Date.UTC(+parts.year, +parts.month - 1, +parts.day, 0, 0, 0) - offsetMs;
+}
+
+export function filterTodayInjuryChanges(changeFeed, now = new Date()) {
+  const cutoffMs = easternDayStartMs(now);
+  return (changeFeed?.changes ?? [])
+    .filter(change => Number(change?.detectedAt) >= cutoffMs)
+    .sort((a, b) => Number(a.detectedAt ?? 0) - Number(b.detectedAt ?? 0));
+}
+
+export function mergeTodayInjuryChanges(report, changeFeed, now = new Date()) {
+  if (!report || typeof report !== 'object') return report;
+  const currentChanges = filterTodayInjuryChanges(changeFeed, now);
+  for (const change of currentChanges) {
+    const id = String(change.playerId ?? '');
+    if (!id) continue;
+    const status = change.to ?? {};
+    const old = report.statuses?.[id] ?? {};
+    const merged = {
+      ...old,
+      key: status.key ?? old.key,
+      label: status.label ?? old.label,
+      probability: status.probability ?? old.probability,
+      detail: change.detail ?? old.detail,
+      source: 'injury-changes',
+    };
+    report.statuses ??= {};
+    report.statuses[id] = merged;
+    report.restricted = (report.restricted ?? []).filter(item => String(item.id) !== id);
+    if (!['available', 'probable'].includes(merged.key)) report.restricted.push({ id, ...merged });
+  }
+  return report;
 }
 
 const TEAM_CN = { ATL:'老鹰',BOS:'凯尔特人',BKN:'篮网',CHA:'黄蜂',CHI:'公牛',CLE:'骑士',DAL:'独行侠',DEN:'掘金',DET:'活塞',GSW:'勇士',HOU:'火箭',IND:'步行者',LAC:'快船',LAL:'湖人',MEM:'灰熊',MIA:'热火',MIL:'雄鹿',MIN:'森林狼',NOP:'鹈鹕',NYK:'尼克斯',OKC:'雷霆',ORL:'魔术',PHI:'76人',PHX:'太阳',POR:'开拓者',SAC:'国王',SAS:'马刺',TOR:'猛龙',UTA:'爵士',WAS:'奇才' };
@@ -143,19 +210,6 @@ export const MODEL_MODES = {
   matchupFocus: { label:'对位优先', recent:0.2, history:0.1, matchup:0.1, odds:0.08, injury:1.15, replacement:0.18, crowd:0.12 },
   balanced: { label:'均衡探索', recent:0.28, history:0.16, matchup:0.06, odds:0.08, injury:1.1, replacement:0.2, crowd:0.18 },
 };
-
-export const POSITION_MATCHUP_EXPERIMENT = Object.freeze({
-  id:'position-matchup-c-pf-2026-11',
-  startDate:'2026-11-17',
-  endDate:'2026-11-23',
-  reviewDate:'2026-11-24',
-  positions:['C','PF'],
-  multiplier:2,
-});
-
-const HIGH_ENERGY_QUANTILE=0.75;
-const STABLE_RECENT_CV_MAX=0.20;
-const STABLE_RECENT_FLOOR_MARGIN=0.02;
 
 function sameLineupIds(left, right) {
   if (!Array.isArray(left) || !Array.isArray(right) || left.length !== 5 || right.length !== 5) return false;
@@ -217,8 +271,7 @@ export function attachPlayerActualsFromLogs(history = [], logStore = {}, settled
         const statKeys=['points','rebounds','assists','steals','blocks','turnovers'];
         stats=Object.fromEntries(statKeys.map(key=>[key,Number(log[key])]));
         if(statKeys.some(key=>log[key]==null||!Number.isFinite(stats[key])))continue;
-        actual=Number.isFinite(Number(log.bao5))?Number(log.bao5)
-          :stats.points+1.2*stats.rebounds+1.5*stats.assists+3*stats.steals+3*stats.blocks-stats.turnovers;
+        actual=Number.isFinite(Number(log.bao5))?Number(log.bao5):calcBao5Score(stats);
         actualGameDate=String(log.date).slice(0,10);
         actualOpponent=normalizePlayerLogTeam(log.oppAbbr);
         actualSource='current-season-player-log';
@@ -373,12 +426,309 @@ function loadCurrentSeasonLogsCached() {
   }
 }
 
+let cachedInjurySnapshots = { sig: '', byEtDate: new Map() };
+function loadInjurySnapshotsCached() {
+  const dir = path.join(ROOT, 'data', 'bao5', 'injury', 'snapshots');
+  try {
+    const files = fs.readdirSync(dir).filter(f => /^injuries_\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort();
+    if (!files.length) return cachedInjurySnapshots.byEtDate;
+    const lastStat = fs.statSync(path.join(dir, files.at(-1)));
+    const sig = `${files.length}:${files.at(-1)}:${lastStat.mtimeMs}`;
+    if (cachedInjurySnapshots.sig === sig) return cachedInjurySnapshots.byEtDate;
+    const byEtDate = new Map();
+    for (const file of files) {
+      try {
+        const doc = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
+        const etDate = doc?.date ?? file.slice(9, 19);
+        if (!etDate || etDate < '2026-10-20') continue;
+        const compact = {};
+        for (const [id, st] of Object.entries(doc?.statuses ?? {})) {
+          if (st?.carry === true) continue;
+          const key = String(st?.key ?? '').toLowerCase();
+          if (['questionable', 'probable', 'doubtful', 'out'].includes(key)) {
+            compact[String(id)] = key;
+          }
+        }
+        byEtDate.set(etDate, compact);
+      } catch { /* skip malformed snapshot */ }
+    }
+    cachedInjurySnapshots = { sig, byEtDate };
+    return byEtDate;
+  } catch {
+    return new Map();
+  }
+}
+
+const shiftIsoDays = (dateKey, days) => new Date(Date.parse(`${dateKey}T00:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
+
+/**
+ * 构建每位球员截至 cutoffDate（严格 < cutoffDate，杜绝未来泄露）的「带伤标签历史出战画像」：
+ * 专门识别字母哥这类经常在赛前挂 Questionable / GTD、但临场高频升级出战的「惯性挂Q铁人」，
+ * 与真正长期休战或挂Q必休的球员区分开。
+ */
+export function buildInjuryPlayProfileIndex({ dateKey = null, players = [], schedule = [] } = {}) {
+  const profiles = new Map();
+  const cutoff = dateKey || '9999-12-31';
+  const snapsByEt = loadInjurySnapshotsCached();
+  const scorebox = loadScoreboxStoreCached();
+  const logPlayers = loadCurrentSeasonLogsCached();
+
+  const teamDatesMap = new Map();
+  const addTeamGameDate = (team, bjtDate) => {
+    if (!team || !bjtDate || bjtDate < '2026-10-21' || bjtDate >= cutoff) return;
+    if (!teamDatesMap.has(team)) teamDatesMap.set(team, new Set());
+    teamDatesMap.get(team).add(bjtDate);
+  };
+
+  for (const g of schedule ?? []) {
+    if (Number(g?.status) === 3 && !isPreseasonGame(g) && g?.date) {
+      addTeamGameDate(String(g.home ?? '').toUpperCase(), g.date);
+      addTeamGameDate(String(g.away ?? '').toUpperCase(), g.date);
+    }
+  }
+
+  const playedBjtByPlayer = new Map();
+  const addPlayerPlayedDate = (pid, bjtDate) => {
+    if (!pid || !bjtDate || bjtDate < '2026-10-21' || bjtDate >= cutoff) return;
+    if (!playedBjtByPlayer.has(pid)) playedBjtByPlayer.set(pid, new Set());
+    playedBjtByPlayer.get(pid).add(bjtDate);
+  };
+
+  if (scorebox?.games && scorebox?.fnbaToBao5) {
+    const fnbaToBao5 = scorebox.fnbaToBao5;
+    for (const g of Object.values(scorebox.games)) {
+      if (!g?.date || g.date < '2026-10-21' || g.date >= cutoff) continue;
+      addTeamGameDate(String(g.home ?? '').toUpperCase(), g.date);
+      addTeamGameDate(String(g.away ?? '').toUpperCase(), g.date);
+      for (const entry of g.players ?? []) {
+        if (Number(entry?.minutes) <= 0) continue;
+        const bid = fnbaToBao5[String(entry.fnbaId)];
+        if (bid) addPlayerPlayedDate(String(bid), g.date);
+      }
+    }
+  }
+
+  const sortedTeamDates = new Map();
+  for (const [team, set] of teamDatesMap) {
+    sortedTeamDates.set(team, [...set].sort());
+  }
+
+  const rosterById = new Map((players ?? []).map(p => [String(p.id), p]));
+  const allIds = new Set([...rosterById.keys(), ...Object.keys(logPlayers)]);
+  for (const pid of allIds) {
+    const rosterPlayer = rosterById.get(pid);
+    const logEntry = logPlayers[pid];
+    const team = String(rosterPlayer?.team ?? logEntry?.team ?? '').toUpperCase();
+    if (!team) continue;
+
+    // 用日更 current-season-logs.json 补齐周中新增场次（log.date 为美东日期 ET，对应北京赛程日 ET+1）
+    const knownTeamSet = teamDatesMap.get(team);
+    for (const l of logEntry?.logs ?? []) {
+      if (Number(l?.minutes) <= 0 || !l?.date) continue;
+      const etDate = String(l.date).slice(0, 10);
+      if (etDate < '2026-10-20') continue;
+      const bjtCandidate = shiftIsoDays(etDate, 1);
+      const alignedBjt = knownTeamSet?.has(bjtCandidate) ? bjtCandidate : (knownTeamSet?.has(etDate) ? etDate : bjtCandidate);
+      if (alignedBjt < cutoff) {
+        addTeamGameDate(team, alignedBjt);
+        addPlayerPlayedDate(pid, alignedBjt);
+      }
+    }
+  }
+
+  for (const [team, set] of teamDatesMap) {
+    sortedTeamDates.set(team, [...set].sort());
+  }
+
+  for (const pid of allIds) {
+    const rosterPlayer = rosterById.get(pid);
+    const logEntry = logPlayers[pid];
+    const team = String(rosterPlayer?.team ?? logEntry?.team ?? '').toUpperCase();
+    const teamDates = sortedTeamDates.get(team);
+    if (!team || !teamDates?.length) continue;
+
+    const playedDates = playedBjtByPlayer.get(pid) ?? new Set();
+    let playedGames = 0;
+    let qGames = 0;
+    let qPlayed = 0;
+    let probGames = 0;
+    let probPlayed = 0;
+
+    for (const bjtDate of teamDates) {
+      const played = playedDates.has(bjtDate);
+      if (played) playedGames++;
+      const et = shiftIsoDays(bjtDate, -1);
+      const etPrev = shiftIsoDays(bjtDate, -2);
+      const keyGameDay = snapsByEt.get(et)?.[pid] ?? null;
+      const keyPrevDay = snapsByEt.get(etPrev)?.[pid] ?? null;
+      // 赛前窗口 [etPrev, et] 曾挂 Questionable（且前一日并非已确认 Out 长期伤号）
+      if (keyGameDay === 'questionable' || (keyPrevDay === 'questionable' && keyGameDay !== 'doubtful')) {
+        qGames++;
+        if (played) qPlayed++;
+      } else if (keyGameDay === 'probable' || keyPrevDay === 'probable') {
+        probGames++;
+        if (played) probPlayed++;
+      }
+    }
+
+    let missedStreak = 0;
+    for (let i = teamDates.length - 1; i >= 0; i--) {
+      if (playedDates.has(teamDates[i])) break;
+      missedStreak++;
+    }
+
+    const teamGames = teamDates.length;
+    profiles.set(pid, {
+      team,
+      teamGames,
+      playedGames,
+      attendanceRate: Number((playedGames / teamGames).toFixed(3)),
+      missedStreak,
+      qGames,
+      qPlayed,
+      probGames,
+      probPlayed,
+      gtdGames: qGames + probGames,
+      gtdPlayed: qPlayed + probPlayed,
+    });
+  }
+  return profiles;
+}
+
+/**
+ * 综合当前伤病条目 + 球员历史挂标实绩，给出统一的出战概率、缺阵比例与选阵硬排除判定。
+ */
+export function assessPlayerInjury(injury, playerId, injuryPlayProfiles = null) {
+  if (!injury) {
+    return { chance: 0.97, absenceShare: 0.03, hardExclude: false, habitualQIronman: false, profileApplied: false, note: null };
+  }
+  const id = String(playerId ?? '');
+  const key = String(injury.key ?? '').toLowerCase();
+  const profile = injuryPlayProfiles?.get(id) ?? null;
+
+  if (key !== 'questionable') {
+    let chance = probability(injury);
+    if (key === 'probable' && profile && profile.teamGames >= 8 && profile.attendanceRate >= 0.85 && profile.missedStreak === 0) {
+      chance = Math.max(chance, 0.88);
+    }
+    const hardExclude = injuryHardExclude(injury);
+    return {
+      chance: Number(chance.toFixed(3)),
+      absenceShare: Number(clamp(1 - chance, 0, 1).toFixed(3)),
+      hardExclude,
+      habitualQIronman: false,
+      profileApplied: false,
+      note: null,
+    };
+  }
+
+  // Questionable（出战成疑 / 每日观察）：结合历史挂Q实绩 + 本季出勤率 + 连休状态 + 多源文本推断真实出战率
+  const priorWeight = 3.0;
+  const priorMean = 0.55;
+  const qGames = profile?.qGames ?? 0;
+  const qPlayed = profile?.qPlayed ?? 0;
+  const probGames = profile?.probGames ?? 0;
+  const probPlayed = profile?.probPlayed ?? 0;
+  let chance = (priorWeight * priorMean + qPlayed + 0.35 * probPlayed) / (priorWeight + qGames + 0.35 * probGames);
+
+  if (profile && profile.teamGames >= 5) {
+    if (profile.missedStreak === 0 && profile.attendanceRate >= 0.78) {
+      chance += clamp((profile.attendanceRate - 0.72) * 0.55, 0, 0.13);
+    } else if (profile.missedStreak >= 5) {
+      chance -= 0.18;
+    } else if (profile.missedStreak >= 2) {
+      chance -= 0.12;
+    } else if (profile.missedStreak === 1) {
+      chance -= 0.04;
+    }
+    if (profile.teamGames >= 8 && profile.attendanceRate < 0.45) {
+      chance -= 0.08;
+    }
+  }
+
+  const combinedText = [
+    injury.detail ?? '',
+    ...(injury.others ?? []).map(o => `${o?.label ?? ''} ${o?.detail ?? ''}`),
+  ].join(' ');
+  const hasNegativeCue = /doubtful|unlikely|expected to miss|will not play|大概率缺阵|缺阵/i.test(combinedText);
+  const hasPositiveCue = !hasNegativeCue && /probable|expected to play|will play|available to play|大概率出战|可以出战/i.test(combinedText);
+  if (hasPositiveCue) chance += 0.09;
+  if (hasNegativeCue) chance -= 0.14;
+
+  chance = Number(clamp(chance, 0.20, 0.88).toFixed(3));
+  const absenceShare = Number(clamp(1 - chance, 0, 1).toFixed(3));
+
+  // 严格解锁条件：上一场正常出战（无连休）+ 本季出勤率 >=82% + 历史带伤挂标样本 >=3 且挂Q出战率 >=65% + 推断出战率 >=78%
+  const habitualQIronman = Boolean(
+    !hasNegativeCue
+    && profile
+    && profile.missedStreak === 0
+    && profile.teamGames >= 8
+    && profile.attendanceRate >= 0.82
+    && profile.gtdGames >= 3
+    && (qGames === 0 || qPlayed / qGames >= 0.65)
+    && chance >= 0.78,
+  );
+  const hardExclude = !habitualQIronman;
+
+  let note = null;
+  if (profile && (qGames > 0 || profile.teamGames >= 6)) {
+    const attPct = Math.round(profile.attendanceRate * 100);
+    const qDesc = qGames > 0 ? `历史挂Q ${qPlayed}/${qGames} 出战` : `历史带伤 ${profile.gtdPlayed}/${profile.gtdGames} 出战`;
+    const streakDesc = profile.missedStreak === 0 ? '上场正常出战' : `已连休 ${profile.missedStreak} 场`;
+    if (habitualQIronman) {
+      note = `惯性挂Q铁人修正（本季出勤 ${profile.playedGames}/${profile.teamGames} 即 ${attPct}%、${qDesc}、${streakDesc}）：推断真实出战率 ${Math.round(chance * 100)}%，解除硬性禁选并保留伤病风险折算`;
+    } else {
+      note = `挂Q历史出战评估（本季出勤 ${profile.playedGames}/${profile.teamGames} 即 ${attPct}%${qGames + probGames > 0 ? `、${qDesc}` : ''}、${streakDesc}）：推断出战率 ${Math.round(chance * 100)}%，高风险不纳入推荐阵容`;
+    }
+  }
+
+  return {
+    chance,
+    absenceShare,
+    hardExclude,
+    habitualQIronman,
+    profileApplied: Boolean(profile),
+    note,
+  };
+}
+
+/**
+ * 统一的「核心回归对近 6 场虚高样本的稀释回调」计算器（供本季逐场日志与首发情境库共用）：
+ * 当某核心在近 6 场曾缺阵、无核心均分显著高于同场均分时，按虚高比例温和回调（封顶 -10%）。
+ */
+export function evaluateStarReturnDilution({ records, recent6, recent6Avg, isStarPresent, starId, starName }) {
+  const missedIn6 = recent6.filter(item => !isStarPresent(item)).length;
+  if (missedIn6 < 1) return null;
+  const withStar = [];
+  const withoutStar = [];
+  for (const item of records) {
+    (isStarPresent(item) ? withStar : withoutStar).push(item.bao5);
+  }
+  if (withStar.length < 3 || withoutStar.length < 1) return null;
+  const avgWith = withStar.reduce((s, v) => s + v, 0) / withStar.length;
+  const avgWithout = withoutStar.reduce((s, v) => s + v, 0) / withoutStar.length;
+  if (!(avgWithout > avgWith && avgWith > 10)) return null;
+  const inflation = (missedIn6 / 6) * (avgWithout - avgWith) / Math.max(15, recent6Avg);
+  if (inflation < 0.02) return null;
+  return {
+    factor: Number(clamp(1 - inflation * 0.65, 0.90, 1).toFixed(3)),
+    inflation: Number(inflation.toFixed(3)),
+    starId,
+    starName,
+    missedInLast6: missedIn6,
+    withoutCount: withoutStar.length,
+    avgWith: round(avgWith),
+    avgWithout: round(avgWithout),
+  };
+}
+
 /**
  * 核心队友回归球权稀释索引（On/Off 校准）：
  * 当同队高产核心（本季出场 >= 5 场且场均 BAO5 >= 38）在球员近 6 场比赛中曾缺阵、
- * 且本场预计健康出战时，按本季真实「无核心 vs 有核心」分差温和回调近 6 场虚高部分（封顶 -10%）。
+ * 且本场预计健康（或惯性挂Q大概率出战 >= 65%）时，按本季真实「无核心 vs 有核心」分差温和回调近 6 场虚高部分。
  */
-function buildStarReturnIndex(players, injuries, siteInjuries) {
+function buildStarReturnIndex(players, injuries, siteInjuries, injuryPlayProfiles = null) {
   const result = new Map();
   const logPlayers = loadCurrentSeasonLogsCached();
   const entries = Object.entries(logPlayers);
@@ -392,9 +742,7 @@ function buildStarReturnIndex(players, injuries, siteInjuries) {
       .filter(l => Number(l?.minutes) > 0 && l?.date)
       .map(l => ({
         date: String(l.date).slice(0, 10),
-        bao5: Number.isFinite(Number(l.bao5))
-          ? Number(l.bao5)
-          : Number(l.points ?? 0) + 1.2 * Number(l.rebounds ?? 0) + 1.5 * Number(l.assists ?? 0) + 3 * Number(l.steals ?? 0) + 3 * Number(l.blocks ?? 0) - Number(l.turnovers ?? 0),
+        bao5: Number.isFinite(Number(l.bao5)) ? Number(l.bao5) : calcBao5Score(l),
       }))
       .sort((a, b) => a.date.localeCompare(b.date));
     if (!logs.length) continue;
@@ -416,9 +764,10 @@ function buildStarReturnIndex(players, injuries, siteInjuries) {
   for (const p of parsed) {
     if (p.avg < 38 || p.logs.length < 5) continue;
     const injury = siteInjuries ? injuryForPlayer(injuries, p.id) : null;
-    if (injuryHardExclude(injury)) continue;
+    const assess = siteInjuries ? assessPlayerInjury(injury, p.id, injuryPlayProfiles) : { chance: 0.97 };
+    if (assess.chance < 0.65) continue;
     if (!starsByTeam.has(p.team)) starsByTeam.set(p.team, []);
-    starsByTeam.get(p.team).push(p);
+    starsByTeam.get(p.team).push({ ...p, avail: assess.chance });
   }
 
   for (const p of parsed) {
@@ -428,27 +777,19 @@ function buildStarReturnIndex(players, injuries, siteInjuries) {
     const last6Avg = last6.reduce((s, l) => s + l.bao5, 0) / last6.length;
     let best = null;
     for (const star of teamStars) {
-      const missedInLast6 = last6.filter(l => !star.dates.has(l.date)).length;
-      if (missedInLast6 < 1) continue;
-      const withStar = p.logs.filter(l => star.dates.has(l.date)).map(l => l.bao5);
-      const withoutStar = p.logs.filter(l => !star.dates.has(l.date)).map(l => l.bao5);
-      if (withStar.length < 3 || withoutStar.length < 1) continue;
-      const avgWith = withStar.reduce((s, v) => s + v, 0) / withStar.length;
-      const avgWithout = withoutStar.reduce((s, v) => s + v, 0) / withoutStar.length;
-      if (!(avgWithout > avgWith && avgWith > 10)) continue;
-      const inflation = (missedInLast6 / 6) * (avgWithout - avgWith) / Math.max(15, last6Avg);
-      if (inflation < 0.02) continue;
-      if (!best || inflation > best.inflation) {
-        best = {
-          factor: Number(clamp(1 - inflation * 0.65, 0.90, 1).toFixed(3)),
-          inflation: Number(inflation.toFixed(3)),
-          starId: star.id,
-          starName: star.name,
-          missedInLast6,
-          avgWith: round(avgWith),
-          avgWithout: round(avgWithout),
-        };
-      }
+      const candidate = evaluateStarReturnDilution({
+        records: p.logs,
+        recent6: last6,
+        recent6Avg: last6Avg,
+        isStarPresent: l => star.dates.has(l.date),
+        starId: star.id,
+        starName: star.name,
+      });
+      if (!candidate) continue;
+      // 按该核心今日实际预计出战率平滑缩放稀释幅度（健康≈100%，惯性挂Q≈80%+）
+      const scaledFactor = Number((1 - (1 - candidate.factor) * clamp(star.avail, 0, 1)).toFixed(3));
+      const weighted = { ...candidate, factor: scaledFactor, inflation: Number((candidate.inflation * star.avail).toFixed(3)) };
+      if (!best || weighted.inflation > best.inflation) best = weighted;
     }
     if (best) result.set(p.id, best);
   }
@@ -483,8 +824,15 @@ export function buildDashboardData({ players, schedule, injuries, odds, playspor
   const playerPositionIndex=loadPlayerPositionIndex();
   const playersById=new Map((players??[]).map(item=>[String(item.id),item]));
   const popularityIndex=buildPopularityIndex(lineupFeedback);
-  const replacementIndex=buildReplacementIndex(players,injuries,playerPositionIndex);
-  const usageRedistributionIndex=buildUsageRedistributionIndex(players,injuries);
+  const injuryPlayProfiles=buildInjuryPlayProfileIndex({dateKey:slateKeys[0]??null,players,schedule:games});
+  const replacementIndex=buildReplacementIndex(players,injuries,playerPositionIndex,injuryPlayProfiles);
+  const usageRedistributionIndex=buildUsageRedistributionIndex(players,injuries,injuryPlayProfiles);
+  const starReturnCache=new Map();
+  const getStarReturnIndex=usable=>{
+    const key=Boolean(usable);
+    if(!starReturnCache.has(key))starReturnCache.set(key,buildStarReturnIndex(players,injuries,key,injuryPlayProfiles));
+    return starReturnCache.get(key);
+  };
   const regularScoresByPosition = new Map();
   for (const player of players) {
     const loggedAverage=Number(player.currentSeasonStats?.averageFantasy);
@@ -513,12 +861,12 @@ export function buildDashboardData({ players, schedule, injuries, odds, playspor
     const gameOdds = dayGames.map(g => findOddsWithFallback(allOdds, fallbackOdds, g)).filter(Boolean);
     const scoredGames=dayGames.map(g=>({...g,...getGameLines(findOddsWithFallback(allOdds,fallbackOdds,g),g)}));
     const siteInjuries = siteInjuryReportUsable(injuries,dateKey);
-    const starReturnIndex=preseason?null:buildStarReturnIndex(players,injuries,siteInjuries);
-    const advancedContextIndex=preseason?null:buildAdvancedContextForSlate({dateKey,players,injuries,siteInjuries,scoredGames});
+    const slateInjuryProfiles=dateKey===slateKeys[0]?injuryPlayProfiles:buildInjuryPlayProfileIndex({dateKey,players,schedule:games});
+    const starReturnIndex=preseason?null:getStarReturnIndex(siteInjuries);
+    const advancedContextIndex=preseason?null:buildAdvancedContextForSlate({dateKey,players,injuries,siteInjuries,scoredGames,injuryPlayProfiles:slateInjuryProfiles});
     const slatePlayers=players.filter(p=>p.active!==false&&teams.has(p.team));
-    const highEnergyThreshold=quantile(slatePlayers.map(p=>Number(p.energy)).filter(value=>Number.isFinite(value)&&value>0),HIGH_ENERGY_QUANTILE);
     const candidates = slatePlayers.map(p =>
-      scorePlayer(p, { dateKey, dayGames, gameOdds, injuries, siteInjuries, defenseRows, defenseIndex, positionEstimate:playerPositionIndex.get(String(p.id))??null, positionIndex:playerPositionIndex, replacementIndex, usageRedistributionIndex, starReturnIndex, advancedContextIndex, playersById, popularityIndex, calibrationFactor:calibrationForPhase(preseason?'preseason':'regular'), preseason, priorTeamGameDate:priorGameByTeam.get(p.team)??null, weights, players, lineupFeedback, positionBaselines, highEnergyThreshold })
+      scorePlayer(p, { dateKey, dayGames, gameOdds, injuries, siteInjuries, defenseRows, defenseIndex, positionEstimate:playerPositionIndex.get(String(p.id))??null, positionIndex:playerPositionIndex, replacementIndex, usageRedistributionIndex, starReturnIndex, advancedContextIndex, injuryPlayProfiles:slateInjuryProfiles, playersById, popularityIndex, calibrationFactor:calibrationForPhase(preseason?'preseason':'regular'), preseason, priorTeamGameDate:priorGameByTeam.get(p.team)??null, weights, players, lineupFeedback, positionBaselines })
     );
     // Compare <=20-energy players with this slate's own low-energy pool. This
     // bounded adjustment affects lineup choices, not displayed projections.
@@ -543,18 +891,16 @@ export function buildDashboardData({ players, schedule, injuries, odds, playspor
     const startMs = Math.min(...dayGames.map(g => new Date(g.utc).getTime()));
     return {
       dateKey, games: scoredGames, candidates: candidates.length, phase:preseason?'Preseason':'Regular Season', diversification,
-      positionMatchupExperiment:{...POSITION_MATCHUP_EXPERIMENT,active:dateKey>=POSITION_MATCHUP_EXPERIMENT.startDate&&dateKey<=POSITION_MATCHUP_EXPERIMENT.endDate},
-      stabilityGuardrail:{energyQuantile:HIGH_ENERGY_QUANTILE,energyThreshold:highEnergyThreshold,cvMax:STABLE_RECENT_CV_MAX,floorMargin:STABLE_RECENT_FLOOR_MARGIN},
       players: [...candidates].sort((a,b)=>b.projected-a.projected),
       injuryMeta: { date: injuries.serverDate??injuries.date, available: siteInjuries, note: siteInjuries ? '健康状态采用每日一阵网站伤病报告' : '没有可用的每日一阵伤病报告；未应用伤病限制' },
       oddsMeta: gameOdds.length ? { updatedAt: gameOdds[0].updatedAt, count: gameOdds.length } : null,
       lineup, efficientLineup, startMs, lockedAt: startMs - 15 * 60_000,
     };
   });
-  return { slates, mode, modeLabel:weights.label, weights, modes:MODEL_MODES, positionMatchupExperiment:POSITION_MATCHUP_EXPERIMENT };
+  return { slates, mode, modeLabel:weights.label, weights, modes:MODEL_MODES };
 }
 
-function scorePlayer(p, { dateKey, dayGames, gameOdds, injuries, siteInjuries, defenseRows, defenseIndex, positionEstimate, positionIndex, replacementIndex, usageRedistributionIndex=null, starReturnIndex=null, advancedContextIndex=null, playersById, popularityIndex, calibrationFactor, preseason, priorTeamGameDate, weights, players, lineupFeedback, positionBaselines, highEnergyThreshold }) {
+function scorePlayer(p, { dateKey, dayGames, gameOdds, injuries, siteInjuries, defenseRows, defenseIndex, positionEstimate, positionIndex, replacementIndex, usageRedistributionIndex=null, starReturnIndex=null, advancedContextIndex=null, injuryPlayProfiles=null, playersById, popularityIndex, calibrationFactor, preseason, priorTeamGameDate, weights, players, lineupFeedback, positionBaselines }) {
   const currentStatBase = statScore(p);
   const currentSeasonStats=p.currentSeasonStats;
   const currentSeasonAverage=Number(currentSeasonStats?.averageFantasy);
@@ -580,11 +926,7 @@ function scorePlayer(p, { dateKey, dayGames, gameOdds, injuries, siteInjuries, d
   const opponentGame = dayGames.find(g => g.home === p.team || g.away === p.team);
   const opponent = opponentGame ? (opponentGame.home === p.team ? opponentGame.away : opponentGame.home) : null;
   const matchup = opponent ? positionMatchup(defenseRows, opponent, p, positionEstimate, defenseIndex) : { positions: [], positionWeights:{}, rank: null, signal: 0, teams: 0 };
-  const primaryPosition=mainPosition(positionEstimate,p);
-  const matchupExperimentActive=dateKey>=POSITION_MATCHUP_EXPERIMENT.startDate&&dateKey<=POSITION_MATCHUP_EXPERIMENT.endDate&&POSITION_MATCHUP_EXPERIMENT.positions.includes(primaryPosition);
-  const matchupBaseWeight=Math.max(0,Number(weights.matchup)||0);
-  const matchupWeight=matchupBaseWeight*(matchupExperimentActive?POSITION_MATCHUP_EXPERIMENT.multiplier:1);
-  const matchupBaseFactor=matchup.teams?clamp(1+matchup.signal*matchupBaseWeight,1-matchupBaseWeight,1+matchupBaseWeight):1;
+  const matchupWeight=Math.max(0,Number(weights.matchup)||0);
   const matchupFactor=matchup.teams?clamp(1+matchup.signal*matchupWeight,1-matchupWeight,1+matchupWeight):1;
   const matchupPositionLabel=Object.entries(matchup.positionWeights??{}).map(([position,share])=>`${position} ${Math.round(Number(share)*100)}%`).join('/');
   const odds = gameOdds.find(x => x.participant1Abbr === p.team || x.participant2Abbr === p.team);
@@ -592,14 +934,16 @@ function scorePlayer(p, { dateKey, dayGames, gameOdds, injuries, siteInjuries, d
   const totalFactor = totalLine ? clamp(1 + (totalLine - 220) / 220 * weights.odds*2, 1-weights.odds, 1+weights.odds) : 1;
   const injury = siteInjuries ? injuryForPlayer(injuries,p.id) : null;
   if(injury){const injuredPlayer=playersById?playersById.get(String(p.id)):(players??[]).find(x=>String(x.id)===String(p.id));injury.team??=injuredPlayer?.team;injury.position??=injuredPlayer?.positionRaw;}
-  const reportedChance = injury ? probability(injury) : 0.97;
-  const chance = reportedChance;
+  const injuryAssess = siteInjuries ? assessPlayerInjury(injury, p.id, injuryPlayProfiles) : { chance: 0.97, absenceShare: 0.03, hardExclude: false, habitualQIronman: false, note: null };
+  const chance = injury ? injuryAssess.chance : 0.97;
+  const effectiveHardExclude = injury ? injuryAssess.hardExclude : false;
   const injuryFactor=injury?Math.max(0,1-(1-chance)*weights.injury):1;
   const historyMatchup=opponent?matchupSignal(p.name??p.nameCn,TEAM_CN[opponent],{nameEn:p.englishName,bao5Id:p.id,playerTeamCn:TEAM_CN[p.team]}):{available:false,reason:'无法识别对手球队'};
   // Convert the bounded relative-strength percentage to the same point scale
   // as the baseline before blending it with the other signals.
   const historySignal=historyMatchup.available?statBase*(1+historyMatchup.signal):null;
-  const crowdPick=popularityIndex?(popularityIndex.get(String(p.id))??{selections:0,averagePoints:0,signal:0}):playerPopularity(p.id,lineupFeedback);
+  const resolvedPopularityIndex=popularityIndex??buildPopularityIndex(lineupFeedback);
+  const crowdPick=resolvedPopularityIndex.get(String(p.id))??{selections:0,averagePoints:0,signal:0};
   const preseasonStats=p.preseasonStats;
   const hasCurrentSeasonSample=currentStatBase>0||Number(p.gamesPlayed??0)>0||hasCurrentSeasonLog;
   const loggedRecentAverage=currentSeasonStats?.recentAverageFantasy;
@@ -613,9 +957,10 @@ function scorePlayer(p, { dateKey, dayGames, gameOdds, injuries, siteInjuries, d
   const starReturnFactor=advCtx?.recentDilutionFactor!=null&&advCtx.recentDilutionFactor<1?advCtx.recentDilutionFactor:(starReturn?.factor??1);
   const recentSignal=rawRecentSignal==null?null:rawRecentSignal*starReturnFactor;
   const preseasonGames=Number(preseasonStats?.games??0);
-  // Use the selected mode's recent weight for every player. The front-five
-  // preset carries its validated 45% setting explicitly in MODEL_MODES.
-  const recentWeight=hasCurrentSeasonLog?Math.max(0,Number(weights.recent)||0):hasCurrentSeasonSample?Math.max(0,Number(weights.recent)||0):hasPreseasonSample?(useRookiePrior?Math.min(0.5,0.35+0.03*Math.max(0,Math.min(5,preseasonGames-1))):Math.max(0,Number(weights.recent)||0)*Math.min(1,preseasonGames/2)):Math.max(0,Number(weights.recent)||0);
+  const baseRecentWeight=Math.max(0,Number(weights.recent)||0);
+  const recentWeight=(!hasCurrentSeasonLog&&!hasCurrentSeasonSample&&hasPreseasonSample)
+    ?(useRookiePrior?Math.min(0.5,0.35+0.03*Math.max(0,Math.min(5,preseasonGames-1))):baseRecentWeight*Math.min(1,preseasonGames/2))
+    :baseRecentWeight;
   const activeSignals=[{value:recentSignal,weight:recentWeight,kind:'recent'},{value:historySignal,weight:weights.history,kind:'history'}].filter(s=>s.value!=null);
   const baselineWeight=Math.max(0,1-activeSignals.reduce((sum,s)=>sum+s.weight,0));
   const personalized=statBase*baselineWeight+activeSignals.reduce((sum,s)=>sum+s.value*s.weight,0);
@@ -624,8 +969,6 @@ function scorePlayer(p, { dateKey, dayGames, gameOdds, injuries, siteInjuries, d
   const opportunity=siteInjuries?replacementOpportunity(p,players,injuries,positionIndex,weights.replacement,replacementIndex):{addedMinutes:0,missingTeammates:0};
   const projectedMinutes=currentSeasonMinutes>0?Math.min(40,currentSeasonMinutes+opportunity.addedMinutes):0;
   const minutesFactor=currentSeasonMinutes>0?clamp(1+(projectedMinutes/currentSeasonMinutes-1)*0.65,1,1.18):1;
-  const replacementBoost=minutesFactor;
-  const energy=Number(p.energy);
   const noCurrentSeasonMinutes=!preseason&&Boolean(priorTeamGameDate)&&Number(p.gamesPlayed??0)===0&&!(hasCurrentSeasonLog&&currentSeasonMinutes>0);
   // 方案 B + 高阶情境：16 分钟轮换门槛 + 个人化背靠背趋势（核心轮休接管球权时豁免常规 B2B 扣分）+ 首发组合/核心缺阵球权趋势 + 让分胜负趋势
   const lowMinutesRatio=hasCurrentSeasonLog?clamp((16-projectedMinutes)/16,0,0.5)*Math.min(1,Number(currentSeasonStats.recentGames??currentSeasonStats.games)/3):0;
@@ -645,29 +988,20 @@ function scorePlayer(p, { dateKey, dayGames, gameOdds, injuries, siteInjuries, d
   const lineupContextFactor=Number(((1+extraTakeoverBoost)*(advCtx?.comboSynergyFactor??1)).toFixed(3));
   const gameScriptFactor=advCtx?.gameScriptFactor??1;
   const projectionTailFactor=totalFactor*injuryFactor*minutesFactor*usageFactor*lineupContextFactor*gameScriptFactor*popularityFactor*rotationFactor*b2bFactor*(preseason?0.84:1)*(noCurrentSeasonMinutes?0:1);
-  const rawControlProjected=personalized*matchupBaseFactor*projectionTailFactor;
   const rawProjected=personalized*matchupFactor*projectionTailFactor;
   const recentCv=Number(currentSeasonStats?.recentCoefficientOfVariation);
-  const stableHighEnergy=hasCurrentSeasonLog&&Number(currentSeasonStats?.recentGames)>=6&&Number(highEnergyThreshold)>0&&energy>=Number(highEnergyThreshold)&&Number.isFinite(recentCv)&&recentCv<=STABLE_RECENT_CV_MAX&&!preseason&&!injuryHardExclude(injury)&&chance>=0.75;
-  // 方案 A：关闭单边向上截断保护（此前 44 条触发样本 Bias 达 -8.40），避免人为虚抬预测分
-  const stabilityFloor=null;
-  const controlProjected=rawControlProjected;
   const projected=rawProjected;
-  const stabilityFloorApplied=false;
   const statForecast=projectStatForecast({currentSeasonStats,statBase,baselineWeight,activeSignals,personalized,projected:round(projected)});
-  const upsideBoost=0;
-  const selectionScore=projected;
   const reasons = [
 `球员基准 ${round(statBase)} 分（${baselineSource}）；${hasPreseasonSample?`季前赛 ${preseasonStats.games} 场场均 ${round(preseasonStats.averageFantasy)} 分${preseasonStats.recentAverageFantasy!=null?`，最近 3 场均值 ${round(preseasonStats.recentAverageFantasy)} 分`:''}${preseasonStats.averageMinutes!=null?`、场均 ${round(preseasonStats.averageMinutes)} 分钟`:''}${preseasonStats.source?`（${preseasonStats.source}）`:''}${useRookiePrior?'，无常规赛记录，季前赛高权重参考':hasCurrentSeasonSample?'，本季样本优先':'，本季尚无数据，近期表现加权参考'}，近期权重 ${Math.round(recentWeight*100)}%`:recentSignal==null?'BAO5 未提供近期逐场样本，近期权重暂回落到场均':`近期状态 ${round(recentSignal)} 分，权重 ${Math.round(recentWeight*100)}%`}；${historyMatchup.available?`历史对阵 ${Math.round(historyMatchup.signal*100)}%，${historyMatchup.games} 场有效样本，${historyMatchup.detail}；按 ${Math.round(weights.history*100)}% 权重参与`:`历史对阵数据暂不可用（${historyMatchup.reason}），按中性值处理`}`,
-    matchup.teams ? `${opponent} 对 ${matchupPositionLabel||matchup.positions.join('/')} 的 PTS 防守位次 ${round(matchup.rank)}（按球员位置分钟占比加权，${round((matchup.teams+1)/2)} 为中性）按 ${Math.round(matchupWeight*100)}% 权重调整${matchupExperimentActive?`；一周试验权重 ${Math.round(matchupBaseWeight*100)}%→${Math.round(matchupWeight*100)}%，未加倍对照 ${round(controlProjected)} 分`:''}` : '对位样本未匹配，按中性值处理',
+    matchup.teams ? `${opponent} 对 ${matchupPositionLabel||matchup.positions.join('/')} 的 PTS 防守位次 ${round(matchup.rank)}（按球员位置分钟占比加权，${round((matchup.teams+1)/2)} 为中性）按 ${Math.round(matchupWeight*100)}% 权重调整` : '对位样本未匹配，按中性值处理',
     hasCurrentSeasonLog?`本赛季 ${currentSeasonStats.season} 已有 ${currentSeasonStats.games} 场日志；最近 ${currentSeasonStats.recentGames} 场均分 ${round(currentSeasonStats.recentAverageFantasy)}、样本标准差 ${Number.isFinite(Number(currentSeasonStats.recentStdDevFantasy))?round(currentSeasonStats.recentStdDevFantasy):'—'}、CV ${Number.isFinite(recentCv)?`${Math.round(recentCv*100)}%`:'—'}、均分钟 ${round(currentSeasonStats.recentAverageMinutes)}，近期权重 ${Math.round(recentWeight*100)}%`:noCurrentSeasonMinutes?`球队已于 ${priorTeamGameDate} 打过本赛季比赛，但球员本赛季累计出场仍为 0；上赛季均分不再用于推荐，待出现本赛季上场记录后恢复`:'本赛季还没有可用的近期逐场日志',
-    stableHighEnergy?`高能量低波动观察：能量门槛 ${round(highEnergyThreshold)}、近六场 CV ${Math.round(recentCv*100)}%（方案 A 已关闭单边 +2% 上提下限）`:'未触发高能量低波动保护（未达能量前 25%、近六场不足或 CV 高于 20%）',
     lowMinutesRatio>0?`近期上场时间偏少（约 ${round(currentSeasonMinutes)} 分钟/场，低于 16 分钟门槛，${currentSeasonStats.recentGames??currentSeasonStats.games} 场样本），预计分按轮换风险下调 ${Math.round(lowMinutesRatio*100)}%`:'近期上场时间未触发轮换风险下调',
     isBackToBack?(advCtx?.alphaOutTakeover?`球队背靠背作战（前一日 ${priorTeamGameDate} 已赛），但因同队头号核心轮休缺阵、本人承担主攻球权，豁免常规背靠背折损`:`球队背靠背作战（前一日 ${priorTeamGameDate} 已赛）${advCtx?.b2bNote?`（${advCtx.b2bNote}）`:''}，应用背靠背系数 ${Math.round(b2bFactor*100)}%`):'非背靠背比赛，无体能折损',
     advCtx?.lineupNote?`${advCtx.lineupNote}${extraTakeoverBoost>0?`；扣除分钟增幅后额外计入球权接管趋势 +${Math.round(extraTakeoverBoost*100)}%`:''}`:(starReturn?`核心队友回归球权回调：${starReturn.starName}本场健康出战，近 6 场含 ${starReturn.missedInLast6} 场其缺阵样本（无核心均分 ${starReturn.avgWithout} vs 同场均分 ${starReturn.avgWith}），近期状态折算 ${Math.round((starReturnFactor-1)*100)}%`:'首发组合与核心在场状态正常，无异常小样本偏移'),
     advCtx?.gameScriptNote??'盘口让分与历史胜负分距未触发额外偏移',
     totalLine ? `盘口总分 ${totalLine}，仅作小幅比赛环境修正` : '没有可用总分盘口',
-    injury ? `BAO5 网站伤病状态：${injury.label ?? injury.key}；${injuryHardExclude(injury)?'健康风险过高，禁止入选阵容':`折算出场概率约 ${Math.round(chance*100)}%`}` : siteInjuries ? 'BAO5 网站报告未限制该球员，按可出战处理' : '没有近期 BAO5 网站伤病报告，按默认可出战概率处理',
+    injury ? (injuryAssess.note ? `BAO5 网站伤病状态：${injury.label ?? injury.key}；${injuryAssess.note}` : `BAO5 网站伤病状态：${injury.label ?? injury.key}；${effectiveHardExclude?'健康风险过高，禁止入选阵容':`折算出场概率约 ${Math.round(chance*100)}%`}`) : siteInjuries ? 'BAO5 网站报告未限制该球员，按可出战处理' : '没有近期 BAO5 网站伤病报告，按默认可出战概率处理',
     opportunity.addedMinutes>0?`队友缺阵预计释放 ${round(opportunity.addedMinutes)} 分钟，本人预计上场 ${round(projectedMinutes)} 分钟，按边际递减弹性(0.65)修正 +${Math.round((minutesFactor-1)*100)}%（最多 +18%）`:'没有同队缺阵球员释放出可分配的相近位置分钟',
     netUsageBoost>0.004?`跨位置核心球权释放（${usageInfo.archetypeLabel} · 剩余${usageInfo.activeStarCount}核）：同队 ${usageInfo.missingStars.map(s=>`${s.name}(${s.label})`).join('、')} 释出全队主力 ${Math.round(usageInfo.vacatedTeamShare*100)}% 产出，本人承接约 ${Math.round(usageInfo.share*100)}% 份额，球权红利 +${Math.round(netUsageBoost*100)}%（已扣除分钟与接管重叠）`:'未触发同队高产核心跨位置球权释放',
     `球员分预测直接使用逐球员统计与角色分钟，不套用个人阵容总分校准；当前阵容校准参考值 ${Number(calibrationFactor).toFixed(3)}`,
@@ -676,41 +1010,28 @@ function scorePlayer(p, { dateKey, dayGames, gameOdds, injuries, siteInjuries, d
     preseason?'季前赛预计出场时间不稳定，统一预留 16% 轮换风险折扣':'常规赛不应用季前赛轮换折扣',
   ];
   const gameId=opponentGame?String(opponentGame.gameId??opponentGame.id??`${opponentGame.date}:${opponentGame.home}:${opponentGame.away}`):null;
+  const roundedMinutesFactor=round(minutesFactor);
   const scoreComponents={
     observedCurrentAverage:round(observedCurrentAverage),currentSampleCount,shrinkPrior:round(shrinkPrior),priorStrength,
     recentSignal:recentSignal==null?null:round(recentSignal),recentWeight,
     historySignal:historySignal==null?null:round(historySignal),historyWeight:weights.history,
-    matchupFactor:Number(matchupFactor.toFixed(3)),matchupBaseFactor:Number(matchupBaseFactor.toFixed(3)),matchupWeight,matchupBaseWeight,matchupPositions:matchup.positions,matchupPositionWeights:matchup.positionWeights??{},matchupPositionSource:matchup.positionSource??null,matchupPositionBasis:matchup.positionBasis??null,matchupPrimaryPosition:matchup.primaryPosition??null,matchupPositionConfidence:matchup.positionConfidence??null,matchupRank:matchup.rank==null?null:Number(matchup.rank.toFixed(2)),matchupSignal:Number(matchup.signal.toFixed(3)),positionMatchupExperiment:matchupExperimentActive?{id:POSITION_MATCHUP_EXPERIMENT.id,startDate:POSITION_MATCHUP_EXPERIMENT.startDate,endDate:POSITION_MATCHUP_EXPERIMENT.endDate,reviewDate:POSITION_MATCHUP_EXPERIMENT.reviewDate,position:primaryPosition,multiplier:POSITION_MATCHUP_EXPERIMENT.multiplier,controlProjected:round(controlProjected)}:null,totalFactor:round(totalFactor),injuryFactor:round(injuryFactor),
-    recentStdDevFantasy:Number.isFinite(Number(currentSeasonStats?.recentStdDevFantasy))?round(currentSeasonStats.recentStdDevFantasy):null,recentCoefficientOfVariation:Number.isFinite(recentCv)?Number(recentCv.toFixed(3)):null,highEnergyThreshold:round(highEnergyThreshold),stabilityFloor:stabilityFloor==null?null:round(stabilityFloor),stabilityFloorMargin:stableHighEnergy?STABLE_RECENT_FLOOR_MARGIN:null,stabilityFloorApplied,
-    replacementBoost:round(replacementBoost),opportunityMinutes:round(opportunity.addedMinutes),projectedMinutes:projectedMinutes>0?round(projectedMinutes):null,missingTeammates:opportunity.missingTeammates,
-    minutesFactor:round(minutesFactor),usageFactor,vacatedStars:usageInfo?.missingStars?.map(s=>`${s.name}(${s.key})`)??[],lineupContextFactor,gameScriptFactor,popularityFactor:round(popularityFactor),rotationFactor:round(rotationFactor),isBackToBack,b2bFactor,starReturnFactor,starReturn,advancedContext:advCtx?{sampleGames:advCtx.sampleGames,overallBao5Avg:advCtx.overallBao5Avg,lineupTakeoverBoost:advCtx.lineupTakeoverBoost,comboSynergyFactor:advCtx.comboSynergyFactor,alphaOutTakeover:advCtx.alphaOutTakeover,spreadToday:advCtx.spreadToday}:null,
+    matchupFactor:Number(matchupFactor.toFixed(3)),matchupWeight,matchupPositions:matchup.positions,matchupPositionWeights:matchup.positionWeights??{},matchupPositionSource:matchup.positionSource??null,matchupPositionBasis:matchup.positionBasis??null,matchupPrimaryPosition:matchup.primaryPosition??null,matchupPositionConfidence:matchup.positionConfidence??null,matchupRank:matchup.rank==null?null:Number(matchup.rank.toFixed(2)),matchupSignal:Number(matchup.signal.toFixed(3)),totalFactor:round(totalFactor),injuryFactor:round(injuryFactor),
+    recentStdDevFantasy:Number.isFinite(Number(currentSeasonStats?.recentStdDevFantasy))?round(currentSeasonStats.recentStdDevFantasy):null,recentCoefficientOfVariation:Number.isFinite(recentCv)?Number(recentCv.toFixed(3)):null,
+    replacementBoost:roundedMinutesFactor,opportunityMinutes:round(opportunity.addedMinutes),projectedMinutes:projectedMinutes>0?round(projectedMinutes):null,missingTeammates:opportunity.missingTeammates,
+    minutesFactor:roundedMinutesFactor,usageFactor,vacatedStars:usageInfo?.missingStars?.map(s=>`${s.name}(${s.key})`)??[],lineupContextFactor,gameScriptFactor,popularityFactor:round(popularityFactor),rotationFactor:round(rotationFactor),isBackToBack,b2bFactor,starReturnFactor,starReturn,advancedContext:advCtx?{sampleGames:advCtx.sampleGames,overallBao5Avg:advCtx.overallBao5Avg,lineupTakeoverBoost:advCtx.lineupTakeoverBoost,comboSynergyFactor:advCtx.comboSynergyFactor,alphaOutTakeover:advCtx.alphaOutTakeover,spreadToday:advCtx.spreadToday}:null,
     calibrationFactor:1,lineupCalibrationReference:Number(calibrationFactor.toFixed(3)),phaseFactor:preseason?0.84:1,
   };
-  return { ...p, positionEstimate:positionEstimate??null, gameId, opponent, baseScore:round(statBase), baselineSource, regularBaselineAvailable:hasRegularBaseline, noCurrentSeasonMinutes, rotationFactor:round(rotationFactor), projectedMinutes:projectedMinutes>0?round(projectedMinutes):null, opportunityMinutes:round(opportunity.addedMinutes), scoreComponents, statForecast, rawProjected:round(rawProjected), rawControlProjected:round(rawControlProjected), projected:round(projected), controlProjected:round(controlProjected), selectionScore:round(selectionScore), upsideBoost:round(upsideBoost), value:round(projected / Math.max(1, Number(p.energy))), chance:round(chance), matchupFactor:round(matchupFactor), totalLine, crowdPick, historyMatchupAvailable:historyMatchup.available, historyMatchupReason:historyMatchup.reason??null, injury: injury ? { label:injury.label ?? injury.key, detail:injury.detail, source:injury.source, hardExclude:injuryHardExclude(injury) } : null, healthLabel:injury?.label ?? '无伤病报告', reasons };
-}
-
-function mainPosition(positionEstimate,player){
-  const valid=['PG','SG','SF','PF','C'];
-  const primary=String(positionEstimate?.primary??'').toUpperCase();
-  if(valid.includes(primary))return primary;
-  const distribution=positionEstimate?.distribution;
-  if(distribution&&typeof distribution==='object'){
-    const best=Object.entries(distribution).filter(([position,value])=>valid.includes(position)&&Number(value)>0).sort((a,b)=>Number(b[1])-Number(a[1]))[0]?.[0];
-    if(best)return best;
-  }
-  const raw=String(player?.positionRaw??'').toUpperCase();
-  return raw.split(/[^A-Z]+/).find(position=>valid.includes(position))??null;
+  return { ...p, positionEstimate:positionEstimate??null, gameId, opponent, baseScore:round(statBase), baselineSource, regularBaselineAvailable:hasRegularBaseline, noCurrentSeasonMinutes, rotationFactor:round(rotationFactor), projectedMinutes:projectedMinutes>0?round(projectedMinutes):null, opportunityMinutes:round(opportunity.addedMinutes), scoreComponents, statForecast, rawProjected:round(rawProjected), projected:round(projected), selectionScore:round(projected), value:round(projected / Math.max(1, Number(p.energy))), chance:round(chance), matchupFactor:round(matchupFactor), totalLine, crowdPick, historyMatchupAvailable:historyMatchup.available, historyMatchupReason:historyMatchup.reason??null, injury: injury ? { label:injuryAssess.habitualQIronman?`${injury.label ?? injury.key}·惯性出战`:(injury.label ?? injury.key), detail:injury.detail, source:injury.source, hardExclude:effectiveHardExclude, habitualQIronman:injuryAssess.habitualQIronman } : null, healthLabel:injury?(injuryAssess.habitualQIronman?`${injury.label ?? '出战成疑'}(铁人${Math.round(chance*100)}%)`:injury.label ?? '伤病观察'):'无伤病报告', reasons };
 }
 
 // Decompose the existing total projection into a stat line for later loss analysis;
 // this diagnostic mix is aligned to the total and does not change that total.
 const FORECAST_STAT_KEYS=['points','rebounds','assists','steals','blocks','turnovers'];
-function statFantasyScore(stats){return Number(stats.points??0)+1.2*Number(stats.rebounds??0)+1.5*Number(stats.assists??0)+3*Number(stats.steals??0)+3*Number(stats.blocks??0)-Number(stats.turnovers??0);}
 function normalizeStatVector(stats,target){
   if(!stats||!FORECAST_STAT_KEYS.some(key=>stats[key]!=null)||!Number.isFinite(Number(target)))return null;
   const vector=Object.fromEntries(FORECAST_STAT_KEYS.map(key=>[key,Number(stats[key]??0)]));
   if(FORECAST_STAT_KEYS.some(key=>!Number.isFinite(vector[key])))return null;
-  const total=statFantasyScore(vector);
+  const total=calcBao5Score(vector);
   if(!Number.isFinite(total)||total<=0)return null;
   const scale=Number(target)/total;
   return Object.fromEntries(FORECAST_STAT_KEYS.map(key=>[key,vector[key]*scale]));
@@ -724,12 +1045,12 @@ function projectStatForecast({currentSeasonStats,statBase,baselineWeight,activeS
     const vector=normalizeStatVector(source,signal.value)??current;
     for(const key of FORECAST_STAT_KEYS)blended[key]+=vector[key]*Number(signal.weight??0);
   }
-  const blendedTotal=statFantasyScore(blended);
+  const blendedTotal=calcBao5Score(blended);
   if(!Number.isFinite(blendedTotal)||blendedTotal<=0)return null;
   const correction=Number(personalized)/blendedTotal;
   const finalFactor=Number(personalized)>0?Number(projected)/Number(personalized):0;
   const forecast=Object.fromEntries(FORECAST_STAT_KEYS.map(key=>[key,Number((blended[key]*correction*finalFactor).toFixed(4))]));
-  return {...forecast,weightedFantasyScore:round(statFantasyScore(forecast)),basis:'stat-mix-aligned-to-model-total'};
+  return {...forecast,weightedFantasyScore:round(calcBao5Score(forecast)),basis:'stat-mix-aligned-to-model-total'};
 }
 
 // Persist the pregame, player-level inputs needed for honest out-of-sample
@@ -755,7 +1076,7 @@ export function playerForecastSnapshot(slate, roster=[]) {
       }:null,
       gameId:prediction?.gameId?String(prediction.gameId):game?String(game.gameId??game.id??game.game_id??''):null,
       opponent:prediction?.opponent??opponent,hasGame,predictionStatus:prediction?(prediction.injury?.label??'模型已评分'):hasGame?'未进入有效候选池':'当日无比赛',
-      predicted:projected,controlPredicted:Number(prediction?.controlProjected??projected),rawPredicted:Number.isFinite(Number(prediction?.rawProjected))?Number(prediction.rawProjected):projected,controlRawPredicted:Number.isFinite(Number(prediction?.rawControlProjected))?Number(prediction.rawControlProjected):Number(prediction?.controlProjected??projected),positionMatchupExperiment:prediction?.scoreComponents?.positionMatchupExperiment??null,baseScore:Number(prediction?.baseScore??0),selectionScore:Number(prediction?.selectionScore??projected),
+      predicted:projected,rawPredicted:Number.isFinite(Number(prediction?.rawProjected))?Number(prediction.rawProjected):projected,baseScore:Number(prediction?.baseScore??0),selectionScore:Number(prediction?.selectionScore??projected),
       projectedMinutes:prediction?.projectedMinutes??prediction?.scoreComponents?.projectedMinutes??null,
       opportunityMinutes:Number(prediction?.opportunityMinutes??prediction?.scoreComponents?.opportunityMinutes??0),
       lineupEligible:Boolean(prediction&&!prediction.injury?.hardExclude&&!prediction.noCurrentSeasonMinutes&&Number(prediction.baseScore)>0),
@@ -777,14 +1098,6 @@ function buildPopularityIndex(feedback) {
     map.set(String(item.playerId),{selections:item.selections,averagePoints:item.averagePoints,signal:clamp((Number(item.selectionRate??0)-.2)*2+performance*.35,-1,1)});
   }
   return map;
-}
-
-function playerPopularity(playerId, feedback) {
-  const item=(feedback?.preferences??[]).find(x=>String(x.playerId)===String(playerId));
-  if(!item)return {selections:0,averagePoints:0,signal:0};
-  const baseline=feedback.preferences.reduce((sum,x)=>sum+Number(x.averagePoints??0),0)/Math.max(1,feedback.preferences.length);
-  const performance=baseline>0?clamp((Number(item.averagePoints)-baseline)/baseline,-1,1):0;
-  return {selections:item.selections,averagePoints:item.averagePoints,signal:clamp((Number(item.selectionRate??0)-.2)*2+performance*.35,-1,1)};
 }
 
 function roleDistribution(player, estimate=null) {
@@ -817,11 +1130,10 @@ function playerMinuteBaseline(player) {
   return Number.isFinite(fallback)&&fallback>0?fallback:0;
 }
 
-function buildReplacementIndex(players, injuries, positionIndex) {
+function buildReplacementIndex(players, injuries, positionIndex, injuryPlayProfiles = null) {
   const roster=players??[];
   const rosterById=new Map(roster.map(item=>[String(item.id),item]));
-  const statuses=new Map(Object.entries(injuries?.statuses??{}).map(([id,status])=>[String(id),status]));
-  for(const status of injuries?.restricted??[])if(status?.id!=null&&!statuses.has(String(status.id)))statuses.set(String(status.id),status);
+  const statuses=collectInjuryStatuses(injuries);
   const roles=new Map();
   const minutesById=new Map();
   const activeByTeam=new Map();
@@ -842,8 +1154,9 @@ function buildReplacementIndex(players, injuries, positionIndex) {
     if(!['out','doubtful','questionable'].includes(key))continue;
     const teammate=rosterById.get(id);
     if(!teammate||teammate.active===false)continue;
-    const absenceShare=1-probability(status),minutes=minutesById.get(id)??0,role=roles.get(id);
-    if(absenceShare<=0||minutes<=0||!role||!Object.keys(role).length)continue;
+    const assess=assessPlayerInjury(status,id,injuryPlayProfiles);
+    const absenceShare=assess.absenceShare,minutes=minutesById.get(id)??0,role=roles.get(id);
+    if(absenceShare<=0.08||minutes<=0||!role||!Object.keys(role).length)continue;
     const team=String(teammate.team??'');
     if(!unavailableByTeam.has(team))unavailableByTeam.set(team,[]);
     unavailableByTeam.get(team).push({id,minutes:Math.min(40,minutes)*absenceShare,role});
@@ -855,7 +1168,11 @@ function buildReplacementIndex(players, injuries, positionIndex) {
     const recipientMinutes=new Map();
     for(const absent of unavailable){
       const pool=healthyPool
-        .map(item=>({item,id:String(item.id),minutes:minutesById.get(String(item.id))??0,overlap:roleOverlap(roles.get(String(item.id)),absent.role),availability:statuses.has(String(item.id))?probability(statuses.get(String(item.id))):1}))
+        .map(item=>{
+          const cid=String(item.id);
+          const avail=statuses.has(cid)?assessPlayerInjury(statuses.get(cid),cid,injuryPlayProfiles).chance:1;
+          return {item,id:cid,minutes:minutesById.get(cid)??0,overlap:roleOverlap(roles.get(cid),absent.role),availability:avail};
+        })
         .filter(item=>item.overlap>=.2&&item.availability>0)
         .sort((a,b)=>b.minutes-a.minutes||a.id.localeCompare(b.id))
         .slice(0,5);
@@ -871,19 +1188,24 @@ function buildReplacementIndex(players, injuries, positionIndex) {
   return {teamDistributions,minutesById};
 }
 
+function interpolateStarScale(effectiveStars, anchors) {
+  const [v0, v1, v2, v3] = anchors;
+  if (effectiveStars <= 0) return v0;
+  if (effectiveStars <= 1) return v0 + (v1 - v0) * effectiveStars;
+  if (effectiveStars <= 2) return v1 + (v2 - v1) * (effectiveStars - 1);
+  if (effectiveStars <= 3) return v2 + (v3 - v2) * (effectiveStars - 2);
+  return v3;
+}
+
 /**
  * 跨位置核心球权释放（Usage Redistribution）：
- * 当同队高产核心（场均 >= 28 分且出场 >= 22 分钟）处于 Out / Doubtful / Questionable 时，
- * 按缺阵概率计算释出的进攻球权总量，再按剩余健康主力核心（场均 >= 18 分且出场 >= 20 分钟）
- * 的进攻权重（baseline^1.35，持球后场/侧翼略高）分配跨位置球权增幅。
+ * 当同队高产核心处于 Out / Doubtful / Questionable 时，按历史推断后的真实缺阵概率计算释出球权总量，
+ * 并以连续加权的期望在场核心数（effectiveActiveStars）平滑决定球权集中度，避免挂Q导致档位跳变。
  */
-function buildUsageRedistributionIndex(players, injuries) {
+function buildUsageRedistributionIndex(players, injuries, injuryPlayProfiles = null) {
   const result = new Map();
   const roster = players ?? [];
-  const statuses = new Map(Object.entries(injuries?.statuses ?? {}).map(([id, st]) => [String(id), st]));
-  for (const st of injuries?.restricted ?? []) {
-    if (st?.id != null && !statuses.has(String(st.id))) statuses.set(String(st.id), st);
-  }
+  const statuses = collectInjuryStatuses(injuries);
   if (!statuses.size) return result;
 
   const byTeam = new Map();
@@ -895,6 +1217,9 @@ function buildUsageRedistributionIndex(players, injuries) {
     const baseline = Number.isFinite(logged) && logged > 0 ? logged : statScore(p);
     const mins = playerMinuteBaseline(p);
     if (!Number.isFinite(baseline) || baseline <= 0) continue;
+    const currentGames = Number(p.currentSeasonStats?.games ?? p.gamesPlayed ?? 0);
+    // 本季已有 >=5 场样本时，严格以真实场均 baseline >= 28 认定核心，避免季初高身价低产老将充数
+    const isCoreStar = mins >= 22 && (baseline >= 28 || (currentGames < 5 && Number(p.energy ?? 0) >= 28 && baseline >= 22));
     if (!byTeam.has(team)) byTeam.set(team, []);
     byTeam.get(team).push({
       id: String(p.id),
@@ -904,33 +1229,34 @@ function buildUsageRedistributionIndex(players, injuries) {
       energy: Number(p.energy ?? 0),
       baseline,
       mins,
+      isCoreStar,
     });
   }
 
   for (const [, teamPlayers] of byTeam) {
     const missingStars = [];
     for (const p of teamPlayers) {
+      if (!p.isCoreStar) continue;
       const st = statuses.get(p.id);
       if (!st) continue;
       const key = String(st.key ?? '').toLowerCase();
       if (!['out', 'doubtful', 'questionable'].includes(key)) continue;
-      const absenceShare = 1 - probability(st);
-      if (absenceShare <= 0) continue;
-      if ((p.baseline >= 28 || p.energy >= 28) && p.mins >= 22) {
-        missingStars.push({
-          id: p.id,
-          name: p.name,
-          key,
-          label: st.label ?? key,
-          absenceShare,
-          vacatedLoad: p.baseline * absenceShare,
-        });
-      }
+      const assess = assessPlayerInjury(st, p.id, injuryPlayProfiles);
+      if (assess.absenceShare < 0.12) continue;
+      missingStars.push({
+        id: p.id,
+        name: p.name,
+        key,
+        label: assess.habitualQIronman ? `${st.label ?? key}·预计${Math.round(assess.chance * 100)}%打` : (st.label ?? key),
+        absenceShare: assess.absenceShare,
+        baseline: p.baseline,
+        vacatedLoad: p.baseline * assess.absenceShare,
+      });
     }
     if (!missingStars.length) continue;
 
     const totalVacatedLoad = missingStars.reduce((sum, s) => sum + s.vacatedLoad, 0);
-    const confirmedOutCount = missingStars.filter(s => s.key === 'out' || s.key === 'doubtful').length;
+    const confirmedOutCount = missingStars.filter(s => s.key === 'out' || s.key === 'doubtful' || s.absenceShare >= 0.65).length;
     const missingIdSet = new Set(missingStars.map(s => s.id));
 
     // 计算球队前 5 主力核心总产出，用以衡量本次缺阵带走了全队多少进攻占比（单核队 vs 四巨头队核心区分）
@@ -941,31 +1267,27 @@ function buildUsageRedistributionIndex(players, injuries) {
     const teamCoreLoad = Math.max(90, topFiveRotation.reduce((sum, p) => sum + p.baseline, 0));
     const vacatedTeamShare = clamp(totalVacatedLoad / teamCoreLoad, 0, 0.85);
 
-    // 统计队内当前健康（可出战 >= 75%）的高产核心人数（>= 28 分）：
-    // 剩余 0–1 核 = 单核/无核高集中接管（如马刺缺文班、或 76 人三核全缺只剩马克西）；
-    // 剩余 3+ 核 = 多核深度分摊（如 76 人四巨头只缺 1 人），单人涨幅自动收敛。
-    const activeStarCount = teamPlayers.filter(p => {
-      if (missingIdSet.has(p.id)) return false;
+    // 连续加权计算队内期望在场核心数：健康核按 ~0.97 计，惯性挂Q铁人按 ~0.82 计，普通挂Q按 ~0.55 计，Out 按 0 计
+    const effectiveActiveStars = teamPlayers.reduce((sum, p) => {
+      if (!p.isCoreStar) return sum;
       const st = statuses.get(p.id);
-      const avail = st ? probability(st) : 1;
-      return avail >= 0.75 && (p.baseline >= 28 || p.energy >= 28) && p.mins >= 22;
-    }).length;
+      const avail = st ? assessPlayerInjury(st, p.id, injuryPlayProfiles).chance : 0.97;
+      return sum + avail;
+    }, 0);
+    const activeStarCount = Number(effectiveActiveStars.toFixed(1));
 
-    const concentrationMult = activeStarCount === 0 ? 1.28
-      : activeStarCount === 1 ? 1.12
-      : activeStarCount === 2 ? 0.92
-      : 0.68;
-    const archetypeLabel = activeStarCount === 0 ? '单核缺阵高集中'
-      : activeStarCount === 1 ? '单核主攻接管'
-      : activeStarCount === 2 ? '双核均衡分摊'
+    const concentrationMult = interpolateStarScale(effectiveActiveStars, [1.28, 1.12, 0.92, 0.68]);
+    const archetypeLabel = effectiveActiveStars < 0.6 ? '单核缺阵高集中'
+      : effectiveActiveStars < 1.6 ? '单核主攻接管'
+      : effectiveActiveStars < 2.5 ? '双核均衡分摊'
       : '多核深度分摊';
 
-    // 承接球权的必须是队内健康（非 Out/D/Q）且具备稳定球权的核心轮换（场均 >= 18 分、出场 >= 20 分钟）
+    // 承接球权的必须是队内健康（非缺阵核心且出战率 >= 75%）且具备稳定球权的核心轮换（场均 >= 18 分、出场 >= 20 分钟）
     const recipients = teamPlayers
       .filter(p => {
         if (missingIdSet.has(p.id)) return false;
         const st = statuses.get(p.id);
-        const avail = st ? probability(st) : 1;
+        const avail = st ? assessPlayerInjury(st, p.id, injuryPlayProfiles).chance : 1;
         return avail >= 0.75 && p.baseline >= 18 && p.mins >= 20;
       })
       .map(p => {
@@ -980,12 +1302,14 @@ function buildUsageRedistributionIndex(players, injuries) {
     const totalWeight = recipients.reduce((sum, r) => sum + r.weight, 0);
     if (totalWeight <= 0) continue;
 
-    // 球权转化率与封顶上限均由「缺阵全队产出占比 × 剩余核心集中度」动态决定
+    // 球权转化率与封顶上限均由「缺阵全队产出占比 × 期望剩余核心集中度」平滑决定
     const effectiveTransferRate = clamp(0.24 * (0.72 + vacatedTeamShare * 1.15) * concentrationMult, 0.12, 0.44);
-    const confirmedCapScale = confirmedOutCount >= 1 ? 1.0 : 0.82;
+    const meanAbsenceSeverity = clamp(totalVacatedLoad / Math.max(1, missingStars.reduce((s, x) => s + x.baseline, 0)), 0.15, 1);
+    const confirmedCapScale = confirmedOutCount >= 1 ? 1.0 : (0.76 + 0.24 * meanAbsenceSeverity);
+    const capStarMult = interpolateStarScale(effectiveActiveStars, [1.12, 1.12, 0.90, 0.68]);
     const dynamicCap = Number(clamp(
-      (0.05 + vacatedTeamShare * 0.38 * (activeStarCount <= 1 ? 1.12 : activeStarCount === 2 ? 0.90 : 0.68)) * confirmedCapScale,
-      0.06,
+      (0.05 + vacatedTeamShare * 0.38 * capStarMult) * confirmedCapScale,
+      0.04,
       0.24
     ).toFixed(3));
 
@@ -1013,67 +1337,22 @@ function buildUsageRedistributionIndex(players, injuries) {
 }
 
 function replacementOpportunity(player, players, injuries, positionIndex, weight, replacementIndex=null) {
-  if(replacementIndex){
-    const playerId=String(player.id),team=String(player.team??'');
-    const info=replacementIndex.teamDistributions.get(team);
-    if(!info)return {addedMinutes:0,missingTeammates:0};
-    // Note: original code excludes playerId from `unavailable`, so if player itself was in `unavailable`,
-    // it wouldn't be in `healthyPool` anyway (rawAdded=0) and missingTeammates is unavailableCount - 1.
-    const selfUnavailable=info.unavailableIds.has(playerId);
-    const missingTeammates=info.unavailableCount-(selfUnavailable?1:0);
-    if(missingTeammates<=0)return {addedMinutes:0,missingTeammates:0};
-    const rawAdded=selfUnavailable?0:(info.recipientMinutes.get(playerId)??0);
-    const scale=clamp((Number(weight)||.18)/.18,.65,1.35);
-    const baseline=replacementIndex.minutesById.get(playerId)??playerMinuteBaseline(player);
-    const addedMinutes=clamp(rawAdded*scale,0,Math.min(8,Math.max(0,40-baseline)));
-    return {addedMinutes,missingTeammates};
-  }
-  const roster=players??[];
-  const rosterById=new Map(roster.map(item=>[String(item.id),item]));
-  const statuses=new Map(Object.entries(injuries?.statuses??{}).map(([id,status])=>[String(id),status]));
-  for(const status of injuries?.restricted??[])if(status?.id!=null&&!statuses.has(String(status.id)))statuses.set(String(status.id),status);
-  const roles=new Map(roster.map(item=>[String(item.id),roleDistribution(item,positionIndex?.get(String(item.id)))]));
+  const index=replacementIndex??buildReplacementIndex(players,injuries,positionIndex);
   const playerId=String(player.id),team=String(player.team??'');
-  const unavailable=[];
-  for(const [id,status] of statuses){
-    const key=String(status?.key??'').toLowerCase();
-    if(!['out','doubtful','questionable'].includes(key))continue;
-    const teammate=rosterById.get(id);
-    if(!teammate||id===playerId||String(teammate.team??'')!==team||teammate.active===false)continue;
-    const absenceShare=1-probability(status),minutes=playerMinuteBaseline(teammate),role=roles.get(id);
-    if(absenceShare<=0||minutes<=0||!role||!Object.keys(role).length)continue;
-    unavailable.push({id,minutes:Math.min(40,minutes)*absenceShare,role});
-  }
-  if(!unavailable.length)return {addedMinutes:0,missingTeammates:0};
-  const recipientMinutes=new Map();
-  for(const absent of unavailable){
-    const pool=roster.filter(item=>String(item.team??'')===team&&item.active!==false&&!unavailable.some(other=>other.id===String(item.id))&&playerMinuteBaseline(item)>0)
-      .map(item=>({item,id:String(item.id),minutes:playerMinuteBaseline(item),overlap:roleOverlap(roles.get(String(item.id)),absent.role),availability:statuses.has(String(item.id))?probability(statuses.get(String(item.id))):1}))
-      .filter(item=>item.overlap>=.2&&item.availability>0)
-      .sort((a,b)=>b.minutes-a.minutes||a.id.localeCompare(b.id))
-      .slice(0,5);
-    if(!pool.length)continue;
-    const depthShares=[.42,.24,.15,.11,.08].slice(0,pool.length);
-    const rawWeights=pool.map((candidate,index)=>candidate.overlap*candidate.availability*depthShares[index]);
-    const weightTotal=rawWeights.reduce((sum,value)=>sum+value,0);
-    if(weightTotal<=0)continue;
-    pool.forEach((candidate,index)=>recipientMinutes.set(candidate.id,(recipientMinutes.get(candidate.id)??0)+absent.minutes*rawWeights[index]/weightTotal));
-  }
-  const rawAdded=recipientMinutes.get(playerId)??0;
+  const info=index.teamDistributions.get(team);
+  if(!info)return {addedMinutes:0,missingTeammates:0};
+  const selfUnavailable=info.unavailableIds.has(playerId);
+  const missingTeammates=info.unavailableCount-(selfUnavailable?1:0);
+  if(missingTeammates<=0)return {addedMinutes:0,missingTeammates:0};
+  const rawAdded=selfUnavailable?0:(info.recipientMinutes.get(playerId)??0);
   const scale=clamp((Number(weight)||.18)/.18,.65,1.35);
-  const addedMinutes=clamp(rawAdded*scale,0,Math.min(8,Math.max(0,40-playerMinuteBaseline(player))));
-  return {addedMinutes,missingTeammates:unavailable.length};
-}
-
-function injuryHardExclude(item) {
-  const key=String(item?.key??'').toLowerCase();
-  const label=String(item?.label??'');
-  return ['out','questionable','doubtful'].includes(key) || /缺阵|出战成疑|存疑|大概率缺阵/.test(label);
+  const baseline=index.minutesById.get(playerId)??playerMinuteBaseline(player);
+  const addedMinutes=clamp(rawAdded*scale,0,Math.min(8,Math.max(0,40-baseline)));
+  return {addedMinutes,missingTeammates};
 }
 
 function statScore(p) {
-  const s = (mult) => Number(p[mult] ?? 0);
-  const current = (s('points') + 1.2*s('rebounds') + 1.5*s('assists') + 3*s('steals') + 3*s('blocks') - s('turnovers'));
+  const current = calcBao5Score(p);
   const existingAverage = Number(p.average);
   return current > 0 ? current : existingAverage;
 }
@@ -1130,9 +1409,7 @@ function getGameLines(fixture,game){
     return {oddsTotal:total,totalMarketId:total==null?null:'playsport:international:totals',spread:spread==null?null:Number(Math.abs(spread).toFixed(1)),spreadFavorite:favorite,spreadFromHome,spreadText:spread==null?null:`${favorite??'主队'} ${favoriteSign??''}${Math.abs(spread).toFixed(1)}`,oddsSource:'playsport'};
   }
   const total=marketLine(fixture,'totals');
-  const home=marketLine(fixture,'spreads');
-  const away=marketLine(fixture,'spreads');
-  const spread=home.line??away.line;
+  const spread=marketLine(fixture,'spreads').line;
   const homeAbbr=fixture?.participant1Abbr;
   const favorite=spread==null?null:(spread<0?homeAbbr:fixture?.participant2Abbr);
   return {oddsTotal:total.line,totalMarketId:total.marketId,spread:spread==null?null:Number(Math.abs(spread).toFixed(1)),spreadFavorite:favorite,spreadFromHome:spread==null?null:Number(spread),spreadText:spread==null?null:`${favorite??'主队'} ${spread<0?'-':'+'}${Math.abs(spread).toFixed(1)}`,oddsSource:fixture?'oddspapi':null};

@@ -5,7 +5,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { Bao5, loadConfig } from './bao5.mjs';
 import { loadPlaySportOdds } from '../../odds/playsport/loader.mjs';
-import { attachPlayerActualsFromLogs, buildDashboardData, compareSubmittedWithModel, deriveCalibration, optimizeLineup, playerForecastSnapshot, prepareHistoryForCalibration, ROOT, writePicks, selectAutoMode } from '../../../src/model.mjs';
+import { attachPlayerActualsFromLogs, buildDashboardData, calcBao5Score, compareSubmittedWithModel, deriveCalibration, mergeTodayInjuryChanges, optimizeLineup, playerForecastSnapshot, prepareHistoryForCalibration, ROOT, writePicks, selectAutoMode } from '../../../src/model.mjs';
 import { appendLineupChangeLog, buildLineupChangeDiff } from '../../../src/advanced-context.mjs';
 import { attachPreseasonStats, currentNBASeasonLabel, isPreseasonGame } from '../../../src/preseason-stats.mjs';
 import { refreshCurrentSeasonLogs } from '../../history-player/refresh-current-season.mjs';
@@ -268,7 +268,7 @@ try {
   const injuries=readJson('data/bao5/injury/latest.json');
   injuries.updatedAt=new Date().toISOString();
   const injuryChanges=await fetch('https://nbabao5.cn/api/nba/injury-changes',{headers:{Accept:'application/json'},signal:AbortSignal.timeout(15_000)});
-  if(injuryChanges.ok){const feed=await injuryChanges.json();const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());const current=(feed.changes??[]).filter(change=>Number(change.detectedAt)>=Date.parse(`${today}T00:00:00-04:00`)).sort((a,b)=>Number(a.detectedAt??0)-Number(b.detectedAt??0));for(const change of current){const id=String(change.playerId??'');if(!id)continue;const status=change.to??{};const old=injuries.statuses?.[id]??{};const merged={...old,key:status.key??old.key,label:status.label??old.label,probability:status.probability??old.probability,detail:change.detail??old.detail,source:'injury-changes'};injuries.statuses??={};injuries.statuses[id]=merged;const restricted=(injuries.restricted??[]).filter(item=>String(item.id)!==id);if(!['available','probable'].includes(merged.key))restricted.push({id,...merged});injuries.restricted=restricted;}}
+  if(injuryChanges.ok){mergeTodayInjuryChanges(injuries,await injuryChanges.json());}
   let oddsMeta=readJson('data/odds/latest.json');
   const oddsRefreshInterval=8*60*60*1000;
   const priorOddsAt=Date.parse(oddsMeta.fetchedAt??'');
@@ -363,7 +363,7 @@ try {
         }
         const needsSwap=lineup.players.some(p=>p.starterConfirmed===false);
         if(needsSwap){
-          const swapPool=slate.players.filter(p=>p.starterConfirmed!==false&&!p.injury?.hardExclude&&!['out','questionable','doubtful'].includes(p.injury?.key)&&!p.noCurrentSeasonMinutes&&Number(p.baseScore)>0);
+          const swapPool=slate.players.filter(p=>p.starterConfirmed!==false&&!p.injury?.hardExclude&&!p.noCurrentSeasonMinutes&&Number(p.baseScore)>0);
           const swapOptions=slate.diversification?.enabled?{maxPerGame:slate.diversification.maxPerGame}:null;
           const optimized=(swapOptions?optimizeLineup(swapPool,150,swapOptions):null)??optimizeLineup(swapPool);
           if(!optimized)throw new Error('已确认首发不足以组成合法阵容；为避免空缺，不自动提交');
@@ -474,7 +474,7 @@ try {
     const rowSlate=games.filter(g=>g.date===row.dateKey); if(!rowSlate.length||!rowSlate.every(g=>g.status===3))continue;
     try{
       const chosen=new Set(row.players.map(String)); let total=0,matched=0;
-      for(const game of rowSlate){const id=game.gameId??game.id??game.game_id;if(!id)continue;const box=await api.getGameBoxscore(id);for(const side of [box.game?.homeTeam,box.game?.awayTeam])for(const p of side?.players??[]){if(!chosen.has(String(p.personId)))continue;const s=p.statistics??{};const points=Number(s.points),rebounds=Number(s.reboundsTotal??s.rebounds),assists=Number(s.assists),steals=Number(s.steals),blocks=Number(s.blocks),turnovers=Number(s.turnovers);if(![points,rebounds,assists,steals,blocks,turnovers].every(Number.isFinite))throw new Error(`官方 box score 缺少 ${p.personId} 的完整 Fantasy 统计字段`);total+=points+1.2*rebounds+1.5*assists+3*steals+3*blocks-turnovers;matched++;}}
+      for(const game of rowSlate){const id=game.gameId??game.id??game.game_id;if(!id)continue;const box=await api.getGameBoxscore(id);for(const side of [box.game?.homeTeam,box.game?.awayTeam])for(const p of side?.players??[]){if(!chosen.has(String(p.personId)))continue;const s=p.statistics??{};const points=Number(s.points),rebounds=Number(s.reboundsTotal??s.rebounds),assists=Number(s.assists),steals=Number(s.steals),blocks=Number(s.blocks),turnovers=Number(s.turnovers);if(![points,rebounds,assists,steals,blocks,turnovers].every(Number.isFinite))throw new Error(`官方 box score 缺少 ${p.personId} 的完整 Fantasy 统计字段`);total+=calcBao5Score({points,rebounds,assists,steals,blocks,turnovers});matched++;}}
       if(matched===row.players.length){row.settled=true;row.phase??=rowSlate.some(isPreseasonGame)?'preseason':'regular';row.actualTotal=Number(total.toFixed(1));row.scoreDelta=Number((row.actualTotal-row.expected).toFixed(1));row.resultSource='nba-official-boxscore';row.resultUpdatedAt=new Date().toISOString();historyDirty=true;say(`${row.dateKey} 自动回填实际得分 ${row.actualTotal}`);}
     }catch(e){say(`${row.dateKey} 官方赛果暂不可用：${e.message}`);}
   }

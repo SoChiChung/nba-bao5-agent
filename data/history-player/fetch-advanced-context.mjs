@@ -14,6 +14,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { normEn, normCn } from './name-map.mjs';
 import { TEAM_CN_TO_ABBR } from './matchup.mjs';
+import { calcBao5Score } from '../../src/model.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(here, '../..');
@@ -132,7 +133,7 @@ export function parseScoreboxHtml(gameId, html) {
       const blocks = num(cells[12]);
       const turnovers = num(cells[13]);
       const points = num(cells[15]);
-      const bao5Points = Number((points + 1.2 * rebounds + 1.5 * assists + 3 * steals + 3 * blocks - turnovers).toFixed(1));
+      const bao5Points = Number(calcBao5Score({ points, rebounds, assists, steals, blocks, turnovers }).toFixed(1));
       players.push({
         fnbaId,
         shortNameCn,
