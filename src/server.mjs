@@ -7,7 +7,7 @@ import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { Bao5, loadConfig } from '../data/bao5/bao1/bao5.mjs';
-import { loadPlaySportOdds } from '../data/odds/playsport/loader.mjs';
+import { loadPlaySportMeta, loadPlaySportOdds, mergePublicOddsFixtures, refreshRuntimePublicOdds } from '../data/odds/playsport/loader.mjs';
 import { buildDashboardData, calcBao5Score, compareSubmittedWithModel, deriveCalibration, filterTodayInjuryChanges, mergeTodayInjuryChanges, playerForecastSnapshot, prepareHistoryForCalibration, ROOT, RUNTIME_ROOT, writePicks, selectAutoMode } from './model.mjs';
 import { appendLineupChangeLog, buildLineupChangeDiff } from './advanced-context.mjs';
 import { attachPreseasonStats, currentNBASeasonLabel, isPreseasonGame } from './preseason-stats.mjs';
@@ -35,6 +35,7 @@ const sourceDashboardSnapshotPath = path.join(ROOT, 'data', 'bao5', 'snapshots',
 const FINGERPRINT_FILES = [
   'data/bao5/injury/latest.json',
   'data/odds/latest.json',
+  'data/odds/playsport/latest.json',
   'data/bao5/scores/top-five-lineups.json',
   'data/position/defense_vs_position.json',
   'data/player-position/positions.json',
@@ -403,7 +404,7 @@ async function getDashboard({ refresh = false, forceInjury = false } = {}) {
     const teamCodes = new Set(games.filter(game => statsDates.includes(game.date) && isPreseasonGame(game) === statsPhaseIsPreseason).flatMap(game => [game.home, game.away]));
     // 并行拉取彼此独立的远程数据源，缩短冷启动与后台刷新耗时
     let injuries = readJson('data/bao5/injury/latest.json', null);
-    const [enriched, refreshedInjuries, scoreData, officialCompetition, accountAvatar] = await Promise.all([
+    const [enriched, refreshedInjuries, livePublicOdds, scoreData, officialCompetition, accountAvatar] = await Promise.all([
       attachPreseasonStats(api, players, {
         teamCodes,
         refresh: true,
@@ -413,6 +414,11 @@ async function getDashboard({ refresh = false, forceInjury = false } = {}) {
       }),
       refreshInjuryReport(games, { force: forceInjury }).catch(error => {
         backendWarnings.push(`伤病报告刷新失败，沿用本地报告：${error.message}`);
+        console.warn(backendWarnings.at(-1));
+        return null;
+      }),
+      refreshRuntimePublicOdds({ games, force: refresh }).catch(error => {
+        backendWarnings.push(`实时盘口刷新失败，沿用本地盘口快照：${error.message}`);
         console.warn(backendWarnings.at(-1));
         return null;
       }),
@@ -434,14 +440,18 @@ async function getDashboard({ refresh = false, forceInjury = false } = {}) {
       })),
     };
     if (!injuries) throw new Error('伤病报告不可用，且没有本地快照');
-    const latestOdds = readJson('data/odds/latest.json');
+    const latestOdds = readJson('data/odds/latest.json', {});
     // usage-log.json is intentionally gitignored because it is local runtime state.
     // A fresh deployment may not have it yet, so treat it as an empty usage log.
     const usage=readJson('data/odds/usage-log.json',{monthlyQuota:200,calls:[]});
     const preseasonOddsFile = latestOdds?.tournaments?.nbaPreseason?.file ?? 'nba-preseason/odds_2026-10-02.json';
     const nbaOddsFile = latestOdds?.tournaments?.nba?.file ?? 'nba/odds_2026-10-02.json';
-    const odds = [...readJson(path.join('data/odds',preseasonOddsFile)),...readJson(path.join('data/odds',nbaOddsFile))];
-    const playsportOdds = loadPlaySportOdds(ROOT);
+    const odds = [...readJson(path.join('data/odds',preseasonOddsFile), []),...readJson(path.join('data/odds',nbaOddsFile), [])];
+    const diskPlaysportMeta = loadPlaySportMeta(ROOT);
+    const diskPlaysportOdds = loadPlaySportOdds(ROOT);
+    const playsportOdds = mergePublicOddsFixtures(livePublicOdds?.fixtures ?? [], diskPlaysportOdds);
+    const publicOddsUpdatedAt = livePublicOdds?.capturedAt ?? diskPlaysportMeta?.capturedAt ?? null;
+    const publicOddsSourceLabel = livePublicOdds?.sourceLabel ?? diskPlaysportMeta?.sourceLabel ?? '公开盘口快照';
     const defense = combineDefense(readJson('data/position/defense_vs_position.json'));
     // 复用单次读取的 histories，避免在 getDashboard 内 3 次重复读取 33MB model-history.json
     const histories = readHistory();
@@ -463,7 +473,8 @@ async function getDashboard({ refresh = false, forceInjury = false } = {}) {
     if(prefs.mode==='auto'){data.mode='auto';data.selectedMode=effectiveMode;data.modeLabel=`自动学习 · 当前策略：${data.modeLabel}`;}
     if(prefs.mode==='custom'){data.mode='custom';data.modeLabel='自定义';data.customWeights=prefs.customWeights??{};}
     const month=new Date().toISOString().slice(0,7);const quotaCalls=(usage.calls??[]).filter(c=>String(c.date??'').startsWith(month)&&c.ok).length;const monthlyQuota=Number(usage.monthlyQuota??200);
-    data.sources = { injuries:{serverDate:injuries.serverDate??injuries.date,requestedDate:injuries.requestedDate,available:injuries.available===true,sourceLabel:injuries.sourceLabel??'每日一阵网站伤病报告',updatedAt:injuries.updatedAt}, odds:{fetchedAt:latestOdds.fetchedAt,fetchedAtShanghai:latestOdds.fetchedAtShanghai,fixtures:latestOdds.totalFixtures,monthlyUsed:quotaCalls,monthlyQuota,monthlyRemaining:Math.max(0,monthlyQuota-quotaCalls)}, defense:{season:defense.season??'缺失',currentSeason:currentNBASeasonLabel()}, playerStats:playerStatsMeta };
+    const effectiveOddsAt=[latestOdds?.fetchedAt,publicOddsUpdatedAt].filter(Boolean).sort().at(-1)??null;
+    data.sources = { injuries:{serverDate:injuries.serverDate??injuries.date,requestedDate:injuries.requestedDate,available:injuries.available===true,sourceLabel:injuries.sourceLabel??'每日一阵网站伤病报告',updatedAt:injuries.updatedAt}, odds:{fetchedAt:effectiveOddsAt,fetchedAtShanghai:latestOdds?.fetchedAtShanghai??null,fixtures:playsportOdds.length||(latestOdds?.totalFixtures??0),publicUpdatedAt:publicOddsUpdatedAt,publicSourceLabel:publicOddsSourceLabel,publicFixtures:playsportOdds.length,live:Boolean(livePublicOdds?.live),monthlyUsed:quotaCalls,monthlyQuota,monthlyRemaining:Math.max(0,monthlyQuota-quotaCalls)}, defense:{season:defense.season??'缺失',currentSeason:currentNBASeasonLabel()}, playerStats:playerStatsMeta };
     const playerPositionData = readJson('data/player-position/positions.json', null);
     data.sources.playerPosition = {
       season: playerPositionData?._meta?.seasonLabel ?? null,

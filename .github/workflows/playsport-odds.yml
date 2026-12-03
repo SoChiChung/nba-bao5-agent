@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Refresh NBA spread & total odds via ESPN public API
+      - name: Refresh NBA spread & total odds via ActionNetwork + ESPN public APIs
         run: |
           ARGS="--min-interval-minutes=30"
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then

@@ -1404,26 +1404,53 @@ function getGameLines(fixture,game){
     const total=finiteLine(market.total);
     const spread=finiteLine(market.spread);
     const favorite=market.spreadFavorite==='home'?game.home:market.spreadFavorite==='away'?game.away:null;
-    const favoriteSign=market.spreadFavorite==='home'?'-':market.spreadFavorite==='away'?'+':null;
     const spreadFromHome=finiteLine(market.spreadFromHome)??(spread==null?null:(market.spreadFavorite==='home'?-Math.abs(spread):market.spreadFavorite==='away'?Math.abs(spread):null));
-    return {oddsTotal:total,totalMarketId:total==null?null:'playsport:international:totals',spread:spread==null?null:Number(Math.abs(spread).toFixed(1)),spreadFavorite:favorite,spreadFromHome,spreadText:spread==null?null:`${favorite??'主队'} ${favoriteSign??''}${Math.abs(spread).toFixed(1)}`,oddsSource:'playsport'};
+    const spreadText=spread==null?null:(Math.abs(spread)===0?'PK':`${favorite??'主队'} -${Math.abs(spread).toFixed(1)}`);
+    return {oddsTotal:total,totalMarketId:total==null?null:'playsport:international:totals',spread:spread==null?null:Number(Math.abs(spread).toFixed(1)),spreadFavorite:favorite,spreadFromHome,spreadText,oddsSource:'playsport'};
   }
   const total=marketLine(fixture,'totals');
   const spread=marketLine(fixture,'spreads').line;
   const homeAbbr=fixture?.participant1Abbr;
   const favorite=spread==null?null:(spread<0?homeAbbr:fixture?.participant2Abbr);
-  return {oddsTotal:total.line,totalMarketId:total.marketId,spread:spread==null?null:Number(Math.abs(spread).toFixed(1)),spreadFavorite:favorite,spreadFromHome:spread==null?null:Number(spread),spreadText:spread==null?null:`${favorite??'主队'} ${spread<0?'-':'+'}${Math.abs(spread).toFixed(1)}`,oddsSource:fixture?'oddspapi':null};
+  const spreadText=spread==null?null:(Math.abs(spread)===0?'PK':`${favorite??'主队'} -${Math.abs(spread).toFixed(1)}`);
+  return {oddsTotal:total.line,totalMarketId:total.marketId,spread:spread==null?null:Number(Math.abs(spread).toFixed(1)),spreadFavorite:favorite,spreadFromHome:spread==null?null:Number(spread),spreadText,oddsSource:fixture?'oddspapi':null};
+}
+
+function fixtureMatchesGameDate(fixture, game) {
+  const gameMs = Date.parse(game?.utc ?? '');
+  const fixtureMs = Date.parse(fixture?.startTime ?? '');
+  if (Number.isFinite(gameMs) && Number.isFinite(fixtureMs)) {
+    return Math.abs(fixtureMs - gameMs) <= 36 * 3600_000;
+  }
+  if (fixture?.source === 'playsport' && fixture.scheduleDate && game?.date) {
+    return fixture.scheduleDate === game.date;
+  }
+  return true;
 }
 
 function findOdds(fixtures, game) {
-  return fixtures.find(f => f.participant1Abbr === game.home && f.participant2Abbr === game.away
-    && (f.source!=='playsport'||!f.scheduleDate||f.scheduleDate===game.date));
+  return fixtures.find(f =>
+    f.participant1Abbr === game.home
+    && f.participant2Abbr === game.away
+    && fixtureMatchesGameDate(f, game)
+  );
 }
 
 function findOddsWithFallback(primary, fallback, game){
-  const original=findOdds(primary,game);
-  if(original&&(marketLine(original,'totals').line!=null||marketLine(original,'spreads').line!=null))return original;
-  return findOdds(fallback,game)??original;
+  const original = findOdds(primary, game);
+  const backup = findOdds(fallback, game);
+  const origHasLines = Boolean(original && (marketLine(original,'totals').line!=null || marketLine(original,'spreads').line!=null));
+  const backupHasLines = Boolean(backup && (finiteLine(backup.international?.total)!=null || finiteLine(backup.international?.spread)!=null || finiteLine(backup.international?.spreadFromHome)!=null));
+  if (origHasLines && backupHasLines) {
+    const origUpdated = Date.parse(original.updatedAt ?? '');
+    const backupUpdated = Date.parse(backup.updatedAt ?? '');
+    if (Number.isFinite(backupUpdated) && (!Number.isFinite(origUpdated) || backupUpdated > origUpdated)) {
+      return backup;
+    }
+  }
+  if (origHasLines) return original;
+  if (backupHasLines) return backup;
+  return backup ?? original ?? null;
 }
 
 function parseCsv(text) {
