@@ -1,0 +1,71 @@
+{
+  "source": "playsport",
+  "upstream": "espn-scoreboard",
+  "league": "NBA",
+  "scheduleDate": "2026-12-04",
+  "scheduleTimezone": "Asia/Shanghai",
+  "capturedAt": "2026-12-03T04:59:48.771Z",
+  "marketLabel": "ESPN / DraftKings",
+  "games": [
+    {
+      "gameId": "401910086",
+      "startTimeLocal": "2026-12-04T08:30:00+08:00",
+      "startTime": "2026-12-04T00:30:00.000Z",
+      "away": "WAS",
+      "home": "MIA",
+      "awayName": "Washington Wizards",
+      "homeName": "Miami Heat",
+      "statusAtCapture": "upcoming",
+      "provider": "DraftKings",
+      "international": {
+        "spreadFavorite": "home",
+        "spread": 10.5,
+        "spreadFromHome": -10.5,
+        "spreadText": "MIA -10.5",
+        "total": 231.5,
+        "totalText": "O/U 231.5"
+      },
+      "url": "https://www.espn.com/nba/game/_/gameId/401910086"
+    },
+    {
+      "gameId": "401910087",
+      "startTimeLocal": "2026-12-04T09:00:00+08:00",
+      "startTime": "2026-12-04T01:00:00.000Z",
+      "away": "CLE",
+      "home": "CHI",
+      "awayName": "Cleveland Cavaliers",
+      "homeName": "Chicago Bulls",
+      "statusAtCapture": "upcoming",
+      "provider": "DraftKings",
+      "international": {
+        "spreadFavorite": "away",
+        "spread": 4.5,
+        "spreadFromHome": 4.5,
+        "spreadText": "CLE -4.5",
+        "total": 238.5,
+        "totalText": "O/U 238.5"
+      },
+      "url": "https://www.espn.com/nba/game/_/gameId/401910087"
+    },
+    {
+      "gameId": "401910089",
+      "startTimeLocal": "2026-12-04T11:00:00+08:00",
+      "startTime": "2026-12-04T03:00:00.000Z",
+      "away": "UTA",
+      "home": "POR",
+      "awayName": "Utah Jazz",
+      "homeName": "Portland Trail Blazers",
+      "statusAtCapture": "upcoming",
+      "provider": "DraftKings",
+      "international": {
+        "spreadFavorite": "home",
+        "spread": 10.5,
+        "spreadFromHome": -10.5,
+        "spreadText": "POR -10.5",
+        "total": 224.5,
+        "totalText": "O/U 224.5"
+      },
+      "url": "https://www.espn.com/nba/game/_/gameId/401910089"
+    }
+  ]
+}

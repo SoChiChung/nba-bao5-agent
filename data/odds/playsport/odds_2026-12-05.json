@@ -1,0 +1,51 @@
+{
+  "source": "playsport",
+  "upstream": "espn-scoreboard",
+  "league": "NBA",
+  "scheduleDate": "2026-12-05",
+  "scheduleTimezone": "Asia/Shanghai",
+  "capturedAt": "2026-12-03T04:59:48.771Z",
+  "marketLabel": "ESPN / DraftKings",
+  "games": [
+    {
+      "gameId": "401909450",
+      "startTimeLocal": "2026-12-05T08:00:00+08:00",
+      "startTime": "2026-12-05T00:00:00.000Z",
+      "away": "PHI",
+      "home": "ATL",
+      "awayName": "Philadelphia 76ers",
+      "homeName": "Atlanta Hawks",
+      "statusAtCapture": "upcoming",
+      "provider": "DraftKings",
+      "international": {
+        "spreadFavorite": "away",
+        "spread": 2.5,
+        "spreadFromHome": 2.5,
+        "spreadText": "PHI -2.5",
+        "total": 227.5,
+        "totalText": "O/U 227.5"
+      },
+      "url": "https://www.espn.com/nba/game/_/gameId/401909450"
+    },
+    {
+      "gameId": "401909451",
+      "startTimeLocal": "2026-12-05T10:30:00+08:00",
+      "startTime": "2026-12-05T02:30:00.000Z",
+      "away": "SAS",
+      "home": "DAL",
+      "awayName": "San Antonio Spurs",
+      "homeName": "Dallas Mavericks",
+      "statusAtCapture": "upcoming",
+      "provider": "DraftKings",
+      "international": {
+        "spreadFavorite": "away",
+        "spread": 9.5,
+        "spreadFromHome": 9.5,
+        "spreadText": "SA -9.5",
+        "total": 222.5,
+        "totalText": "O/U 222.5"
+      },
+      "url": "https://www.espn.com/nba/game/_/gameId/401909451"
+    }
+  ]
+}
