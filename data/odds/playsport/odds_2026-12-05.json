@@ -1,14 +1,14 @@
 {
   "source": "playsport",
-  "upstream": "espn-scoreboard",
+  "upstream": "actionnetwork+espn",
   "league": "NBA",
   "scheduleDate": "2026-12-05",
   "scheduleTimezone": "Asia/Shanghai",
-  "capturedAt": "2026-12-03T04:59:48.771Z",
-  "marketLabel": "ESPN / DraftKings",
+  "capturedAt": "2026-12-04T05:56:23.959Z",
+  "marketLabel": "ActionNetwork + ESPN / DraftKings 实时盘口",
   "games": [
     {
-      "gameId": "401909450",
+      "gameId": "an-309986",
       "startTimeLocal": "2026-12-05T08:00:00+08:00",
       "startTime": "2026-12-05T00:00:00.000Z",
       "away": "PHI",
@@ -16,19 +16,19 @@
       "awayName": "Philadelphia 76ers",
       "homeName": "Atlanta Hawks",
       "statusAtCapture": "upcoming",
-      "provider": "DraftKings",
+      "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "away",
-        "spread": 2.5,
-        "spreadFromHome": 2.5,
-        "spreadText": "PHI -2.5",
+        "spread": 1.5,
+        "spreadFromHome": 1.5,
+        "spreadText": "PHI -1.5",
         "total": 227.5,
         "totalText": "O/U 227.5"
       },
-      "url": "https://www.espn.com/nba/game/_/gameId/401909450"
+      "url": "https://www.actionnetwork.com/nba/odds"
     },
     {
-      "gameId": "401909451",
+      "gameId": "an-309987",
       "startTimeLocal": "2026-12-05T10:30:00+08:00",
       "startTime": "2026-12-05T02:30:00.000Z",
       "away": "SAS",
@@ -36,16 +36,16 @@
       "awayName": "San Antonio Spurs",
       "homeName": "Dallas Mavericks",
       "statusAtCapture": "upcoming",
-      "provider": "DraftKings",
+      "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "away",
-        "spread": 9.5,
-        "spreadFromHome": 9.5,
-        "spreadText": "SA -9.5",
-        "total": 222.5,
-        "totalText": "O/U 222.5"
+        "spread": 8.5,
+        "spreadFromHome": 8.5,
+        "spreadText": "SAS -8.5",
+        "total": 223.5,
+        "totalText": "O/U 223.5"
       },
-      "url": "https://www.espn.com/nba/game/_/gameId/401909451"
+      "url": "https://www.actionnetwork.com/nba/odds"
     }
   ]
 }

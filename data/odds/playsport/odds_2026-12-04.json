@@ -1,71 +1,71 @@
 {
   "source": "playsport",
-  "upstream": "espn-scoreboard",
+  "upstream": "actionnetwork+espn",
   "league": "NBA",
   "scheduleDate": "2026-12-04",
   "scheduleTimezone": "Asia/Shanghai",
-  "capturedAt": "2026-12-03T04:59:48.771Z",
-  "marketLabel": "ESPN / DraftKings",
+  "capturedAt": "2026-12-04T05:56:23.959Z",
+  "marketLabel": "ActionNetwork + ESPN / DraftKings 实时盘口",
   "games": [
     {
-      "gameId": "401910086",
+      "gameId": "an-295538",
       "startTimeLocal": "2026-12-04T08:30:00+08:00",
       "startTime": "2026-12-04T00:30:00.000Z",
       "away": "WAS",
       "home": "MIA",
       "awayName": "Washington Wizards",
       "homeName": "Miami Heat",
-      "statusAtCapture": "upcoming",
-      "provider": "DraftKings",
+      "statusAtCapture": "finished",
+      "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "home",
-        "spread": 10.5,
-        "spreadFromHome": -10.5,
-        "spreadText": "MIA -10.5",
+        "spread": 7.5,
+        "spreadFromHome": -7.5,
+        "spreadText": "MIA -7.5",
         "total": 231.5,
         "totalText": "O/U 231.5"
       },
-      "url": "https://www.espn.com/nba/game/_/gameId/401910086"
+      "url": "https://www.actionnetwork.com/nba/odds"
     },
     {
-      "gameId": "401910087",
+      "gameId": "an-295539",
       "startTimeLocal": "2026-12-04T09:00:00+08:00",
       "startTime": "2026-12-04T01:00:00.000Z",
       "away": "CLE",
       "home": "CHI",
       "awayName": "Cleveland Cavaliers",
       "homeName": "Chicago Bulls",
-      "statusAtCapture": "upcoming",
-      "provider": "DraftKings",
+      "statusAtCapture": "finished",
+      "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "away",
-        "spread": 4.5,
-        "spreadFromHome": 4.5,
-        "spreadText": "CLE -4.5",
-        "total": 238.5,
-        "totalText": "O/U 238.5"
+        "spread": 10,
+        "spreadFromHome": 10,
+        "spreadText": "CLE -10.0",
+        "total": 226.5,
+        "totalText": "O/U 226.5"
       },
-      "url": "https://www.espn.com/nba/game/_/gameId/401910087"
+      "url": "https://www.actionnetwork.com/nba/odds"
     },
     {
-      "gameId": "401910089",
+      "gameId": "an-295541",
       "startTimeLocal": "2026-12-04T11:00:00+08:00",
       "startTime": "2026-12-04T03:00:00.000Z",
       "away": "UTA",
       "home": "POR",
       "awayName": "Utah Jazz",
       "homeName": "Portland Trail Blazers",
-      "statusAtCapture": "upcoming",
-      "provider": "DraftKings",
+      "statusAtCapture": "finished",
+      "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "home",
-        "spread": 10.5,
-        "spreadFromHome": -10.5,
-        "spreadText": "POR -10.5",
+        "spread": 11.5,
+        "spreadFromHome": -11.5,
+        "spreadText": "POR -11.5",
         "total": 224.5,
         "totalText": "O/U 224.5"
       },
-      "url": "https://www.espn.com/nba/game/_/gameId/401910089"
+      "url": "https://www.actionnetwork.com/nba/odds"
     }
   ]
 }
