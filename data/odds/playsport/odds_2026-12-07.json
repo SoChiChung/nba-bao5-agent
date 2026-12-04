@@ -1,0 +1,31 @@
+{
+  "source": "playsport",
+  "upstream": "actionnetwork+espn",
+  "league": "NBA",
+  "scheduleDate": "2026-12-07",
+  "scheduleTimezone": "Asia/Shanghai",
+  "capturedAt": "2026-12-04T22:29:56.804Z",
+  "marketLabel": "ActionNetwork + ESPN / DraftKings 实时盘口",
+  "games": [
+    {
+      "gameId": "an-309991",
+      "startTimeLocal": "2026-12-07T04:30:00+08:00",
+      "startTime": "2026-12-06T20:30:00.000Z",
+      "away": "PHX",
+      "home": "HOU",
+      "awayName": "Phoenix Suns",
+      "homeName": "Houston Rockets",
+      "statusAtCapture": "upcoming",
+      "provider": "ActionNetwork (Consensus)",
+      "international": {
+        "spreadFavorite": "home",
+        "spread": 9.5,
+        "spreadFromHome": -9.5,
+        "spreadText": "HOU -9.5",
+        "total": 219.5,
+        "totalText": "O/U 219.5"
+      },
+      "url": "https://www.actionnetwork.com/nba/odds"
+    }
+  ]
+}
