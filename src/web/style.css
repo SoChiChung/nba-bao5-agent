@@ -225,7 +225,7 @@
 .upside-tag{display:block;margin-top:2px;color:#d47716;font-size:10px;font-weight:700;white-space:nowrap}
 
 /* Shareable player cards */
-.lineup-heading-actions,.top20-heading-actions{display:flex;align-items:center;gap:10px}
+.lineup-heading-actions,.top20-heading-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .lineup-title-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .ddl-countdown{display:inline-flex;align-items:baseline;gap:7px;padding:6px 10px;border:1px solid #dfe5f8;border-radius:20px;background:#f7f9ff;color:#465fae;font-size:12px;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
 .ddl-countdown-label{color:#7785ac;font-weight:600}
@@ -850,6 +850,8 @@ tbody tr:hover{background:rgba(217,84,30,.045)}
 .ddl-countdown.is-urgent{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
 .share-image-button{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
 .share-image-button:hover{border-color:var(--accent);color:var(--accent)}
+.share-download-button{background:var(--accent-soft);border-color:rgba(217,84,30,.28);color:var(--accent)}
+.share-download-button:hover{background:var(--accent);border-color:var(--accent);color:#FAF7F0}
 .loader{border-color:var(--line);border-top-color:var(--accent)}
 dialog{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 .toast{background:#111111;color:#F3EEE3;border:1px solid rgba(217,84,30,.4)}
