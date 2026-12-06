@@ -4,7 +4,7 @@
   "league": "NBA",
   "scheduleDate": "2026-12-06",
   "scheduleTimezone": "Asia/Shanghai",
-  "capturedAt": "2026-12-06T02:46:33.010Z",
+  "capturedAt": "2026-12-06T11:51:29.815Z",
   "marketLabel": "ActionNetwork + ESPN / DraftKings 实时盘口",
   "games": [
     {
@@ -15,13 +15,13 @@
       "home": "DET",
       "awayName": "Boston Celtics",
       "homeName": "Detroit Pistons",
-      "statusAtCapture": "live",
+      "statusAtCapture": "finished",
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "away",
-        "spread": 7,
-        "spreadFromHome": 7,
-        "spreadText": "BOS -7.0",
+        "spread": 8.5,
+        "spreadFromHome": 8.5,
+        "spreadText": "BOS -8.5",
         "total": 205.5,
         "totalText": "O/U 205.5"
       },
@@ -35,15 +35,15 @@
       "home": "POR",
       "awayName": "Memphis Grizzlies",
       "homeName": "Portland Trail Blazers",
-      "statusAtCapture": "upcoming",
+      "statusAtCapture": "finished",
       "provider": "ActionNetwork (Consensus)",
       "international": {
-        "spreadFavorite": "home",
-        "spread": 3.5,
-        "spreadFromHome": -3.5,
-        "spreadText": "POR -3.5",
-        "total": 222.5,
-        "totalText": "O/U 222.5"
+        "spreadFavorite": "away",
+        "spread": 1.5,
+        "spreadFromHome": 1.5,
+        "spreadText": "MEM -1.5",
+        "total": 209,
+        "totalText": "O/U 209"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     }
