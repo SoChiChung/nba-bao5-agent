@@ -4,7 +4,7 @@
   "league": "NBA",
   "scheduleDate": "2026-12-06",
   "scheduleTimezone": "Asia/Shanghai",
-  "capturedAt": "2026-12-05T21:30:58.612Z",
+  "capturedAt": "2026-12-06T02:46:33.010Z",
   "marketLabel": "ActionNetwork + ESPN / DraftKings 实时盘口",
   "games": [
     {
@@ -15,15 +15,15 @@
       "home": "DET",
       "awayName": "Boston Celtics",
       "homeName": "Detroit Pistons",
-      "statusAtCapture": "upcoming",
+      "statusAtCapture": "live",
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "away",
-        "spread": 5.5,
-        "spreadFromHome": 5.5,
-        "spreadText": "BOS -5.5",
-        "total": 206.5,
-        "totalText": "O/U 206.5"
+        "spread": 7,
+        "spreadFromHome": 7,
+        "spreadText": "BOS -7.0",
+        "total": 205.5,
+        "totalText": "O/U 205.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     },
@@ -39,11 +39,11 @@
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "home",
-        "spread": 4.5,
-        "spreadFromHome": -4.5,
-        "spreadText": "POR -4.5",
-        "total": 223.5,
-        "totalText": "O/U 223.5"
+        "spread": 3.5,
+        "spreadFromHome": -3.5,
+        "spreadText": "POR -3.5",
+        "total": 222.5,
+        "totalText": "O/U 222.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     }
