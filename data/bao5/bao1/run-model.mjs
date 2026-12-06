@@ -269,27 +269,43 @@ try {
   injuries.updatedAt=new Date().toISOString();
   const injuryChanges=await fetch('https://nbabao5.cn/api/nba/injury-changes',{headers:{Accept:'application/json'},signal:AbortSignal.timeout(15_000)});
   if(injuryChanges.ok){mergeTodayInjuryChanges(injuries,await injuryChanges.json());}
-  let oddsMeta=readJson('data/odds/latest.json');
+  try{run('../../odds/playsport/fetch-playsport.mjs',['--min-interval-minutes=30']);}
+  catch(error){say(`公开盘口快照刷新失败，沿用现有盘口快照：${error.message}`);}
+  let playsportMeta=(()=>{try{return readJson('data/odds/playsport/latest.json');}catch{return null;}})();
+  let oddsMeta=(()=>{try{return readJson('data/odds/latest.json');}catch{return {};}})();
   const oddsRefreshInterval=8*60*60*1000;
-  const priorOddsAt=Date.parse(oddsMeta.fetchedAt??'');
+  const priorOddsAt=Date.parse(oddsMeta?.fetchedAt??'');
   let refreshedOdds=false;
   const scheduledOddsRefresh=process.env.GITHUB_EVENT_NAME==='schedule'&&['0 11 * * *','0 16 * * *','0 22 * * *','0 19 * * *','0 0 * * *','0 6 * * *'].includes(process.env.GITHUB_EVENT_SCHEDULE);
   if(scheduledOddsRefresh||!Number.isFinite(priorOddsAt)||Date.now()-priorOddsAt>=oddsRefreshInterval){
     if(process.env.ODDSPAPI_API_KEY||fs.existsSync(path.join(ROOT,'data','odds','config.json'))){
-      try{run('../../odds/fetch-odds.mjs',['--commit','--force']);oddsMeta=readJson('data/odds/latest.json');refreshedOdds=true;}catch(error){throw new Error(`${scheduledOddsRefresh?'定时赔率刷新':'赔率已达到 8 小时刷新间隔'}但抓取失败，停止自动提交：${error.message}`);}
-    }else throw new Error(`${scheduledOddsRefresh?'定时赔率刷新':'赔率已达到 8 小时刷新间隔'}但未配置 API key，停止自动提交`);
+      try{run('../../odds/fetch-odds.mjs',['--commit','--force']);oddsMeta=readJson('data/odds/latest.json');refreshedOdds=true;}catch(error){say(`Oddspapi 刷新失败，自动降级使用公开实时盘口：${error.message}`);}
+    }else{
+      say('未配置 Oddspapi API key，直接使用 ActionNetwork + ESPN 公开实时盘口');
+    }
   }else{
-    say(`赔率快照仍在 8 小时刷新周期内（${new Date(priorOddsAt).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai'})} 北京时间），本次跳过抓取`);
+    say(`Oddspapi 快照仍在 8 小时刷新周期内（${new Date(priorOddsAt).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai'})} 北京时间），本次跳过抓取`);
   }
   const freshnessLimit=8*60*60*1000;
-  if(!Number.isFinite(Date.parse(oddsMeta.fetchedAt)))throw new Error('没有有效赔率快照，停止自动提交');
-  if(Date.now()-Date.parse(oddsMeta.fetchedAt)>freshnessLimit)throw new Error('赔率数据超过 8 小时或时间无效，停止自动提交');
+  const oddspapiAt=Date.parse(oddsMeta?.fetchedAt??'');
+  let publicOddsAt=Date.parse(playsportMeta?.capturedAt??'');
+  let latestOddsAt=Math.max(Number.isFinite(oddspapiAt)?oddspapiAt:-Infinity,Number.isFinite(publicOddsAt)?publicOddsAt:-Infinity);
+  if(!Number.isFinite(latestOddsAt)||Date.now()-latestOddsAt>freshnessLimit){
+    try{
+      run('../../odds/playsport/fetch-playsport.mjs',['--force']);
+      playsportMeta=readJson('data/odds/playsport/latest.json');
+      publicOddsAt=Date.parse(playsportMeta?.capturedAt??'');
+      latestOddsAt=Math.max(Number.isFinite(oddspapiAt)?oddspapiAt:-Infinity,Number.isFinite(publicOddsAt)?publicOddsAt:-Infinity);
+    }catch(error){
+      say(`公开盘口强制兜底刷新失败：${error.message}`);
+    }
+  }
+  if(!Number.isFinite(latestOddsAt)||Date.now()-latestOddsAt>freshnessLimit)throw new Error('所有盘口源均超过 8 小时或时间无效，停止自动提交');
   if(!Number.isFinite(Date.parse(injuries.updatedAt))||Date.now()-Date.parse(injuries.updatedAt)>30*60*1000)throw new Error('伤病数据超过 30 分钟或时间无效，停止自动提交');
   const preseasonOddsFile=oddsMeta?.tournaments?.nbaPreseason?.file??'nba-preseason/odds_2026-10-02.json';
   const nbaOddsFile=oddsMeta?.tournaments?.nba?.file??'nba/odds_2026-10-02.json';
-  const odds=[...readJson(path.join('data/odds',preseasonOddsFile)),...readJson(path.join('data/odds',nbaOddsFile))];
-  try{run('../../odds/playsport/fetch-playsport.mjs',['--min-interval-minutes=30']);}
-  catch(error){say(`公开盘口快照补抓失败，沿用现有盘口快照：${error.message}`);}
+  const readOddsSafe=rel=>{try{return readJson(path.join('data/odds',rel));}catch{return [];}};
+  const odds=[...readOddsSafe(preseasonOddsFile),...readOddsSafe(nbaOddsFile)];
   const playsportOdds=loadPlaySportOdds(ROOT);
   const defenseData=readJson('data/position/defense_vs_position.json');
   const playerPositionData=readJson('data/player-position/positions.json');

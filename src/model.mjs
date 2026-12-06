@@ -868,15 +868,19 @@ export function buildDashboardData({ players, schedule, injuries, odds, playspor
     const candidates = slatePlayers.map(p =>
       scorePlayer(p, { dateKey, dayGames, gameOdds, injuries, siteInjuries, defenseRows, defenseIndex, positionEstimate:playerPositionIndex.get(String(p.id))??null, positionIndex:playerPositionIndex, replacementIndex, usageRedistributionIndex, starReturnIndex, advancedContextIndex, injuryPlayProfiles:slateInjuryProfiles, playersById, popularityIndex, calibrationFactor:calibrationForPhase(preseason?'preseason':'regular'), preseason, priorTeamGameDate:priorGameByTeam.get(p.team)??null, weights, players, lineupFeedback, positionBaselines })
     );
-    // Compare <=20-energy players with this slate's own low-energy pool. This
-    // bounded adjustment affects lineup choices, not displayed projections.
-    const lowEnergyValues=candidates.filter(p=>Number(p.energy)>0&&Number(p.energy)<=20&&p.projected>0).map(p=>p.projected/Number(p.energy)).sort((a,b)=>a-b);
-    const valueBenchmark=lowEnergyValues.length?lowEnergyValues[Math.floor(lowEnergyValues.length/2)]:0;
+    // 背包 DP 在优化总预计分时已天然衡量「分/能量」，不再对低能量叠加双重性价比加权；
+    // 改为仅在选阵评分上对 <=15 能量的低分钟（<20m）或高波动（近 6 场 CV > 40%）边缘底薪加温和防爆雷折扣（预计分展示不变）。
     for(const p of candidates){
-      const energy=Number(p.energy),efficiency=energy>0?p.projected/energy:0;
-      p.valueBoost=energy>0&&energy<=20&&valueBenchmark>0?clamp((efficiency/valueBenchmark-1)*0.06,0,0.08):0;
+      const energy=Number(p.energy),mins=Number(p.projectedMinutes??0);
+      const cv=Number(p.currentSeasonStats?.recentCoefficientOfVariation);
+      let riskAdj=0;
+      if(energy>0&&energy<=15){
+        if(mins>0&&mins<20)riskAdj-=0.05;
+        if(Number.isFinite(cv)&&cv>0.40)riskAdj-=clamp((cv-0.40)*0.25,0,0.06);
+      }
+      p.valueBoost=Number(riskAdj.toFixed(4));
       p.selectionScore=round(p.projected*(1+p.valueBoost));
-      if(p.valueBoost>0)p.reasons.push(`低能量性价比修正：能量 ${energy}，预计分/能量 ${round(efficiency)}，高于当日 20 能量以内候选中位数 ${round(valueBenchmark)}；选阵评分 +${round(p.valueBoost*100)}%（封顶 8%，预计分不变）`);
+      if(riskAdj<0)p.reasons.push(`低薪高波动防爆雷修正：能量 ${energy}，预计 ${round(mins)} 分钟${Number.isFinite(cv)?`、近6场CV ${Math.round(cv*100)}%`:''}，选阵评分 ${round(riskAdj*100)}%（预计分不变）`);
     }
     // Keep unknown-baseline players visible for diagnosis, but do not let their
     // zero score win a lineup slot through energy/tie-break behavior.
