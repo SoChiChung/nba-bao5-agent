@@ -1,0 +1,91 @@
+{
+  "source": "playsport",
+  "upstream": "actionnetwork+espn",
+  "league": "NBA",
+  "scheduleDate": "2026-12-08",
+  "scheduleTimezone": "Asia/Shanghai",
+  "capturedAt": "2026-12-07T02:04:51.123Z",
+  "marketLabel": "ActionNetwork + ESPN / DraftKings 实时盘口",
+  "games": [
+    {
+      "gameId": "an-309998",
+      "startTimeLocal": "2026-12-08T08:00:00+08:00",
+      "startTime": "2026-12-08T00:00:00.000Z",
+      "away": "MIA",
+      "home": "IND",
+      "awayName": "Miami Heat",
+      "homeName": "Indiana Pacers",
+      "statusAtCapture": "upcoming",
+      "provider": "ActionNetwork (Consensus)",
+      "international": {
+        "spreadFavorite": "home",
+        "spread": 1.5,
+        "spreadFromHome": -1.5,
+        "spreadText": "IND -1.5",
+        "total": 237,
+        "totalText": "O/U 237"
+      },
+      "url": "https://www.actionnetwork.com/nba/odds"
+    },
+    {
+      "gameId": "an-309999",
+      "startTimeLocal": "2026-12-08T08:30:00+08:00",
+      "startTime": "2026-12-08T00:30:00.000Z",
+      "away": "CHA",
+      "home": "TOR",
+      "awayName": "Charlotte Hornets",
+      "homeName": "Toronto Raptors",
+      "statusAtCapture": "upcoming",
+      "provider": "ActionNetwork (Consensus)",
+      "international": {
+        "spreadFavorite": "home",
+        "spread": 5.5,
+        "spreadFromHome": -5.5,
+        "spreadText": "TOR -5.5",
+        "total": 210.5,
+        "totalText": "O/U 210.5"
+      },
+      "url": "https://www.actionnetwork.com/nba/odds"
+    },
+    {
+      "gameId": "an-310000",
+      "startTimeLocal": "2026-12-08T09:00:00+08:00",
+      "startTime": "2026-12-08T01:00:00.000Z",
+      "away": "GSW",
+      "home": "NOP",
+      "awayName": "Golden State Warriors",
+      "homeName": "New Orleans Pelicans",
+      "statusAtCapture": "upcoming",
+      "provider": "ActionNetwork (Consensus)",
+      "international": {
+        "spreadFavorite": "away",
+        "spread": 3.5,
+        "spreadFromHome": 3.5,
+        "spreadText": "GSW -3.5",
+        "total": 229,
+        "totalText": "O/U 229"
+      },
+      "url": "https://www.actionnetwork.com/nba/odds"
+    },
+    {
+      "gameId": "an-310001",
+      "startTimeLocal": "2026-12-08T09:00:00+08:00",
+      "startTime": "2026-12-08T01:00:00.000Z",
+      "away": "BKN",
+      "home": "CHI",
+      "awayName": "Brooklyn Nets",
+      "homeName": "Chicago Bulls",
+      "statusAtCapture": "upcoming",
+      "provider": "ActionNetwork (Consensus)",
+      "international": {
+        "spreadFavorite": "home",
+        "spread": 3.5,
+        "spreadFromHome": -3.5,
+        "spreadText": "CHI -3.5",
+        "total": 232.5,
+        "totalText": "O/U 232.5"
+      },
+      "url": "https://www.actionnetwork.com/nba/odds"
+    }
+  ]
+}
