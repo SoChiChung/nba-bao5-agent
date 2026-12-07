@@ -129,23 +129,50 @@ jobs:
           rm -f data/bao5/bao1/config.json data/odds/config.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/bao5/bao1/model-history.json data/bao5/bao1/scheduler-state.json data/bao5/bao1/automation-runs.json data/bao5/bao1/model-picks-*.json data/bao5/injury data/odds/latest.json data/odds/nba data/odds/nba-preseason data/odds/playsport data/bao5/league/latest.json data/bao5/league/snapshots data/bao5/league/changes data/bao5/scores/top-five-lineups.json data/bao5/scores/rankings_*.json data/position/defense_vs_position.json data/fantasy
-          if [ -f data/player-position/positions.json ]; then git add data/player-position/positions.json; fi
-          if [ -d data/player-position/snapshots ]; then git add data/player-position/snapshots; fi
-          for file in data/position/defense_vs_position_*.csv; do
-            if [ -e "$file" ]; then git add "$file"; fi
+          for target in \
+            data/bao5/bao1/model-history.json \
+            data/bao5/bao1/preseason-player-stats.json \
+            data/bao5/bao1/scheduler-state.json \
+            data/bao5/bao1/automation-runs.json \
+            data/bao5/injury \
+            data/odds/latest.json \
+            data/odds/nba \
+            data/odds/nba-preseason \
+            data/odds/playsport \
+            data/bao5/league/latest.json \
+            data/bao5/league/snapshots \
+            data/bao5/league/changes \
+            data/bao5/scores/top-five-lineups.json \
+            data/position/defense_vs_position.json \
+            data/fantasy \
+            data/player-position/positions.json \
+            data/player-position/snapshots \
+            data/history-player/current-season-logs.json \
+            data/history-player/season-scoreboxes.json \
+            data/bao5/snapshots/dashboard-latest.json; do
+            if [ -e "$target" ]; then git add "$target"; fi
           done
-          if [ -f data/history-player/current-season-logs.json ]; then git add data/history-player/current-season-logs.json; fi
-          if [ -f data/history-player/season-scoreboxes.json ]; then git add data/history-player/season-scoreboxes.json; fi
+          for pattern in data/bao5/bao1/model-picks-*.json data/bao5/scores/rankings_*.json data/position/defense_vs_position_*.csv; do
+            for file in $pattern; do
+              if [ -e "$file" ]; then git add "$file"; fi
+            done
+          done
           if [ -f data/bao5/bao1/lineup-changes.jsonl ]; then git add -f data/bao5/bao1/lineup-changes.jsonl; fi
-          # dashboard 全量快照（brotli，约 190KB）：Vercel 上 /tmp 不持久，
-          # 冷启动必须靠随部署打包的仓库内快照才能秒开。
-          if [ -f data/bao5/snapshots/dashboard-latest.json ]; then git add data/bao5/snapshots/dashboard-latest.json; fi
           if [ -f data/bao5/bao1/hourly-operations.jsonl ]; then git add -f data/bao5/bao1/hourly-operations.jsonl; fi
           if ! git diff --cached --quiet; then
             git commit -m "chore: update NBA model data"
-            git pull --rebase -X theirs origin main
-            git push origin HEAD:main
+            # 清理未暂存的运行时临时改动（如 account-avatar.json），防止 git pull --rebase 报 exit code 128
+            git checkout -- .
+            git clean -fd
+            for attempt in 1 2 3; do
+              if git pull --rebase -X theirs origin main && git push origin HEAD:main; then
+                exit 0
+              fi
+              echo "Push attempt $attempt conflicted; retrying in 5s..."
+              git rebase --abort 2>/dev/null || true
+              sleep 5
+            done
+            exit 1
           else
             echo "No public model data changed; nothing to commit."
           fi

@@ -133,7 +133,7 @@ export async function fetchJsonResilient(url, { timeoutMs = 7000 } = {}) {
   if (proxy && process.platform === 'win32') {
     const maxSec = String(Math.max(4, Math.ceil(timeoutMs / 1000)));
     const { stdout } = await execFileAsync('curl.exe', [
-      '-sS', '-L', '--proxy', proxy, '--max-time', maxSec,
+      '--ssl-no-revoke', '-sS', '-L', '--proxy', proxy, '--max-time', maxSec,
       '-H', 'Accept: application/json',
       '-H', `User-Agent: ${UA}`,
       url,

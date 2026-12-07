@@ -46,7 +46,7 @@ export function getSystemHttpsProxy() {
 export async function fetchFantasyJson(url) {
   const proxy = getSystemHttpsProxy();
   if (proxy && process.platform === 'win32') {
-    const { stdout } = await execFileAsync('curl.exe', ['--proxy', proxy, '--max-time', '20', '--fail-with-body', '--silent', '--show-error', url], { encoding: 'utf8', maxBuffer: 15 * 1024 * 1024 });
+    const { stdout } = await execFileAsync('curl.exe', ['--ssl-no-revoke', '--proxy', proxy, '--max-time', '20', '--fail-with-body', '--silent', '--show-error', url], { encoding: 'utf8', maxBuffer: 15 * 1024 * 1024 });
     return JSON.parse(stdout);
   }
   const response = await fetch(url, { signal: AbortSignal.timeout(20_000) });

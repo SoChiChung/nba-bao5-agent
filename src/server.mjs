@@ -360,14 +360,26 @@ async function getDashboard({ refresh = false, forceInjury = false } = {}) {
     }
   }
   if (refreshing) return refreshing;
-  // 冷启动（进程刚重启、内存无缓存）：若磁盘上有上次的快照，先剔除已过 DDL 的旧日期再交出去，
-  // 并标记 needsClientRefresh=true 让前端立即发起一次真实的 ?refresh=1 请求（Vercel 不会中途冻结）。
+  // 冷启动（进程刚重启、内存无缓存）：优先读取本地/云端最新快照（含 GitHub Raw 自动拉取最新 CI 快照），
+  // 剔除已过 DDL 的旧日期后秒回前端；若快照距今不足 20 分钟则直接作为新鲜结果返回，否则让前端触发一次 ?refresh=1。
   if (!refresh) {
-    const rawSnapshot = readDashboardSnapshot();
+    const rawSnapshot = await readDashboardSnapshotAsync(now);
     const snapshot = pruneLockedSlates(rawSnapshot, now);
     if (snapshot) {
       const snapshotAt = snapshot.live?.fetchedAt ?? null;
       const snapshotAgeMs = Number.isFinite(Date.parse(snapshotAt)) ? Math.max(0, now - Date.parse(snapshotAt)) : null;
+      const snapshotFresh = snapshotAgeMs != null && snapshotAgeMs < 20 * 60_000;
+      if (snapshotFresh) {
+        cache = snapshot;
+        return {
+          ...snapshot,
+          isSnapshot: true,
+          snapshotAt,
+          snapshotAgeMs,
+          refreshing: false,
+          needsClientRefresh: false,
+        };
+      }
       if (!IS_SERVERLESS) {
         getDashboard({ refresh: true, forceInjury: true }).catch(error => console.error('后台全量刷新失败:', error));
       }
@@ -401,13 +413,22 @@ async function getDashboard({ refresh = false, forceInjury = false } = {}) {
     const statsDates = (unlockedPhaseDates.length ? unlockedPhaseDates : phaseUpcomingDates).slice(0, 7);
     let playerStatsMeta = { fetched: 0, preseasonCovered: 0, historicalCovered: 0, staleFailures: 0, failures: [] };
     const backendWarnings = [];
+    const isSnapshotCli = process.env.BAO5_SNAPSHOT_ONLY === '1';
     const teamCodes = new Set(games.filter(game => statsDates.includes(game.date) && isPreseasonGame(game) === statsPhaseIsPreseason).flatMap(game => [game.home, game.away]));
+    const priorityDates = isSnapshotCli ? statsDates : statsDates.slice(0, 2);
+    const fetchTeamCodes = new Set(games.filter(game => priorityDates.includes(game.date) && isPreseasonGame(game) === statsPhaseIsPreseason).flatMap(game => [game.home, game.away]));
+    const currentSeasonLogs = readJson('data/history-player/current-season-logs.json', {});
     // 并行拉取彼此独立的远程数据源，缩短冷启动与后台刷新耗时
     let injuries = readJson('data/bao5/injury/latest.json', null);
     const [enriched, refreshedInjuries, livePublicOdds, scoreData, officialCompetition, accountAvatar] = await Promise.all([
       attachPreseasonStats(api, players, {
         teamCodes,
+        fetchTeamCodes,
+        seasonLogs: currentSeasonLogs,
         refresh: true,
+        recentLimit: statsPhaseIsPreseason ? 120 : 25,
+        concurrency: 16,
+        maxDurationMs: isSnapshotCli ? 45_000 : 7500,
         cachePath: path.join(RUNTIME_ROOT, 'data', 'bao5', 'bao1', 'preseason-player-stats.json'),
         fallbackCachePath: path.join(ROOT, 'data', 'bao5', 'bao1', 'preseason-player-stats.json'),
         vettedFallbackPath: path.join(ROOT, 'data', 'bao5', 'bao1', 'preseason-player-fallbacks.json'),
@@ -482,7 +503,6 @@ async function getDashboard({ refresh = false, forceInjury = false } = {}) {
       updatedAt: playerPositionData?._meta?.generatedAt ?? null,
       players: Number(playerPositionData?._meta?.counts?.onRoster ?? 0),
     };
-    const currentSeasonLogs = readJson('data/history-player/current-season-logs.json', {});
     const seasonLogsAt = currentSeasonLogs.updatedAt ?? currentSeasonLogs.lastAttemptAt ?? null;
     // 复用 matchup.mjs 内存缓存中的 generatedAt，避免再次同步读取 30MB matchup-stats.json
     const matchupBaseAt = datasetHealth()?.generatedAt ?? null;
@@ -577,18 +597,53 @@ async function getDashboard({ refresh = false, forceInjury = false } = {}) {
 
 // 冷启动快照：进程重启后先给前端一份上次的完整结果，避免干等全量计算。
 // 快照以 brotli 存储（体积约为原始的 1/30），读取时自动识别压缩与明文两种格式。
+function parseSnapshotBuffer(buffer){
+  let text=null;
+  try{text=zlib.brotliDecompressSync(buffer).toString('utf8');}catch{text=buffer.toString('utf8');}
+  const parsed=JSON.parse(text);
+  return (parsed&&Array.isArray(parsed.slates)&&parsed.slates.length)?parsed:null;
+}
+
 function readDashboardSnapshot(){
   for(const file of [dashboardSnapshotPath,sourceDashboardSnapshotPath]){
     try{
-      const buffer=fs.readFileSync(file);
-      // brotli 无固定魔数，用「解压能否成功」来判断；明文直接按 UTF-8 解析
-      let text=null;
-      try{text=zlib.brotliDecompressSync(buffer).toString('utf8');}catch{text=buffer.toString('utf8');}
-      const parsed=JSON.parse(text);
-      if(parsed&&Array.isArray(parsed.slates)&&parsed.slates.length)return parsed;
+      const parsed=parseSnapshotBuffer(fs.readFileSync(file));
+      if(parsed)return parsed;
     }catch{}
   }
   return null;
+}
+
+const REMOTE_SNAPSHOT_URL = 'https://raw.githubusercontent.com/SoChiChung/nba-bao5-agent/main/data/bao5/snapshots/dashboard-latest.json';
+let remoteSnapshotCheckedAt = 0;
+
+async function readDashboardSnapshotAsync(now = Date.now()){
+  const local = readDashboardSnapshot();
+  const localUnlocked = pruneLockedSlates(local, now);
+  const localAtMs = Date.parse(localUnlocked?.live?.fetchedAt ?? '');
+  const localFreshEnough = Boolean(localUnlocked && Number.isFinite(localAtMs) && now - localAtMs <= 30 * 60_000);
+  if (localFreshEnough || now - remoteSnapshotCheckedAt < 60_000) return local;
+
+  remoteSnapshotCheckedAt = now;
+  try {
+    const res = await fetch(REMOTE_SNAPSHOT_URL, {
+      headers: { 'User-Agent': 'nba-bao5-agent/1.0' },
+      signal: AbortSignal.timeout(4000),
+    });
+    if (res.ok) {
+      const buf = Buffer.from(await res.arrayBuffer());
+      const remoteParsed = parseSnapshotBuffer(buf);
+      const remoteAtMs = Date.parse(remoteParsed?.live?.fetchedAt ?? '');
+      if (remoteParsed && (!Number.isFinite(localAtMs) || (Number.isFinite(remoteAtMs) && remoteAtMs > localAtMs))) {
+        try {
+          fs.mkdirSync(snapshotDir, { recursive: true });
+          fs.writeFileSync(dashboardSnapshotPath, buf);
+        } catch {}
+        return remoteParsed;
+      }
+    }
+  } catch { /* fall back to local snapshot */ }
+  return local;
 }
 
 function isOfficialOut(injury){
@@ -963,7 +1018,9 @@ async function refreshTopFiveLineups(api,score,players,historyRows=null){
   }
   const history=Array.isArray(historyRows)?historyRows:readHistory();
   const settledDates=[...new Set(history.filter(row=>row.dateKey&&Number.isFinite(row.actualTotal)).map(row=>row.dateKey))].sort().slice(-7);
-  const datesToCheck=settledDates.filter(dateKey=>dateKey!==score?.date&&!hasFetched(dateKey));
+  const rawDatesToCheck=settledDates.filter(dateKey=>dateKey!==score?.date&&!hasFetched(dateKey));
+  // Web 请求（尤其 Serverless 冷启动）最多补拉最近 1 个缺失历史日，避免串/并发 40+ 次请求拖成 504；CI 全量回填 7 天。
+  const datesToCheck=process.env.BAO5_SNAPSHOT_ONLY==='1'?rawDatesToCheck:rawDatesToCheck.slice(-1);
   await Promise.all(datesToCheck.map(async dateKey=>{
     try{
       const lineups=await fetchDayLineups(dateKey,'历史');
@@ -1018,7 +1075,22 @@ function analyzeTopFive(row,score,players=[]){
   return {mine,leader:leader?{score:leader.score,name:leader.name}:{score:null,name:null},gapToLeader:leader&&Number.isFinite(Number(mine.score))?Number((Number(leader.score)-Number(mine.score)).toFixed(1)):null,topFive,popularPicks,selectedPlayers:mySelectedPlayers,ownLineupAvailable:row.ownLineupAvailable===true,notes};
 }
 function aggregateTopFivePicks(lineups,playerNames=new Map()){const byPlayer=new Map();for(const lineup of lineups)for(const id of lineup.playerIds??[]){const key=String(id);const detail=lineup.players?.find(p=>String(p.id??p.playerId)===key);const name=playerNames.get(key)??lineup.playerNames?.[key]??detail?.name??detail?.playerName??`球员 ${key}`;const item=byPlayer.get(key)??{id:key,name,selections:0,points:0};item.name=name;item.selections++;item.points+=Number(lineup.playerScores?.[key]??lineup.scores?.[key]??detail?.score??detail?.points??0);byPlayer.set(key,item);}return [...byPlayer.values()].map(x=>({...x,averagePoints:Number((x.points/x.selections).toFixed(1))})).sort((a,b)=>b.selections-a.selections||b.averagePoints-a.averagePoints);}
-function saveHistory(rows) { fs.mkdirSync(path.dirname(historyPath),{recursive:true});fs.writeFileSync(historyPath, JSON.stringify(rows,null,2)+'\n','utf8'); }
+function saveHistory(rows) {
+  if (IS_SERVERLESS) return;
+  try {
+    fs.mkdirSync(path.dirname(historyPath), { recursive: true });
+    const tempFile = `${historyPath}.${process.pid}.${Date.now()}.tmp`;
+    fs.writeFileSync(tempFile, JSON.stringify(rows, null, 2) + '\n', 'utf8');
+    try {
+      fs.renameSync(tempFile, historyPath);
+    } catch {
+      fs.copyFileSync(tempFile, historyPath);
+      fs.rmSync(tempFile, { force: true });
+    }
+  } catch (error) {
+    console.warn(`跳过写入 model-history.json（${error.code ?? error.message}）`);
+  }
+}
 function calibration(rows){const trained=prepareHistoryForCalibration(rows,[],dateKey=>readJson(`data/bao5/scores/rankings_${dateKey}.json`,null));return deriveCalibration(trained).regular.factor;}
 function send(res, status, body, type='application/json; charset=utf-8') {
   const payload = type.startsWith('application/json') ? JSON.stringify(body) : body;
@@ -1180,9 +1252,19 @@ const server = http.createServer(async (req,res) => {
       const forceRefresh = url.searchParams.get('refresh') === '1';
       const rawData = await getDashboard({ refresh: forceRefresh, forceInjury: forceRefresh });
       const data = { ...rawData };
-      // 仅在产生新计算结果（非冷启动快照、非重复命中同一份缓存）时写入历史，避免每次请求同步读写 33MB
+      // Serverless 实例 /tmp 不持久且重写 35MB model-history.json 代价高：仅在内存中挂载下一比赛日全员预测；非 Serverless 正常落盘历史
       if(!data.isSnapshot&&!data.needsClientRefresh&&data.live?.fetchedAt&&data.live.fetchedAt!==lastRecordedDashboardAt){
-        recordDashboardRecommendations(data,modelRoster,modelSchedule);
+        if (IS_SERVERLESS) {
+          const nextSlate = data.slates?.[0];
+          if (nextSlate) {
+            const forecasts = playerForecastSnapshot(nextSlate, modelRoster);
+            const existing = (data.history ?? []).find(r => r.dateKey === nextSlate.dateKey);
+            if (existing) existing.playerForecasts = forecasts;
+            else (data.history ??= []).push({ dateKey: nextSlate.dateKey, phase: nextSlate.phase === 'Preseason' ? 'preseason' : 'regular', playerForecasts: forecasts });
+          }
+        } else {
+          recordDashboardRecommendations(data,modelRoster,modelSchedule);
+        }
         lastRecordedDashboardAt=data.live.fetchedAt;
       }
       exposePlayerForecastHistory(data);
