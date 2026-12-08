@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-08T00:25:06.826Z",
+  "generatedAt": "2026-12-08T04:44:03.876Z",
   "modelVersion": "2026.12.fantasy.2",
   "samples": 5618,
   "events": 28,
-  "global": 1.0166,
+  "global": 1.0151,
   "groups": {
     "1": {
-      "all": 1.0135,
+      "all": 1.0103,
       "top": 1.0333,
-      "rest": 1.0082
+      "rest": 1.0047
     },
     "2": {
       "all": 1.0189,
@@ -17,41 +17,41 @@
     }
   },
   "metrics": {
-    "mae": 8.242,
-    "rmse": 10.791,
-    "bias": 0.377,
-    "corr": 0.7605
+    "mae": 8.26,
+    "rmse": 10.817,
+    "bias": 0.349,
+    "corr": 0.7593
   },
   "byEvent": [
     {
       "eventId": 17,
       "name": "Gameweek 3 - Day 4",
       "coverage": 1,
-      "n": 238,
-      "mae": 8.625,
-      "rmse": 10.949,
-      "bias": -0.922,
-      "corr": 0.7547635434552586
+      "n": 239,
+      "mae": 8.707,
+      "rmse": 11.078,
+      "bias": -1.037,
+      "corr": 0.7485560387219984
     },
     {
       "eventId": 18,
       "name": "Gameweek 3 - Day 5",
       "coverage": 1,
-      "n": 183,
-      "mae": 8.701,
-      "rmse": 10.916,
-      "bias": -1.356,
-      "corr": 0.7386070987411103
+      "n": 182,
+      "mae": 8.716,
+      "rmse": 10.937,
+      "bias": -1.396,
+      "corr": 0.7378124230822402
     },
     {
       "eventId": 19,
       "name": "Gameweek 3 - Day 6",
       "coverage": 1,
-      "n": 193,
-      "mae": 8.451,
-      "rmse": 10.924,
-      "bias": -1.336,
-      "corr": 0.7362397824980418
+      "n": 194,
+      "mae": 8.555,
+      "rmse": 11.088,
+      "bias": -1.476,
+      "corr": 0.7280048442357121
     },
     {
       "eventId": 20,
@@ -67,61 +67,61 @@
       "eventId": 21,
       "name": "Gameweek 4 - Day 2",
       "coverage": 1,
-      "n": 159,
-      "mae": 7.158,
-      "rmse": 8.909,
-      "bias": -1.07,
-      "corr": 0.7648539626532037
+      "n": 158,
+      "mae": 7.153,
+      "rmse": 8.915,
+      "bias": -1.027,
+      "corr": 0.7655721649429272
     },
     {
       "eventId": 22,
       "name": "Gameweek 4 - Day 3",
       "coverage": 1,
-      "n": 259,
-      "mae": 8.265,
-      "rmse": 10.374,
-      "bias": 2.86,
-      "corr": 0.8054226311365815
+      "n": 260,
+      "mae": 8.312,
+      "rmse": 10.431,
+      "bias": 2.77,
+      "corr": 0.8009282218887034
     },
     {
       "eventId": 23,
       "name": "Gameweek 4 - Day 4",
       "coverage": 1,
-      "n": 108,
-      "mae": 8.946,
-      "rmse": 12.661,
-      "bias": 3.331,
-      "corr": 0.7836089063269699
+      "n": 107,
+      "mae": 9.016,
+      "rmse": 12.72,
+      "bias": 3.376,
+      "corr": 0.7844460334212991
     },
     {
       "eventId": 24,
       "name": "Gameweek 4 - Day 5",
       "coverage": 1,
-      "n": 234,
-      "mae": 9.052,
-      "rmse": 11.476,
-      "bias": 3.223,
-      "corr": 0.7911292664834786
+      "n": 235,
+      "mae": 9.1,
+      "rmse": 11.527,
+      "bias": 3.123,
+      "corr": 0.7866363655827859
     },
     {
       "eventId": 25,
       "name": "Gameweek 4 - Day 6",
       "coverage": 1,
-      "n": 137,
-      "mae": 10.106,
-      "rmse": 13.209,
-      "bias": 3.947,
-      "corr": 0.7323103103962609
+      "n": 138,
+      "mae": 10.178,
+      "rmse": 13.272,
+      "bias": 3.773,
+      "corr": 0.7243719915300624
     },
     {
       "eventId": 26,
       "name": "Gameweek 4 - Day 7",
       "coverage": 1,
-      "n": 239,
-      "mae": 8.678,
-      "rmse": 11.232,
-      "bias": 2.77,
-      "corr": 0.7204178348687388
+      "n": 238,
+      "mae": 8.709,
+      "rmse": 11.255,
+      "bias": 2.786,
+      "corr": 0.7206369555639923
     },
     {
       "eventId": 27,
@@ -177,11 +177,11 @@
       "eventId": 32,
       "name": "Gameweek 5 - Day 6",
       "coverage": 1,
-      "n": 161,
-      "mae": 8.517,
-      "rmse": 11.569,
-      "bias": -0.547,
-      "corr": 0.7373941645990671
+      "n": 162,
+      "mae": 8.596,
+      "rmse": 11.655,
+      "bias": -0.675,
+      "corr": 0.7327114445109282
     },
     {
       "eventId": 33,
@@ -217,11 +217,11 @@
       "eventId": 36,
       "name": "Gameweek 6 - Day 3",
       "coverage": 1,
-      "n": 249,
-      "mae": 7.619,
-      "rmse": 9.735,
-      "bias": -0.313,
-      "corr": 0.8118604220916096
+      "n": 248,
+      "mae": 7.61,
+      "rmse": 9.734,
+      "bias": -0.354,
+      "corr": 0.8112740586440941
     },
     {
       "eventId": 37,
@@ -257,21 +257,21 @@
       "eventId": 40,
       "name": "Gameweek 7 - Day 1",
       "coverage": 1,
-      "n": 198,
-      "mae": 9.188,
-      "rmse": 12.835,
-      "bias": -0.323,
-      "corr": 0.6448910170613581
+      "n": 199,
+      "mae": 9.249,
+      "rmse": 12.892,
+      "bias": -0.429,
+      "corr": 0.6413629943814657
     },
     {
       "eventId": 41,
       "name": "Gameweek 7 - Day 2",
       "coverage": 1,
-      "n": 212,
-      "mae": 7.637,
-      "rmse": 10.007,
-      "bias": 0.286,
-      "corr": 0.8008572010792077
+      "n": 211,
+      "mae": 7.626,
+      "rmse": 10.008,
+      "bias": 0.24,
+      "corr": 0.8009445396694165
     },
     {
       "eventId": 42,
@@ -297,11 +297,11 @@
       "eventId": 46,
       "name": "Gameweek 7 - Day 7",
       "coverage": 1,
-      "n": 201,
-      "mae": 7.856,
-      "rmse": 9.659,
-      "bias": -2.487,
-      "corr": 0.8458467634574462
+      "n": 200,
+      "mae": 7.804,
+      "rmse": 9.596,
+      "bias": -2.408,
+      "corr": 0.8475196305175913
     }
   ],
   "note": "由 evaluate-predictions.mjs 生成；基于 rawPredicted 的贝叶斯收缩期望值均值比校准，未出场按 0 分计入。"
