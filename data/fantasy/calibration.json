@@ -1,26 +1,26 @@
 {
-  "generatedAt": "2026-12-08T22:16:28.084Z",
+  "generatedAt": "2026-12-09T01:33:33.263Z",
   "modelVersion": "2026.12.fantasy.2",
-  "samples": 5618,
-  "events": 28,
-  "global": 1.0151,
+  "samples": 5733,
+  "events": 29,
+  "global": 1.0118,
   "groups": {
     "1": {
-      "all": 1.0103,
-      "top": 1.0333,
-      "rest": 1.0047
+      "all": 1.0064,
+      "top": 1.0314,
+      "rest": 1.0009
     },
     "2": {
-      "all": 1.0189,
-      "top": 1.0143,
-      "rest": 1.0177
+      "all": 1.0164,
+      "top": 1.0077,
+      "rest": 1.0164
     }
   },
   "metrics": {
-    "mae": 8.26,
-    "rmse": 10.817,
-    "bias": 0.349,
-    "corr": 0.7593
+    "mae": 8.264,
+    "rmse": 10.828,
+    "bias": 0.279,
+    "corr": 0.7574
   },
   "byEvent": [
     {
@@ -302,6 +302,16 @@
       "rmse": 9.596,
       "bias": -2.408,
       "corr": 0.8475196305175913
+    },
+    {
+      "eventId": 47,
+      "name": "Gameweek 8 - Day 1",
+      "coverage": 1,
+      "n": 115,
+      "mae": 8.463,
+      "rmse": 11.379,
+      "bias": -3.111,
+      "corr": 0.6942677651443427
     }
   ],
   "note": "由 evaluate-predictions.mjs 生成；基于 rawPredicted 的贝叶斯收缩期望值均值比校准，未出场按 0 分计入。"
