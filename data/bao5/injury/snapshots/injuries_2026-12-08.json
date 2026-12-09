@@ -113,10 +113,8 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-08",
-      "carry": false,
+      "detail": "未出现在伤病名单中",
+      "source": "公开名单",
       "n": "保罗·乔治",
       "t": "凯尔特人"
     },
@@ -179,8 +177,8 @@
       "others": [
         {
           "source": "Sleeper",
-          "label": "缺阵",
-          "detail": "Sleeper伤病名单：缺阵"
+          "label": "出战成疑",
+          "detail": "Sleeper伤病名单：出战成疑"
         }
       ],
       "n": "托拜厄斯·哈里斯",
@@ -256,10 +254,8 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-08",
-      "carry": false,
+      "detail": "未出现在伤病名单中",
+      "source": "公开名单",
       "n": "哈里森·巴恩斯",
       "t": "马刺"
     },
@@ -422,8 +418,8 @@
       "others": [
         {
           "source": "Sleeper",
-          "label": "缺阵",
-          "detail": "Sleeper伤病名单：缺阵"
+          "label": "出战成疑",
+          "detail": "Sleeper伤病名单：出战成疑"
         }
       ],
       "n": "杰拉米·格兰特",
@@ -914,22 +910,17 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-08",
-      "carry": false,
+      "detail": "未出现在伤病名单中",
+      "source": "公开名单",
       "n": "达龙·福克斯",
-      "t": "马刺",
-      "st": "c:2026-12-09:nba"
+      "t": "马刺"
     },
     "1628369": {
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-08",
-      "carry": false,
+      "detail": "未出现在伤病名单中",
+      "source": "公开名单",
       "n": "杰森·塔图姆",
       "t": "凯尔特人"
     },
@@ -1089,10 +1080,8 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-08",
-      "carry": false,
+      "detail": "未出现在伤病名单中",
+      "source": "公开名单",
       "n": "德里克·怀特",
       "t": "凯尔特人"
     },
@@ -1124,16 +1113,16 @@
       "t": "骑士"
     },
     "1628436": {
-      "key": "out",
-      "label": "缺阵",
-      "probability": "0%",
-      "detail": "ESPN伤病名单：缺阵",
+      "key": "questionable",
+      "label": "出战成疑",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：出战成疑",
       "source": "ESPN",
       "others": [
         {
           "source": "Sleeper",
-          "label": "缺阵",
-          "detail": "Sleeper伤病名单：缺阵"
+          "label": "出战成疑",
+          "detail": "Sleeper伤病名单：出战成疑"
         }
       ],
       "n": "卢克·科内特",
@@ -1342,10 +1331,8 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-08",
-      "carry": false,
+      "detail": "未出现在伤病名单中",
+      "source": "公开名单",
       "n": "米切尔·罗宾逊",
       "t": "凯尔特人"
     },
@@ -1541,10 +1528,8 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-08",
-      "carry": false,
+      "detail": "未出现在伤病名单中",
+      "source": "公开名单",
       "n": "乔丹·麦克劳克林",
       "t": "马刺"
     },
@@ -1703,10 +1688,8 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-08",
-      "carry": false,
+      "detail": "未出现在伤病名单中",
+      "source": "公开名单",
       "n": "尼基尔·亚历山大·沃克",
       "t": "老鹰"
     },
@@ -1720,13 +1703,18 @@
       "t": "雄鹿"
     },
     "1629640": {
-      "key": "available",
-      "label": "可以出战",
-      "probability": "100%",
-      "detail": "今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-08",
-      "carry": false,
+      "key": "questionable",
+      "label": "出战成疑",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：出战成疑",
+      "source": "ESPN",
+      "others": [
+        {
+          "source": "Sleeper",
+          "label": "出战成疑",
+          "detail": "Sleeper伤病名单：出战成疑"
+        }
+      ],
       "n": "凯尔登·约翰逊",
       "t": "马刺"
     },
@@ -1792,16 +1780,16 @@
       "t": "湖人"
     },
     "1629660": {
-      "key": "out",
-      "label": "缺阵",
-      "probability": "0%",
-      "detail": "ESPN伤病名单：缺阵",
+      "key": "questionable",
+      "label": "出战成疑",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：出战成疑",
       "source": "ESPN",
       "others": [
         {
           "source": "Sleeper",
-          "label": "缺阵",
-          "detail": "Sleeper伤病名单：缺阵"
+          "label": "出战成疑",
+          "detail": "Sleeper伤病名单：出战成疑"
         }
       ],
       "n": "泰·杰罗姆",
@@ -1838,10 +1826,8 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-08",
-      "carry": false,
+      "detail": "未出现在伤病名单中",
+      "source": "公开名单",
       "n": "内米亚斯·克塔",
       "t": "凯尔特人"
     },
@@ -1990,10 +1976,8 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-08",
-      "carry": false,
+      "detail": "未出现在伤病名单中",
+      "source": "公开名单",
       "n": "奥涅卡·奥孔古",
       "t": "老鹰"
     },
@@ -2010,13 +1994,10 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-08",
-      "carry": false,
+      "detail": "未出现在伤病名单中",
+      "source": "公开名单",
       "n": "德文·瓦塞尔",
-      "t": "马刺",
-      "st": "c:2026-12-09:nba"
+      "t": "马刺"
     },
     "1630171": {
       "key": "available",
@@ -2126,10 +2107,8 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-08",
-      "carry": false,
+      "detail": "未出现在伤病名单中",
+      "source": "公开名单",
       "n": "以赛亚·斯图尔特",
       "t": "灰熊"
     },
@@ -2189,10 +2168,8 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-08",
-      "carry": false,
+      "detail": "未出现在伤病名单中",
+      "source": "公开名单",
       "n": "佩顿·普里查德",
       "t": "凯尔特人"
     },
@@ -2482,10 +2459,8 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-08",
-      "carry": false,
+      "detail": "未出现在伤病名单中",
+      "source": "公开名单",
       "n": "杰伦·约翰逊",
       "t": "老鹰"
     },
@@ -2511,10 +2486,8 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-08",
-      "carry": false,
+      "detail": "未出现在伤病名单中",
+      "source": "公开名单",
       "n": "科里·基斯珀特",
       "t": "老鹰"
     },
@@ -2583,10 +2556,8 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-08",
-      "carry": false,
+      "detail": "未出现在伤病名单中",
+      "source": "公开名单",
       "n": "萨姆·豪瑟",
       "t": "凯尔特人"
     },
@@ -2610,10 +2581,8 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-08",
-      "carry": false,
+      "detail": "未出现在伤病名单中",
+      "source": "公开名单",
       "n": "朱利安·尚帕尼",
       "t": "马刺"
     },
@@ -2673,10 +2642,8 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-08",
-      "carry": false,
+      "detail": "未出现在伤病名单中",
+      "source": "公开名单",
       "n": "小斯科蒂·皮蓬",
       "t": "灰熊"
     },
@@ -2734,10 +2701,8 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-08",
-      "carry": false,
+      "detail": "未出现在伤病名单中",
+      "source": "公开名单",
       "n": "阿隆·威金斯",
       "t": "老鹰"
     },
@@ -2835,10 +2800,8 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-08",
-      "carry": false,
+      "detail": "未出现在伤病名单中",
+      "source": "公开名单",
       "n": "戴森·丹尼尔斯",
       "t": "老鹰"
     },
@@ -3303,13 +3266,10 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-08",
-      "carry": false,
+      "detail": "未出现在伤病名单中",
+      "source": "公开名单",
       "n": "克里斯·穆雷",
-      "t": "灰熊",
-      "st": "c:2026-12-09:nba"
+      "t": "灰熊"
     },
     "1631204": {
       "key": "questionable",
@@ -3487,10 +3447,8 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-08",
-      "carry": false,
+      "detail": "未出现在伤病名单中",
+      "source": "公开名单",
       "n": "贝勒·沙伊尔曼",
       "t": "凯尔特人"
     },
@@ -3622,13 +3580,10 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-08",
-      "carry": false,
+      "detail": "未出现在伤病名单中",
+      "source": "公开名单",
       "n": "维克托·文班亚马",
-      "t": "马刺",
-      "st": "c:2026-12-09:nba"
+      "t": "马刺"
     },
     "1641706": {
       "key": "available",
@@ -3643,10 +3598,8 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-08",
-      "carry": false,
+      "detail": "未出现在伤病名单中",
+      "source": "公开名单",
       "n": "泰勒·亨德里克斯",
       "t": "灰熊"
     },
@@ -3908,13 +3861,10 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-08",
-      "carry": false,
+      "detail": "未出现在伤病名单中",
+      "source": "公开名单",
       "n": "扎克·埃迪",
-      "t": "灰熊",
-      "st": "c:2026-12-09:nba"
+      "t": "灰熊"
     },
     "1641745": {
       "key": "questionable",
@@ -4054,10 +4004,8 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-08",
-      "carry": false,
+      "detail": "未出现在伤病名单中",
+      "source": "公开名单",
       "n": "奥利维耶·马克桑斯·普罗斯珀",
       "t": "灰熊"
     },
@@ -4122,10 +4070,8 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-08",
-      "carry": false,
+      "detail": "未出现在伤病名单中",
+      "source": "公开名单",
       "n": "乔丹·沃尔什",
       "t": "凯尔特人"
     },
@@ -4560,13 +4506,10 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-08",
-      "carry": false,
+      "detail": "未出现在伤病名单中",
+      "source": "公开名单",
       "n": "斯蒂芬·卡斯尔",
-      "t": "马刺",
-      "st": "c:2026-12-09:nba"
+      "t": "马刺"
     },
     "1642265": {
       "key": "available",
@@ -4741,13 +4684,10 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-08",
-      "carry": false,
+      "detail": "未出现在伤病名单中",
+      "source": "公开名单",
       "n": "卡梅隆·斯宾塞",
-      "t": "灰熊",
-      "st": "c:2026-12-09:nba"
+      "t": "灰熊"
     },
     "1642345": {
       "key": "available",
@@ -4940,13 +4880,10 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-08",
-      "carry": false,
+      "detail": "未出现在伤病名单中",
+      "source": "公开名单",
       "n": "杰伦·威尔斯",
-      "t": "灰熊",
-      "st": "c:2026-12-09:nba"
+      "t": "灰熊"
     },
     "1642378": {
       "key": "available",
@@ -5263,16 +5200,20 @@
       "t": "独行侠"
     },
     "1642844": {
-      "key": "available",
-      "label": "可以出战",
-      "probability": "100%",
-      "detail": "今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-08",
-      "carry": false,
+      "key": "questionable",
+      "label": "出战成疑",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：出战成疑",
+      "source": "ESPN",
+      "others": [
+        {
+          "source": "Sleeper",
+          "label": "出战成疑",
+          "detail": "Sleeper伤病名单：出战成疑"
+        }
+      ],
       "n": "迪伦·哈珀",
-      "t": "马刺",
-      "st": "c:2026-12-09:nba"
+      "t": "马刺"
     },
     "1642845": {
       "key": "available",
@@ -5459,10 +5400,8 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-08",
-      "carry": false,
+      "detail": "未出现在伤病名单中",
+      "source": "公开名单",
       "n": "雨果·冈萨雷斯",
       "t": "凯尔特人"
     },
@@ -5497,10 +5436,8 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-08",
-      "carry": false,
+      "detail": "未出现在伤病名单中",
+      "source": "公开名单",
       "n": "卡特·布莱恩特",
       "t": "马刺"
     },
@@ -5709,13 +5646,10 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-08",
-      "carry": false,
+      "detail": "未出现在伤病名单中",
+      "source": "公开名单",
       "n": "塞德里克·考沃德",
-      "t": "灰熊",
-      "st": "c:2026-12-09:nba"
+      "t": "灰熊"
     },
     "1642910": {
       "key": "available",
@@ -5748,10 +5682,8 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-08",
-      "carry": false,
+      "detail": "未出现在伤病名单中",
+      "source": "公开名单",
       "n": "贾文·斯莫尔",
       "t": "灰熊"
     },
@@ -5906,10 +5838,8 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-08",
-      "carry": false,
+      "detail": "未出现在伤病名单中",
+      "source": "公开名单",
       "n": "贾迈·马沙克",
       "t": "灰熊"
     },
@@ -6344,10 +6274,8 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-08",
-      "carry": false,
+      "detail": "未出现在伤病名单中",
+      "source": "公开名单",
       "n": "金斯顿·弗莱明斯",
       "t": "老鹰"
     },
@@ -6547,10 +6475,8 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-08",
-      "carry": false,
+      "detail": "未出现在伤病名单中",
+      "source": "公开名单",
       "n": "小塔里斯·里德",
       "t": "马刺"
     },
@@ -6558,10 +6484,8 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-08",
-      "carry": false,
+      "detail": "未出现在伤病名单中",
+      "source": "公开名单",
       "n": "祖比·埃乔弗",
       "t": "老鹰"
     },
@@ -7376,8 +7300,8 @@
     }
   },
   "officialCount": 0,
-  "projectedCount": 592,
-  "filledCount": 101,
+  "projectedCount": 630,
+  "filledCount": 102,
   "espnCount": 2,
   "manualCount": 0,
   "fallbackSource": "mixed",
@@ -7388,6 +7312,6 @@
   "source": "ak-static.cms.nba.com",
   "sourceLabel": "ESPN、RotoWire、Sleeper伤病名单",
   "reportUrl": null,
-  "message": "暂无官方伤病报告（当天还没发布），当前以ESPN、RotoWire、Sleeper名单为准：列出101人，其余592人未被列入（视为可出战）。",
+  "message": "暂无官方伤病报告（当天还没发布），当前以ESPN、RotoWire、Sleeper名单为准：列出102人，其余630人未被列入（视为可出战）。",
   "requestedDate": "2026-12-11"
 }

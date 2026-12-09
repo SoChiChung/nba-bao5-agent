@@ -1,0 +1,557 @@
+{
+  "generatedAt": "2026-12-09T06:32:55.072Z",
+  "date": "2026-12-09",
+  "requestedDate": null,
+  "period": "weekly",
+  "userId": "00a5610a-08c9-4a02-b394-df3266cbf588",
+  "displayName": "ZCJenius",
+  "leagueCount": 6,
+  "leagues": [
+    {
+      "id": "5405813e-14b9-4104-bd63-e606f43a1423",
+      "name": "S16网吧赛",
+      "inviteCode": "KBGTYU",
+      "mode": "classic",
+      "h2hPeriod": "week",
+      "isOwner": false,
+      "memberCount": 12,
+      "memberLimit": null,
+      "seasonKey": "2026-27",
+      "locked": false,
+      "joinOpen": true,
+      "archivedAt": null,
+      "leaderboardConfig": {
+        "daily": false,
+        "weekly": false,
+        "season": true
+      },
+      "todayRank": 2,
+      "range": {
+        "start": "2026-10-21",
+        "end": "9999-12-31"
+      },
+      "myStanding": {
+        "rank": 6,
+        "score": 7652,
+        "of": 12,
+        "hasScore": true
+      },
+      "standings": [
+        {
+          "userId": "dfe112d5-8193-405b-aa18-9605aa34883f",
+          "displayName": "好堡",
+          "avatarKey": "BOS",
+          "score": 8433.8,
+          "rank": 1,
+          "isMe": false,
+          "hasScore": true
+        },
+        {
+          "userId": "6af7af2f-834c-4080-89db-59825e4e92b0",
+          "displayName": "Conan",
+          "avatarKey": "badge:T09_S",
+          "score": 8217.5,
+          "rank": 2,
+          "isMe": false,
+          "hasScore": true
+        },
+        {
+          "userId": "f8c5dc40-2431-42d0-b03a-5bbc7acfae7f",
+          "displayName": "桑滴二大妈",
+          "avatarKey": "badge:S01",
+          "score": 8057.5,
+          "rank": 3,
+          "isMe": false,
+          "hasScore": true
+        },
+        {
+          "userId": "6fc91b2c-9e8c-4349-b61d-ea3f014edd66",
+          "displayName": "NJSMinji",
+          "avatarKey": "badge:T07_S",
+          "score": 7970,
+          "rank": 4,
+          "isMe": false,
+          "hasScore": true
+        },
+        {
+          "userId": "23b59afa-2583-4764-b29c-bc595d00f508",
+          "displayName": "qingary",
+          "avatarKey": "badge:F07",
+          "score": 7788.3,
+          "rank": 5,
+          "isMe": false,
+          "hasScore": true
+        },
+        {
+          "userId": "00a5610a-08c9-4a02-b394-df3266cbf588",
+          "displayName": "ZCJenius",
+          "avatarKey": "badge:F05",
+          "score": 7652,
+          "rank": 6,
+          "isMe": true,
+          "hasScore": true
+        },
+        {
+          "userId": "5f31973f-2b8b-449b-8487-944ed3c62949",
+          "displayName": "mmmmmm",
+          "avatarKey": "HOU",
+          "score": 7516.7,
+          "rank": 7,
+          "isMe": false,
+          "hasScore": true
+        },
+        {
+          "userId": "4fe5bdea-cd7d-47b0-aaee-ff87210f2889",
+          "displayName": "org",
+          "avatarKey": "badge:F02",
+          "score": 7511.9,
+          "rank": 8,
+          "isMe": false,
+          "hasScore": true
+        },
+        {
+          "userId": "6a33496e-0fb3-4398-ab9b-e3bfd8d2f81c",
+          "displayName": "鲁西南孙哥",
+          "avatarKey": "badge:F06",
+          "score": 7086.8,
+          "rank": 9,
+          "isMe": false,
+          "hasScore": true
+        },
+        {
+          "userId": "529f0d2b-0edb-4b7e-954b-7185b2bad8dd",
+          "displayName": "lawchen",
+          "avatarKey": "badge:T05_P",
+          "score": 6955.1,
+          "rank": 10,
+          "isMe": false,
+          "hasScore": true
+        },
+        {
+          "userId": "36a2eb57-c5c5-49f5-8c31-c24f64211bae",
+          "displayName": "换汤不换药",
+          "avatarKey": "BOS",
+          "score": 5358.7,
+          "rank": 11,
+          "isMe": false,
+          "hasScore": true
+        },
+        {
+          "userId": "460dc900-15eb-46c1-b200-3ca1e3898b6e",
+          "displayName": "古德温救我",
+          "avatarKey": "badge:T04_S",
+          "score": 4481.4,
+          "rank": 12,
+          "isMe": false,
+          "hasScore": true
+        }
+      ]
+    },
+    {
+      "id": "4d39ce85-4e80-4888-a66e-a5593010ae6d",
+      "name": "复活吧！我的葱明鬼！",
+      "inviteCode": "RPPPCM",
+      "mode": "classic",
+      "h2hPeriod": "week",
+      "isOwner": true,
+      "memberCount": 6,
+      "memberLimit": null,
+      "seasonKey": "2026-27",
+      "locked": false,
+      "joinOpen": true,
+      "archivedAt": null,
+      "leaderboardConfig": {
+        "daily": true,
+        "weekly": true,
+        "season": true
+      },
+      "todayRank": 1,
+      "range": {
+        "start": "2026-10-21",
+        "end": "9999-12-31"
+      },
+      "myStanding": {
+        "rank": 4,
+        "score": 7652,
+        "of": 6,
+        "hasScore": true
+      },
+      "standings": [
+        {
+          "userId": "f8c5dc40-2431-42d0-b03a-5bbc7acfae7f",
+          "displayName": "桑滴二大妈",
+          "avatarKey": "badge:S01",
+          "score": 8057.5,
+          "rank": 1,
+          "isMe": false,
+          "hasScore": true
+        },
+        {
+          "userId": "92c74e77-e071-48f4-9a10-c8112919edfb",
+          "displayName": "相信过程",
+          "avatarKey": "badge:F08",
+          "score": 7965.6,
+          "rank": 2,
+          "isMe": false,
+          "hasScore": true
+        },
+        {
+          "userId": "e2c13f3c-54b5-4076-a499-4499007c5948",
+          "displayName": "刘堡",
+          "avatarKey": "MIN",
+          "score": 7815.9,
+          "rank": 3,
+          "isMe": false,
+          "hasScore": true
+        },
+        {
+          "userId": "00a5610a-08c9-4a02-b394-df3266cbf588",
+          "displayName": "ZCJenius",
+          "avatarKey": "badge:F05",
+          "score": 7652,
+          "rank": 4,
+          "isMe": true,
+          "hasScore": true
+        },
+        {
+          "userId": "a5e1f26c-86b3-4c88-92a0-ba639c1b6f54",
+          "displayName": "rookiew",
+          "avatarKey": null,
+          "score": 7640.3,
+          "rank": 5,
+          "isMe": false,
+          "hasScore": true
+        },
+        {
+          "userId": "5f31973f-2b8b-449b-8487-944ed3c62949",
+          "displayName": "mmmmmm",
+          "avatarKey": "HOU",
+          "score": 7516.7,
+          "rank": 6,
+          "isMe": false,
+          "hasScore": true
+        }
+      ]
+    },
+    {
+      "id": "de74e71d-ca6a-45d8-bd9b-9459b3ff69be",
+      "name": "锁定test",
+      "inviteCode": "PXTFQY",
+      "mode": "classic",
+      "h2hPeriod": "week",
+      "isOwner": false,
+      "memberCount": 2,
+      "memberLimit": null,
+      "seasonKey": "2026-27",
+      "locked": false,
+      "joinOpen": true,
+      "archivedAt": null,
+      "leaderboardConfig": {
+        "daily": true,
+        "weekly": false,
+        "season": true
+      },
+      "todayRank": 1,
+      "range": {
+        "start": "2026-10-21",
+        "end": "9999-12-31"
+      },
+      "myStanding": {
+        "rank": 2,
+        "score": 7652,
+        "of": 2,
+        "hasScore": true
+      },
+      "standings": [
+        {
+          "userId": "e2c13f3c-54b5-4076-a499-4499007c5948",
+          "displayName": "刘堡",
+          "avatarKey": "MIN",
+          "score": 7815.9,
+          "rank": 1,
+          "isMe": false,
+          "hasScore": true
+        },
+        {
+          "userId": "00a5610a-08c9-4a02-b394-df3266cbf588",
+          "displayName": "ZCJenius",
+          "avatarKey": "badge:F05",
+          "score": 7652,
+          "rank": 2,
+          "isMe": true,
+          "hasScore": true
+        }
+      ]
+    },
+    {
+      "id": "0d3f9be8-c88f-4aff-8588-383ed0907c99",
+      "name": "笨蛋头碰头",
+      "inviteCode": "EFMGHQ",
+      "mode": "h2h",
+      "h2hPeriod": "day",
+      "isOwner": false,
+      "memberCount": 13,
+      "memberLimit": null,
+      "seasonKey": "2026-27",
+      "locked": false,
+      "joinOpen": false,
+      "archivedAt": null,
+      "leaderboardConfig": {
+        "daily": true,
+        "weekly": true,
+        "season": true
+      },
+      "todayRank": 2,
+      "range": null,
+      "myStanding": {
+        "rank": null,
+        "score": null,
+        "of": 13,
+        "hasScore": false
+      },
+      "standings": [
+        {
+          "userId": "00a5610a-08c9-4a02-b394-df3266cbf588",
+          "displayName": "ZCJenius",
+          "avatarKey": "badge:F05",
+          "score": null,
+          "rank": null,
+          "isMe": true,
+          "hasScore": false
+        },
+        {
+          "userId": "13cda036-85e9-43a8-a61d-0176f0f57b26",
+          "displayName": "小猴堡棒棒的",
+          "avatarKey": "badge:T08_G",
+          "score": null,
+          "rank": null,
+          "isMe": false,
+          "hasScore": false
+        },
+        {
+          "userId": "17ca1f53-37ee-4b05-8c79-59dcb0582db0",
+          "displayName": "benben",
+          "avatarKey": "SAC",
+          "score": null,
+          "rank": null,
+          "isMe": false,
+          "hasScore": false
+        },
+        {
+          "userId": "27c0b339-02c5-4e00-80f9-15a0da09b3d0",
+          "displayName": "奶味大宇宙",
+          "avatarKey": "badge:T08_G",
+          "score": null,
+          "rank": null,
+          "isMe": false,
+          "hasScore": false
+        },
+        {
+          "userId": "4a791b18-eb10-4d35-b1a7-971aaea6a649",
+          "displayName": "心碎小薯条",
+          "avatarKey": "WAS",
+          "score": null,
+          "rank": null,
+          "isMe": false,
+          "hasScore": false
+        },
+        {
+          "userId": "537aeec8-b139-4ff7-9bae-3a5cd5cf7f06",
+          "displayName": "宁波爆胎王",
+          "avatarKey": "ATL",
+          "score": null,
+          "rank": null,
+          "isMe": false,
+          "hasScore": false
+        },
+        {
+          "userId": "5b63cbe8-19c4-4e94-bde2-ea1968a9ac48",
+          "displayName": "静安赫尔特",
+          "avatarKey": "badge:T05_P",
+          "score": null,
+          "rank": null,
+          "isMe": false,
+          "hasScore": false
+        },
+        {
+          "userId": "73a28bf7-692f-4f32-a4fe-9d079c497367",
+          "displayName": "NJZisen",
+          "avatarKey": "badge:T08_S",
+          "score": null,
+          "rank": null,
+          "isMe": false,
+          "hasScore": false
+        },
+        {
+          "userId": "a613c2e3-6920-4d2f-8e9b-504e445424b0",
+          "displayName": "Kimi",
+          "avatarKey": "badge:T09_S",
+          "score": null,
+          "rank": null,
+          "isMe": false,
+          "hasScore": false
+        },
+        {
+          "userId": "dfe112d5-8193-405b-aa18-9605aa34883f",
+          "displayName": "好堡",
+          "avatarKey": "BOS",
+          "score": null,
+          "rank": null,
+          "isMe": false,
+          "hasScore": false
+        },
+        {
+          "userId": "eb393da1-f231-46d4-857a-ede49d806f85",
+          "displayName": "神秘家人",
+          "avatarKey": "badge:T04_G",
+          "score": null,
+          "rank": null,
+          "isMe": false,
+          "hasScore": false
+        },
+        {
+          "userId": "f0f7863b-f772-4bb5-b966-d23d43f88cb9",
+          "displayName": "魔法披风",
+          "avatarKey": "badge:F10",
+          "score": null,
+          "rank": null,
+          "isMe": false,
+          "hasScore": false
+        },
+        {
+          "userId": "f8c5dc40-2431-42d0-b03a-5bbc7acfae7f",
+          "displayName": "桑滴二大妈",
+          "avatarKey": "badge:S01",
+          "score": null,
+          "rank": null,
+          "isMe": false,
+          "hasScore": false
+        }
+      ]
+    },
+    {
+      "id": "f2d1fee0-f6da-4311-824d-b3fe63dbb6e5",
+      "name": "AI league",
+      "inviteCode": "SBALRB",
+      "mode": "classic",
+      "h2hPeriod": "week",
+      "isOwner": true,
+      "memberCount": 2,
+      "memberLimit": null,
+      "seasonKey": "2026-27",
+      "locked": false,
+      "joinOpen": true,
+      "archivedAt": null,
+      "leaderboardConfig": {
+        "daily": true,
+        "weekly": true,
+        "season": true
+      },
+      "todayRank": 1,
+      "range": {
+        "start": "2026-10-21",
+        "end": "9999-12-31"
+      },
+      "myStanding": {
+        "rank": 1,
+        "score": 7652,
+        "of": 2,
+        "hasScore": true
+      },
+      "standings": [
+        {
+          "userId": "00a5610a-08c9-4a02-b394-df3266cbf588",
+          "displayName": "ZCJenius",
+          "avatarKey": "badge:F05",
+          "score": 7652,
+          "rank": 1,
+          "isMe": true,
+          "hasScore": true
+        },
+        {
+          "userId": "fecdb959-7e70-4a8e-a96f-c127ced88a21",
+          "displayName": "葱小谬",
+          "avatarKey": "badge:T11_S",
+          "score": 5951.1,
+          "rank": 2,
+          "isMe": false,
+          "hasScore": true
+        }
+      ]
+    },
+    {
+      "id": "c598a342-46e3-48b7-b553-7ab4c7d07ec9",
+      "name": "李堡是笨蛋",
+      "inviteCode": "ZXVVYA",
+      "mode": "classic",
+      "h2hPeriod": "week",
+      "isOwner": false,
+      "memberCount": 4,
+      "memberLimit": null,
+      "seasonKey": "2026-27",
+      "locked": false,
+      "joinOpen": true,
+      "archivedAt": null,
+      "leaderboardConfig": {
+        "daily": true,
+        "weekly": true,
+        "season": true
+      },
+      "todayRank": 2,
+      "range": {
+        "start": "2026-10-21",
+        "end": "9999-12-31"
+      },
+      "myStanding": {
+        "rank": 3,
+        "score": 7652,
+        "of": 4,
+        "hasScore": true
+      },
+      "standings": [
+        {
+          "userId": "17ca1f53-37ee-4b05-8c79-59dcb0582db0",
+          "displayName": "benben",
+          "avatarKey": "SAC",
+          "score": 8499.3,
+          "rank": 1,
+          "isMe": false,
+          "hasScore": true
+        },
+        {
+          "userId": "537aeec8-b139-4ff7-9bae-3a5cd5cf7f06",
+          "displayName": "宁波爆胎王",
+          "avatarKey": "ATL",
+          "score": 8122.8,
+          "rank": 2,
+          "isMe": false,
+          "hasScore": true
+        },
+        {
+          "userId": "00a5610a-08c9-4a02-b394-df3266cbf588",
+          "displayName": "ZCJenius",
+          "avatarKey": "badge:F05",
+          "score": 7652,
+          "rank": 3,
+          "isMe": true,
+          "hasScore": true
+        },
+        {
+          "userId": "3412ad5a-fc27-473e-86fc-c6830f6f17dc",
+          "displayName": "CoFlagg",
+          "avatarKey": "badge:F08",
+          "score": 2016.8,
+          "rank": 4,
+          "isMe": false,
+          "hasScore": true
+        }
+      ]
+    }
+  ],
+  "delta": {
+    "baseline": true,
+    "previousDate": "2026-12-09",
+    "reason": "上一份为 daily 榜，周期不同不比较",
+    "changes": []
+  }
+}
