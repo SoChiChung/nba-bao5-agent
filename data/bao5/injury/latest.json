@@ -1,28 +1,28 @@
 {
-  "updatedAt": "2026-12-09T01:33:19.198Z",
+  "updatedAt": "2026-12-09T04:33:26.336Z",
   "serverDate": "2026-12-08",
-  "requestedDate": "2026-12-09",
+  "requestedDate": "2026-12-11",
   "available": false,
   "season": "2026-27",
   "source": "ak-static.cms.nba.com",
   "sourceLabel": "ESPN、RotoWire、Sleeper伤病名单",
   "counts": {
     "total": 734,
-    "available": 630,
-    "questionable": 26,
-    "out": 78
+    "available": 632,
+    "questionable": 25,
+    "out": 77
   },
   "provenance": {
     "officialCount": 0,
-    "projectedCount": 612,
-    "filledCount": 102,
+    "projectedCount": 592,
+    "filledCount": 101,
     "fallbackSource": "mixed"
   },
   "snapshotFile": "snapshots/injuries_2026-12-08.json",
   "changesFile": "changes/changes_2026-12-08.json",
   "previousDate": "2026-12-07",
   "changeCount": 150,
-  "restrictedCount": 104,
+  "restrictedCount": 102,
   "restricted": [
     {
       "id": "202695",
@@ -502,20 +502,6 @@
     },
     {
       "id": "1630574",
-      "key": "out",
-      "label": "缺阵",
-      "probability": "0%",
-      "detail": "ESPN伤病名单：缺阵",
-      "source": "ESPN",
-      "name": null,
-      "englishName": null,
-      "team": null,
-      "teamName": null,
-      "position": null,
-      "energy": null
-    },
-    {
-      "id": "1630590",
       "key": "out",
       "label": "缺阵",
       "probability": "0%",
@@ -1425,20 +1411,6 @@
       "energy": null
     },
     {
-      "id": "1642907",
-      "key": "questionable",
-      "label": "出战成疑",
-      "probability": "50%",
-      "detail": "ESPN伤病名单：出战成疑",
-      "source": "ESPN",
-      "name": null,
-      "englishName": null,
-      "team": null,
-      "teamName": null,
-      "position": null,
-      "energy": null
-    },
-    {
       "id": "1642935",
       "key": "questionable",
       "label": "出战成疑",
@@ -1481,5 +1453,5 @@
       "energy": null
     }
   ],
-  "message": "暂无官方伤病报告（当天还没发布），当前以ESPN、RotoWire、Sleeper名单为准：列出102人，其余612人未被列入（视为可出战）。"
+  "message": "暂无官方伤病报告（当天还没发布），当前以ESPN、RotoWire、Sleeper名单为准：列出101人，其余592人未被列入（视为可出战）。"
 }
