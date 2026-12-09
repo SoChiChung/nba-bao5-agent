@@ -4,7 +4,7 @@
   "league": "NBA",
   "scheduleDate": "2026-12-11",
   "scheduleTimezone": "Asia/Shanghai",
-  "capturedAt": "2026-12-09T10:47:12.992Z",
+  "capturedAt": "2026-12-09T23:27:08.356Z",
   "marketLabel": "ActionNetwork + ESPN / DraftKings 实时盘口",
   "games": [
     {
@@ -19,11 +19,31 @@
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "away",
-        "spread": 4.5,
-        "spreadFromHome": 4.5,
-        "spreadText": "IND -4.5",
-        "total": 231.5,
-        "totalText": "O/U 231.5"
+        "spread": 5.5,
+        "spreadFromHome": 5.5,
+        "spreadText": "IND -5.5",
+        "total": 232.5,
+        "totalText": "O/U 232.5"
+      },
+      "url": "https://www.actionnetwork.com/nba/odds"
+    },
+    {
+      "gameId": "an-310003",
+      "startTimeLocal": "2026-12-11T08:00:00+08:00",
+      "startTime": "2026-12-11T00:00:00.000Z",
+      "away": "CHI",
+      "home": "ORL",
+      "awayName": "Chicago Bulls",
+      "homeName": "Orlando Magic",
+      "statusAtCapture": "upcoming",
+      "provider": "ActionNetwork (Consensus)",
+      "international": {
+        "spreadFavorite": "home",
+        "spread": 7.5,
+        "spreadFromHome": -7.5,
+        "spreadText": "ORL -7.5",
+        "total": 221.5,
+        "totalText": "O/U 221.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     },
@@ -39,11 +59,31 @@
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "away",
+        "spread": 4.5,
+        "spreadFromHome": 4.5,
+        "spreadText": "NYK -4.5",
+        "total": 207.5,
+        "totalText": "O/U 207.5"
+      },
+      "url": "https://www.actionnetwork.com/nba/odds"
+    },
+    {
+      "gameId": "an-310281",
+      "startTimeLocal": "2026-12-11T08:00:00+08:00",
+      "startTime": "2026-12-11T00:00:00.000Z",
+      "away": "DET",
+      "home": "PHI",
+      "awayName": "Detroit Pistons",
+      "homeName": "Philadelphia 76ers",
+      "statusAtCapture": "upcoming",
+      "provider": "ActionNetwork (Consensus)",
+      "international": {
+        "spreadFavorite": "home",
         "spread": 5.5,
-        "spreadFromHome": 5.5,
-        "spreadText": "NYK -5.5",
-        "total": 206.5,
-        "totalText": "O/U 206.5"
+        "spreadFromHome": -5.5,
+        "spreadText": "PHI -5.5",
+        "total": 214.5,
+        "totalText": "O/U 214.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     },
@@ -68,6 +108,66 @@
       "url": "https://www.actionnetwork.com/nba/odds"
     },
     {
+      "gameId": "an-310006",
+      "startTimeLocal": "2026-12-11T08:30:00+08:00",
+      "startTime": "2026-12-11T00:30:00.000Z",
+      "away": "CLE",
+      "home": "MIA",
+      "awayName": "Cleveland Cavaliers",
+      "homeName": "Miami Heat",
+      "statusAtCapture": "upcoming",
+      "provider": "ActionNetwork (Consensus)",
+      "international": {
+        "spreadFavorite": "home",
+        "spread": 1.5,
+        "spreadFromHome": -1.5,
+        "spreadText": "MIA -1.5",
+        "total": 237.5,
+        "totalText": "O/U 237.5"
+      },
+      "url": "https://www.actionnetwork.com/nba/odds"
+    },
+    {
+      "gameId": "an-310007",
+      "startTimeLocal": "2026-12-11T09:00:00+08:00",
+      "startTime": "2026-12-11T01:00:00.000Z",
+      "away": "TOR",
+      "home": "MIL",
+      "awayName": "Toronto Raptors",
+      "homeName": "Milwaukee Bucks",
+      "statusAtCapture": "upcoming",
+      "provider": "ActionNetwork (Consensus)",
+      "international": {
+        "spreadFavorite": "away",
+        "spread": 6.5,
+        "spreadFromHome": 6.5,
+        "spreadText": "TOR -6.5",
+        "total": 225.5,
+        "totalText": "O/U 225.5"
+      },
+      "url": "https://www.actionnetwork.com/nba/odds"
+    },
+    {
+      "gameId": "an-310282",
+      "startTimeLocal": "2026-12-11T09:00:00+08:00",
+      "startTime": "2026-12-11T01:00:00.000Z",
+      "away": "POR",
+      "home": "DAL",
+      "awayName": "Portland Trail Blazers",
+      "homeName": "Dallas Mavericks",
+      "statusAtCapture": "upcoming",
+      "provider": "ActionNetwork (Consensus)",
+      "international": {
+        "spreadFavorite": "home",
+        "spread": 1.5,
+        "spreadFromHome": -1.5,
+        "spreadText": "DAL -1.5",
+        "total": 226.5,
+        "totalText": "O/U 226.5"
+      },
+      "url": "https://www.actionnetwork.com/nba/odds"
+    },
+    {
       "gameId": "an-310008",
       "startTimeLocal": "2026-12-11T10:00:00+08:00",
       "startTime": "2026-12-11T02:00:00.000Z",
@@ -82,8 +182,8 @@
         "spread": 2.5,
         "spreadFromHome": 2.5,
         "spreadText": "OKC -2.5",
-        "total": 222.5,
-        "totalText": "O/U 222.5"
+        "total": 221.5,
+        "totalText": "O/U 221.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     },
@@ -102,8 +202,8 @@
         "spread": 9.5,
         "spreadFromHome": 9.5,
         "spreadText": "HOU -9.5",
-        "total": 220.5,
-        "totalText": "O/U 220.5"
+        "total": 221.5,
+        "totalText": "O/U 221.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     }
