@@ -1,0 +1,31 @@
+{
+  "source": "playsport",
+  "upstream": "actionnetwork+espn",
+  "league": "NBA",
+  "scheduleDate": "2026-12-12",
+  "scheduleTimezone": "Asia/Shanghai",
+  "capturedAt": "2026-12-09T07:36:27.447Z",
+  "marketLabel": "ActionNetwork 实时盘口",
+  "games": [
+    {
+      "gameId": "an-310388",
+      "startTimeLocal": "2026-12-12T09:00:00+08:00",
+      "startTime": "2026-12-12T01:00:00.000Z",
+      "away": "SAS",
+      "home": "BOS",
+      "awayName": "San Antonio Spurs",
+      "homeName": "Boston Celtics",
+      "statusAtCapture": "upcoming",
+      "provider": "ActionNetwork (Consensus)",
+      "international": {
+        "spreadFavorite": "away",
+        "spread": 2.5,
+        "spreadFromHome": 2.5,
+        "spreadText": "SAS -2.5",
+        "total": 211.5,
+        "totalText": "O/U 211.5"
+      },
+      "url": "https://www.actionnetwork.com/nba/odds"
+    }
+  ]
+}
