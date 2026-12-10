@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T06:32:52.268Z",
+  "generatedAt": "2026-12-10T10:16:25.605Z",
   "date": "2026-12-09",
   "requestedDate": null,
   "period": "daily",
@@ -25,7 +25,7 @@
         "weekly": false,
         "season": true
       },
-      "todayRank": 2,
+      "todayRank": null,
       "range": {
         "start": "2026-10-21",
         "end": "9999-12-31"
@@ -50,7 +50,7 @@
           "userId": "6af7af2f-834c-4080-89db-59825e4e92b0",
           "displayName": "Conan",
           "avatarKey": "badge:T09_S",
-          "score": 8217.5,
+          "score": 8218.7,
           "rank": 2,
           "isMe": false,
           "hasScore": true
@@ -165,7 +165,7 @@
         "weekly": true,
         "season": true
       },
-      "todayRank": 1,
+      "todayRank": null,
       "range": {
         "start": "2026-10-21",
         "end": "9999-12-31"
@@ -251,7 +251,7 @@
         "weekly": false,
         "season": true
       },
-      "todayRank": 1,
+      "todayRank": null,
       "range": {
         "start": "2026-10-21",
         "end": "9999-12-31"
@@ -301,7 +301,7 @@
         "weekly": true,
         "season": true
       },
-      "todayRank": 2,
+      "todayRank": null,
       "range": null,
       "myStanding": {
         "rank": null,
@@ -447,7 +447,7 @@
         "weekly": true,
         "season": true
       },
-      "todayRank": 1,
+      "todayRank": null,
       "range": {
         "start": "2026-10-21",
         "end": "9999-12-31"
@@ -497,7 +497,7 @@
         "weekly": true,
         "season": true
       },
-      "todayRank": 2,
+      "todayRank": null,
       "range": {
         "start": "2026-10-21",
         "end": "9999-12-31"
@@ -550,7 +550,7 @@
   ],
   "delta": {
     "baseline": true,
-    "previousDate": "2026-12-08",
+    "previousDate": "2026-12-09",
     "reason": "上一份为 season 榜，周期不同不比较",
     "changes": []
   }
