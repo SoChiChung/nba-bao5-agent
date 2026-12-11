@@ -4,7 +4,7 @@
   "league": "NBA",
   "scheduleDate": "2026-12-11",
   "scheduleTimezone": "Asia/Shanghai",
-  "capturedAt": "2026-12-11T04:13:24.809Z",
+  "capturedAt": "2026-12-11T04:47:02.314Z",
   "marketLabel": "ActionNetwork + ESPN / DraftKings 实时盘口",
   "games": [
     {
@@ -175,13 +175,13 @@
       "home": "PHX",
       "awayName": "Oklahoma City Thunder",
       "homeName": "Phoenix Suns",
-      "statusAtCapture": "live",
+      "statusAtCapture": "finished",
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "away",
-        "spread": 14.5,
-        "spreadFromHome": 14.5,
-        "spreadText": "OKC -14.5",
+        "spread": 3.5,
+        "spreadFromHome": 3.5,
+        "spreadText": "OKC -3.5",
         "total": 222.5,
         "totalText": "O/U 222.5"
       },
@@ -202,8 +202,8 @@
         "spread": 1.5,
         "spreadFromHome": 1.5,
         "spreadText": "DEN -1.5",
-        "total": 238.5,
-        "totalText": "O/U 238.5"
+        "total": 244.5,
+        "totalText": "O/U 244.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     },
@@ -219,9 +219,9 @@
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "away",
-        "spread": 7.5,
-        "spreadFromHome": 7.5,
-        "spreadText": "MIN -7.5",
+        "spread": 3.5,
+        "spreadFromHome": 3.5,
+        "spreadText": "MIN -3.5",
         "total": 216.5,
         "totalText": "O/U 216.5"
       },
@@ -239,11 +239,11 @@
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "home",
-        "spread": 7.5,
-        "spreadFromHome": -7.5,
-        "spreadText": "LAL -7.5",
-        "total": 238.5,
-        "totalText": "O/U 238.5"
+        "spread": 10.5,
+        "spreadFromHome": -10.5,
+        "spreadText": "LAL -10.5",
+        "total": 237.5,
+        "totalText": "O/U 237.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     },
@@ -262,8 +262,8 @@
         "spread": 9.5,
         "spreadFromHome": 9.5,
         "spreadText": "HOU -9.5",
-        "total": 233.5,
-        "totalText": "O/U 233.5"
+        "total": 234.5,
+        "totalText": "O/U 234.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     }
