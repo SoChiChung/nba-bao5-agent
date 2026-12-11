@@ -4,7 +4,7 @@
   "league": "NBA",
   "scheduleDate": "2026-12-11",
   "scheduleTimezone": "Asia/Shanghai",
-  "capturedAt": "2026-12-11T04:47:02.314Z",
+  "capturedAt": "2026-12-11T07:52:16.731Z",
   "marketLabel": "ActionNetwork + ESPN / DraftKings 实时盘口",
   "games": [
     {
@@ -195,15 +195,15 @@
       "home": "GSW",
       "awayName": "Denver Nuggets",
       "homeName": "Golden State Warriors",
-      "statusAtCapture": "live",
+      "statusAtCapture": "finished",
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "away",
         "spread": 1.5,
         "spreadFromHome": 1.5,
         "spreadText": "DEN -1.5",
-        "total": 244.5,
-        "totalText": "O/U 244.5"
+        "total": 233.5,
+        "totalText": "O/U 233.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     },
@@ -215,13 +215,13 @@
       "home": "SAC",
       "awayName": "Minnesota Timberwolves",
       "homeName": "Sacramento Kings",
-      "statusAtCapture": "live",
+      "statusAtCapture": "finished",
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "away",
-        "spread": 3.5,
-        "spreadFromHome": 3.5,
-        "spreadText": "MIN -3.5",
+        "spread": 10.5,
+        "spreadFromHome": 10.5,
+        "spreadText": "MIN -10.5",
         "total": 216.5,
         "totalText": "O/U 216.5"
       },
@@ -235,15 +235,15 @@
       "home": "LAL",
       "awayName": "Utah Jazz",
       "homeName": "Los Angeles Lakers",
-      "statusAtCapture": "live",
+      "statusAtCapture": "finished",
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "home",
-        "spread": 10.5,
-        "spreadFromHome": -10.5,
-        "spreadText": "LAL -10.5",
-        "total": 237.5,
-        "totalText": "O/U 237.5"
+        "spread": 6.5,
+        "spreadFromHome": -6.5,
+        "spreadText": "LAL -6.5",
+        "total": 224.5,
+        "totalText": "O/U 224.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     },
@@ -255,15 +255,15 @@
       "home": "LAC",
       "awayName": "Houston Rockets",
       "homeName": "Los Angeles Clippers",
-      "statusAtCapture": "live",
+      "statusAtCapture": "finished",
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "away",
         "spread": 9.5,
         "spreadFromHome": 9.5,
         "spreadText": "HOU -9.5",
-        "total": 234.5,
-        "totalText": "O/U 234.5"
+        "total": 220.5,
+        "totalText": "O/U 220.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     }
