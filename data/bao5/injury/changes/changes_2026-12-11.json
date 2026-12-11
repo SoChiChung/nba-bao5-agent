@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-11T07:52:16.432Z",
+  "generatedAt": "2026-12-11T09:58:48.338Z",
   "serverDate": "2026-12-11",
   "requestedDate": "2026-12-12",
   "available": true,
   "season": "2026-27",
   "source": "ak-static.cms.nba.com",
   "sourceLabel": "NBA官方伤病报告",
-  "updatedAt": "2026-12-11T02:30:00",
+  "updatedAt": "2026-12-11T04:45:00",
   "counts": {
     "total": 734,
     "available": 605,
@@ -19,7 +19,7 @@
     "filledCount": 0,
     "fallbackSource": "none"
   },
-  "message": "已读取官方伤病报告（12月11日 02:30 发布）：列出6人，今日出战的另外41人未被列入（视为可出战）；其余球队按各自最近一次官方结论显示。",
+  "message": "已读取官方伤病报告（12月11日 04:45 发布）：列出6人，今日出战的另外41人未被列入（视为可出战）；其余球队按各自最近一次官方结论显示。",
   "baseline": false,
   "previousDate": "2026-12-10",
   "changeCount": 127,
@@ -1746,7 +1746,7 @@
     {
       "field": "updatedAt",
       "from": "2026-12-10T08:30:00",
-      "to": "2026-12-11T02:30:00"
+      "to": "2026-12-11T04:45:00"
     },
     {
       "field": "officialCount",
