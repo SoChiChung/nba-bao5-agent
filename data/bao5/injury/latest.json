@@ -1,29 +1,43 @@
 {
-  "updatedAt": "2026-12-11T14:36:12.652Z",
-  "serverDate": "2026-12-11",
-  "requestedDate": "2026-12-12",
+  "updatedAt": "2026-12-12T03:59:54.576Z",
+  "serverDate": "2026-12-12",
+  "requestedDate": "2026-12-13",
   "available": false,
   "season": "2026-27",
   "source": "ak-static.cms.nba.com",
   "sourceLabel": "ESPN、RotoWire、Sleeper伤病名单",
   "counts": {
     "total": 734,
-    "available": 640,
-    "questionable": 22,
-    "out": 72
+    "available": 637,
+    "out": 75,
+    "questionable": 22
   },
   "provenance": {
     "officialCount": 0,
-    "projectedCount": 640,
-    "filledCount": 92,
+    "projectedCount": 637,
+    "filledCount": 95,
     "fallbackSource": "mixed"
   },
-  "snapshotFile": "snapshots/injuries_2026-12-11.json",
-  "changesFile": "changes/changes_2026-12-11.json",
-  "previousDate": "2026-12-10",
-  "changeCount": 141,
-  "restrictedCount": 94,
+  "snapshotFile": "snapshots/injuries_2026-12-12.json",
+  "changesFile": "changes/changes_2026-12-12.json",
+  "previousDate": "2026-12-11",
+  "changeCount": 12,
+  "restrictedCount": 97,
   "restricted": [
+    {
+      "id": "201950",
+      "key": "out",
+      "label": "缺阵",
+      "probability": "0%",
+      "detail": "ESPN伤病名单：缺阵",
+      "source": "ESPN",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
     {
       "id": "202695",
       "key": "out",
@@ -137,20 +151,6 @@
       "energy": null
     },
     {
-      "id": "203924",
-      "key": "out",
-      "label": "缺阵",
-      "probability": "0%",
-      "detail": "ESPN伤病名单：缺阵",
-      "source": "ESPN",
-      "name": null,
-      "englishName": null,
-      "team": null,
-      "teamName": null,
-      "position": null,
-      "energy": null
-    },
-    {
       "id": "204001",
       "key": "out",
       "label": "缺阵",
@@ -221,7 +221,35 @@
       "energy": null
     },
     {
+      "id": "1628368",
+      "key": "out",
+      "label": "缺阵",
+      "probability": "0%",
+      "detail": "ESPN伤病名单：缺阵",
+      "source": "ESPN",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
       "id": "1628371",
+      "key": "out",
+      "label": "缺阵",
+      "probability": "0%",
+      "detail": "ESPN伤病名单：缺阵",
+      "source": "ESPN",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
+      "id": "1628398",
       "key": "out",
       "label": "缺阵",
       "probability": "0%",
@@ -404,6 +432,20 @@
     },
     {
       "id": "1630249",
+      "key": "out",
+      "label": "缺阵",
+      "probability": "0%",
+      "detail": "ESPN伤病名单：缺阵",
+      "source": "ESPN",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
+      "id": "1630540",
       "key": "out",
       "label": "缺阵",
       "probability": "0%",
@@ -1033,7 +1075,7 @@
       "energy": null
     },
     {
-      "id": "201950",
+      "id": "203110",
       "key": "questionable",
       "label": "出战成疑",
       "probability": "50%",
@@ -1047,7 +1089,7 @@
       "energy": null
     },
     {
-      "id": "203110",
+      "id": "203994",
       "key": "questionable",
       "label": "出战成疑",
       "probability": "50%",
@@ -1131,6 +1173,20 @@
       "energy": null
     },
     {
+      "id": "1629646",
+      "key": "questionable",
+      "label": "出战成疑",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：出战成疑",
+      "source": "ESPN",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
       "id": "1629750",
       "key": "questionable",
       "label": "出战成疑",
@@ -1159,7 +1215,7 @@
       "energy": null
     },
     {
-      "id": "1641705",
+      "id": "1631457",
       "key": "questionable",
       "label": "出战成疑",
       "probability": "50%",
@@ -1201,6 +1257,20 @@
       "energy": null
     },
     {
+      "id": "1641796",
+      "key": "questionable",
+      "label": "出战成疑",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：出战成疑",
+      "source": "ESPN",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
       "id": "1641854",
       "key": "questionable",
       "label": "出战成疑",
@@ -1229,40 +1299,12 @@
       "energy": null
     },
     {
-      "id": "1642261",
-      "key": "questionable",
-      "label": "出战成疑",
-      "probability": "50%",
-      "detail": "ESPN伤病名单：出战成疑",
-      "source": "ESPN",
-      "name": null,
-      "englishName": null,
-      "team": null,
-      "teamName": null,
-      "position": null,
-      "energy": null
-    },
-    {
       "id": "1642530",
       "key": "questionable",
       "label": "出战成疑",
       "probability": "50%",
       "detail": "Sleeper伤病名单：出战成疑",
       "source": "Sleeper",
-      "name": null,
-      "englishName": null,
-      "team": null,
-      "teamName": null,
-      "position": null,
-      "energy": null
-    },
-    {
-      "id": "1642844",
-      "key": "questionable",
-      "label": "出战成疑",
-      "probability": "50%",
-      "detail": "ESPN伤病名单：出战成疑",
-      "source": "ESPN",
       "name": null,
       "englishName": null,
       "team": null,
@@ -1341,5 +1383,5 @@
       "energy": null
     }
   ],
-  "message": "暂无官方伤病报告（当天还没发布），当前以ESPN、RotoWire、Sleeper名单为准：列出92人，其余640人未被列入（视为可出战）。"
+  "message": "暂无官方伤病报告（当天还没发布），当前以ESPN、RotoWire、Sleeper名单为准：列出95人，其余637人未被列入（视为可出战）。"
 }
