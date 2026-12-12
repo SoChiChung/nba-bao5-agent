@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T03:59:54.576Z",
+  "generatedAt": "2026-12-12T07:57:11.258Z",
   "serverDate": "2026-12-12",
   "requestedDate": "2026-12-13",
   "available": false,
@@ -10,8 +10,8 @@
   "counts": {
     "total": 734,
     "available": 637,
-    "out": 75,
-    "questionable": 22
+    "out": 74,
+    "questionable": 23
   },
   "provenance": {
     "officialCount": 0,
@@ -28,9 +28,9 @@
       "kind": "newInjury",
       "id": "1628368",
       "from": "available",
-      "to": "out",
-      "probability": "0%",
-      "detail": "ESPN伤病名单：缺阵",
+      "to": "questionable",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：出战成疑",
       "source": "ESPN",
       "name": null,
       "englishName": null,

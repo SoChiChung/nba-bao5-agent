@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T03:59:54.576Z",
+  "updatedAt": "2026-12-12T07:57:11.258Z",
   "serverDate": "2026-12-12",
   "requestedDate": "2026-12-13",
   "available": false,
@@ -9,8 +9,8 @@
   "counts": {
     "total": 734,
     "available": 637,
-    "out": 75,
-    "questionable": 22
+    "out": 74,
+    "questionable": 23
   },
   "provenance": {
     "officialCount": 0,
@@ -208,20 +208,6 @@
     },
     {
       "id": "1627759",
-      "key": "out",
-      "label": "缺阵",
-      "probability": "0%",
-      "detail": "ESPN伤病名单：缺阵",
-      "source": "ESPN",
-      "name": null,
-      "englishName": null,
-      "team": null,
-      "teamName": null,
-      "position": null,
-      "energy": null
-    },
-    {
-      "id": "1628368",
       "key": "out",
       "label": "缺阵",
       "probability": "0%",
@@ -1090,6 +1076,20 @@
     },
     {
       "id": "203994",
+      "key": "questionable",
+      "label": "出战成疑",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：出战成疑",
+      "source": "ESPN",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
+      "id": "1628368",
       "key": "questionable",
       "label": "出战成疑",
       "probability": "50%",
