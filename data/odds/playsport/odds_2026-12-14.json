@@ -1,0 +1,131 @@
+{
+  "source": "playsport",
+  "upstream": "actionnetwork+espn",
+  "league": "NBA",
+  "scheduleDate": "2026-12-14",
+  "scheduleTimezone": "Asia/Shanghai",
+  "capturedAt": "2026-12-13T02:37:14.647Z",
+  "marketLabel": "ActionNetwork + ESPN / DraftKings 实时盘口",
+  "games": [
+    {
+      "gameId": "an-295550",
+      "startTimeLocal": "2026-12-14T04:00:00+08:00",
+      "startTime": "2026-12-13T20:00:00.000Z",
+      "away": "BOS",
+      "home": "BKN",
+      "awayName": "Boston Celtics",
+      "homeName": "Brooklyn Nets",
+      "statusAtCapture": "upcoming",
+      "provider": "ActionNetwork (Consensus)",
+      "international": {
+        "spreadFavorite": "away",
+        "spread": 8.5,
+        "spreadFromHome": 8.5,
+        "spreadText": "BOS -8.5",
+        "total": 212.5,
+        "totalText": "O/U 212.5"
+      },
+      "url": "https://www.actionnetwork.com/nba/odds"
+    },
+    {
+      "gameId": "an-295551",
+      "startTimeLocal": "2026-12-14T04:30:00+08:00",
+      "startTime": "2026-12-13T20:30:00.000Z",
+      "away": "TOR",
+      "home": "OKC",
+      "awayName": "Toronto Raptors",
+      "homeName": "Oklahoma City Thunder",
+      "statusAtCapture": "upcoming",
+      "provider": "ActionNetwork (Consensus)",
+      "international": {
+        "spreadFavorite": "home",
+        "spread": 4.5,
+        "spreadFromHome": -4.5,
+        "spreadText": "OKC -4.5",
+        "total": 223.5,
+        "totalText": "O/U 223.5"
+      },
+      "url": "https://www.actionnetwork.com/nba/odds"
+    },
+    {
+      "gameId": "an-295552",
+      "startTimeLocal": "2026-12-14T06:00:00+08:00",
+      "startTime": "2026-12-13T22:00:00.000Z",
+      "away": "DET",
+      "home": "IND",
+      "awayName": "Detroit Pistons",
+      "homeName": "Indiana Pacers",
+      "statusAtCapture": "upcoming",
+      "provider": "ActionNetwork (Consensus)",
+      "international": {
+        "spreadFavorite": "home",
+        "spread": 1.5,
+        "spreadFromHome": -1.5,
+        "spreadText": "IND -1.5",
+        "total": 218.5,
+        "totalText": "O/U 218.5"
+      },
+      "url": "https://www.actionnetwork.com/nba/odds"
+    },
+    {
+      "gameId": "an-295553",
+      "startTimeLocal": "2026-12-14T07:00:00+08:00",
+      "startTime": "2026-12-13T23:00:00.000Z",
+      "away": "HOU",
+      "home": "CHI",
+      "awayName": "Houston Rockets",
+      "homeName": "Chicago Bulls",
+      "statusAtCapture": "upcoming",
+      "provider": "ActionNetwork (Consensus)",
+      "international": {
+        "spreadFavorite": "away",
+        "spread": 10.5,
+        "spreadFromHome": 10.5,
+        "spreadText": "HOU -10.5",
+        "total": 225.5,
+        "totalText": "O/U 225.5"
+      },
+      "url": "https://www.actionnetwork.com/nba/odds"
+    },
+    {
+      "gameId": "an-295554",
+      "startTimeLocal": "2026-12-14T08:00:00+08:00",
+      "startTime": "2026-12-14T00:00:00.000Z",
+      "away": "LAC",
+      "home": "SAS",
+      "awayName": "Los Angeles Clippers",
+      "homeName": "San Antonio Spurs",
+      "statusAtCapture": "upcoming",
+      "provider": "ActionNetwork (Consensus)",
+      "international": {
+        "spreadFavorite": "home",
+        "spread": 6.5,
+        "spreadFromHome": -6.5,
+        "spreadText": "SAS -6.5",
+        "total": 222.5,
+        "totalText": "O/U 222.5"
+      },
+      "url": "https://www.actionnetwork.com/nba/odds"
+    },
+    {
+      "gameId": "an-295555",
+      "startTimeLocal": "2026-12-14T10:00:00+08:00",
+      "startTime": "2026-12-14T02:00:00.000Z",
+      "away": "NOP",
+      "home": "SAC",
+      "awayName": "New Orleans Pelicans",
+      "homeName": "Sacramento Kings",
+      "statusAtCapture": "upcoming",
+      "provider": "ActionNetwork (Consensus)",
+      "international": {
+        "spreadFavorite": "away",
+        "spread": 3.5,
+        "spreadFromHome": 3.5,
+        "spreadText": "NOP -3.5",
+        "total": 230.5,
+        "totalText": "O/U 230.5"
+      },
+      "url": "https://www.actionnetwork.com/nba/odds"
+    }
+  ]
+}
