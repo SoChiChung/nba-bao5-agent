@@ -683,11 +683,13 @@
       "t": "黄蜂"
     },
     "1627732": {
-      "key": "available",
-      "label": "可以出战",
-      "probability": "100%",
-      "detail": "未出现在伤病名单中",
-      "source": "公开名单",
+      "key": "out",
+      "label": "缺阵",
+      "probability": "0%",
+      "detail": "ESPN伤病名单：Simmons underwent successful surgery Tuesday to repair a torn right Achilles tendon, James Ham of ESPN 1320 Sacramento reports.",
+      "source": "ESPN",
+      "asOf": "2026-10-21",
+      "carry": false,
       "n": "本·西蒙斯",
       "t": "国王"
     },
@@ -6520,6 +6522,17 @@
       "n": "杰登·布拉德利",
       "t": "猛龙"
     },
+    "1643563": {
+      "key": "out",
+      "label": "缺阵",
+      "probability": "0%",
+      "detail": "ESPN伤病名单：Saunders signed a two-way contract with the Grizzlies on Saturday, Shams Charania of ESPN reports.",
+      "source": "ESPN",
+      "asOf": "2026-11-07",
+      "carry": false,
+      "n": "里奇·桑德斯",
+      "t": "灰熊"
+    },
     "1643564": {
       "key": "available",
       "label": "可以出战",
@@ -7249,9 +7262,9 @@
     }
   },
   "officialCount": 0,
-  "projectedCount": 639,
+  "projectedCount": 638,
   "filledCount": 94,
-  "espnCount": 0,
+  "espnCount": 2,
   "manualCount": 0,
   "fallbackSource": "mixed",
   "officialOnly": false,
@@ -7261,6 +7274,6 @@
   "source": "ak-static.cms.nba.com",
   "sourceLabel": "ESPN、RotoWire、Sleeper伤病名单",
   "reportUrl": null,
-  "message": "暂无官方伤病报告（当天还没发布），当前以ESPN、RotoWire、Sleeper名单为准：列出94人，其余639人未被列入（视为可出战）。",
+  "message": "暂无官方伤病报告（当天还没发布），当前以ESPN、RotoWire、Sleeper名单为准：列出94人，其余638人未被列入（视为可出战）。",
   "requestedDate": "2026-12-14"
 }

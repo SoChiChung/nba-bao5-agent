@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T09:57:46.380Z",
+  "updatedAt": "2026-12-13T12:56:20.108Z",
   "serverDate": "2026-12-13",
   "requestedDate": "2026-12-14",
   "available": false,
@@ -7,22 +7,22 @@
   "source": "ak-static.cms.nba.com",
   "sourceLabel": "ESPN、RotoWire、Sleeper伤病名单",
   "counts": {
-    "total": 733,
-    "available": 639,
-    "out": 80,
+    "total": 734,
+    "available": 638,
+    "out": 82,
     "questionable": 14
   },
   "provenance": {
     "officialCount": 0,
-    "projectedCount": 639,
+    "projectedCount": 638,
     "filledCount": 94,
     "fallbackSource": "mixed"
   },
   "snapshotFile": "snapshots/injuries_2026-12-13.json",
   "changesFile": "changes/changes_2026-12-13.json",
   "previousDate": "2026-12-12",
-  "changeCount": 7,
-  "restrictedCount": 94,
+  "changeCount": 5,
+  "restrictedCount": 96,
   "restricted": [
     {
       "id": "201950",
@@ -184,6 +184,20 @@
       "label": "缺阵",
       "probability": "0%",
       "detail": "ESPN伤病名单：缺阵",
+      "source": "ESPN",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
+      "id": "1627732",
+      "key": "out",
+      "label": "缺阵",
+      "probability": "0%",
+      "detail": "ESPN伤病名单：Simmons underwent successful surgery Tuesday to repair a torn right Achilles tendon, James Ham of ESPN 1320 Sacramento reports.",
       "source": "ESPN",
       "name": null,
       "englishName": null,
@@ -1131,6 +1145,20 @@
       "energy": null
     },
     {
+      "id": "1643563",
+      "key": "out",
+      "label": "缺阵",
+      "probability": "0%",
+      "detail": "ESPN伤病名单：Saunders signed a two-way contract with the Grizzlies on Saturday, Shams Charania of ESPN reports.",
+      "source": "ESPN",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
       "id": "1643593",
       "key": "out",
       "label": "缺阵",
@@ -1341,5 +1369,5 @@
       "energy": null
     }
   ],
-  "message": "暂无官方伤病报告（当天还没发布），当前以ESPN、RotoWire、Sleeper名单为准：列出94人，其余639人未被列入（视为可出战）。"
+  "message": "暂无官方伤病报告（当天还没发布），当前以ESPN、RotoWire、Sleeper名单为准：列出94人，其余638人未被列入（视为可出战）。"
 }

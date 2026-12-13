@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T09:57:46.380Z",
+  "generatedAt": "2026-12-13T12:56:20.108Z",
   "serverDate": "2026-12-13",
   "requestedDate": "2026-12-14",
   "available": false,
@@ -8,21 +8,21 @@
   "sourceLabel": "ESPN、RotoWire、Sleeper伤病名单",
   "updatedAt": null,
   "counts": {
-    "total": 733,
-    "available": 639,
-    "out": 80,
+    "total": 734,
+    "available": 638,
+    "out": 82,
     "questionable": 14
   },
   "provenance": {
     "officialCount": 0,
-    "projectedCount": 639,
+    "projectedCount": 638,
     "filledCount": 94,
     "fallbackSource": "mixed"
   },
-  "message": "暂无官方伤病报告（当天还没发布），当前以ESPN、RotoWire、Sleeper名单为准：列出94人，其余639人未被列入（视为可出战）。",
+  "message": "暂无官方伤病报告（当天还没发布），当前以ESPN、RotoWire、Sleeper名单为准：列出94人，其余638人未被列入（视为可出战）。",
   "baseline": false,
   "previousDate": "2026-12-12",
-  "changeCount": 7,
+  "changeCount": 5,
   "changes": [
     {
       "kind": "newInjury",
@@ -71,21 +71,6 @@
     },
     {
       "kind": "cleared",
-      "id": "1627732",
-      "from": "out",
-      "to": "available",
-      "probability": "100%",
-      "detail": "未出现在伤病名单中",
-      "source": "公开名单",
-      "name": null,
-      "englishName": null,
-      "team": null,
-      "teamName": null,
-      "position": null,
-      "energy": null
-    },
-    {
-      "kind": "cleared",
       "id": "1629673",
       "from": "questionable",
       "to": "available",
@@ -113,26 +98,13 @@
       "teamName": null,
       "position": null,
       "energy": null
-    },
-    {
-      "kind": "cleared",
-      "id": "1643563",
-      "from": "out",
-      "to": null,
-      "note": "移出伤病名单（该日期已无记录）",
-      "name": null,
-      "englishName": null,
-      "team": null,
-      "teamName": null,
-      "position": null,
-      "energy": null
     }
   ],
   "meta": [
     {
       "field": "projectedCount",
       "from": 517,
-      "to": 639
+      "to": 638
     }
   ]
 }
