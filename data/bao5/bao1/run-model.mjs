@@ -239,6 +239,18 @@ try {
   say(`日榜与前五回填：缓存命中 ${cachedBackfillDates} 天、实时拉取 ${fetchedBackfillDates} 天，耗时 ${((Date.now()-backfillStartMs)/1000).toFixed(1)}s`);
   let playerLogStore={players:{}};
   try{playerLogStore=readJson('data/history-player/current-season-logs.json');}catch{say('球员逐场实际数据缓存不可用，本轮跳过逐人 loss 回填');}
+  // 补齐已过锁定线或已完赛日期（尤其单场日完赛后不再进入 gamesToWatch 时）的锁定前球员预测快照冻结
+  for(const row of history){
+    if(row?.lockedPlayerForecasts?.length||!row?.playerForecasts?.length)continue;
+    const tips=games.filter(g=>g.date===row.dateKey).map(g=>Date.parse(g.utc)).filter(Number.isFinite);
+    const lockAt=tips.length?Math.min(...tips)-15*60_000:NaN;
+    const snapAt=Date.parse(row.playerForecastAt??row.updatedAt??'');
+    if((settledSet.has(row.dateKey)||(Number.isFinite(lockAt)&&Date.now()>=lockAt))&&(!Number.isFinite(lockAt)||!Number.isFinite(snapAt)||snapAt<=lockAt)){
+      row.lockedPlayerForecasts=row.playerForecasts;
+      row.lockedPlayerForecastAt=row.playerForecastAt??row.updatedAt??null;
+      historyDirty=true;
+    }
+  }
   const actualsStartMs=Date.now();
   const playerActuals=attachPlayerActualsFromLogs(history,playerLogStore,settledDates,games);
   if(playerActuals.playerResults){historyDirty=true;say(`逐球员实际分回填：${playerActuals.playerResults} 条球员比赛、${playerActuals.completeModelLineups} 套完整模型阵容（${((Date.now()-actualsStartMs)/1000).toFixed(1)}s）；实际阵容变更不影响球员级 loss`);}

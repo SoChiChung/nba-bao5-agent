@@ -1,0 +1,3110 @@
+{
+  "reportDate": "2026-12-13",
+  "windowStart": "2026-12-07",
+  "windowEnd": "2026-12-13",
+  "gameDaysCount": 6,
+  "gameDates": [
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13"
+  ],
+  "holdoutDates": [
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13"
+  ],
+  "cumulativeWindow": "2026-11-23 ~ 2026-12-13 (19 game days)",
+  "nextObservationNote": "usageFactor 保持现网参数继续实测观察一周（2026-12-14 ~ 2026-12-20），下周复盘重点验证非持球 3D/终结型蓝领球权承接上限。",
+  "generatedAt": "2026-12-13T13:51:15.742Z",
+  "slates": {
+    "2026-12-07": {
+      "gamesCount": 7,
+      "oddsMatched": 7,
+      "realInjurySnap": true,
+      "participants": 354,
+      "top1Score": 216.8,
+      "top50Line": 193,
+      "top100Line": 183.7
+    },
+    "2026-12-08": {
+      "gamesCount": 4,
+      "oddsMatched": 4,
+      "realInjurySnap": false,
+      "participants": 357,
+      "top1Score": 206.4,
+      "top50Line": 170.3,
+      "top100Line": 157.9
+    },
+    "2026-12-09": {
+      "gamesCount": 2,
+      "oddsMatched": 2,
+      "realInjurySnap": false,
+      "participants": 354,
+      "top1Score": 181.6,
+      "top50Line": 148.5,
+      "top100Line": 140.7
+    },
+    "2026-12-11": {
+      "gamesCount": 13,
+      "oddsMatched": 13,
+      "realInjurySnap": false,
+      "participants": 361,
+      "top1Score": 232.5,
+      "top50Line": 192.4,
+      "top100Line": 180.6
+    },
+    "2026-12-12": {
+      "gamesCount": 1,
+      "oddsMatched": 1,
+      "realInjurySnap": false,
+      "participants": 354,
+      "top1Score": 172.3,
+      "top50Line": 143,
+      "top100Line": 133.1
+    },
+    "2026-12-13": {
+      "gamesCount": 8,
+      "oddsMatched": 8,
+      "realInjurySnap": false,
+      "participants": 348,
+      "top1Score": 222.1,
+      "top50Line": 191,
+      "top100Line": 176.6
+    }
+  },
+  "branches": [
+    {
+      "key": "plan-a",
+      "name": "Plan A",
+      "branch": "exp/plan-a-replacement-floor",
+      "commit": "1fbd422",
+      "mechanism": "替补分钟转分数弹性设为 0.65、单人增幅封顶 1.18（+18%），排除 Probable 触发分钟释放，并关闭单边近六场均分×1.02 保底下限；无跨位置球权转移（usageFactor）。",
+      "weeklyVerdict": "本周单周五人总分第 1（990.7 分，日均 165.1）且留出逐人 MAE（7.436）/ Bias（-0.822）全场最优。在 12-07（浓眉+小瓦格纳+海兰德 200.3 分 #32）与 12-13（伦德博格+海兰德+大桥 201.5 分 #21）两次抓准主力爆发且未被非持球蓝领球权红利误导；短板是 12-08 错失库里/巴恩斯，19 日累计仍排第 6（2,926.3）。",
+      "weekSummary": {
+        "totalScore": 990.7,
+        "avgScore": 165.1,
+        "avgRank": 107,
+        "minScore": 123.8,
+        "maxScore": 201.5,
+        "top50Hits": 2,
+        "top100Hits": 4,
+        "busts": 1,
+        "zeros": 0,
+        "allWeekLoss": {
+          "n": 795,
+          "mae": 7.163,
+          "rmse": 9.132,
+          "bias": -0.99
+        },
+        "holdoutLoss": {
+          "n": 479,
+          "mae": 7.436,
+          "rmse": 9.491,
+          "bias": -0.822
+        },
+        "holdoutByPosition": {
+          "C": {
+            "n": 100,
+            "mae": 7.752,
+            "rmse": 10.143,
+            "bias": -1.608
+          },
+          "PF": {
+            "n": 99,
+            "mae": 6.965,
+            "rmse": 9.095,
+            "bias": -2.32
+          },
+          "SF": {
+            "n": 91,
+            "mae": 7.497,
+            "rmse": 8.84,
+            "bias": 0.668
+          },
+          "SG": {
+            "n": 84,
+            "mae": 6.393,
+            "rmse": 7.991,
+            "bias": -0.769
+          },
+          "PG": {
+            "n": 105,
+            "mae": 8.36,
+            "rmse": 10.78,
+            "bias": 0.008
+          }
+        }
+      },
+      "cumulativeSummary": {
+        "prev13dWindow": "2026-11-23 ~ 2026-12-06 (13 game days)",
+        "prev13dTotal": 1935.6,
+        "prev13dAvg": 148.9,
+        "cumulative19dWindow": "2026-11-23 ~ 2026-12-13 (19 game days)",
+        "cumulative19dTotal": 2926.3,
+        "cumulative19dAvg": 154
+      },
+      "dailyLineups": [
+        {
+          "dateKey": "2026-12-07",
+          "gamesCount": 7,
+          "mode": "crowdFocus",
+          "totalEnergy": 150,
+          "expectedTotal": 180.9,
+          "actualTotal": 200.3,
+          "simRank": 32,
+          "participants": 354,
+          "top50Line": 193,
+          "top50Hit": true,
+          "top100Hit": true,
+          "busts": 0,
+          "zeros": 0,
+          "players": [
+            {
+              "id": "203076",
+              "name": "安东尼·戴维斯",
+              "team": "WAS",
+              "position": "front",
+              "energy": 47,
+              "projected": 50.7,
+              "selectionScore": 50.7,
+              "actual": 68.2,
+              "minutes": 40
+            },
+            {
+              "id": "1630532",
+              "name": "弗朗茨·瓦格纳",
+              "team": "ORL",
+              "position": "front",
+              "energy": 46,
+              "projected": 50.7,
+              "selectionScore": 50.7,
+              "actual": 57.9,
+              "minutes": 37
+            },
+            {
+              "id": "1642276",
+              "name": "凯莱尔·韦尔",
+              "team": "MIL",
+              "position": "front",
+              "energy": 26,
+              "projected": 35,
+              "selectionScore": 35,
+              "actual": 26.3,
+              "minutes": 32
+            },
+            {
+              "id": "1630538",
+              "name": "纳肖恩·海兰德",
+              "team": "MIN",
+              "position": "back",
+              "energy": 21,
+              "projected": 24.2,
+              "selectionScore": 24.2,
+              "actual": 34,
+              "minutes": 28
+            },
+            {
+              "id": "4432174",
+              "name": "卡梅隆·托马斯",
+              "team": "UTA",
+              "position": "back",
+              "energy": 10,
+              "projected": 20.3,
+              "selectionScore": 21.9,
+              "actual": 13.9,
+              "minutes": 14
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-08",
+          "gamesCount": 4,
+          "mode": "crowdFocus",
+          "totalEnergy": 150,
+          "expectedTotal": 180.3,
+          "actualTotal": 140.9,
+          "simRank": 187,
+          "participants": 357,
+          "top50Line": 170.3,
+          "top50Hit": false,
+          "top100Hit": false,
+          "busts": 0,
+          "zeros": 0,
+          "players": [
+            {
+              "id": "1630169",
+              "name": "泰瑞斯·哈利伯顿",
+              "team": "IND",
+              "position": "back",
+              "energy": 41,
+              "projected": 46.7,
+              "selectionScore": 46.7,
+              "actual": 46.6,
+              "minutes": 21
+            },
+            {
+              "id": "1630530",
+              "name": "特雷·墨菲三世",
+              "team": "BKN",
+              "position": "front",
+              "energy": 31,
+              "projected": 39.2,
+              "selectionScore": 39.2,
+              "actual": 30.4,
+              "minutes": 30
+            },
+            {
+              "id": "1630549",
+              "name": "戴罗恩·夏普",
+              "team": "BKN",
+              "position": "front",
+              "energy": 30,
+              "projected": 34.2,
+              "selectionScore": 34.2,
+              "actual": 28.3,
+              "minutes": 28
+            },
+            {
+              "id": "1629614",
+              "name": "安德鲁·内姆布哈德",
+              "team": "IND",
+              "position": "back",
+              "energy": 29,
+              "projected": 33.8,
+              "selectionScore": 33.8,
+              "actual": 21.4,
+              "minutes": 27
+            },
+            {
+              "id": "1627741",
+              "name": "巴迪·希尔德",
+              "team": "CHI",
+              "position": "back",
+              "energy": 19,
+              "projected": 26.4,
+              "selectionScore": 27,
+              "actual": 14.2,
+              "minutes": 16
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-09",
+          "gamesCount": 2,
+          "mode": "crowdFocus",
+          "totalEnergy": 150,
+          "expectedTotal": 176.1,
+          "actualTotal": 142.9,
+          "simRank": 85,
+          "participants": 354,
+          "top50Line": 148.5,
+          "top50Hit": false,
+          "top100Hit": true,
+          "busts": 1,
+          "zeros": 0,
+          "players": [
+            {
+              "id": "1641705",
+              "name": "维克托·文班亚马",
+              "team": "SAS",
+              "position": "front",
+              "energy": 64,
+              "projected": 79.9,
+              "selectionScore": 79.9,
+              "actual": 58.3,
+              "minutes": 35
+            },
+            {
+              "id": "202331",
+              "name": "保罗·乔治",
+              "team": "BOS",
+              "position": "front",
+              "energy": 35,
+              "projected": 38.9,
+              "selectionScore": 38.9,
+              "actual": 26.5,
+              "minutes": 34
+            },
+            {
+              "id": "1642285",
+              "name": "卡梅隆·斯宾塞",
+              "team": "MEM",
+              "position": "back",
+              "energy": 27,
+              "projected": 28.8,
+              "selectionScore": 28.8,
+              "actual": 36.2,
+              "minutes": 37
+            },
+            {
+              "id": "1631200",
+              "name": "克里斯·穆雷",
+              "team": "MEM",
+              "position": "front",
+              "energy": 14,
+              "projected": 18.1,
+              "selectionScore": 18.5,
+              "actual": 6.7,
+              "minutes": 23
+            },
+            {
+              "id": "1642864",
+              "name": "雨果·冈萨雷斯",
+              "team": "BOS",
+              "position": "back",
+              "energy": 10,
+              "projected": 10.4,
+              "selectionScore": 10.5,
+              "actual": 15.2,
+              "minutes": 12
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-11",
+          "gamesCount": 13,
+          "mode": "crowdFocus",
+          "totalEnergy": 150,
+          "expectedTotal": 190.9,
+          "actualTotal": 181.3,
+          "simRank": 94,
+          "participants": 361,
+          "top50Line": 192.4,
+          "top50Hit": false,
+          "top100Hit": true,
+          "busts": 0,
+          "zeros": 0,
+          "players": [
+            {
+              "id": "1630567",
+              "name": "斯科蒂·巴恩斯",
+              "team": "TOR",
+              "position": "front",
+              "energy": 49,
+              "projected": 59.2,
+              "selectionScore": 59.2,
+              "actual": 63.7,
+              "minutes": 38
+            },
+            {
+              "id": "1641709",
+              "name": "奥萨尔·汤普森",
+              "team": "DET",
+              "position": "back",
+              "energy": 35,
+              "projected": 41,
+              "selectionScore": 41,
+              "actual": 41.7,
+              "minutes": 29
+            },
+            {
+              "id": "1630549",
+              "name": "戴罗恩·夏普",
+              "team": "BKN",
+              "position": "front",
+              "energy": 30,
+              "projected": 36,
+              "selectionScore": 36,
+              "actual": 31.1,
+              "minutes": 34
+            },
+            {
+              "id": "1642276",
+              "name": "凯莱尔·韦尔",
+              "team": "MIL",
+              "position": "front",
+              "energy": 26,
+              "projected": 35.7,
+              "selectionScore": 35.7,
+              "actual": 27.5,
+              "minutes": 28
+            },
+            {
+              "id": "4432174",
+              "name": "卡梅隆·托马斯",
+              "team": "UTA",
+              "position": "back",
+              "energy": 10,
+              "projected": 19,
+              "selectionScore": 20.2,
+              "actual": 17.3,
+              "minutes": 18
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-12",
+          "gamesCount": 1,
+          "mode": "crowdFocus",
+          "totalEnergy": 150,
+          "expectedTotal": 166.8,
+          "actualTotal": 123.8,
+          "simRank": 223,
+          "participants": 354,
+          "top50Line": 143,
+          "top50Hit": false,
+          "top100Hit": false,
+          "busts": 0,
+          "zeros": 0,
+          "players": [
+            {
+              "id": "1641705",
+              "name": "维克托·文班亚马",
+              "team": "SAS",
+              "position": "front",
+              "energy": 64,
+              "projected": 73.1,
+              "selectionScore": 73.1,
+              "actual": 50.3,
+              "minutes": 39
+            },
+            {
+              "id": "1642264",
+              "name": "斯蒂芬·卡斯尔",
+              "team": "SAS",
+              "position": "back",
+              "energy": 36,
+              "projected": 41.4,
+              "selectionScore": 41.4,
+              "actual": 27.5,
+              "minutes": 36
+            },
+            {
+              "id": "1630202",
+              "name": "佩顿·普里查德",
+              "team": "BOS",
+              "position": "back",
+              "energy": 24,
+              "projected": 25.5,
+              "selectionScore": 25.5,
+              "actual": 16.2,
+              "minutes": 27
+            },
+            {
+              "id": "1629011",
+              "name": "米切尔·罗宾逊",
+              "team": "BOS",
+              "position": "front",
+              "energy": 16,
+              "projected": 16.8,
+              "selectionScore": 17,
+              "actual": 13.2,
+              "minutes": 26
+            },
+            {
+              "id": "1642868",
+              "name": "卡特·布莱恩特",
+              "team": "SAS",
+              "position": "front",
+              "energy": 10,
+              "projected": 10,
+              "selectionScore": 10.1,
+              "actual": 16.6,
+              "minutes": 22
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-13",
+          "gamesCount": 8,
+          "mode": "crowdFocus",
+          "totalEnergy": 150,
+          "expectedTotal": 182.2,
+          "actualTotal": 201.5,
+          "simRank": 21,
+          "participants": 348,
+          "top50Line": 191,
+          "top50Hit": true,
+          "top100Hit": true,
+          "busts": 0,
+          "zeros": 0,
+          "players": [
+            {
+              "id": "1630532",
+              "name": "弗朗茨·瓦格纳",
+              "team": "ORL",
+              "position": "front",
+              "energy": 46,
+              "projected": 50.6,
+              "selectionScore": 50.6,
+              "actual": 30.4,
+              "minutes": 18
+            },
+            {
+              "id": "1642865",
+              "name": "亚克塞尔·伦德博格",
+              "team": "GSW",
+              "position": "front",
+              "energy": 36,
+              "projected": 43.1,
+              "selectionScore": 43.1,
+              "actual": 57.9,
+              "minutes": 36
+            },
+            {
+              "id": "1642276",
+              "name": "凯莱尔·韦尔",
+              "team": "MIL",
+              "position": "front",
+              "energy": 26,
+              "projected": 34.8,
+              "selectionScore": 34.8,
+              "actual": 29.8,
+              "minutes": 27
+            },
+            {
+              "id": "1630538",
+              "name": "纳肖恩·海兰德",
+              "team": "MIN",
+              "position": "back",
+              "energy": 21,
+              "projected": 27.6,
+              "selectionScore": 27.6,
+              "actual": 42,
+              "minutes": 34
+            },
+            {
+              "id": "1628969",
+              "name": "米卡尔·布里奇斯",
+              "team": "NYK",
+              "position": "back",
+              "energy": 21,
+              "projected": 26.1,
+              "selectionScore": 26.1,
+              "actual": 41.4,
+              "minutes": 38
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "plan-b",
+      "name": "Plan B",
+      "branch": "exp/plan-b-dnp-b2b-guard",
+      "commit": "a7ab61a",
+      "mechanism": "低分钟轮换风险门槛放宽至 16 分钟，新增背靠背疲劳系数 b2bFactor（0.95）与首发替补过滤修正；保留旧版替补分钟弹性与近六场均分×1.02 单边保底下限。",
+      "weeklyVerdict": "本周 6 日拿 987.4 分（并列第 2）、模拟平均排名 #105.8（全场最高）、3 次打进全站 Top 50（12-07 #32、12-08 #37、12-09 #45），单点实验分支 19 日累计第 1（3,002.9）。但因保留单边 1.02 保底下限与旧替补弹性，逐人留出 MAE（7.824）与负 Bias（-1.835）明显劣于 Plan A 和现网融合版。",
+      "weekSummary": {
+        "totalScore": 987.4,
+        "avgScore": 164.6,
+        "avgRank": 105.8,
+        "minScore": 123.8,
+        "maxScore": 200.3,
+        "top50Hits": 3,
+        "top100Hits": 4,
+        "busts": 1,
+        "zeros": 0,
+        "allWeekLoss": {
+          "n": 795,
+          "mae": 7.426,
+          "rmse": 9.5,
+          "bias": -1.902
+        },
+        "holdoutLoss": {
+          "n": 479,
+          "mae": 7.824,
+          "rmse": 9.957,
+          "bias": -1.835
+        },
+        "holdoutByPosition": {
+          "C": {
+            "n": 100,
+            "mae": 8.358,
+            "rmse": 10.869,
+            "bias": -2.716
+          },
+          "PF": {
+            "n": 99,
+            "mae": 7.638,
+            "rmse": 9.865,
+            "bias": -3.451
+          },
+          "SF": {
+            "n": 91,
+            "mae": 7.619,
+            "rmse": 9.008,
+            "bias": -0.392
+          },
+          "SG": {
+            "n": 84,
+            "mae": 6.726,
+            "rmse": 8.408,
+            "bias": -1.929
+          },
+          "PG": {
+            "n": 105,
+            "mae": 8.549,
+            "rmse": 11.007,
+            "bias": -0.65
+          }
+        }
+      },
+      "cumulativeSummary": {
+        "prev13dWindow": "2026-11-23 ~ 2026-12-06 (13 game days)",
+        "prev13dTotal": 2015.5,
+        "prev13dAvg": 155,
+        "cumulative19dWindow": "2026-11-23 ~ 2026-12-13 (19 game days)",
+        "cumulative19dTotal": 3002.9,
+        "cumulative19dAvg": 158
+      },
+      "dailyLineups": [
+        {
+          "dateKey": "2026-12-07",
+          "gamesCount": 7,
+          "mode": "crowdFocus",
+          "totalEnergy": 150,
+          "expectedTotal": 195.5,
+          "actualTotal": 200.3,
+          "simRank": 32,
+          "participants": 354,
+          "top50Line": 193,
+          "top50Hit": true,
+          "top100Hit": true,
+          "busts": 0,
+          "zeros": 0,
+          "players": [
+            {
+              "id": "203076",
+              "name": "安东尼·戴维斯",
+              "team": "WAS",
+              "position": "front",
+              "energy": 47,
+              "projected": 52.8,
+              "selectionScore": 52.8,
+              "actual": 68.2,
+              "minutes": 40
+            },
+            {
+              "id": "1630532",
+              "name": "弗朗茨·瓦格纳",
+              "team": "ORL",
+              "position": "front",
+              "energy": 46,
+              "projected": 52.8,
+              "selectionScore": 52.8,
+              "actual": 57.9,
+              "minutes": 37
+            },
+            {
+              "id": "1642276",
+              "name": "凯莱尔·韦尔",
+              "team": "MIL",
+              "position": "front",
+              "energy": 26,
+              "projected": 38.9,
+              "selectionScore": 38.9,
+              "actual": 26.3,
+              "minutes": 32
+            },
+            {
+              "id": "1630538",
+              "name": "纳肖恩·海兰德",
+              "team": "MIN",
+              "position": "back",
+              "energy": 21,
+              "projected": 27.7,
+              "selectionScore": 27.7,
+              "actual": 34,
+              "minutes": 28
+            },
+            {
+              "id": "4432174",
+              "name": "卡梅隆·托马斯",
+              "team": "UTA",
+              "position": "back",
+              "energy": 10,
+              "projected": 23.3,
+              "selectionScore": 25.2,
+              "actual": 13.9,
+              "minutes": 14
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-08",
+          "gamesCount": 4,
+          "mode": "crowdFocus",
+          "totalEnergy": 150,
+          "expectedTotal": 196,
+          "actualTotal": 173.8,
+          "simRank": 37,
+          "participants": 357,
+          "top50Line": 170.3,
+          "top50Hit": true,
+          "top100Hit": true,
+          "busts": 0,
+          "zeros": 0,
+          "players": [
+            {
+              "id": "1630169",
+              "name": "泰瑞斯·哈利伯顿",
+              "team": "IND",
+              "position": "back",
+              "energy": 41,
+              "projected": 50.4,
+              "selectionScore": 50.4,
+              "actual": 46.6,
+              "minutes": 21
+            },
+            {
+              "id": "201939",
+              "name": "斯蒂芬·库里",
+              "team": "GSW",
+              "position": "back",
+              "energy": 39,
+              "projected": 49,
+              "selectionScore": 49,
+              "actual": 51.9,
+              "minutes": 31
+            },
+            {
+              "id": "1630530",
+              "name": "特雷·墨菲三世",
+              "team": "BKN",
+              "position": "front",
+              "energy": 31,
+              "projected": 41.7,
+              "selectionScore": 41.7,
+              "actual": 30.4,
+              "minutes": 30
+            },
+            {
+              "id": "1643414",
+              "name": "小迈克尔·布朗",
+              "team": "BKN",
+              "position": "back",
+              "energy": 21,
+              "projected": 29.8,
+              "selectionScore": 29.8,
+              "actual": 23.7,
+              "minutes": 29
+            },
+            {
+              "id": "1626171",
+              "name": "小鲍比·波蒂斯",
+              "team": "MIA",
+              "position": "front",
+              "energy": 18,
+              "projected": 25.1,
+              "selectionScore": 25.6,
+              "actual": 21.2,
+              "minutes": 17
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-09",
+          "gamesCount": 2,
+          "mode": "crowdFocus",
+          "totalEnergy": 150,
+          "expectedTotal": 192.7,
+          "actualTotal": 150.2,
+          "simRank": 45,
+          "participants": 354,
+          "top50Line": 148.5,
+          "top50Hit": true,
+          "top100Hit": true,
+          "busts": 0,
+          "zeros": 0,
+          "players": [
+            {
+              "id": "1641705",
+              "name": "维克托·文班亚马",
+              "team": "SAS",
+              "position": "front",
+              "energy": 64,
+              "projected": 84.3,
+              "selectionScore": 84.3,
+              "actual": 58.3,
+              "minutes": 35
+            },
+            {
+              "id": "1642264",
+              "name": "斯蒂芬·卡斯尔",
+              "team": "SAS",
+              "position": "back",
+              "energy": 36,
+              "projected": 46,
+              "selectionScore": 46,
+              "actual": 36.8,
+              "minutes": 32
+            },
+            {
+              "id": "1641744",
+              "name": "扎克·埃迪",
+              "team": "MEM",
+              "position": "front",
+              "energy": 21,
+              "projected": 27.1,
+              "selectionScore": 27.1,
+              "actual": 20.7,
+              "minutes": 19
+            },
+            {
+              "id": "1630191",
+              "name": "以赛亚·斯图尔特",
+              "team": "MEM",
+              "position": "front",
+              "energy": 19,
+              "projected": 24.7,
+              "selectionScore": 25.1,
+              "actual": 19.2,
+              "minutes": 20
+            },
+            {
+              "id": "1642864",
+              "name": "雨果·冈萨雷斯",
+              "team": "BOS",
+              "position": "back",
+              "energy": 10,
+              "projected": 10.6,
+              "selectionScore": 10.6,
+              "actual": 15.2,
+              "minutes": 12
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-11",
+          "gamesCount": 13,
+          "mode": "crowdFocus",
+          "totalEnergy": 150,
+          "expectedTotal": 204.7,
+          "actualTotal": 181.3,
+          "simRank": 94,
+          "participants": 361,
+          "top50Line": 192.4,
+          "top50Hit": false,
+          "top100Hit": true,
+          "busts": 0,
+          "zeros": 0,
+          "players": [
+            {
+              "id": "1630567",
+              "name": "斯科蒂·巴恩斯",
+              "team": "TOR",
+              "position": "front",
+              "energy": 49,
+              "projected": 60.5,
+              "selectionScore": 60.5,
+              "actual": 63.7,
+              "minutes": 38
+            },
+            {
+              "id": "1641709",
+              "name": "奥萨尔·汤普森",
+              "team": "DET",
+              "position": "back",
+              "energy": 35,
+              "projected": 44.1,
+              "selectionScore": 44.1,
+              "actual": 41.7,
+              "minutes": 29
+            },
+            {
+              "id": "1630549",
+              "name": "戴罗恩·夏普",
+              "team": "BKN",
+              "position": "front",
+              "energy": 30,
+              "projected": 39.3,
+              "selectionScore": 39.3,
+              "actual": 31.1,
+              "minutes": 34
+            },
+            {
+              "id": "1642276",
+              "name": "凯莱尔·韦尔",
+              "team": "MIL",
+              "position": "front",
+              "energy": 26,
+              "projected": 39.1,
+              "selectionScore": 39.1,
+              "actual": 27.5,
+              "minutes": 28
+            },
+            {
+              "id": "4432174",
+              "name": "卡梅隆·托马斯",
+              "team": "UTA",
+              "position": "back",
+              "energy": 10,
+              "projected": 21.7,
+              "selectionScore": 23.3,
+              "actual": 17.3,
+              "minutes": 18
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-12",
+          "gamesCount": 1,
+          "mode": "crowdFocus",
+          "totalEnergy": 150,
+          "expectedTotal": 176.6,
+          "actualTotal": 123.8,
+          "simRank": 223,
+          "participants": 354,
+          "top50Line": 143,
+          "top50Hit": false,
+          "top100Hit": false,
+          "busts": 0,
+          "zeros": 0,
+          "players": [
+            {
+              "id": "1641705",
+              "name": "维克托·文班亚马",
+              "team": "SAS",
+              "position": "front",
+              "energy": 64,
+              "projected": 76.8,
+              "selectionScore": 76.8,
+              "actual": 50.3,
+              "minutes": 39
+            },
+            {
+              "id": "1642264",
+              "name": "斯蒂芬·卡斯尔",
+              "team": "SAS",
+              "position": "back",
+              "energy": 36,
+              "projected": 43.8,
+              "selectionScore": 43.8,
+              "actual": 27.5,
+              "minutes": 36
+            },
+            {
+              "id": "1630202",
+              "name": "佩顿·普里查德",
+              "team": "BOS",
+              "position": "back",
+              "energy": 24,
+              "projected": 27.4,
+              "selectionScore": 27.4,
+              "actual": 16.2,
+              "minutes": 27
+            },
+            {
+              "id": "1629011",
+              "name": "米切尔·罗宾逊",
+              "team": "BOS",
+              "position": "front",
+              "energy": 16,
+              "projected": 18.1,
+              "selectionScore": 18.4,
+              "actual": 13.2,
+              "minutes": 26
+            },
+            {
+              "id": "1642868",
+              "name": "卡特·布莱恩特",
+              "team": "SAS",
+              "position": "front",
+              "energy": 10,
+              "projected": 10.5,
+              "selectionScore": 10.6,
+              "actual": 16.6,
+              "minutes": 22
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-13",
+          "gamesCount": 8,
+          "mode": "crowdFocus",
+          "totalEnergy": 150,
+          "expectedTotal": 196.1,
+          "actualTotal": 158,
+          "simRank": 204,
+          "participants": 348,
+          "top50Line": 191,
+          "top50Hit": false,
+          "top100Hit": false,
+          "busts": 1,
+          "zeros": 0,
+          "players": [
+            {
+              "id": "203076",
+              "name": "安东尼·戴维斯",
+              "team": "WAS",
+              "position": "front",
+              "energy": 47,
+              "projected": 55,
+              "selectionScore": 55,
+              "actual": 45.2,
+              "minutes": 32
+            },
+            {
+              "id": "201939",
+              "name": "斯蒂芬·库里",
+              "team": "GSW",
+              "position": "back",
+              "energy": 39,
+              "projected": 45.2,
+              "selectionScore": 45.2,
+              "actual": 29.8,
+              "minutes": 30
+            },
+            {
+              "id": "1642276",
+              "name": "凯莱尔·韦尔",
+              "team": "MIL",
+              "position": "front",
+              "energy": 26,
+              "projected": 37.9,
+              "selectionScore": 37.9,
+              "actual": 29.8,
+              "minutes": 27
+            },
+            {
+              "id": "1630538",
+              "name": "纳肖恩·海兰德",
+              "team": "MIN",
+              "position": "back",
+              "energy": 21,
+              "projected": 30.8,
+              "selectionScore": 30.8,
+              "actual": 42,
+              "minutes": 34
+            },
+            {
+              "id": "1630611",
+              "name": "桂·桑托斯",
+              "team": "GSW",
+              "position": "front",
+              "energy": 17,
+              "projected": 27.2,
+              "selectionScore": 28.2,
+              "actual": 11.2,
+              "minutes": 25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "plan-c",
+      "name": "Plan C",
+      "branch": "exp/plan-c-mode-selector",
+      "commit": "c054d3b",
+      "mechanism": "selectAutoMode 改为按实际阵容均分与稳定性综合效用（mean - 0.15×std）选模，并温和化 crowdFocus 五项权重（recent 0.30 / history 0.12 / matchup 0.04 / odds 0.04 / crowd 0.18）。",
+      "weeklyVerdict": "本周 6 日总分 978.0 分（日均 163.0，2 次进 Top 50），并在 12-12 单场日与现网主干同拿全场最高 129.4 分（#163）。但因未结合 Plan A 的替补弹性封顶与去保底下限，全周逐人 MAE（7.615）与负 Bias（-2.715）偏高。",
+      "weekSummary": {
+        "totalScore": 978,
+        "avgScore": 163,
+        "avgRank": 111.3,
+        "minScore": 129.4,
+        "maxScore": 200.3,
+        "top50Hits": 2,
+        "top100Hits": 3,
+        "busts": 2,
+        "zeros": 0,
+        "allWeekLoss": {
+          "n": 795,
+          "mae": 7.615,
+          "rmse": 9.596,
+          "bias": -2.715
+        },
+        "holdoutLoss": {
+          "n": 479,
+          "mae": 7.966,
+          "rmse": 10.017,
+          "bias": -2.63
+        },
+        "holdoutByPosition": {
+          "C": {
+            "n": 100,
+            "mae": 8.54,
+            "rmse": 10.904,
+            "bias": -3.55
+          },
+          "PF": {
+            "n": 99,
+            "mae": 7.813,
+            "rmse": 9.975,
+            "bias": -4.037
+          },
+          "SF": {
+            "n": 91,
+            "mae": 7.602,
+            "rmse": 8.981,
+            "bias": -1.154
+          },
+          "SG": {
+            "n": 84,
+            "mae": 6.846,
+            "rmse": 8.481,
+            "bias": -2.725
+          },
+          "PG": {
+            "n": 105,
+            "mae": 8.773,
+            "rmse": 11.104,
+            "bias": -1.63
+          }
+        }
+      },
+      "cumulativeSummary": {
+        "prev13dWindow": "2026-11-23 ~ 2026-12-06 (13 game days)",
+        "prev13dTotal": 1959,
+        "prev13dAvg": 150.7,
+        "cumulative19dWindow": "2026-11-23 ~ 2026-12-13 (19 game days)",
+        "cumulative19dTotal": 2937,
+        "cumulative19dAvg": 154.6
+      },
+      "dailyLineups": [
+        {
+          "dateKey": "2026-12-07",
+          "gamesCount": 7,
+          "mode": "crowdFocus",
+          "totalEnergy": 150,
+          "expectedTotal": 194,
+          "actualTotal": 200.3,
+          "simRank": 32,
+          "participants": 354,
+          "top50Line": 193,
+          "top50Hit": true,
+          "top100Hit": true,
+          "busts": 0,
+          "zeros": 0,
+          "players": [
+            {
+              "id": "1630532",
+              "name": "弗朗茨·瓦格纳",
+              "team": "ORL",
+              "position": "front",
+              "energy": 46,
+              "projected": 52.5,
+              "selectionScore": 52.5,
+              "actual": 57.9,
+              "minutes": 37
+            },
+            {
+              "id": "203076",
+              "name": "安东尼·戴维斯",
+              "team": "WAS",
+              "position": "front",
+              "energy": 47,
+              "projected": 52.4,
+              "selectionScore": 52.4,
+              "actual": 68.2,
+              "minutes": 40
+            },
+            {
+              "id": "1642276",
+              "name": "凯莱尔·韦尔",
+              "team": "MIL",
+              "position": "front",
+              "energy": 26,
+              "projected": 37.4,
+              "selectionScore": 37.4,
+              "actual": 26.3,
+              "minutes": 32
+            },
+            {
+              "id": "1630538",
+              "name": "纳肖恩·海兰德",
+              "team": "MIN",
+              "position": "back",
+              "energy": 21,
+              "projected": 28.5,
+              "selectionScore": 28.5,
+              "actual": 34,
+              "minutes": 28
+            },
+            {
+              "id": "4432174",
+              "name": "卡梅隆·托马斯",
+              "team": "UTA",
+              "position": "back",
+              "energy": 10,
+              "projected": 23.2,
+              "selectionScore": 25.1,
+              "actual": 13.9,
+              "minutes": 14
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-08",
+          "gamesCount": 4,
+          "mode": "crowdFocus",
+          "totalEnergy": 150,
+          "expectedTotal": 197,
+          "actualTotal": 173.8,
+          "simRank": 37,
+          "participants": 357,
+          "top50Line": 170.3,
+          "top50Hit": true,
+          "top100Hit": true,
+          "busts": 0,
+          "zeros": 0,
+          "players": [
+            {
+              "id": "1630169",
+              "name": "泰瑞斯·哈利伯顿",
+              "team": "IND",
+              "position": "back",
+              "energy": 41,
+              "projected": 51.6,
+              "selectionScore": 51.6,
+              "actual": 46.6,
+              "minutes": 21
+            },
+            {
+              "id": "201939",
+              "name": "斯蒂芬·库里",
+              "team": "GSW",
+              "position": "back",
+              "energy": 39,
+              "projected": 50.4,
+              "selectionScore": 50.4,
+              "actual": 51.9,
+              "minutes": 31
+            },
+            {
+              "id": "1630530",
+              "name": "特雷·墨菲三世",
+              "team": "BKN",
+              "position": "front",
+              "energy": 31,
+              "projected": 40.7,
+              "selectionScore": 40.7,
+              "actual": 30.4,
+              "minutes": 30
+            },
+            {
+              "id": "1643414",
+              "name": "小迈克尔·布朗",
+              "team": "BKN",
+              "position": "back",
+              "energy": 21,
+              "projected": 29.1,
+              "selectionScore": 29.1,
+              "actual": 23.7,
+              "minutes": 29
+            },
+            {
+              "id": "1626171",
+              "name": "小鲍比·波蒂斯",
+              "team": "MIA",
+              "position": "front",
+              "energy": 18,
+              "projected": 25.2,
+              "selectionScore": 25.7,
+              "actual": 21.2,
+              "minutes": 17
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-09",
+          "gamesCount": 2,
+          "mode": "crowdFocus",
+          "totalEnergy": 149,
+          "expectedTotal": 188.8,
+          "actualTotal": 135.2,
+          "simRank": 138,
+          "participants": 354,
+          "top50Line": 148.5,
+          "top50Hit": false,
+          "top100Hit": false,
+          "busts": 1,
+          "zeros": 0,
+          "players": [
+            {
+              "id": "1641705",
+              "name": "维克托·文班亚马",
+              "team": "SAS",
+              "position": "front",
+              "energy": 64,
+              "projected": 80.3,
+              "selectionScore": 80.3,
+              "actual": 58.3,
+              "minutes": 35
+            },
+            {
+              "id": "1642264",
+              "name": "斯蒂芬·卡斯尔",
+              "team": "SAS",
+              "position": "back",
+              "energy": 36,
+              "projected": 46,
+              "selectionScore": 46,
+              "actual": 36.8,
+              "minutes": 32
+            },
+            {
+              "id": "1641744",
+              "name": "扎克·埃迪",
+              "team": "MEM",
+              "position": "front",
+              "energy": 21,
+              "projected": 27.6,
+              "selectionScore": 27.6,
+              "actual": 20.7,
+              "minutes": 19
+            },
+            {
+              "id": "1631200",
+              "name": "克里斯·穆雷",
+              "team": "MEM",
+              "position": "front",
+              "energy": 14,
+              "projected": 18.7,
+              "selectionScore": 19,
+              "actual": 6.7,
+              "minutes": 23
+            },
+            {
+              "id": "1630590",
+              "name": "小斯科蒂·皮蓬",
+              "team": "MEM",
+              "position": "back",
+              "energy": 14,
+              "projected": 16.2,
+              "selectionScore": 16.3,
+              "actual": 12.7,
+              "minutes": 19
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-11",
+          "gamesCount": 13,
+          "mode": "crowdFocus",
+          "totalEnergy": 150,
+          "expectedTotal": 203.8,
+          "actualTotal": 181.3,
+          "simRank": 94,
+          "participants": 361,
+          "top50Line": 192.4,
+          "top50Hit": false,
+          "top100Hit": true,
+          "busts": 0,
+          "zeros": 0,
+          "players": [
+            {
+              "id": "1630567",
+              "name": "斯科蒂·巴恩斯",
+              "team": "TOR",
+              "position": "front",
+              "energy": 49,
+              "projected": 60.4,
+              "selectionScore": 60.4,
+              "actual": 63.7,
+              "minutes": 38
+            },
+            {
+              "id": "1641709",
+              "name": "奥萨尔·汤普森",
+              "team": "DET",
+              "position": "back",
+              "energy": 35,
+              "projected": 44.6,
+              "selectionScore": 44.6,
+              "actual": 41.7,
+              "minutes": 29
+            },
+            {
+              "id": "1630549",
+              "name": "戴罗恩·夏普",
+              "team": "BKN",
+              "position": "front",
+              "energy": 30,
+              "projected": 39.7,
+              "selectionScore": 39.7,
+              "actual": 31.1,
+              "minutes": 34
+            },
+            {
+              "id": "1642276",
+              "name": "凯莱尔·韦尔",
+              "team": "MIL",
+              "position": "front",
+              "energy": 26,
+              "projected": 37.4,
+              "selectionScore": 37.4,
+              "actual": 27.5,
+              "minutes": 28
+            },
+            {
+              "id": "4432174",
+              "name": "卡梅隆·托马斯",
+              "team": "UTA",
+              "position": "back",
+              "energy": 10,
+              "projected": 21.7,
+              "selectionScore": 23.2,
+              "actual": 17.3,
+              "minutes": 18
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-12",
+          "gamesCount": 1,
+          "mode": "crowdFocus",
+          "totalEnergy": 150,
+          "expectedTotal": 177.4,
+          "actualTotal": 129.4,
+          "simRank": 163,
+          "participants": 354,
+          "top50Line": 143,
+          "top50Hit": false,
+          "top100Hit": false,
+          "busts": 0,
+          "zeros": 0,
+          "players": [
+            {
+              "id": "1641705",
+              "name": "维克托·文班亚马",
+              "team": "SAS",
+              "position": "front",
+              "energy": 64,
+              "projected": 74.2,
+              "selectionScore": 74.2,
+              "actual": 50.3,
+              "minutes": 39
+            },
+            {
+              "id": "1628401",
+              "name": "德里克·怀特",
+              "team": "BOS",
+              "position": "back",
+              "energy": 28,
+              "projected": 34.1,
+              "selectionScore": 34.1,
+              "actual": 29.8,
+              "minutes": 36
+            },
+            {
+              "id": "1629674",
+              "name": "内米亚斯·克塔",
+              "team": "BOS",
+              "position": "front",
+              "energy": 24,
+              "projected": 29.7,
+              "selectionScore": 29.7,
+              "actual": 16.5,
+              "minutes": 22
+            },
+            {
+              "id": "1630202",
+              "name": "佩顿·普里查德",
+              "team": "BOS",
+              "position": "back",
+              "energy": 24,
+              "projected": 28.7,
+              "selectionScore": 28.7,
+              "actual": 16.2,
+              "minutes": 27
+            },
+            {
+              "id": "1642868",
+              "name": "卡特·布莱恩特",
+              "team": "SAS",
+              "position": "front",
+              "energy": 10,
+              "projected": 10.7,
+              "selectionScore": 10.7,
+              "actual": 16.6,
+              "minutes": 22
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-13",
+          "gamesCount": 8,
+          "mode": "crowdFocus",
+          "totalEnergy": 150,
+          "expectedTotal": 195.5,
+          "actualTotal": 158,
+          "simRank": 204,
+          "participants": 348,
+          "top50Line": 191,
+          "top50Hit": false,
+          "top100Hit": false,
+          "busts": 1,
+          "zeros": 0,
+          "players": [
+            {
+              "id": "203076",
+              "name": "安东尼·戴维斯",
+              "team": "WAS",
+              "position": "front",
+              "energy": 47,
+              "projected": 55,
+              "selectionScore": 55,
+              "actual": 45.2,
+              "minutes": 32
+            },
+            {
+              "id": "201939",
+              "name": "斯蒂芬·库里",
+              "team": "GSW",
+              "position": "back",
+              "energy": 39,
+              "projected": 46.9,
+              "selectionScore": 46.9,
+              "actual": 29.8,
+              "minutes": 30
+            },
+            {
+              "id": "1642276",
+              "name": "凯莱尔·韦尔",
+              "team": "MIL",
+              "position": "front",
+              "energy": 26,
+              "projected": 36.6,
+              "selectionScore": 36.6,
+              "actual": 29.8,
+              "minutes": 27
+            },
+            {
+              "id": "1630538",
+              "name": "纳肖恩·海兰德",
+              "team": "MIN",
+              "position": "back",
+              "energy": 21,
+              "projected": 30.7,
+              "selectionScore": 30.7,
+              "actual": 42,
+              "minutes": 34
+            },
+            {
+              "id": "1630611",
+              "name": "桂·桑托斯",
+              "team": "GSW",
+              "position": "front",
+              "energy": 17,
+              "projected": 26.3,
+              "selectionScore": 27,
+              "actual": 11.2,
+              "minutes": 25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "plan-d",
+      "name": "Plan D",
+      "branch": "exp/plan-d-legacy-main",
+      "commit": "395319c",
+      "mechanism": "11 月下旬旧版主干对照基线（旧替补弹性、旧单边 1.02 保底下限、旧 MAPE 选模、无核心回归稀释与跨位球权转移）。",
+      "weeklyVerdict": "本周五人选阵轨迹与 Plan B 重合（总分 987.4，3 次进 Top 50，因本周快照赛程未触发显著 B2B 分化），但逐人全周 MAE（7.515）与 Bias（-2.180）比现网主干（7.161 / -1.512）高出 0.35 分误差，证实融合迭代显著降低了个体高估。",
+      "weekSummary": {
+        "totalScore": 987.4,
+        "avgScore": 164.6,
+        "avgRank": 105.8,
+        "minScore": 123.8,
+        "maxScore": 200.3,
+        "top50Hits": 3,
+        "top100Hits": 4,
+        "busts": 1,
+        "zeros": 0,
+        "allWeekLoss": {
+          "n": 795,
+          "mae": 7.515,
+          "rmse": 9.518,
+          "bias": -2.18
+        },
+        "holdoutLoss": {
+          "n": 479,
+          "mae": 7.865,
+          "rmse": 9.928,
+          "bias": -2.078
+        },
+        "holdoutByPosition": {
+          "C": {
+            "n": 100,
+            "mae": 8.359,
+            "rmse": 10.782,
+            "bias": -3.031
+          },
+          "PF": {
+            "n": 99,
+            "mae": 7.673,
+            "rmse": 9.862,
+            "bias": -3.642
+          },
+          "SF": {
+            "n": 91,
+            "mae": 7.691,
+            "rmse": 9.016,
+            "bias": -0.663
+          },
+          "SG": {
+            "n": 84,
+            "mae": 6.731,
+            "rmse": 8.402,
+            "bias": -2.012
+          },
+          "PG": {
+            "n": 105,
+            "mae": 8.633,
+            "rmse": 10.968,
+            "bias": -0.974
+          }
+        }
+      },
+      "cumulativeSummary": {
+        "prev13dWindow": "2026-11-23 ~ 2026-12-06 (13 game days)",
+        "prev13dTotal": 1997.6,
+        "prev13dAvg": 153.7,
+        "cumulative19dWindow": "2026-11-23 ~ 2026-12-13 (19 game days)",
+        "cumulative19dTotal": 2985,
+        "cumulative19dAvg": 157.1
+      },
+      "dailyLineups": [
+        {
+          "dateKey": "2026-12-07",
+          "gamesCount": 7,
+          "mode": "crowdFocus",
+          "totalEnergy": 150,
+          "expectedTotal": 195.5,
+          "actualTotal": 200.3,
+          "simRank": 32,
+          "participants": 354,
+          "top50Line": 193,
+          "top50Hit": true,
+          "top100Hit": true,
+          "busts": 0,
+          "zeros": 0,
+          "players": [
+            {
+              "id": "203076",
+              "name": "安东尼·戴维斯",
+              "team": "WAS",
+              "position": "front",
+              "energy": 47,
+              "projected": 52.8,
+              "selectionScore": 52.8,
+              "actual": 68.2,
+              "minutes": 40
+            },
+            {
+              "id": "1630532",
+              "name": "弗朗茨·瓦格纳",
+              "team": "ORL",
+              "position": "front",
+              "energy": 46,
+              "projected": 52.8,
+              "selectionScore": 52.8,
+              "actual": 57.9,
+              "minutes": 37
+            },
+            {
+              "id": "1642276",
+              "name": "凯莱尔·韦尔",
+              "team": "MIL",
+              "position": "front",
+              "energy": 26,
+              "projected": 38.9,
+              "selectionScore": 38.9,
+              "actual": 26.3,
+              "minutes": 32
+            },
+            {
+              "id": "1630538",
+              "name": "纳肖恩·海兰德",
+              "team": "MIN",
+              "position": "back",
+              "energy": 21,
+              "projected": 27.7,
+              "selectionScore": 27.7,
+              "actual": 34,
+              "minutes": 28
+            },
+            {
+              "id": "4432174",
+              "name": "卡梅隆·托马斯",
+              "team": "UTA",
+              "position": "back",
+              "energy": 10,
+              "projected": 23.3,
+              "selectionScore": 25.2,
+              "actual": 13.9,
+              "minutes": 14
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-08",
+          "gamesCount": 4,
+          "mode": "crowdFocus",
+          "totalEnergy": 150,
+          "expectedTotal": 196,
+          "actualTotal": 173.8,
+          "simRank": 37,
+          "participants": 357,
+          "top50Line": 170.3,
+          "top50Hit": true,
+          "top100Hit": true,
+          "busts": 0,
+          "zeros": 0,
+          "players": [
+            {
+              "id": "1630169",
+              "name": "泰瑞斯·哈利伯顿",
+              "team": "IND",
+              "position": "back",
+              "energy": 41,
+              "projected": 50.4,
+              "selectionScore": 50.4,
+              "actual": 46.6,
+              "minutes": 21
+            },
+            {
+              "id": "201939",
+              "name": "斯蒂芬·库里",
+              "team": "GSW",
+              "position": "back",
+              "energy": 39,
+              "projected": 49,
+              "selectionScore": 49,
+              "actual": 51.9,
+              "minutes": 31
+            },
+            {
+              "id": "1630530",
+              "name": "特雷·墨菲三世",
+              "team": "BKN",
+              "position": "front",
+              "energy": 31,
+              "projected": 41.7,
+              "selectionScore": 41.7,
+              "actual": 30.4,
+              "minutes": 30
+            },
+            {
+              "id": "1643414",
+              "name": "小迈克尔·布朗",
+              "team": "BKN",
+              "position": "back",
+              "energy": 21,
+              "projected": 29.8,
+              "selectionScore": 29.8,
+              "actual": 23.7,
+              "minutes": 29
+            },
+            {
+              "id": "1626171",
+              "name": "小鲍比·波蒂斯",
+              "team": "MIA",
+              "position": "front",
+              "energy": 18,
+              "projected": 25.1,
+              "selectionScore": 25.6,
+              "actual": 21.2,
+              "minutes": 17
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-09",
+          "gamesCount": 2,
+          "mode": "crowdFocus",
+          "totalEnergy": 150,
+          "expectedTotal": 192.8,
+          "actualTotal": 150.2,
+          "simRank": 45,
+          "participants": 354,
+          "top50Line": 148.5,
+          "top50Hit": true,
+          "top100Hit": true,
+          "busts": 0,
+          "zeros": 0,
+          "players": [
+            {
+              "id": "1641705",
+              "name": "维克托·文班亚马",
+              "team": "SAS",
+              "position": "front",
+              "energy": 64,
+              "projected": 84.3,
+              "selectionScore": 84.3,
+              "actual": 58.3,
+              "minutes": 35
+            },
+            {
+              "id": "1642264",
+              "name": "斯蒂芬·卡斯尔",
+              "team": "SAS",
+              "position": "back",
+              "energy": 36,
+              "projected": 46,
+              "selectionScore": 46,
+              "actual": 36.8,
+              "minutes": 32
+            },
+            {
+              "id": "1641744",
+              "name": "扎克·埃迪",
+              "team": "MEM",
+              "position": "front",
+              "energy": 21,
+              "projected": 27.1,
+              "selectionScore": 27.1,
+              "actual": 20.7,
+              "minutes": 19
+            },
+            {
+              "id": "1630191",
+              "name": "以赛亚·斯图尔特",
+              "team": "MEM",
+              "position": "front",
+              "energy": 19,
+              "projected": 24.7,
+              "selectionScore": 25.1,
+              "actual": 19.2,
+              "minutes": 20
+            },
+            {
+              "id": "1642864",
+              "name": "雨果·冈萨雷斯",
+              "team": "BOS",
+              "position": "back",
+              "energy": 10,
+              "projected": 10.7,
+              "selectionScore": 10.7,
+              "actual": 15.2,
+              "minutes": 12
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-11",
+          "gamesCount": 13,
+          "mode": "crowdFocus",
+          "totalEnergy": 150,
+          "expectedTotal": 204.7,
+          "actualTotal": 181.3,
+          "simRank": 94,
+          "participants": 361,
+          "top50Line": 192.4,
+          "top50Hit": false,
+          "top100Hit": true,
+          "busts": 0,
+          "zeros": 0,
+          "players": [
+            {
+              "id": "1630567",
+              "name": "斯科蒂·巴恩斯",
+              "team": "TOR",
+              "position": "front",
+              "energy": 49,
+              "projected": 60.5,
+              "selectionScore": 60.5,
+              "actual": 63.7,
+              "minutes": 38
+            },
+            {
+              "id": "1641709",
+              "name": "奥萨尔·汤普森",
+              "team": "DET",
+              "position": "back",
+              "energy": 35,
+              "projected": 44.1,
+              "selectionScore": 44.1,
+              "actual": 41.7,
+              "minutes": 29
+            },
+            {
+              "id": "1630549",
+              "name": "戴罗恩·夏普",
+              "team": "BKN",
+              "position": "front",
+              "energy": 30,
+              "projected": 39.3,
+              "selectionScore": 39.3,
+              "actual": 31.1,
+              "minutes": 34
+            },
+            {
+              "id": "1642276",
+              "name": "凯莱尔·韦尔",
+              "team": "MIL",
+              "position": "front",
+              "energy": 26,
+              "projected": 39.1,
+              "selectionScore": 39.1,
+              "actual": 27.5,
+              "minutes": 28
+            },
+            {
+              "id": "4432174",
+              "name": "卡梅隆·托马斯",
+              "team": "UTA",
+              "position": "back",
+              "energy": 10,
+              "projected": 21.7,
+              "selectionScore": 23.3,
+              "actual": 17.3,
+              "minutes": 18
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-12",
+          "gamesCount": 1,
+          "mode": "crowdFocus",
+          "totalEnergy": 150,
+          "expectedTotal": 176.6,
+          "actualTotal": 123.8,
+          "simRank": 223,
+          "participants": 354,
+          "top50Line": 143,
+          "top50Hit": false,
+          "top100Hit": false,
+          "busts": 0,
+          "zeros": 0,
+          "players": [
+            {
+              "id": "1641705",
+              "name": "维克托·文班亚马",
+              "team": "SAS",
+              "position": "front",
+              "energy": 64,
+              "projected": 76.8,
+              "selectionScore": 76.8,
+              "actual": 50.3,
+              "minutes": 39
+            },
+            {
+              "id": "1642264",
+              "name": "斯蒂芬·卡斯尔",
+              "team": "SAS",
+              "position": "back",
+              "energy": 36,
+              "projected": 43.8,
+              "selectionScore": 43.8,
+              "actual": 27.5,
+              "minutes": 36
+            },
+            {
+              "id": "1630202",
+              "name": "佩顿·普里查德",
+              "team": "BOS",
+              "position": "back",
+              "energy": 24,
+              "projected": 27.4,
+              "selectionScore": 27.4,
+              "actual": 16.2,
+              "minutes": 27
+            },
+            {
+              "id": "1629011",
+              "name": "米切尔·罗宾逊",
+              "team": "BOS",
+              "position": "front",
+              "energy": 16,
+              "projected": 18.1,
+              "selectionScore": 18.3,
+              "actual": 13.2,
+              "minutes": 26
+            },
+            {
+              "id": "1642868",
+              "name": "卡特·布莱恩特",
+              "team": "SAS",
+              "position": "front",
+              "energy": 10,
+              "projected": 10.5,
+              "selectionScore": 10.5,
+              "actual": 16.6,
+              "minutes": 22
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-13",
+          "gamesCount": 8,
+          "mode": "crowdFocus",
+          "totalEnergy": 150,
+          "expectedTotal": 196.1,
+          "actualTotal": 158,
+          "simRank": 204,
+          "participants": 348,
+          "top50Line": 191,
+          "top50Hit": false,
+          "top100Hit": false,
+          "busts": 1,
+          "zeros": 0,
+          "players": [
+            {
+              "id": "203076",
+              "name": "安东尼·戴维斯",
+              "team": "WAS",
+              "position": "front",
+              "energy": 47,
+              "projected": 55,
+              "selectionScore": 55,
+              "actual": 45.2,
+              "minutes": 32
+            },
+            {
+              "id": "201939",
+              "name": "斯蒂芬·库里",
+              "team": "GSW",
+              "position": "back",
+              "energy": 39,
+              "projected": 45.2,
+              "selectionScore": 45.2,
+              "actual": 29.8,
+              "minutes": 30
+            },
+            {
+              "id": "1642276",
+              "name": "凯莱尔·韦尔",
+              "team": "MIL",
+              "position": "front",
+              "energy": 26,
+              "projected": 37.9,
+              "selectionScore": 37.9,
+              "actual": 29.8,
+              "minutes": 27
+            },
+            {
+              "id": "1630538",
+              "name": "纳肖恩·海兰德",
+              "team": "MIN",
+              "position": "back",
+              "energy": 21,
+              "projected": 30.8,
+              "selectionScore": 30.8,
+              "actual": 42,
+              "minutes": 34
+            },
+            {
+              "id": "1630611",
+              "name": "桂·桑托斯",
+              "team": "GSW",
+              "position": "front",
+              "energy": 17,
+              "projected": 27.2,
+              "selectionScore": 28.2,
+              "actual": 11.2,
+              "minutes": 25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "combo-abc",
+      "name": "Combo ABC",
+      "branch": "exp/combo-abc",
+      "commit": "6558e75",
+      "mechanism": "Plan A + B + C 三线融合 + 核心回归稀释（starReturnFactor）+ 按球队主力产出比缩放的跨位置球权转移（usageFactor）+ 挂 Q 历史出战率推断；选阵层仍保留 ≤20 能量 +8% 性价比加权。",
+      "weeklyVerdict": "19 日长窗口累计总冠军（3,085.1 分，日均 162.4），并在 12-13 单日轰出 221.0 分（模拟全站第 2 名！）与 12-11 全分支最高 188.8 分（#63）。本周前两日（12-07 戈贝尔/多森姆、12-08 杰伦·史密斯）受跨位置球权转移偏乐观拖累回撤，全周 958.5 分。",
+      "weekSummary": {
+        "totalScore": 958.5,
+        "avgScore": 159.8,
+        "avgRank": 142.5,
+        "minScore": 123.8,
+        "maxScore": 221,
+        "top50Hits": 1,
+        "top100Hits": 3,
+        "busts": 3,
+        "zeros": 0,
+        "allWeekLoss": {
+          "n": 795,
+          "mae": 7.172,
+          "rmse": 9.239,
+          "bias": -1.515
+        },
+        "holdoutLoss": {
+          "n": 479,
+          "mae": 7.472,
+          "rmse": 9.618,
+          "bias": -1.35
+        },
+        "holdoutByPosition": {
+          "C": {
+            "n": 100,
+            "mae": 7.857,
+            "rmse": 10.44,
+            "bias": -2.031
+          },
+          "PF": {
+            "n": 99,
+            "mae": 7.243,
+            "rmse": 9.376,
+            "bias": -2.779
+          },
+          "SF": {
+            "n": 91,
+            "mae": 7.331,
+            "rmse": 8.745,
+            "bias": 0.241
+          },
+          "SG": {
+            "n": 84,
+            "mae": 6.398,
+            "rmse": 7.968,
+            "bias": -1.721
+          },
+          "PG": {
+            "n": 105,
+            "mae": 8.304,
+            "rmse": 10.875,
+            "bias": -0.435
+          }
+        }
+      },
+      "cumulativeSummary": {
+        "prev13dWindow": "2026-11-23 ~ 2026-12-06 (13 game days)",
+        "prev13dTotal": 2126.6,
+        "prev13dAvg": 163.6,
+        "cumulative19dWindow": "2026-11-23 ~ 2026-12-13 (19 game days)",
+        "cumulative19dTotal": 3085.1,
+        "cumulative19dAvg": 162.4
+      },
+      "dailyLineups": [
+        {
+          "dateKey": "2026-12-07",
+          "gamesCount": 7,
+          "mode": "crowdFocus",
+          "totalEnergy": 150,
+          "expectedTotal": 185.4,
+          "actualTotal": 135.1,
+          "simRank": 325,
+          "participants": 354,
+          "top50Line": 193,
+          "top50Hit": false,
+          "top100Hit": false,
+          "busts": 0,
+          "zeros": 0,
+          "players": [
+            {
+              "id": "203999",
+              "name": "尼古拉·约基奇",
+              "team": "DEN",
+              "position": "front",
+              "energy": 55,
+              "projected": 57.8,
+              "selectionScore": 57.8,
+              "actual": 63.6,
+              "minutes": 35
+            },
+            {
+              "id": "1630245",
+              "name": "阿约·多森姆",
+              "team": "MIN",
+              "position": "back",
+              "energy": 32,
+              "projected": 41.1,
+              "selectionScore": 41.1,
+              "actual": 12.9,
+              "minutes": 34
+            },
+            {
+              "id": "1642276",
+              "name": "凯莱尔·韦尔",
+              "team": "MIL",
+              "position": "front",
+              "energy": 26,
+              "projected": 33.7,
+              "selectionScore": 33.7,
+              "actual": 26.3,
+              "minutes": 32
+            },
+            {
+              "id": "203497",
+              "name": "鲁迪·戈贝尔",
+              "team": "MIN",
+              "position": "front",
+              "energy": 27,
+              "projected": 32.5,
+              "selectionScore": 32.5,
+              "actual": 18.4,
+              "minutes": 32
+            },
+            {
+              "id": "4432174",
+              "name": "卡梅隆·托马斯",
+              "team": "UTA",
+              "position": "back",
+              "energy": 10,
+              "projected": 20.3,
+              "selectionScore": 21.9,
+              "actual": 13.9,
+              "minutes": 14
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-08",
+          "gamesCount": 4,
+          "mode": "crowdFocus",
+          "totalEnergy": 150,
+          "expectedTotal": 192.4,
+          "actualTotal": 146.9,
+          "simRank": 157,
+          "participants": 357,
+          "top50Line": 170.3,
+          "top50Hit": false,
+          "top100Hit": false,
+          "busts": 1,
+          "zeros": 0,
+          "players": [
+            {
+              "id": "1630567",
+              "name": "斯科蒂·巴恩斯",
+              "team": "TOR",
+              "position": "front",
+              "energy": 49,
+              "projected": 58.2,
+              "selectionScore": 58.2,
+              "actual": 72.9,
+              "minutes": 39
+            },
+            {
+              "id": "1630188",
+              "name": "杰伦·史密斯",
+              "team": "CHI",
+              "position": "front",
+              "energy": 31,
+              "projected": 39.2,
+              "selectionScore": 39.2,
+              "actual": 9.5,
+              "minutes": 18
+            },
+            {
+              "id": "1641824",
+              "name": "马塔斯·布泽利斯",
+              "team": "CHI",
+              "position": "front",
+              "energy": 27,
+              "projected": 35.6,
+              "selectionScore": 35.6,
+              "actual": 17.3,
+              "minutes": 21
+            },
+            {
+              "id": "1630200",
+              "name": "特雷·琼斯",
+              "team": "CHI",
+              "position": "back",
+              "energy": 24,
+              "projected": 30.8,
+              "selectionScore": 30.8,
+              "actual": 33,
+              "minutes": 24
+            },
+            {
+              "id": "1627741",
+              "name": "巴迪·希尔德",
+              "team": "CHI",
+              "position": "back",
+              "energy": 19,
+              "projected": 28.6,
+              "selectionScore": 29.5,
+              "actual": 14.2,
+              "minutes": 16
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-09",
+          "gamesCount": 2,
+          "mode": "crowdFocus",
+          "totalEnergy": 150,
+          "expectedTotal": 178.8,
+          "actualTotal": 142.9,
+          "simRank": 85,
+          "participants": 354,
+          "top50Line": 148.5,
+          "top50Hit": false,
+          "top100Hit": true,
+          "busts": 1,
+          "zeros": 0,
+          "players": [
+            {
+              "id": "1641705",
+              "name": "维克托·文班亚马",
+              "team": "SAS",
+              "position": "front",
+              "energy": 64,
+              "projected": 77.6,
+              "selectionScore": 77.6,
+              "actual": 58.3,
+              "minutes": 35
+            },
+            {
+              "id": "202331",
+              "name": "保罗·乔治",
+              "team": "BOS",
+              "position": "front",
+              "energy": 35,
+              "projected": 40.5,
+              "selectionScore": 40.5,
+              "actual": 26.5,
+              "minutes": 34
+            },
+            {
+              "id": "1642285",
+              "name": "卡梅隆·斯宾塞",
+              "team": "MEM",
+              "position": "back",
+              "energy": 27,
+              "projected": 32.2,
+              "selectionScore": 32.2,
+              "actual": 36.2,
+              "minutes": 37
+            },
+            {
+              "id": "1631200",
+              "name": "克里斯·穆雷",
+              "team": "MEM",
+              "position": "front",
+              "energy": 14,
+              "projected": 17.9,
+              "selectionScore": 18.2,
+              "actual": 6.7,
+              "minutes": 23
+            },
+            {
+              "id": "1642864",
+              "name": "雨果·冈萨雷斯",
+              "team": "BOS",
+              "position": "back",
+              "energy": 10,
+              "projected": 10.6,
+              "selectionScore": 10.6,
+              "actual": 15.2,
+              "minutes": 12
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-11",
+          "gamesCount": 13,
+          "mode": "crowdFocus",
+          "totalEnergy": 150,
+          "expectedTotal": 198.9,
+          "actualTotal": 188.8,
+          "simRank": 63,
+          "participants": 361,
+          "top50Line": 192.4,
+          "top50Hit": false,
+          "top100Hit": true,
+          "busts": 0,
+          "zeros": 0,
+          "players": [
+            {
+              "id": "1630567",
+              "name": "斯科蒂·巴恩斯",
+              "team": "TOR",
+              "position": "front",
+              "energy": 49,
+              "projected": 61.6,
+              "selectionScore": 61.6,
+              "actual": 63.7,
+              "minutes": 38
+            },
+            {
+              "id": "1641709",
+              "name": "奥萨尔·汤普森",
+              "team": "DET",
+              "position": "back",
+              "energy": 35,
+              "projected": 46.5,
+              "selectionScore": 46.5,
+              "actual": 41.7,
+              "minutes": 29
+            },
+            {
+              "id": "1630549",
+              "name": "戴罗恩·夏普",
+              "team": "BKN",
+              "position": "front",
+              "energy": 30,
+              "projected": 37.5,
+              "selectionScore": 37.5,
+              "actual": 31.1,
+              "minutes": 34
+            },
+            {
+              "id": "1630198",
+              "name": "以赛亚·乔",
+              "team": "DET",
+              "position": "back",
+              "energy": 26,
+              "projected": 34.3,
+              "selectionScore": 34.3,
+              "actual": 35,
+              "minutes": 31
+            },
+            {
+              "id": "4432174",
+              "name": "卡梅隆·托马斯",
+              "team": "UTA",
+              "position": "back",
+              "energy": 10,
+              "projected": 19,
+              "selectionScore": 20.1,
+              "actual": 17.3,
+              "minutes": 18
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-12",
+          "gamesCount": 1,
+          "mode": "crowdFocus",
+          "totalEnergy": 150,
+          "expectedTotal": 168.2,
+          "actualTotal": 123.8,
+          "simRank": 223,
+          "participants": 354,
+          "top50Line": 143,
+          "top50Hit": false,
+          "top100Hit": false,
+          "busts": 0,
+          "zeros": 0,
+          "players": [
+            {
+              "id": "1641705",
+              "name": "维克托·文班亚马",
+              "team": "SAS",
+              "position": "front",
+              "energy": 64,
+              "projected": 72.8,
+              "selectionScore": 72.8,
+              "actual": 50.3,
+              "minutes": 39
+            },
+            {
+              "id": "1642264",
+              "name": "斯蒂芬·卡斯尔",
+              "team": "SAS",
+              "position": "back",
+              "energy": 36,
+              "projected": 40.6,
+              "selectionScore": 40.6,
+              "actual": 27.5,
+              "minutes": 36
+            },
+            {
+              "id": "1630202",
+              "name": "佩顿·普里查德",
+              "team": "BOS",
+              "position": "back",
+              "energy": 24,
+              "projected": 26.7,
+              "selectionScore": 26.7,
+              "actual": 16.2,
+              "minutes": 27
+            },
+            {
+              "id": "1629011",
+              "name": "米切尔·罗宾逊",
+              "team": "BOS",
+              "position": "front",
+              "energy": 16,
+              "projected": 17.9,
+              "selectionScore": 18.1,
+              "actual": 13.2,
+              "minutes": 26
+            },
+            {
+              "id": "1642868",
+              "name": "卡特·布莱恩特",
+              "team": "SAS",
+              "position": "front",
+              "energy": 10,
+              "projected": 10.2,
+              "selectionScore": 10.2,
+              "actual": 16.6,
+              "minutes": 22
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-13",
+          "gamesCount": 8,
+          "mode": "crowdFocus",
+          "totalEnergy": 149,
+          "expectedTotal": 184.2,
+          "actualTotal": 221,
+          "simRank": 2,
+          "participants": 348,
+          "top50Line": 191,
+          "top50Hit": true,
+          "top100Hit": true,
+          "busts": 1,
+          "zeros": 0,
+          "players": [
+            {
+              "id": "1630166",
+              "name": "德尼·阿夫迪亚",
+              "team": "POR",
+              "position": "front",
+              "energy": 43,
+              "projected": 50.3,
+              "selectionScore": 50.3,
+              "actual": 61.1,
+              "minutes": 35
+            },
+            {
+              "id": "1642865",
+              "name": "亚克塞尔·伦德博格",
+              "team": "GSW",
+              "position": "front",
+              "energy": 36,
+              "projected": 42.2,
+              "selectionScore": 42.2,
+              "actual": 57.9,
+              "minutes": 36
+            },
+            {
+              "id": "1642907",
+              "name": "塞德里克·考沃德",
+              "team": "MEM",
+              "position": "back",
+              "energy": 33,
+              "projected": 41,
+              "selectionScore": 41,
+              "actual": 47.7,
+              "minutes": 30
+            },
+            {
+              "id": "1642285",
+              "name": "卡梅隆·斯宾塞",
+              "team": "MEM",
+              "position": "back",
+              "energy": 27,
+              "projected": 34.8,
+              "selectionScore": 34.8,
+              "actual": 44.6,
+              "minutes": 29
+            },
+            {
+              "id": "4432174",
+              "name": "卡梅隆·托马斯",
+              "team": "UTA",
+              "position": "back",
+              "energy": 10,
+              "projected": 15.9,
+              "selectionScore": 16.5,
+              "actual": 9.7,
+              "minutes": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "origin-main",
+      "name": "Current Fused Main",
+      "branch": "origin/main",
+      "commit": "75ffe49",
+      "mechanism": "当前线上主干融合版（在 Combo ABC 基础上移除 ≤20 能量 +8% 双重性价比加权，改为对 ≤15 能量且 <20m 或 CV>40% 的边缘底薪施 -5%~-11% 防爆雷选阵折扣）。",
+      "weeklyVerdict": "全周逐人 MAE 7.161（全场第 1，留出 7.468）且 19 日累计 3,057.6 分（总榜第 2），底薪防爆雷机制成功消灭 10~13 能量 0~5 分天坑。本周五人总分 918.5 落后于 Combo ABC 与 Plan A 的核心差异仅在 12-07（戈贝尔/多森姆）与 12-13（麦克丹尼尔斯 19.8 挤掉伦德博格 57.9），即 usageFactor 对非持球 3D/终结型蓝领加分偏高，按计划保持原参数再实测观察一周至 12-20。",
+      "weekSummary": {
+        "totalScore": 918.5,
+        "avgScore": 153.1,
+        "avgRank": 149.3,
+        "minScore": 129.4,
+        "maxScore": 182.9,
+        "top50Hits": 0,
+        "top100Hits": 3,
+        "busts": 3,
+        "zeros": 0,
+        "allWeekLoss": {
+          "n": 795,
+          "mae": 7.161,
+          "rmse": 9.233,
+          "bias": -1.512
+        },
+        "holdoutLoss": {
+          "n": 479,
+          "mae": 7.468,
+          "rmse": 9.614,
+          "bias": -1.328
+        },
+        "holdoutByPosition": {
+          "C": {
+            "n": 100,
+            "mae": 7.868,
+            "rmse": 10.429,
+            "bias": -2.036
+          },
+          "PF": {
+            "n": 99,
+            "mae": 7.211,
+            "rmse": 9.371,
+            "bias": -2.724
+          },
+          "SF": {
+            "n": 91,
+            "mae": 7.341,
+            "rmse": 8.758,
+            "bias": 0.231
+          },
+          "SG": {
+            "n": 84,
+            "mae": 6.387,
+            "rmse": 7.966,
+            "bias": -1.704
+          },
+          "PG": {
+            "n": 105,
+            "mae": 8.303,
+            "rmse": 10.863,
+            "bias": -0.389
+          }
+        }
+      },
+      "cumulativeSummary": {
+        "prev13dWindow": "2026-11-23 ~ 2026-12-06 (13 game days)",
+        "prev13dTotal": 2139.1,
+        "prev13dAvg": 164.5,
+        "cumulative19dWindow": "2026-11-23 ~ 2026-12-13 (19 game days)",
+        "cumulative19dTotal": 3057.6,
+        "cumulative19dAvg": 160.9
+      },
+      "dailyLineups": [
+        {
+          "dateKey": "2026-12-07",
+          "gamesCount": 7,
+          "mode": "crowdFocus",
+          "totalEnergy": 150,
+          "expectedTotal": 185.6,
+          "actualTotal": 135.1,
+          "simRank": 325,
+          "participants": 354,
+          "top50Line": 193,
+          "top50Hit": false,
+          "top100Hit": false,
+          "busts": 0,
+          "zeros": 0,
+          "players": [
+            {
+              "id": "203999",
+              "name": "尼古拉·约基奇",
+              "team": "DEN",
+              "position": "front",
+              "energy": 55,
+              "projected": 57.2,
+              "selectionScore": 57.2,
+              "actual": 63.6,
+              "minutes": 35
+            },
+            {
+              "id": "1630245",
+              "name": "阿约·多森姆",
+              "team": "MIN",
+              "position": "back",
+              "energy": 32,
+              "projected": 41.7,
+              "selectionScore": 41.7,
+              "actual": 12.9,
+              "minutes": 34
+            },
+            {
+              "id": "1642276",
+              "name": "凯莱尔·韦尔",
+              "team": "MIL",
+              "position": "front",
+              "energy": 26,
+              "projected": 33.5,
+              "selectionScore": 33.5,
+              "actual": 26.3,
+              "minutes": 32
+            },
+            {
+              "id": "203497",
+              "name": "鲁迪·戈贝尔",
+              "team": "MIN",
+              "position": "front",
+              "energy": 27,
+              "projected": 33,
+              "selectionScore": 33,
+              "actual": 18.4,
+              "minutes": 32
+            },
+            {
+              "id": "4432174",
+              "name": "卡梅隆·托马斯",
+              "team": "UTA",
+              "position": "back",
+              "energy": 10,
+              "projected": 20.2,
+              "selectionScore": 19.9,
+              "actual": 13.9,
+              "minutes": 14
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-08",
+          "gamesCount": 4,
+          "mode": "crowdFocus",
+          "totalEnergy": 150,
+          "expectedTotal": 192.7,
+          "actualTotal": 146.9,
+          "simRank": 157,
+          "participants": 357,
+          "top50Line": 170.3,
+          "top50Hit": false,
+          "top100Hit": false,
+          "busts": 1,
+          "zeros": 0,
+          "players": [
+            {
+              "id": "1630567",
+              "name": "斯科蒂·巴恩斯",
+              "team": "TOR",
+              "position": "front",
+              "energy": 49,
+              "projected": 58.5,
+              "selectionScore": 58.5,
+              "actual": 72.9,
+              "minutes": 39
+            },
+            {
+              "id": "1630188",
+              "name": "杰伦·史密斯",
+              "team": "CHI",
+              "position": "front",
+              "energy": 31,
+              "projected": 39.2,
+              "selectionScore": 39.2,
+              "actual": 9.5,
+              "minutes": 18
+            },
+            {
+              "id": "1641824",
+              "name": "马塔斯·布泽利斯",
+              "team": "CHI",
+              "position": "front",
+              "energy": 27,
+              "projected": 35.6,
+              "selectionScore": 35.6,
+              "actual": 17.3,
+              "minutes": 21
+            },
+            {
+              "id": "1630200",
+              "name": "特雷·琼斯",
+              "team": "CHI",
+              "position": "back",
+              "energy": 24,
+              "projected": 30.8,
+              "selectionScore": 30.8,
+              "actual": 33,
+              "minutes": 24
+            },
+            {
+              "id": "1627741",
+              "name": "巴迪·希尔德",
+              "team": "CHI",
+              "position": "back",
+              "energy": 19,
+              "projected": 28.6,
+              "selectionScore": 28.6,
+              "actual": 14.2,
+              "minutes": 16
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-09",
+          "gamesCount": 2,
+          "mode": "crowdFocus",
+          "totalEnergy": 150,
+          "expectedTotal": 180.5,
+          "actualTotal": 142.9,
+          "simRank": 85,
+          "participants": 354,
+          "top50Line": 148.5,
+          "top50Hit": false,
+          "top100Hit": true,
+          "busts": 1,
+          "zeros": 0,
+          "players": [
+            {
+              "id": "1641705",
+              "name": "维克托·文班亚马",
+              "team": "SAS",
+              "position": "front",
+              "energy": 64,
+              "projected": 78.5,
+              "selectionScore": 78.5,
+              "actual": 58.3,
+              "minutes": 35
+            },
+            {
+              "id": "202331",
+              "name": "保罗·乔治",
+              "team": "BOS",
+              "position": "front",
+              "energy": 35,
+              "projected": 40.6,
+              "selectionScore": 40.6,
+              "actual": 26.5,
+              "minutes": 34
+            },
+            {
+              "id": "1642285",
+              "name": "卡梅隆·斯宾塞",
+              "team": "MEM",
+              "position": "back",
+              "energy": 27,
+              "projected": 32.9,
+              "selectionScore": 32.9,
+              "actual": 36.2,
+              "minutes": 37
+            },
+            {
+              "id": "1631200",
+              "name": "克里斯·穆雷",
+              "team": "MEM",
+              "position": "front",
+              "energy": 14,
+              "projected": 17.9,
+              "selectionScore": 17.9,
+              "actual": 6.7,
+              "minutes": 23
+            },
+            {
+              "id": "1642864",
+              "name": "雨果·冈萨雷斯",
+              "team": "BOS",
+              "position": "back",
+              "energy": 10,
+              "projected": 10.6,
+              "selectionScore": 9.4,
+              "actual": 15.2,
+              "minutes": 12
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-11",
+          "gamesCount": 13,
+          "mode": "crowdFocus",
+          "totalEnergy": 150,
+          "expectedTotal": 195.3,
+          "actualTotal": 181.3,
+          "simRank": 94,
+          "participants": 361,
+          "top50Line": 192.4,
+          "top50Hit": false,
+          "top100Hit": true,
+          "busts": 0,
+          "zeros": 0,
+          "players": [
+            {
+              "id": "1630567",
+              "name": "斯科蒂·巴恩斯",
+              "team": "TOR",
+              "position": "front",
+              "energy": 49,
+              "projected": 61.1,
+              "selectionScore": 61.1,
+              "actual": 63.7,
+              "minutes": 38
+            },
+            {
+              "id": "1641709",
+              "name": "奥萨尔·汤普森",
+              "team": "DET",
+              "position": "back",
+              "energy": 35,
+              "projected": 43.8,
+              "selectionScore": 43.8,
+              "actual": 41.7,
+              "minutes": 29
+            },
+            {
+              "id": "1630549",
+              "name": "戴罗恩·夏普",
+              "team": "BKN",
+              "position": "front",
+              "energy": 30,
+              "projected": 37.4,
+              "selectionScore": 37.4,
+              "actual": 31.1,
+              "minutes": 34
+            },
+            {
+              "id": "1642276",
+              "name": "凯莱尔·韦尔",
+              "team": "MIL",
+              "position": "front",
+              "energy": 26,
+              "projected": 34.1,
+              "selectionScore": 34.1,
+              "actual": 27.5,
+              "minutes": 28
+            },
+            {
+              "id": "4432174",
+              "name": "卡梅隆·托马斯",
+              "team": "UTA",
+              "position": "back",
+              "energy": 10,
+              "projected": 18.9,
+              "selectionScore": 18.9,
+              "actual": 17.3,
+              "minutes": 18
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-12",
+          "gamesCount": 1,
+          "mode": "crowdFocus",
+          "totalEnergy": 150,
+          "expectedTotal": 168.6,
+          "actualTotal": 129.4,
+          "simRank": 163,
+          "participants": 354,
+          "top50Line": 143,
+          "top50Hit": false,
+          "top100Hit": false,
+          "busts": 0,
+          "zeros": 0,
+          "players": [
+            {
+              "id": "1641705",
+              "name": "维克托·文班亚马",
+              "team": "SAS",
+              "position": "front",
+              "energy": 64,
+              "projected": 72.9,
+              "selectionScore": 72.9,
+              "actual": 50.3,
+              "minutes": 39
+            },
+            {
+              "id": "1628401",
+              "name": "德里克·怀特",
+              "team": "BOS",
+              "position": "back",
+              "energy": 28,
+              "projected": 31.7,
+              "selectionScore": 31.7,
+              "actual": 29.8,
+              "minutes": 36
+            },
+            {
+              "id": "1629674",
+              "name": "内米亚斯·克塔",
+              "team": "BOS",
+              "position": "front",
+              "energy": 24,
+              "projected": 27,
+              "selectionScore": 27,
+              "actual": 16.5,
+              "minutes": 22
+            },
+            {
+              "id": "1630202",
+              "name": "佩顿·普里查德",
+              "team": "BOS",
+              "position": "back",
+              "energy": 24,
+              "projected": 26.8,
+              "selectionScore": 26.8,
+              "actual": 16.2,
+              "minutes": 27
+            },
+            {
+              "id": "1642868",
+              "name": "卡特·布莱恩特",
+              "team": "SAS",
+              "position": "front",
+              "energy": 10,
+              "projected": 10.2,
+              "selectionScore": 9.6,
+              "actual": 16.6,
+              "minutes": 22
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-13",
+          "gamesCount": 8,
+          "mode": "crowdFocus",
+          "totalEnergy": 149,
+          "expectedTotal": 185.3,
+          "actualTotal": 182.9,
+          "simRank": 72,
+          "participants": 348,
+          "top50Line": 191,
+          "top50Hit": false,
+          "top100Hit": true,
+          "busts": 1,
+          "zeros": 0,
+          "players": [
+            {
+              "id": "1630166",
+              "name": "德尼·阿夫迪亚",
+              "team": "POR",
+              "position": "front",
+              "energy": 43,
+              "projected": 50.3,
+              "selectionScore": 50.3,
+              "actual": 61.1,
+              "minutes": 35
+            },
+            {
+              "id": "1630183",
+              "name": "杰登·麦克丹尼尔斯",
+              "team": "MIN",
+              "position": "front",
+              "energy": 36,
+              "projected": 43.2,
+              "selectionScore": 43.2,
+              "actual": 19.8,
+              "minutes": 30
+            },
+            {
+              "id": "1642907",
+              "name": "塞德里克·考沃德",
+              "team": "MEM",
+              "position": "back",
+              "energy": 33,
+              "projected": 41.1,
+              "selectionScore": 41.1,
+              "actual": 47.7,
+              "minutes": 30
+            },
+            {
+              "id": "1642285",
+              "name": "卡梅隆·斯宾塞",
+              "team": "MEM",
+              "position": "back",
+              "energy": 27,
+              "projected": 34.8,
+              "selectionScore": 34.8,
+              "actual": 44.6,
+              "minutes": 29
+            },
+            {
+              "id": "4432174",
+              "name": "卡梅隆·托马斯",
+              "team": "UTA",
+              "position": "back",
+              "energy": 10,
+              "projected": 15.9,
+              "selectionScore": 15.9,
+              "actual": 9.7,
+              "minutes": 9
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
