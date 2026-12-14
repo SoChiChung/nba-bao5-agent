@@ -1,0 +1,51 @@
+{
+  "source": "playsport",
+  "upstream": "actionnetwork+espn",
+  "league": "NBA",
+  "scheduleDate": "2026-12-15",
+  "scheduleTimezone": "Asia/Shanghai",
+  "capturedAt": "2026-12-14T02:22:46.829Z",
+  "marketLabel": "ActionNetwork + ESPN / DraftKings 实时盘口",
+  "games": [
+    {
+      "gameId": "an-295556",
+      "startTimeLocal": "2026-12-15T08:00:00+08:00",
+      "startTime": "2026-12-15T00:00:00.000Z",
+      "away": "PHI",
+      "home": "ORL",
+      "awayName": "Philadelphia 76ers",
+      "homeName": "Orlando Magic",
+      "statusAtCapture": "upcoming",
+      "provider": "ActionNetwork (Consensus)",
+      "international": {
+        "spreadFavorite": "away",
+        "spread": 2.5,
+        "spreadFromHome": 2.5,
+        "spreadText": "PHI -2.5",
+        "total": 210.5,
+        "totalText": "O/U 210.5"
+      },
+      "url": "https://www.actionnetwork.com/nba/odds"
+    },
+    {
+      "gameId": "an-295562",
+      "startTimeLocal": "2026-12-15T09:00:00+08:00",
+      "startTime": "2026-12-15T01:00:00.000Z",
+      "away": "GSW",
+      "home": "MEM",
+      "awayName": "Golden State Warriors",
+      "homeName": "Memphis Grizzlies",
+      "statusAtCapture": "upcoming",
+      "provider": "ActionNetwork (Consensus)",
+      "international": {
+        "spreadFavorite": "away",
+        "spread": 1.5,
+        "spreadFromHome": 1.5,
+        "spreadText": "GSW -1.5",
+        "total": 224.5,
+        "totalText": "O/U 224.5"
+      },
+      "url": "https://www.actionnetwork.com/nba/odds"
+    }
+  ]
+}
