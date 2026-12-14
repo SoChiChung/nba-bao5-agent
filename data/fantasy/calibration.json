@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-14T10:38:46.905Z",
+  "generatedAt": "2026-12-14T13:33:12.481Z",
   "modelVersion": "2026.12.fantasy.2",
   "samples": 6323,
   "events": 31,
   "global": 1.0001,
   "groups": {
     "1": {
-      "all": 0.9958,
+      "all": 0.9959,
       "top": 1.0294,
-      "rest": 0.99
+      "rest": 0.9901
     },
     "2": {
-      "all": 1.0041,
-      "top": 1.0096,
+      "all": 1.004,
+      "top": 1.0097,
       "rest": 1.0025
     }
   },
@@ -328,10 +328,10 @@
       "name": "Gameweek 8 - Day 4",
       "coverage": 1,
       "n": 219,
-      "mae": 8.179,
-      "rmse": 10.342,
-      "bias": -0.841,
-      "corr": 0.7889943542330293
+      "mae": 8.188,
+      "rmse": 10.357,
+      "bias": -0.836,
+      "corr": 0.7883863948568665
     }
   ],
   "note": "由 evaluate-predictions.mjs 生成；基于 rawPredicted 的贝叶斯收缩期望值均值比校准，未出场按 0 分计入。"
