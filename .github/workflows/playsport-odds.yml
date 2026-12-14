@@ -3,8 +3,9 @@ name: Refresh PlaySport NBA odds
 on:
   workflow_dispatch:
   schedule:
-    # 每半小时检查一次（UTC 与北京时间每小时的 15、45 分一致）；距上次快照满 30 分钟才启动抓取。
-    - cron: '15,45 * * * *'
+    # 仅在北京时间 19:15 与比赛活跃时段 23:15 — 次日 11:15 每小时同步一次公开盘口（14 次/日，省去白天空跑）；
+    # DDL 前 4 小时高频窗口内由 bao5-lineup.yml 每 30 分钟同步最新盘口，网页端亦支持实时拉取。
+    - cron: '15 11,15-23,0-3 * * *'
 
 permissions:
   contents: write
