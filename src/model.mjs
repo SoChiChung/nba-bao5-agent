@@ -200,6 +200,42 @@ export function mergeTodayInjuryChanges(report, changeFeed, now = new Date()) {
   return report;
 }
 
+/**
+ * 将 NBA 官方已确认的首发名单合并进伤病报告：
+ * 一旦球员进入官方首发五人，即视为 100% 必定出战，清除滞后的 Questionable/Doubtful/Probable 伤病标签与禁选标记。
+ */
+export function mergeConfirmedStarters(report, starterEntries = []) {
+  if (!report || typeof report !== 'object') return { upgraded: [], total: 0 };
+  report.statuses ??= {};
+  report.restricted ??= [];
+  const upgraded = [];
+  let total = 0;
+  for (const entry of starterEntries) {
+    const id = String(typeof entry === 'object' ? (entry.id ?? entry.personId ?? '') : entry);
+    if (!id) continue;
+    total++;
+    const gameLabel = typeof entry === 'object' ? (entry.gameLabel ?? '') : '';
+    const old = report.statuses[id] ?? {};
+    const oldKey = String(old.key ?? '').toLowerCase();
+    const hadInjuryFlag = Boolean(oldKey && oldKey !== 'available') || injuryHardExclude(old);
+    if (hadInjuryFlag) {
+      upgraded.push({ id, name: old.n ?? entry?.name ?? id, fromKey: oldKey || 'restricted', fromLabel: old.label ?? oldKey });
+    }
+    report.statuses[id] = {
+      ...old,
+      key: 'available',
+      label: '已确认首发',
+      probability: '100%',
+      hardExclude: false,
+      starterConfirmed: true,
+      detail: gameLabel ? `NBA官方首发已确认（${gameLabel}），必定出战` : 'NBA官方首发已确认，必定出战',
+      source: 'nba-official-starters',
+    };
+    report.restricted = report.restricted.filter(item => String(item.id) !== id);
+  }
+  return { upgraded, total };
+}
+
 const TEAM_CN = { ATL:'老鹰',BOS:'凯尔特人',BKN:'篮网',CHA:'黄蜂',CHI:'公牛',CLE:'骑士',DAL:'独行侠',DEN:'掘金',DET:'活塞',GSW:'勇士',HOU:'火箭',IND:'步行者',LAC:'快船',LAL:'湖人',MEM:'灰熊',MIA:'热火',MIL:'雄鹿',MIN:'森林狼',NOP:'鹈鹕',NYK:'尼克斯',OKC:'雷霆',ORL:'魔术',PHI:'76人',PHX:'太阳',POR:'开拓者',SAC:'国王',SAS:'马刺',TOR:'猛龙',UTA:'爵士',WAS:'奇才' };
 
 export const MODEL_MODES = {
@@ -601,6 +637,9 @@ export function buildInjuryPlayProfileIndex({ dateKey = null, players = [], sche
 export function assessPlayerInjury(injury, playerId, injuryPlayProfiles = null) {
   if (!injury) {
     return { chance: 0.97, absenceShare: 0.03, hardExclude: false, habitualQIronman: false, profileApplied: false, note: null };
+  }
+  if (injury.starterConfirmed === true) {
+    return { chance: 1, absenceShare: 0, hardExclude: false, habitualQIronman: false, profileApplied: false, note: 'NBA官方首发已确认，必定出战' };
   }
   const id = String(playerId ?? '');
   const key = String(injury.key ?? '').toLowerCase();

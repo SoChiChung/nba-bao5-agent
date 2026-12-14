@@ -5,7 +5,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { Bao5, loadConfig } from './bao5.mjs';
 import { loadPlaySportOdds } from '../../odds/playsport/loader.mjs';
-import { attachPlayerActualsFromLogs, buildDashboardData, calcBao5Score, compareSubmittedWithModel, deriveCalibration, mergeTodayInjuryChanges, optimizeLineup, playerForecastSnapshot, prepareHistoryForCalibration, ROOT, writePicks, selectAutoMode } from '../../../src/model.mjs';
+import { attachPlayerActualsFromLogs, buildDashboardData, calcBao5Score, compareSubmittedWithModel, deriveCalibration, mergeConfirmedStarters, mergeTodayInjuryChanges, optimizeLineup, playerForecastSnapshot, prepareHistoryForCalibration, ROOT, writePicks, selectAutoMode } from '../../../src/model.mjs';
 import { appendLineupChangeLog, buildLineupChangeDiff } from '../../../src/advanced-context.mjs';
 import { attachPreseasonStats, currentNBASeasonLabel, isPreseasonGame } from '../../../src/preseason-stats.mjs';
 import { refreshCurrentSeasonLogs } from '../../history-player/refresh-current-season.mjs';
@@ -281,6 +281,76 @@ try {
   injuries.updatedAt=new Date().toISOString();
   const injuryChanges=await fetch('https://nbabao5.cn/api/nba/injury-changes',{headers:{Accept:'application/json'},signal:AbortSignal.timeout(15_000)});
   if(injuryChanges.ok){mergeTodayInjuryChanges(injuries,await injuryChanges.json());}
+  // DDL 前 10~15 分钟窗口（覆盖开赛前 15~40 分钟，即 DDL 前 0~25 分钟）：主动拉取当日第一场 NBA 比赛官方首发名单。
+  // 一旦球员进入官方首发五人，即视为 100% 必定出战，在模型打分前立即清除滞后的挂 Q / 存疑 / 禁选状态。
+  const confirmedStarterIds=new Set();
+  const confirmedNonStarterIds=new Set();
+  const preDdlFirstDate=gamesToWatch.map(g=>g.date).sort()[0]??null;
+  if(preDdlFirstDate){
+    const dayGamesAll=gamesToWatch.filter(g=>g.date===preDdlFirstDate&&Number.isFinite(Date.parse(g.utc)));
+    const firstTipMs=dayGamesAll.length?Math.min(...dayGamesAll.map(g=>Date.parse(g.utc))):NaN;
+    const firstDdlMs=firstTipMs-15*60_000;
+    const minsToDdl=(firstDdlMs-Date.now())/60_000;
+    if(Number.isFinite(minsToDdl)&&minsToDdl>0&&minsToDdl<=25){
+      const firstWaveGames=dayGamesAll.filter(g=>Date.parse(g.utc)-firstTipMs<=15*60_000);
+      const maxPolls=minsToDdl>=10?3:1;
+      const pollIntervalMs=75_000;
+      const starterEntriesMap=new Map();
+      const confirmedTeams=new Set();
+      const expectedTeamCount=firstWaveGames.length*2;
+      say(`进入 DDL 前 ${Math.round(minsToDdl)} 分钟首场首发窗口，拉取首场 NBA 官方首发：${firstWaveGames.map(g=>`${g.away}@${g.home}`).join('、')}`);
+      for(let poll=1;poll<=maxPolls;poll++){
+        for(const game of firstWaveGames){
+          const gameId=game.gameId??game.id??game.game_id;
+          if(!gameId)continue;
+          const gameLabel=`${game.away}@${game.home}`;
+          let box;
+          try{box=await api.getGameBoxscore(gameId);}
+          catch(error){
+            say(`首场 ${gameLabel}（${gameId}）官方首发接口第 ${poll} 次读取失败：${error.message}`);
+            continue;
+          }
+          const sides=[box.game?.homeTeam,box.game?.awayTeam].filter(Boolean);
+          for(const side of sides){
+            const tri=String(side.teamTricode??'').toUpperCase();
+            const roster=side.players??[];
+            const starters=roster.filter(p=>p.starter===1||p.starter==='1'||p.starter===true);
+            if(starters.length<5)continue;
+            confirmedTeams.add(`${gameId}:${tri}`);
+            const sIds=new Set(starters.map(p=>String(p.personId)));
+            for(const p of roster){
+              const pid=String(p.personId);
+              if(sIds.has(pid)){
+                confirmedStarterIds.add(pid);
+                confirmedNonStarterIds.delete(pid);
+                starterEntriesMap.set(pid,{id:pid,name:playerNames.get(pid)??p.name??pid,gameLabel});
+              }else if(!confirmedStarterIds.has(pid)){
+                confirmedNonStarterIds.add(pid);
+              }
+            }
+          }
+        }
+        if(confirmedTeams.size>=expectedTeamCount)break;
+        const remainDdlMins=(firstDdlMs-Date.now())/60_000;
+        if(poll<maxPolls&&remainDdlMins>8){
+          say(`首场已确认 ${confirmedTeams.size}/${expectedTeamCount} 队首发，距 DDL 还有 ${Math.round(remainDdlMins)} 分钟，${Math.round(pollIntervalMs/1000)}s 后再查一次`);
+          await new Promise(resolve=>setTimeout(resolve,pollIntervalMs));
+        }else{
+          break;
+        }
+      }
+      if(starterEntriesMap.size){
+        const merged=mergeConfirmedStarters(injuries,[...starterEntriesMap.values()]);
+        const upgradeNote=merged.upgraded.length
+          ? `；其中 ${merged.upgraded.length} 名原带伤/存疑球员升格为必定出战：${merged.upgraded.map(u=>`${playerNames.get(u.id)??u.name}(原${u.fromLabel})`).join('、')}`
+          : '';
+        say(`首场 NBA 官方首发已同步：${confirmedTeams.size}/${expectedTeamCount} 队共 ${merged.total} 名首发确认必定出战${upgradeNote}`);
+        writeJsonWithRetry(path.join(ROOT,'data','bao5','injury','latest.json'),JSON.stringify(injuries,null,2)+'\n');
+      }else{
+        say(`首场 NBA 官方首发暂未完整公布（已确认 ${confirmedTeams.size}/${expectedTeamCount} 队），继续按最新伤病报告计算`);
+      }
+    }
+  }
   try{run('../../odds/playsport/fetch-playsport.mjs',['--min-interval-minutes=30']);}
   catch(error){say(`公开盘口快照刷新失败，沿用现有盘口快照：${error.message}`);}
   let playsportMeta=(()=>{try{return readJson('data/odds/playsport/latest.json');}catch{return null;}})();
@@ -363,8 +433,16 @@ try {
       const modeResult=selectedMode===result.mode?result:buildDashboardData({players,schedule:fullSchedule,injuries,odds,playsportOdds,defense,calibrationFactor:factors,mode:selectedMode,customWeights:preferences.mode==='custom'?preferences.customWeights:null,lineupFeedback:{...lineupFeedback,weight:preferences.crowdWeight??0.04}});
       let lineup=modeResult.slates.find(item=>item.dateKey===slate.dateKey)?.lineup??slate.lineup;
       const lineupIds=()=>lineup.players.map(p=>String(p.id));
+      // 先同步 DDL 前首场已确认的首发/替补标记，避免重复请求同一场并立即生效
+      if(confirmedStarterIds.size||confirmedNonStarterIds.size){
+        for(const p of slate.players??[]){
+          const pid=String(p.id);
+          if(confirmedStarterIds.has(pid))p.starterConfirmed=true;
+          else if(confirmedNonStarterIds.has(pid))p.starterConfirmed=false;
+        }
+      }
       // Probe NBA boxscores in either requested per-game decision window.
-      const windowGames=slate.games.filter(g=>{const m=(Date.parse(g.utc)-Date.now())/60_000;return (m<=90&&m>=55)||(m<=40&&m>=20);});
+      const windowGames=slate.games.filter(g=>{const m=(Date.parse(g.utc)-Date.now())/60_000;return (m<=90&&m>=55)||(m<=40&&m>=15);});
       if(windowGames.length){
         const selected=new Set(lineupIds());
         for(const game of windowGames){
