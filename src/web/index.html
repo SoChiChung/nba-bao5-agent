@@ -225,17 +225,27 @@
           </div>
         </section>
 
-        <!-- STAGE 3：双栏严选展示（每日候选前 20 + 今日性价比球员） -->
+        <!-- STAGE 3：双栏等高严选展示（每日候选前 20 每页10人分页 + 今日性价比球员 10人） -->
         <div class="bento-stage-showcase">
           <article class="top20-card">
             <div class="card-heading"><div><p class="eyebrow">TOP 20 · MODEL SCORES</p><h2>每日候选前 20</h2></div><div class="top20-heading-actions"><span id="top20-date" class="muted"></span><button id="copy-top20-image" class="button share-image-button" type="button" aria-label="复制每日候选前二十图片" title="复制每日候选前二十图片">复制前二十图片</button><button id="download-top20-image" class="button share-image-button share-download-button" type="button" aria-label="下载每日候选前二十图片" title="下载每日候选前二十图片到本地">下载图片 ↓</button></div></div>
-            <p class="top20-intro">按当日模型预计分排序；点击球员可查看判断依据与近期折线图。</p>
+            <p class="top20-intro">按当日模型预计分排序（每页 10 人，复制/下载仍含全部前 20）；点击球员查看依据。</p>
             <div class="top20-table-wrap"><table class="top20-table"><thead><tr><th>排名</th><th>球员</th><th>预计分</th><th>能量</th></tr></thead><tbody id="top20-rows"></tbody></table></div>
+            <div class="top20-pagination">
+              <span id="top20-page-label" class="muted">第 1–10 名</span>
+              <div class="top20-page-btns">
+                <button id="top20-prev" class="button" type="button">上一页</button>
+                <button id="top20-next" class="button" type="button">下一页</button>
+              </div>
+            </div>
           </article>
           <article class="top20-card value-card">
             <div class="card-heading"><div><p class="eyebrow">VALUE PICKS · TOP 10</p><h2>今日性价比球员</h2></div><div class="top20-heading-actions"><span id="value-date" class="muted"></span><button id="copy-value-image" class="button share-image-button" type="button" aria-label="复制今日性价比球员图片" title="复制今日性价比球员图片">复制性价比图片</button><button id="download-value-image" class="button share-image-button share-download-button" type="button" aria-label="下载今日性价比球员图片" title="下载今日性价比球员图片到本地">下载图片 ↓</button></div></div>
             <p class="top20-intro">按当日模型预计分 ÷ 能量排序 · 能量 20 及以下 · 点击球员可查看依据。</p>
             <div class="top20-table-wrap"><table class="top20-table value-table"><thead><tr><th>排名</th><th>球员</th><th>预计分</th><th>能量</th><th>分 / 能量</th></tr></thead><tbody id="value-rows"></tbody></table></div>
+            <div class="top20-pagination is-value-foot">
+              <span class="muted">低能量黑马 Top 10 · 能量 ≤ 20 严选</span>
+            </div>
           </article>
         </div>
 
@@ -256,15 +266,14 @@
           <p class="table-note">预计分为模型动态估算值，不是保证得分。点击任意球员可查看近期趋势图与模型依据。</p>
         </article>
 
-        <!-- STAGE 5：三栏洞察 Bento（排名曲线 + 模型思考 + 硬约束） -->
+        <!-- STAGE 5：双栏等高洞察 Bento（我的排名曲线 + 模型怎么判断） -->
         <div class="bento-stage-insights">
           <article class="side-card rank-card"><div class="side-title"><span class="mini-icon">↑</span><div><p class="eyebrow">MY RANKING</p><h3>我的排名曲线</h3></div><select id="rank-metric" class="rank-metric-select"><option value="dayRank" selected>近七天 · 日排名</option><option value="seasonRank">近七天 · 总榜排名</option><option value="dayScore">近七天 · 日分数</option></select></div><div class="rank-summary" id="rank-summary"></div><div id="my-rank-chart" class="my-rank-chart"></div><div id="official-result" class="official-result" aria-live="polite"></div><p class="rank-note" id="rank-note"></p></article>
-          <article class="side-card"><div class="side-title"><span class="mini-icon lilac">✳</span><div><p class="eyebrow">WHY THESE FIVE</p><h3>模型怎么判断</h3></div></div><div id="thinking" class="thinking-list"></div></article>
-          <article class="side-card rules-card"><div class="side-title"><span class="mini-icon gold">⌘</span><div><p class="eyebrow">GAME RULES</p><h3>阵容硬约束</h3></div></div><div class="rule-row"><span>阵容人数</span><b>5 人</b></div><div class="rule-row"><span>能量上限</span><b>150</b></div><div class="rule-row"><span>允许阵型</span><b>3前2后 / 2前3后</b></div><div class="rule-row"><span>开赛锁定</span><b>提前 15 分钟</b></div><div class="formula">得分 + 1.2×篮板 + 1.5×助攻<br>+ 3×抢断 + 3×盖帽 − 失误</div></article>
+          <article class="side-card thinking-card"><div class="side-title"><span class="mini-icon lilac">✳</span><div><p class="eyebrow">WHY THESE FIVE</p><h3>模型怎么判断</h3></div></div><div id="thinking" class="thinking-list"></div></article>
         </div>
       </section>
 
-      <section class="bottom-grid">
+      <section class="bottom-grid bento-bottom-balanced">
         <article class="history-card">
           <div class="card-heading"><div><p class="eyebrow">MODEL LEARNING LOOP</p><h2>逐日回测记录</h2></div><span class="muted">最近五轮 Top50 门槛与全 NBA 球员预测</span></div>
           <div class="history-filters"><label>月份 <select id="history-month"></select></label><label>日期 <select id="history-date"></select></label></div>
@@ -272,14 +281,17 @@
           <div class="card-heading automation-heading"><div><p class="eyebrow">GITHUB ACTIONS</p><h2>自动更新日志</h2></div><span class="muted">最近运行与处理结果</span></div>
           <div id="automation-log" class="history-list"><div class="empty-state">暂无自动运行记录。</div></div>
         </article>
-        <article class="method-card">
-          <p class="eyebrow">SCORING MODEL · V0.3</p>
-          <h2>先透明，再学习。</h2>
-          <p>基础分优先按本赛季逐场统计计算。常规赛已有样本时，只用 0.25 场同位置先验轻量收缩，避免把高均分球员明显压向普通球员中位数。近期状态以最近 6 场均分为参考，权重随决策模式变化；逐球员预计分不套用五人阵容总分校准。队友缺阵时，模型按位置重合与轮换分钟估算可分配的时间，再按个人本季每分钟产出与跨位置核心球权转移调整预测；球员自己的伤病概率与首场官方首发另行折算。对位和盘口作温和修正，单日达到 8 场比赛时每场最多选 2 人分散风险。</p>
-          <p class="calibration-label">每日锁定前保存完整球员名单、对手、预计分钟、预计分和模型分项；结算后按球员计算 MAE、RMSE 与方向性偏差，每周同口径对比四个实验分支并归档复盘。</p>
-          <div class="weight-bars"><div><span>基础技术统计</span><i><b style="width:74%"></b></i><strong>主信号</strong></div><div><span>近期状态</span><i><b style="width:45%"></b></i><strong>30%</strong></div><div><span>盘口与对位</span><i><b style="width:30%"></b></i><strong>小幅修正</strong></div><div><span>伤病与轮换</span><i><b style="width:48%"></b></i><strong>风险折算</strong></div></div>
-          <p id="calibration-label" class="calibration-label">五人阵容校准参考：1.000（不乘到逐球员预计分）</p>
-        </article>
+        <div class="bottom-side-stack">
+          <article class="side-card rules-card"><div class="side-title"><span class="mini-icon gold">⌘</span><div><p class="eyebrow">GAME RULES</p><h3>阵容硬约束</h3></div></div><div class="rule-row"><span>阵容人数</span><b>5 人</b></div><div class="rule-row"><span>能量上限</span><b>150</b></div><div class="rule-row"><span>允许阵型</span><b>3前2后 / 2前3后</b></div><div class="rule-row"><span>开赛锁定</span><b>提前 15 分钟</b></div><div class="formula">得分 + 1.2×篮板 + 1.5×助攻<br>+ 3×抢断 + 3×盖帽 − 失误</div></article>
+          <article class="method-card">
+            <p class="eyebrow">SCORING MODEL · V0.3</p>
+            <h2>先透明，再学习。</h2>
+            <p>基础分优先按本赛季逐场统计计算。常规赛已有样本时，只用 0.25 场同位置先验轻量收缩，避免把高均分球员明显压向普通球员中位数。近期状态以最近 6 场均分为参考，权重随决策模式变化；逐球员预计分不套用五人阵容总分校准。队友缺阵时，模型按位置重合与轮换分钟估算可分配的时间，再按个人本季每分钟产出与跨位置核心球权转移调整预测；球员自己的伤病概率与首场官方首发另行折算。对位和盘口作温和修正，单日达到 8 场比赛时每场最多选 2 人分散风险。</p>
+            <p class="calibration-label">每日锁定前保存完整球员名单、对手、预计分钟、预计分和模型分项；结算后按球员计算 MAE、RMSE 与方向性偏差，每周同口径对比四个实验分支并归档复盘。</p>
+            <div class="weight-bars"><div><span>基础技术统计</span><i><b style="width:74%"></b></i><strong>主信号</strong></div><div><span>近期状态</span><i><b style="width:45%"></b></i><strong>30%</strong></div><div><span>盘口与对位</span><i><b style="width:30%"></b></i><strong>小幅修正</strong></div><div><span>伤病与轮换</span><i><b style="width:48%"></b></i><strong>风险折算</strong></div></div>
+            <p id="calibration-label" class="calibration-label">五人阵容校准参考：1.000（不乘到逐球员预计分）</p>
+          </article>
+        </div>
       </section>
       <footer><span>BAO5 LINEUP LAB · SAKUGA SKETCH EDITION</span><span>数据刷新 <b id="updated-at">—</b></span></footer>
     </main>

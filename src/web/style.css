@@ -2719,3 +2719,466 @@ td {
   padding-left: 10px !important;
   padding-right: 10px !important;
 }
+
+
+/* ==========================================================================
+   V2.1 EQUAL-HEIGHT BENTO ALIGNMENT · TOP20 PAGINATION · RIGHT-ALIGNED SYNC
+   ========================================================================== */
+
+/* 1. 「数据已同步」恢复向右对齐 */
+.bento-top-bar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+}
+.bento-top-bar .toolbar-right {
+  margin-left: auto !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  text-align: right;
+}
+.hero-note-inline {
+  margin-left: auto !important;
+  flex-direction: row-reverse;
+  text-align: right;
+}
+.hero-note-inline > div {
+  text-align: right;
+}
+.hero-note-inline .live-freshness {
+  justify-content: flex-end;
+}
+
+/* 2. 首屏左右高度更紧密：「今日比赛与数据」改紧凑双列小卡片，不拖垮左栏 */
+.bento-stage-first {
+  align-items: stretch !important;
+}
+.bento-stage-first > .lineup-card {
+  display: flex;
+  flex-direction: column;
+}
+.bento-stage-first > .lineup-card .lineup-footer {
+  margin-top: auto;
+}
+.bento-first-side {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.bento-first-side .game-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.game-card .games-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  border-top: 0 !important;
+  padding-top: 4px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.game-card .game-row {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 9px 10px !important;
+  border: 1.8px solid var(--line) !important;
+  border-radius: 12px;
+  background: var(--sk-lavender-soft);
+}
+.game-card .game-lines {
+  width: 100%;
+  justify-content: space-between;
+  text-align: left;
+  gap: 6px;
+}
+@media (max-width: 1280px) {
+  .game-card .games-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 3. Bento Composer 左右两块等高对齐 */
+.bento-composer-grid {
+  align-items: stretch !important;
+}
+.bento-tile {
+  height: 100%;
+  align-content: space-between;
+}
+
+/* 4. 每日候选前 20（10人分页）与今日性价比球员（10人）严格等高对齐 */
+.bento-stage-showcase {
+  align-items: stretch !important;
+}
+.bento-stage-showcase > .top20-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding-bottom: 14px !important;
+}
+.bento-stage-showcase .top20-table-wrap {
+  flex: 1;
+  align-items: flex-start;
+}
+.top20-pagination {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 2px dashed var(--sk-lavender);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.top20-pagination.is-value-foot {
+  min-height: 54px;
+}
+.top20-page-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.top20-page-btns .button {
+  padding: 6px 13px !important;
+  font-size: 14px !important;
+}
+.top20-page-btns .button:disabled {
+  opacity: 0.45;
+  cursor: default;
+  box-shadow: none !important;
+}
+
+/* 5. 第五屏双栏洞察（我的排名曲线 + 模型怎么判断）严格等高 */
+.bento-stage-insights {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) !important;
+  align-items: stretch !important;
+}
+.bento-stage-insights > .side-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.bento-stage-insights .rank-note {
+  margin-top: auto !important;
+  padding-top: 10px;
+}
+@media (max-width: 1020px) {
+  .bento-stage-insights {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* 6. 底部见缝插针：左栏「逐日回测+日志」，右栏叠放「阵容硬约束 + 先透明再学习」双卡齐平 */
+.bento-bottom-balanced {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.32fr) minmax(320px, 0.78fr) !important;
+  gap: 20px !important;
+  align-items: stretch !important;
+}
+.bottom-side-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  height: 100%;
+}
+.bottom-side-stack > .method-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.bottom-side-stack > .method-card .calibration-label:last-child {
+  margin-top: auto !important;
+  padding-top: 14px;
+}
+@media (max-width: 960px) {
+  .bento-bottom-balanced {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+
+/* ==========================================================================
+   V2.2 RICH SIGNAL BREAKDOWN UI (HAND-DRAWN ICONS + WEIGHTS + IMPACT BARS)
+   ========================================================================== */
+
+/* 主页面「模型怎么判断」卡片升级 */
+.think-row.is-rich {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 10px 12px;
+  border-radius: 14px 12px 15px 13px;
+  background: var(--sk-lavender-soft);
+  border: 2px solid var(--line);
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+.think-row.is-rich:hover {
+  border-color: var(--line-strong);
+  transform: translateX(2px);
+}
+.think-icon {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--card);
+  border: 2px solid var(--line-strong);
+  box-shadow: 2px 2px 0 var(--sk-lavender);
+  display: grid;
+  place-items: center;
+}
+.think-main {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+.think-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.think-meta b {
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--ink);
+}
+.think-pill {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--sk-pink-soft);
+  border: 1.6px solid var(--sk-pink-border);
+  color: var(--sk-pink);
+  font-size: 12px;
+  font-weight: 800;
+}
+.think-main p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* 球员详情弹窗：顶部 6 大核心信号权重瀑布流总览 */
+.signal-overview-strip {
+  padding: 14px 16px;
+  border-radius: 16px 14px 18px 15px;
+  background: var(--sk-lavender-soft);
+  border: 2.2px solid var(--line-strong);
+  box-shadow: 4px 4px 0 var(--sk-lavender);
+  display: grid;
+  gap: 12px;
+}
+.signal-waterfall {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 2px dashed var(--sk-lavender);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.signal-waterfall b {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--ink);
+  margin-left: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.signal-waterfall b.is-pos { color: #148A5E; }
+.signal-waterfall b.is-neg { color: var(--sk-pink); }
+.signal-waterfall strong.is-final {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--sk-pink);
+  margin-left: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.signal-waterfall i {
+  font-style: normal;
+  font-weight: 900;
+  color: var(--sk-lavender-deep);
+}
+.signal-chip-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (max-width: 680px) {
+  .signal-chip-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.signal-mini-chip {
+  padding: 8px 9px;
+  border-radius: 12px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  display: grid;
+  gap: 2px;
+  text-align: center;
+}
+.signal-mini-chip.is-pos {
+  border-color: #6EE7B7;
+  background: rgba(20, 138, 94, 0.08);
+}
+.signal-mini-chip.is-neg {
+  border-color: var(--sk-pink-border);
+  background: var(--sk-pink-soft);
+}
+.signal-mini-chip.is-info {
+  border-color: var(--sk-lavender);
+}
+.signal-mini-chip small {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.signal-mini-chip b {
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.signal-mini-chip.is-pos b { color: #148A5E; }
+.signal-mini-chip.is-neg b { color: var(--sk-pink); }
+.signal-mini-chip span {
+  font-size: 11.5px;
+  color: var(--subtle);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 球员详情弹窗：逐条模型依据卡片（手绘 Icon + 权重标签 + 增减幅度胶囊 + 进度条） */
+.player-reasons-list {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px !important;
+}
+@media (max-width: 680px) {
+  .player-reasons-list {
+    grid-template-columns: 1fr;
+  }
+}
+.reason-card {
+  padding: 12px 13px;
+  border-radius: 15px 13px 16px 14px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  box-shadow: 3px 3px 0 rgba(184, 179, 255, 0.45);
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.reason-card.is-pos {
+  border-color: #52C99B;
+}
+.reason-card.is-neg {
+  border-color: var(--sk-pink-border);
+}
+.reason-card.is-info {
+  border-color: var(--sk-lavender-deep);
+}
+.reason-card-top {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.reason-icon {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--sk-lavender-soft);
+  border: 1.8px solid var(--line-strong);
+  display: grid;
+  place-items: center;
+}
+.reason-title-wrap {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+.reason-title-wrap b {
+  font-size: 14.5px;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.reason-weight-tag {
+  display: inline-block;
+  width: fit-content;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--muted);
+  background: var(--sk-lavender-soft);
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+.reason-impact-pill {
+  flex: none;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  border: 1.8px solid var(--line-strong);
+  background: var(--sk-lavender-soft);
+  color: var(--ink);
+}
+.reason-impact-pill.is-pos {
+  background: rgba(20, 138, 94, 0.14);
+  border-color: #148A5E;
+  color: #148A5E;
+}
+.reason-impact-pill.is-neg {
+  background: var(--sk-pink-soft);
+  border-color: var(--sk-pink);
+  color: var(--sk-pink);
+}
+.reason-impact-pill.is-info {
+  background: var(--sk-lavender);
+  border-color: var(--sk-ink);
+  color: #1D1A4A;
+}
+.reason-impact-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--sk-lavender-soft);
+  border: 1.2px solid var(--line);
+  overflow: hidden;
+}
+.reason-impact-track i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--sk-lavender-deep);
+}
+.reason-card.is-pos .reason-impact-track i {
+  background: linear-gradient(90deg, #148A5E, #34D399);
+}
+.reason-card.is-neg .reason-impact-track i {
+  background: linear-gradient(90deg, #FF5FA8, #FF8EC2);
+}
+.reason-card-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+dialog.player-detail-dialog {
+  width: min(860px, calc(100% - 24px)) !important;
+}

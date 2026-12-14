@@ -865,7 +865,7 @@ export function buildDashboardData({ players, schedule, injuries, odds, playspor
   const popularityIndex=buildPopularityIndex(lineupFeedback);
   const injuryPlayProfiles=buildInjuryPlayProfileIndex({dateKey:slateKeys[0]??null,players,schedule:games});
   const replacementIndex=buildReplacementIndex(players,injuries,playerPositionIndex,injuryPlayProfiles);
-  const usageRedistributionIndex=buildUsageRedistributionIndex(players,injuries,injuryPlayProfiles);
+  const usageRedistributionIndex=buildUsageRedistributionIndex(players,injuries,injuryPlayProfiles,slateKeys[0]??null);
   const starReturnCache=new Map();
   const getStarReturnIndex=usable=>{
     const key=Boolean(usable);
@@ -1046,7 +1046,11 @@ function scorePlayer(p, { dateKey, dayGames, gameOdds, injuries, siteInjuries, d
     totalLine ? `盘口总分 ${totalLine}，仅作小幅比赛环境修正` : '没有可用总分盘口',
     injury ? (injuryAssess.note ? `BAO5 网站伤病状态：${injury.label ?? injury.key}；${injuryAssess.note}` : `BAO5 网站伤病状态：${injury.label ?? injury.key}；${effectiveHardExclude?'健康风险过高，禁止入选阵容':`折算出场概率约 ${Math.round(chance*100)}%`}`) : siteInjuries ? 'BAO5 网站报告未限制该球员，按可出战处理' : '没有近期 BAO5 网站伤病报告，按默认可出战概率处理',
     opportunity.addedMinutes>0?`队友缺阵预计释放 ${round(opportunity.addedMinutes)} 分钟，本人预计上场 ${round(projectedMinutes)} 分钟，按边际递减弹性(0.65)修正 +${Math.round((minutesFactor-1)*100)}%（最多 +18%）`:'没有同队缺阵球员释放出可分配的相近位置分钟',
-    netUsageBoost>0.004?`跨位置核心球权释放（${usageInfo.archetypeLabel} · 剩余${usageInfo.activeStarCount}核）：同队 ${usageInfo.missingStars.map(s=>`${s.name}(${s.label})`).join('、')} 释出全队主力 ${Math.round(usageInfo.vacatedTeamShare*100)}% 产出，本人承接约 ${Math.round(usageInfo.share*100)}% 份额，球权红利 +${Math.round(netUsageBoost*100)}%（已扣除分钟与接管重叠）`:'未触发同队高产核心跨位置球权释放',
+    netUsageBoost>0.004
+      ? `跨位置核心球权释放（${usageInfo.archetypeLabel} · 剩余${usageInfo.activeStarCount}核）：同队 ${usageInfo.missingStars.map(s=>`${s.name}(${s.label})`).join('、')} 释出全队主力 ${Math.round(usageInfo.vacatedTeamShare*100)}% 产出，本人承接约 ${Math.round(usageInfo.share*100)}% 份额，净球权红利 +${Math.round(netUsageBoost*100)}%（理论 +${Math.round(rawUsageBoost*100)}%，已扣除分钟与接管重叠）`
+      : rawUsageBoost>0.004
+        ? `跨位置球权防重计说明：同队核心 ${usageInfo.missingStars.map(s=>`${s.name}(${s.label})`).join('、')} 缺阵（理论跨位球权 +${Math.round(rawUsageBoost*100)}%），该球权红利已由上方「真实无核接管趋势（+${Math.round(extraTakeoverBoost*100)}%）」或「替补分钟增幅（+${Math.round((minutesFactor-1)*100)}%）」全额覆盖，不再重复叠加`
+        : '未触发同队高产核心跨位置球权释放（无达标高产核心缺阵，或本人非主要球权承接位）',
     `球员分预测直接使用逐球员统计与角色分钟，不套用个人阵容总分校准；当前阵容校准参考值 ${Number(calibrationFactor).toFixed(3)}`,
     crowdPick.selections?`总榜前五历史选人偏好：${crowdPick.selections} 次入选，平均贡献 ${crowdPick.averagePoints} 分；轻量修正 ${Math.round(crowdPick.signal*weights.crowd*100)}%`:'暂无已揭晓前五阵容样本，不应用选人偏好修正',
     '低能量性价比修正按当日候选池计算；预计得分仍独立展示',
@@ -1061,7 +1065,7 @@ function scorePlayer(p, { dateKey, dayGames, gameOdds, injuries, siteInjuries, d
     matchupFactor:Number(matchupFactor.toFixed(3)),matchupWeight,matchupPositions:matchup.positions,matchupPositionWeights:matchup.positionWeights??{},matchupPositionSource:matchup.positionSource??null,matchupPositionBasis:matchup.positionBasis??null,matchupPrimaryPosition:matchup.primaryPosition??null,matchupPositionConfidence:matchup.positionConfidence??null,matchupRank:matchup.rank==null?null:Number(matchup.rank.toFixed(2)),matchupSignal:Number(matchup.signal.toFixed(3)),totalFactor:Number(totalFactor.toFixed(3)),injuryFactor:Number(injuryFactor.toFixed(3)),
     recentStdDevFantasy:Number.isFinite(Number(currentSeasonStats?.recentStdDevFantasy))?round(currentSeasonStats.recentStdDevFantasy):null,recentCoefficientOfVariation:Number.isFinite(recentCv)?Number(recentCv.toFixed(3)):null,
     replacementBoost:roundedMinutesFactor,opportunityMinutes:round(opportunity.addedMinutes),projectedMinutes:projectedMinutes>0?round(projectedMinutes):null,missingTeammates:opportunity.missingTeammates,
-    minutesFactor:roundedMinutesFactor,usageFactor,vacatedStars:usageInfo?.missingStars?.map(s=>`${s.name}(${s.key})`)??[],lineupContextFactor,gameScriptFactor,popularityFactor:Number(popularityFactor.toFixed(3)),rotationFactor:round(rotationFactor),isBackToBack,b2bFactor,starReturnFactor,starReturn,advancedContext:advCtx?{sampleGames:advCtx.sampleGames,overallBao5Avg:advCtx.overallBao5Avg,lineupTakeoverBoost:advCtx.lineupTakeoverBoost,comboSynergyFactor:advCtx.comboSynergyFactor,alphaOutTakeover:advCtx.alphaOutTakeover,spreadToday:advCtx.spreadToday}:null,
+    minutesFactor:roundedMinutesFactor,usageFactor,rawUsageBoost:Number(rawUsageBoost.toFixed(3)),netUsageBoost:Number(netUsageBoost.toFixed(3)),extraTakeoverBoost:Number(extraTakeoverBoost.toFixed(3)),vacatedTeamShare:usageInfo?.vacatedTeamShare??0,usageShare:usageInfo?.share!=null?Number(usageInfo.share.toFixed(3)):0,vacatedStars:usageInfo?.missingStars?.map(s=>`${s.name}(${s.key})`)??[],lineupContextFactor,gameScriptFactor,popularityFactor:Number(popularityFactor.toFixed(3)),rotationFactor:round(rotationFactor),isBackToBack,b2bFactor,starReturnFactor,starReturn,advancedContext:advCtx?{sampleGames:advCtx.sampleGames,overallBao5Avg:advCtx.overallBao5Avg,lineupTakeoverBoost:advCtx.lineupTakeoverBoost,comboSynergyFactor:advCtx.comboSynergyFactor,alphaOutTakeover:advCtx.alphaOutTakeover,spreadToday:advCtx.spreadToday}:null,
     calibrationFactor:1,lineupCalibrationReference:Number(calibrationFactor.toFixed(3)),phaseFactor:preseason?0.84:1,
   };
   return { ...p, positionEstimate:positionEstimate??null, gameId, opponent, baseScore:round(statBase), baselineSource, regularBaselineAvailable:hasRegularBaseline, noCurrentSeasonMinutes, rotationFactor:round(rotationFactor), projectedMinutes:projectedMinutes>0?round(projectedMinutes):null, opportunityMinutes:round(opportunity.addedMinutes), scoreComponents, statForecast, rawProjected:round(rawProjected), projected:round(projected), selectionScore:round(projected), value:round(projected / Math.max(1, Number(p.energy))), chance:round(chance), matchupFactor:round(matchupFactor), totalLine, crowdPick, historyMatchupAvailable:historyMatchup.available, historyMatchupReason:historyMatchup.reason??null, injury: injury ? { label:injuryAssess.habitualQIronman?`${injury.label ?? injury.key}·惯性出战`:(injury.label ?? injury.key), detail:injury.detail, source:injury.source, hardExclude:effectiveHardExclude, habitualQIronman:injuryAssess.habitualQIronman } : null, healthLabel:injury?(injuryAssess.habitualQIronman?`${injury.label ?? '出战成疑'}(铁人${Math.round(chance*100)}%)`:injury.label ?? '伤病观察'):'无伤病报告', reasons };
@@ -1241,15 +1245,18 @@ function interpolateStarScale(effectiveStars, anchors) {
 }
 
 /**
- * 跨位置核心球权释放（Usage Redistribution）：
- * 当同队高产核心处于 Out / Doubtful / Questionable 时，按历史推断后的真实缺阵概率计算释出球权总量，
- * 并以连续加权的期望在场核心数（effectiveActiveStars）平滑决定球权集中度，避免挂Q导致档位跳变。
+ * 跨位置进攻球权释放（Team Offensive Load Share Redistribution）：
+ * 1. 摒弃 28 分硬门槛断崖：用本季真实逐场「得分 + 1.5×助攻」衡量每人进攻创造负荷（剔除纯篮板/盖帽蓝领虚分），
+ *    计算其在全队前 8 常规轮换（>=15m）总进攻池中的比重 offShare；凡 offShare > 9% 均按连续平滑斜坡计入球权池。
+ * 2. 区分持球主攻与 3D/吃饼终结：承接端按 (得分 + 2×助攻) / BAO5 的自主创造系数加权并约束个人封顶，
+ *    让真持球核心接管球权，防止戈贝尔/麦克丹尼尔斯等非持球蓝领被虚抬预计分。
  */
-function buildUsageRedistributionIndex(players, injuries, injuryPlayProfiles = null) {
+function buildUsageRedistributionIndex(players, injuries, injuryPlayProfiles = null, cutoffDate = null) {
   const result = new Map();
   const roster = players ?? [];
   const statuses = collectInjuryStatuses(injuries);
   if (!statuses.size) return result;
+  const logPlayers = loadCurrentSeasonLogsCached();
 
   const byTeam = new Map();
   for (const p of roster) {
@@ -1260,62 +1267,114 @@ function buildUsageRedistributionIndex(players, injuries, injuryPlayProfiles = n
     const baseline = Number.isFinite(logged) && logged > 0 ? logged : statScore(p);
     const mins = playerMinuteBaseline(p);
     if (!Number.isFinite(baseline) || baseline <= 0) continue;
-    const currentGames = Number(p.currentSeasonStats?.games ?? p.gamesPlayed ?? 0);
-    // 本季已有 >=5 场样本时，严格以真实场均 baseline >= 28 认定核心，避免季初高身价低产老将充数
-    const isCoreStar = mins >= 22 && (baseline >= 28 || (currentGames < 5 && Number(p.energy ?? 0) >= 28 && baseline >= 22));
+
+    const id = String(p.id);
+    const positionRaw = String(p.positionRaw ?? '').toUpperCase();
+    const isGuard = p.position === 'back' || positionRaw.includes('G');
+
+    const rawLogs = Array.isArray(logPlayers?.[id]?.logs) ? logPlayers[id].logs : [];
+    const priorLogs = rawLogs.filter(l => Number(l?.minutes ?? l?.min ?? 0) > 0 && (!cutoffDate || String(l?.date ?? '').slice(0, 10) < cutoffDate));
+    let offLoad = baseline * (isGuard ? 0.74 : 0.62);
+    let creationRatio = isGuard ? 0.86 : 0.68;
+    if (priorLogs.length >= 3) {
+      let ptsSum = 0, astSum = 0, bao5Sum = 0, valid = 0;
+      for (const l of priorLogs) {
+        const pts = Number(l.points ?? l.pts);
+        const ast = Number(l.assists ?? l.ast);
+        const b5 = Number.isFinite(Number(l.bao5 ?? l.fantasy)) ? Number(l.bao5 ?? l.fantasy) : calcBao5Score(l);
+        if (Number.isFinite(pts) && Number.isFinite(ast) && Number.isFinite(b5)) {
+          ptsSum += pts;
+          astSum += ast;
+          bao5Sum += b5;
+          valid++;
+        }
+      }
+      if (valid >= 3 && bao5Sum > 0) {
+        const avgPts = ptsSum / valid;
+        const avgAst = astSum / valid;
+        const avgB5 = bao5Sum / valid;
+        const scaleToBase = clamp(baseline / Math.max(8, avgB5), 0.75, 1.30);
+        offLoad = Math.max(3, (avgPts + 1.5 * avgAst) * scaleToBase);
+        creationRatio = clamp((avgPts + 2.0 * avgAst) / Math.max(12, avgB5), 0.28, 1.12);
+      }
+    }
+
     if (!byTeam.has(team)) byTeam.set(team, []);
     byTeam.get(team).push({
-      id: String(p.id),
-      name: p.name ?? p.englishName ?? String(p.id),
+      id,
+      name: p.name ?? p.englishName ?? id,
       position: p.position,
-      positionRaw: String(p.positionRaw ?? '').toUpperCase(),
+      positionRaw,
+      isGuard,
       energy: Number(p.energy ?? 0),
       baseline,
       mins,
-      isCoreStar,
+      offLoad,
+      creationRatio,
     });
   }
 
+  const SHARE_FLOOR = 0.09; // 占全队前8轮换进攻池 >9% 起连续平滑释放球权（彻底消除 28 分硬断崖，同时过滤纯蓝领与末席替补噪音）
+
   for (const [, teamPlayers] of byTeam) {
+    const rotationPool = teamPlayers
+      .filter(p => p.mins >= 15)
+      .sort((a, b) => b.offLoad - a.offLoad)
+      .slice(0, 8);
+    const teamOffPool = Math.max(75, rotationPool.reduce((sum, p) => sum + p.offLoad, 0));
+
+    for (const p of teamPlayers) {
+      p.offShare = p.offLoad / teamOffPool;
+      // 连续核心权重（用于计算队内剩余主攻核心集中度）：11% 占比起步，20%+ 视为完整单核
+      p.starWeight = p.mins >= 20 ? clamp((p.offShare - 0.11) / 0.09, 0, 1.15) : 0;
+    }
+
     const missingStars = [];
     for (const p of teamPlayers) {
-      if (!p.isCoreStar) continue;
+      if (p.mins < 16 || p.offShare <= SHARE_FLOOR) continue;
       const st = statuses.get(p.id);
       if (!st) continue;
       const key = String(st.key ?? '').toLowerCase();
       if (!['out', 'doubtful', 'questionable'].includes(key)) continue;
       const assess = assessPlayerInjury(st, p.id, injuryPlayProfiles);
       if (assess.absenceShare < 0.12) continue;
+      // 9% -> 15% 进攻占比之间连续平滑爬坡（0 -> 1），避免任何硬阈值跳变
+      const shareRamp = clamp((p.offShare - SHARE_FLOOR) / 0.06, 0, 1);
+      const effectiveOffVacated = p.offLoad * shareRamp * assess.absenceShare;
+      if (effectiveOffVacated < 1.8) continue;
+      // 折算为等价可转移的进攻型 BAO5 产出（纯护筐篮板/盖帽部分留给同位置替补分钟，不跨位置虚加）
+      const transferableBao5 = p.offLoad * 1.28 * shareRamp * assess.absenceShare;
+      const sharePct = Math.round(p.offShare * 100);
       missingStars.push({
         id: p.id,
         name: p.name,
         key,
-        label: assess.habitualQIronman ? `${st.label ?? key}·预计${Math.round(assess.chance * 100)}%打` : (st.label ?? key),
+        label: assess.habitualQIronman
+          ? `${st.label ?? key}·攻占${sharePct}%·预计${Math.round(assess.chance * 100)}%打`
+          : `${st.label ?? key}·攻占${sharePct}%`,
         absenceShare: assess.absenceShare,
+        offShare: Number(p.offShare.toFixed(3)),
         baseline: p.baseline,
-        vacatedLoad: p.baseline * assess.absenceShare,
+        vacatedOffLoad: effectiveOffVacated,
+        vacatedLoad: transferableBao5,
       });
     }
     if (!missingStars.length) continue;
 
+    const totalVacatedOffLoad = missingStars.reduce((sum, s) => sum + s.vacatedOffLoad, 0);
     const totalVacatedLoad = missingStars.reduce((sum, s) => sum + s.vacatedLoad, 0);
     const confirmedOutCount = missingStars.filter(s => s.key === 'out' || s.key === 'doubtful' || s.absenceShare >= 0.65).length;
     const missingIdSet = new Set(missingStars.map(s => s.id));
 
-    // 计算球队前 5 主力核心总产出，用以衡量本次缺阵带走了全队多少进攻占比（单核队 vs 四巨头队核心区分）
-    const topFiveRotation = teamPlayers
-      .filter(p => p.mins >= 18)
-      .sort((a, b) => b.baseline - a.baseline)
-      .slice(0, 5);
-    const teamCoreLoad = Math.max(90, topFiveRotation.reduce((sum, p) => sum + p.baseline, 0));
-    const vacatedTeamShare = clamp(totalVacatedLoad / teamCoreLoad, 0, 0.85);
+    const vacatedTeamShare = clamp(totalVacatedOffLoad / teamOffPool, 0, 0.85);
+    if (vacatedTeamShare < 0.035) continue;
 
-    // 连续加权计算队内期望在场核心数：健康核按 ~0.97 计，惯性挂Q铁人按 ~0.82 计，普通挂Q按 ~0.55 计，Out 按 0 计
+    // 连续加权计算队内期望在场主攻核心数（无硬门槛跳变）
     const effectiveActiveStars = teamPlayers.reduce((sum, p) => {
-      if (!p.isCoreStar) return sum;
+      if (p.starWeight <= 0) return sum;
       const st = statuses.get(p.id);
       const avail = st ? assessPlayerInjury(st, p.id, injuryPlayProfiles).chance : 0.97;
-      return sum + avail;
+      return sum + p.starWeight * avail;
     }, 0);
     const activeStarCount = Number(effectiveActiveStars.toFixed(1));
 
@@ -1325,17 +1384,17 @@ function buildUsageRedistributionIndex(players, injuries, injuryPlayProfiles = n
       : effectiveActiveStars < 2.5 ? '双核均衡分摊'
       : '多核深度分摊';
 
-    // 承接球权的必须是队内健康（非缺阵核心且出战率 >= 75%）且具备稳定球权的核心轮换（场均 >= 18 分、出场 >= 20 分钟）
+    // 承接球权：要求健康出战率 >= 75%、具备稳定轮换（>=19m 且场均 >=16）且按「进攻负荷 × 自主创造系数」分配，压制纯吃饼/3D蓝领虚高
     const recipients = teamPlayers
       .filter(p => {
         if (missingIdSet.has(p.id)) return false;
         const st = statuses.get(p.id);
         const avail = st ? assessPlayerInjury(st, p.id, injuryPlayProfiles).chance : 1;
-        return avail >= 0.75 && p.baseline >= 18 && p.mins >= 20;
+        return avail >= 0.75 && p.baseline >= 16 && p.mins >= 19 && p.creationRatio >= 0.42;
       })
       .map(p => {
-        const isBallHandler = p.position === 'back' || p.positionRaw.includes('G');
-        const weight = Math.pow(p.baseline, 1.35) * (isBallHandler ? 1.15 : 1.0);
+        const handlerBonus = p.isGuard ? 1.10 : 1.0;
+        const weight = Math.pow(p.offLoad, 1.28) * Math.pow(p.creationRatio, 1.45) * handlerBonus;
         return { ...p, weight };
       })
       .sort((a, b) => b.weight - a.weight)
@@ -1345,29 +1404,35 @@ function buildUsageRedistributionIndex(players, injuries, injuryPlayProfiles = n
     const totalWeight = recipients.reduce((sum, r) => sum + r.weight, 0);
     if (totalWeight <= 0) continue;
 
-    // 球权转化率与封顶上限均由「缺阵全队产出占比 × 期望剩余核心集中度」平滑决定
-    const effectiveTransferRate = clamp(0.24 * (0.72 + vacatedTeamShare * 1.15) * concentrationMult, 0.12, 0.44);
-    const meanAbsenceSeverity = clamp(totalVacatedLoad / Math.max(1, missingStars.reduce((s, x) => s + x.baseline, 0)), 0.15, 1);
+    const effectiveTransferRate = clamp(0.24 * (0.74 + vacatedTeamShare * 1.25) * concentrationMult, 0.11, 0.44);
+    const meanAbsenceSeverity = clamp(
+      missingStars.reduce((s, x) => s + x.absenceShare * x.offShare, 0) / Math.max(0.05, missingStars.reduce((s, x) => s + x.offShare, 0)),
+      0.15,
+      1,
+    );
     const confirmedCapScale = confirmedOutCount >= 1 ? 1.0 : (0.76 + 0.24 * meanAbsenceSeverity);
     const capStarMult = interpolateStarScale(effectiveActiveStars, [1.12, 1.12, 0.90, 0.68]);
-    const dynamicCap = Number(clamp(
-      (0.05 + vacatedTeamShare * 0.38 * capStarMult) * confirmedCapScale,
-      0.04,
-      0.24
-    ).toFixed(3));
+    const baseDynamicCap = clamp(
+      (0.045 + vacatedTeamShare * 0.42 * capStarMult) * confirmedCapScale,
+      0.035,
+      0.24,
+    );
 
     for (const r of recipients) {
       const share = r.weight / totalWeight;
-      const addedPts = totalVacatedLoad * effectiveTransferRate * share;
+      // 非持球 3D/终结型内线（creationRatio 约 0.45~0.58）封顶自动折减，真持球核心（>=0.80）享完整上限
+      const roleCapScale = clamp((r.creationRatio - 0.25) / 0.58, 0.35, 1.05);
+      const dynamicCap = Number(clamp(baseDynamicCap * roleCapScale, 0.025, 0.24).toFixed(3));
+      const addedPts = totalVacatedLoad * effectiveTransferRate * share * roleCapScale;
       const linearRatio = addedPts / Math.max(18, r.baseline);
-      // 温和边际递减曲线，避免多核同时缺阵时线性失控
       const rawBoost = 0.28 * (1 - Math.exp(-linearRatio / 0.22));
       result.set(r.id, {
         rawBoost,
         dynamicCap,
         share,
+        creationRatio: Number(r.creationRatio.toFixed(2)),
         vacatedTeamShare: Number(vacatedTeamShare.toFixed(3)),
-        teamCoreLoad: round(teamCoreLoad),
+        teamCoreLoad: round(teamOffPool),
         activeStarCount,
         archetypeLabel,
         totalVacatedLoad: round(totalVacatedLoad),
