@@ -1108,17 +1108,27 @@ function send(res, status, body, type='application/json; charset=utf-8') {
 
 // 代理探测与上游请求已抽到 src/fantasy-data.mjs，与 data/fantasy/record-predictions.mjs 共用。
 function getSystemHttpsProxy() { return detectHttpsProxy(); }
+const headshotCache = new Map();
 async function fetchPlayerHeadshot(source) {
+  if (headshotCache.has(source)) return headshotCache.get(source);
   const proxy=getSystemHttpsProxy();
   if(proxy&&process.platform==='win32'){
-    const {stdout}=await execFileAsync('curl.exe',['--proxy',proxy,'--max-time','12','--fail','--silent','--show-error',source],{encoding:null,maxBuffer:5_000_000});
-    return {bytes:Buffer.from(stdout),contentType:'image/png'};
+    try{
+      const {stdout}=await execFileAsync('curl.exe',['--ssl-no-revoke','-L','--proxy',proxy,'--max-time','12','--fail','--silent','--show-error',source],{encoding:null,maxBuffer:5_000_000});
+      const hit={bytes:Buffer.from(stdout),contentType:'image/png'};
+      if(headshotCache.size>300)headshotCache.clear();
+      headshotCache.set(source,hit);
+      return hit;
+    }catch{ /* fall through to direct fetch */ }
   }
   const response=await fetch(source,{headers:{Accept:'image/png'},signal:AbortSignal.timeout(12_000)});
   if(!response.ok)return null;
   const contentType=response.headers.get('content-type')??'image/png';
   if(!contentType.startsWith('image/'))return null;
-  return {bytes:Buffer.from(await response.arrayBuffer()),contentType};
+  const hit={bytes:Buffer.from(await response.arrayBuffer()),contentType};
+  if(headshotCache.size>300)headshotCache.clear();
+  headshotCache.set(source,hit);
+  return hit;
 }
 async function body(req) { let data=''; for await (const chunk of req) data+=chunk; return data ? JSON.parse(data) : {}; }
 function submitAuthError(req) {

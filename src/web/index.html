@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#F3EEE3">
+  <meta name="theme-color" content="#FCF7EC">
   <title>紫葱酱今天的 BAO5 严选</title>
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png">
@@ -11,6 +11,14 @@
   <link rel="stylesheet" href="/style.css">
 </head>
 <body class="is-splashing">
+  <svg class="crayon-svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="crayon-wobble" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" result="noise" seed="3"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.4" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
   <div id="splash-screen" class="splash-screen" role="presentation" aria-label="品牌开屏动画">
     <div class="splash-grid" aria-hidden="true"></div>
     <div class="splash-line splash-line-top" aria-hidden="true"></div>
@@ -19,7 +27,7 @@
         <img src="/brand-logo.png" alt="紫葱酱" class="splash-logo">
       </div>
       <div class="splash-track" aria-hidden="true"><span class="splash-beam"></span></div>
-      <p class="splash-kicker">BAO5 LINEUP LAB · NBA INTELLIGENCE ENGINE</p>
+      <p class="splash-kicker">BAO5 LINEUP LAB · SAKUGA SKETCH ENGINE</p>
     </div>
     <div class="splash-line splash-line-bottom" aria-hidden="true"></div>
     <button id="splash-skip" class="splash-skip" type="button">点击跳过 →</button>
@@ -28,21 +36,51 @@
   <div class="shell">
     <header class="topbar">
       <a class="brand" href="/"><span id="account-avatar" class="brand-mark">B</span><span><b id="account-name">BAO5</b><small>BAO5 LINEUP LAB</small></span></a>
-      <div class="top-actions"><span id="phase-badge" class="season-pill"><i></i> 2026–27 季前赛测试</span><label class="theme-picker" for="font-scale"><span>字号</span><select id="font-scale" aria-label="整体字号"><option value="compact">紧凑</option><option value="normal">标准</option><option value="large">偏大</option><option value="xlarge">超大</option></select></label><label class="theme-picker" for="theme-mode"><span>显示模式</span><select id="theme-mode" aria-label="显示模式"><option value="auto">自动</option><option value="light">日间</option><option value="dark">夜间</option></select></label><button id="refresh" class="icon-button" aria-label="刷新数据" title="刷新数据">↻</button></div>
+      <div class="top-actions">
+        <span id="phase-badge" class="season-pill"><i></i> 2026–27 常规赛运行</span>
+        <label class="theme-picker" for="font-scale"><span>字号</span><select id="font-scale" aria-label="整体字号"><option value="compact">标准</option><option value="normal">舒适</option><option value="large">大字</option><option value="xlarge">超大·长辈友好</option></select></label>
+        <label class="theme-picker" for="theme-mode"><span>显示</span><select id="theme-mode" aria-label="显示模式"><option value="auto">自动</option><option value="light">日间</option><option value="dark">夜间</option></select></label>
+        <button id="refresh" class="icon-button" aria-label="刷新数据" title="刷新数据">↻</button>
+      </div>
     </header>
-    <nav class="app-tabs" aria-label="游戏工具">
-      <button class="app-tab active" data-view="bao5-panel">BAO5 每日一阵</button>
-      <button class="app-tab" data-view="fantasy-panel">NBA Fantasy 长线规划</button>
-    </nav>
+
+    <div class="nav-hero-strip">
+      <nav class="app-tabs" aria-label="游戏工具">
+        <button class="app-tab active" data-view="bao5-panel">BAO5 每日一阵</button>
+        <button class="app-tab" data-view="fantasy-panel">NBA Fantasy 长线规划</button>
+      </nav>
+      <div class="hero-compact-badge">
+        <svg class="doodle-basketball" viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
+          <circle cx="34" cy="34" r="24" fill="#B8B3FF"/>
+          <circle cx="30" cy="30" r="23" fill="#FF5FA8" stroke="#1D1A4A" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M11 26c12-4 27-3 39 5M14 42c11-7 25-7 35 1M29 7c-3 15-3 31 2 46" fill="none" stroke="#1D1A4A" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M19 16c3-2 6-3 9-3" fill="none" stroke="#FFFDF7" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+        <div class="hero-compact-copy">
+          <h1>每日一阵，<em class="crayon-underline">打开即看严选。</em></h1>
+        </div>
+        <span class="doodle-sticker">★ 5人 · 150能 · 冲前50!</span>
+      </div>
+    </div>
+
     <main id="bao5-panel" class="app-view">
-      <section class="hero">
-        <div class="hero-lead"><p class="eyebrow">AI DAILY LINEUP · SIGNAL ENGINE</p><h1>每日一阵，<em>从数据开始。</em></h1><p class="hero-copy">逐日预测、动态更新，用真实赛果校准每一次选择。</p></div>
-        <div class="hero-note"><span class="pulse"></span><div><b id="live-state">正在连接数据</b><small id="live-detail">读取 BAO5 球员库与赛程</small><span id="live-freshness" class="live-freshness"><span class="live-freshness-row"><span>历史对阵数据</span><b id="live-freshness-matchup">—</b></span><span class="live-freshness-row"><span>位置防守数据</span><b id="live-freshness-defense">—</b></span></span></div></div>
+      <!-- 紧凑日期与实时状态条，确保首屏打开直接展示「今日推荐阵容」 -->
+      <section class="toolbar bento-top-bar">
+        <div id="date-tabs" class="date-tabs"></div>
+        <div class="toolbar-right">
+          <span id="slate-meta" class="muted"></span>
+          <div class="hero-note hero-note-inline">
+            <span class="pulse"></span>
+            <div>
+              <b id="live-state">正在连接数据</b>
+              <small id="live-detail">读取 BAO5 球员库与赛程</small>
+              <span id="live-freshness" class="live-freshness"><span class="live-freshness-row"><span>历史对阵</span><b id="live-freshness-matchup">—</b></span><span class="live-freshness-row"><span>位置防守</span><b id="live-freshness-defense">—</b></span></span>
+            </div>
+          </div>
+        </div>
       </section>
-      <div class="hero-flow-divider" aria-hidden="true"><span></span></div>
-      <section class="toolbar"><div id="date-tabs" class="date-tabs"></div><div class="toolbar-right"><span id="slate-meta" class="muted"></span><button id="sync-week" class="button button-blue">一键同步未来 7 天 <span>⇧</span></button><button id="recalculate" class="button button-dark">重新计算 <span>↗</span></button></div></section>
-      <section class="decision-toolbar"><label>决策模式 <select id="model-mode"><option value="auto">自动学习（按预测分误差调整）</option><option value="lowRisk">稳健优先</option><option value="highRisk">近期冲刺</option><option value="crowdFocus">前五趋势</option><option value="matchupFocus">对位优先</option><option value="balanced">均衡探索</option><option value="custom">自定义比例</option></select></label><div class="weight-controls"><label>近期状态 <input type="range" id="weight-recent" min="0" max="100" step="1"><input type="number" id="weight-recent-number" min="0" max="100" step="1" aria-label="近期状态百分比"><span id="weight-recent-value"></span></label><label>历史对阵 <input type="range" id="weight-history" min="0" max="100" step="1"><input type="number" id="weight-history-number" min="0" max="100" step="1" aria-label="历史对阵百分比"><span id="weight-history-value"></span></label><label>位置对位 <input type="range" id="weight-matchup" min="0" max="100" step="1"><input type="number" id="weight-matchup-number" min="0" max="100" step="1" aria-label="位置对位百分比"><span id="weight-matchup-value"></span></label><label>赔率 <input type="range" id="weight-odds" min="0" max="100" step="1"><input type="number" id="weight-odds-number" min="0" max="100" step="1" aria-label="赔率百分比"><span id="weight-odds-value"></span></label><label>前五选人 <input type="range" id="weight-crowd" min="0" max="100" step="1"><input type="number" id="weight-crowd-number" min="0" max="100" step="1" aria-label="前五选人百分比"><span id="weight-crowd-value"></span></label></div><span id="weight-total" class="muted">合计不超过 100%</span><span class="muted">自动模式按已结算日的预测分误差选择策略；调整任何比例会切换到自定义模式</span><span id="model-pending" class="pending-hint hidden">设置已调整，尚未生效</span><div class="player-constraints"><span class="constraint-label">指定球员</span><label class="budget-control" for="lineup-budget">预算上限<input id="lineup-budget" type="number" min="1" max="150" step="1" value="150" inputmode="numeric"><small>1–150 能量，模型会在预算内选出预计分最高的 5 人</small></label><div class="constraint-picker"><label for="must-have-search">Must have <small>必须包含 · 最多 4 人</small></label><div class="player-search"><input id="must-have-search" autocomplete="off" placeholder="输入球员姓名搜索"><div id="must-have-results" class="player-suggestions hidden"></div></div></div><div class="constraint-picker"><label for="not-include-search">Not include <small>必须排除 · 不限人数</small></label><div class="player-search"><input id="not-include-search" autocomplete="off" placeholder="输入球员姓名搜索"><div id="not-include-results" class="player-suggestions hidden"></div></div></div><div class="selected-constraint-players"><div class="selected-constraint-group"><span>已选包含</span><div id="must-have-chips" class="player-chips"></div></div><div class="selected-constraint-group"><span>已排除</span><div id="not-include-chips" class="player-chips"></div></div></div><div class="constraint-summary"><span id="constraint-count" class="muted">包含 0/4 · 排除 0 人</span><span id="constraint-message" class="muted">留空时使用模型默认推荐</span></div></div><button id="apply-model" class="button button-dark apply-button">应用并重算阵容 <span>↻</span></button></section>
-      <section id="loading" class="loading-card"><div class="loader"></div><span id="loading-text">正在计算首批季前赛阵容…</span></section>
+
+      <section id="loading" class="loading-card"><div class="loader"></div><span id="loading-text">正在计算今日严选阵容…</span></section>
       <section id="refresh-banner" class="refresh-banner hidden" role="status" aria-live="polite">
         <div class="refresh-banner-main">
           <div id="refresh-banner-icon" class="refresh-banner-icon" aria-hidden="true"><div class="loader"></div></div>
@@ -56,40 +94,196 @@
           <div id="refresh-progress-fill" class="refresh-progress-fill"></div>
         </div>
       </section>
-      <section id="dashboard" class="dashboard hidden">
-        <article class="lineup-card">
-            <div class="card-heading"><div><p class="eyebrow"><span id="lineup-view-mode">MODEL PICK</span> · <span id="selected-date"></span></p><div class="lineup-title-row"><h2 id="lineup-view-title">今日推荐阵容</h2><span id="ddl-countdown" class="ddl-countdown" aria-label="下一个 DDL 倒计时"><span class="ddl-countdown-label">下个 DDL</span><strong id="ddl-countdown-value">--:--:--</strong><small id="ddl-countdown-date"></small></span></div></div><div class="lineup-heading-actions"><span id="formation" class="formation-pill">—</span><button id="copy-lineup-image" class="button share-image-button" type="button" aria-label="复制当前阵容图片" title="复制当前阵容图片">复制阵容图片</button><button id="download-lineup-image" class="button share-image-button share-download-button" type="button" aria-label="下载当前阵容图片" title="下载当前阵容图片到本地">下载图片 ↓</button></div></div>
-            <div class="lineup-view-tabs" role="tablist" aria-label="阵容显示"><button id="lineup-tab-recommended" class="lineup-view-tab active" type="button" role="tab" aria-selected="true" aria-controls="lineup-list" data-lineup-view="recommended">今日推荐</button><button id="lineup-tab-submitted" class="lineup-view-tab" type="button" role="tab" aria-selected="false" aria-controls="lineup-list" data-lineup-view="submitted">已提交阵容</button></div><div class="score-strip"><div><small id="lineup-score-label">模型预期总分</small><strong id="total-score">—</strong><span id="lineup-score-description">按游戏官方计分公式</span></div><div><small>已用能量</small><strong id="energy-used">—<i> / 150</i></strong><span id="remaining-energy">—</span><small id="efficient-lineup" class="efficient-lineup"></small></div><div><small>阵容结构</small><strong id="shape">—</strong><span>满足游戏阵型限制</span></div></div>
+
+      <section id="dashboard" class="dashboard bento-dashboard hidden">
+        <!-- STAGE 1：打开即见首屏！左侧「今日推荐阵容」，右侧「Liquid Pull-to-Refresh 重算 + 今日比赛与数据」 -->
+        <div class="bento-stage-first">
+          <article class="lineup-card">
+            <div class="card-heading">
+              <div>
+                <p class="eyebrow">
+                  <svg class="doodle-inline-star" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 2.2c.6 4.7 2.8 6.9 7.8 7.8-5 .9-7.2 3.1-7.8 7.8-.6-4.7-2.8-6.9-7.8-7.8 5-.9 7.2-3.1 7.8-7.8Z" fill="#FF5FA8" stroke="#1D1A4A" stroke-width="2" stroke-linejoin="round"/></svg>
+                  <span id="lineup-view-mode">MODEL PICK</span> · <span id="selected-date"></span>
+                </p>
+                <div class="lineup-title-row">
+                  <h2 id="lineup-view-title">今日推荐阵容</h2>
+                  <span id="ddl-countdown" class="ddl-countdown" aria-label="下一个 DDL 倒计时"><span class="ddl-countdown-label">下个 DDL</span><strong id="ddl-countdown-value">--:--:--</strong><small id="ddl-countdown-date"></small></span>
+                </div>
+              </div>
+              <div class="lineup-heading-actions">
+                <span id="formation" class="formation-pill">—</span>
+                <button id="copy-lineup-image" class="button share-image-button" type="button" aria-label="复制当前阵容图片" title="复制当前阵容图片">复制阵容图片</button>
+                <button id="download-lineup-image" class="button share-image-button share-download-button" type="button" aria-label="下载当前阵容图片" title="下载当前阵容图片到本地">下载图片 ↓</button>
+              </div>
+            </div>
+            <div class="lineup-view-tabs" role="tablist" aria-label="阵容显示">
+              <button id="lineup-tab-recommended" class="lineup-view-tab active" type="button" role="tab" aria-selected="true" aria-controls="lineup-list" data-lineup-view="recommended">今日推荐</button>
+              <button id="lineup-tab-submitted" class="lineup-view-tab" type="button" role="tab" aria-selected="false" aria-controls="lineup-list" data-lineup-view="submitted">已提交阵容</button>
+            </div>
+            <div class="score-strip">
+              <div><small id="lineup-score-label">模型预期总分</small><strong id="total-score">—</strong><span id="lineup-score-description">按游戏官方计分公式</span></div>
+              <div><small>已用能量</small><strong id="energy-used">—<i> / 150</i></strong><span id="remaining-energy">—</span><small id="efficient-lineup" class="efficient-lineup"></small></div>
+              <div><small>阵容结构</small><strong id="shape">—</strong><span>满足游戏阵型限制</span></div>
+            </div>
             <div id="lineup-compare-banner" class="lineup-compare-banner hidden" aria-live="polite"></div>
             <div id="lineup-list" class="lineup-list" role="tabpanel"></div>
             <div id="data-notices" class="data-notices" aria-live="polite"></div>
-            <div class="lineup-footer"><div class="confidence"><span class="confidence-dot"></span><span id="confidence-text">数据完整度评估中</span></div><div class="lineup-sync-actions"><button id="submit-lineup" class="button button-blue">同步到每日一阵账号 <span>→</span></button><div id="lineup-sync-status" class="lineup-sync-status" aria-live="polite"><span id="lineup-sync-status-text">正在查询每日一阵阵容…</span><button id="retry-lineup-status" type="button" hidden>重试</button></div></div></div>
+            <div class="lineup-footer">
+              <div class="confidence"><span class="confidence-dot"></span><span id="confidence-text">数据完整度评估中</span></div>
+              <div class="lineup-sync-actions">
+                <button id="submit-lineup" class="button button-blue">同步到每日一阵账号 <span>→</span></button>
+                <div id="lineup-sync-status" class="lineup-sync-status" aria-live="polite"><span id="lineup-sync-status-text">正在查询每日一阵阵容…</span><button id="retry-lineup-status" type="button" hidden>重试</button></div>
+              </div>
+            </div>
           </article>
-        <div id="dashboard-flow" class="dashboard-flow">
-          <article class="table-card">
-            <div class="card-heading"><div><p class="eyebrow">PLAYER POOL</p><h2>候选球员池</h2></div><div class="candidate-filters"><label>姓名<input id="filter-name" placeholder="球员姓名"></label><label>球队<select id="filter-team"><option value="">全部球队</option></select></label><label>对手<select id="filter-opponent"><option value="">全部对手</option></select></label><div class="sort-control"><label>排序<select id="candidate-sort"><option value="projected">预计分：高到低</option><option value="baseScore">基础分：高到低</option><option value="energy">能量：高到低</option><option value="value">分 / 能量：高到低</option></select></label><button id="candidate-sort-apply" class="button sort-apply" type="button" disabled>确定</button><span id="sort-pending" class="pending-hint hidden">排序待应用</span></div></div></div>
-            <div id="candidate-status" class="candidate-status"></div><div class="table-wrap"><table><thead><tr><th>球员</th><th>对手</th><th>能量</th><th>基础分</th><th>预计分</th><th>预计分钟</th><th>分 / 能量</th><th>状态</th></tr></thead><tbody id="player-rows"></tbody></table></div><div class="candidate-pagination"><span id="candidate-page-label"></span><div><button id="candidate-prev" class="button">上一页</button><button id="candidate-next" class="button">下一页</button></div></div>
-            <p class="table-note">预计分为季前赛测试估计值，不是保证得分。点击候选人可查看模型依据。</p>
-          </article>
-          <article class="side-card game-card"><div class="side-title"><span class="mini-icon">◉</span><div><p class="eyebrow">TODAY'S SLATE</p><h3>比赛与数据</h3></div></div><div id="games-list" class="games-list"></div><div class="source-list" id="source-list"></div><div class="source-list" id="source-freshness"></div><div id="league-list" class="league-list"></div></article>
-          <article class="side-card rank-card"><div class="side-title"><span class="mini-icon">↑</span><div><p class="eyebrow">MY RANKING</p><h3>我的排名曲线</h3></div><select id="rank-metric" class="rank-metric-select"><option value="dayRank" selected>近七天 · 日排名</option><option value="seasonRank">近七天 · 总榜排名</option><option value="dayScore">近七天 · 日分数</option></select></div><div class="rank-summary" id="rank-summary"></div><div id="my-rank-chart" class="my-rank-chart"></div><div id="official-result" class="official-result" aria-live="polite"></div><p class="rank-note" id="rank-note"></p></article>
+
+          <aside class="bento-first-side">
+            <!-- Sakuga Liquid Pull-to-Refresh 卡片（下拉或点击触发 #recalculate） -->
+            <article class="side-card sk-pull-card">
+              <div class="sk-pull-head">
+                <div>
+                  <p class="eyebrow">LIQUID PULL TO REFRESH</p>
+                  <h3>拉一拉 · 立即重算</h3>
+                </div>
+                <span class="sk-new-badge">VFX</span>
+              </div>
+              <div id="sakuga-pull-refresh" class="sk-pull-stage" role="button" tabindex="0" aria-label="下拉或点击重新计算今日阵容">
+                <svg class="sk-liquid-svg" viewBox="0 0 180 70" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="sk-liquid-blob" d="M 10,8 Q 90,8 170,8 L 170,28 Q 90,32 10,28 Z"/>
+                </svg>
+                <div class="sk-pull-copy">
+                  <b class="sk-pull-label">下拉拉满或点击 · 重新计算阵容</b>
+                  <small class="sk-pull-sub">拉动果冻水滴或直接点按刷新伤病与盘口</small>
+                </div>
+                <span class="sk-pull-pct">0%</span>
+              </div>
+              <div class="sk-pull-actions">
+                <button id="recalculate" class="button button-dark" type="button">重新计算 <span>↗</span></button>
+                <button id="sync-week" class="button button-blue" type="button">一键同步未来 7 天 <span>⇧</span></button>
+              </div>
+            </article>
+
+            <article class="side-card game-card">
+              <div class="side-title"><span class="mini-icon">◉</span><div><p class="eyebrow">TODAY'S SLATE</p><h3>比赛与数据</h3></div></div>
+              <div id="games-list" class="games-list"></div>
+              <div class="source-list" id="source-list"></div>
+              <div class="source-list" id="source-freshness"></div>
+              <div id="league-list" class="league-list"></div>
+            </article>
+          </aside>
+        </div>
+
+        <!-- STAGE 2：Sakuga Bento Composer 决策与指定球员工作台 -->
+        <section class="decision-toolbar bento-composer">
+          <div class="bento-composer-head">
+            <div>
+              <p class="eyebrow">BENTO COMPOSER · LINEUP STUDIO</p>
+              <h3>模型策略 &amp; 指定球员拼装台</h3>
+            </div>
+            <div class="bento-quick-modes" role="group" aria-label="快捷策略">
+              <button type="button" class="bento-mode-pill" data-mode="auto">自动学习</button>
+              <button type="button" class="bento-mode-pill" data-mode="crowdFocus">前五趋势</button>
+              <button type="button" class="bento-mode-pill" data-mode="lowRisk">稳健优先</button>
+              <button type="button" class="bento-mode-pill" data-mode="highRisk">近期冲刺</button>
+            </div>
+          </div>
+
+          <div class="bento-composer-grid">
+            <div class="bento-tile bento-tile-mode">
+              <label>决策模式 <select id="model-mode"><option value="auto">自动学习（按预测分误差调整）</option><option value="lowRisk">稳健优先</option><option value="highRisk">近期冲刺</option><option value="crowdFocus">前五趋势</option><option value="matchupFocus">对位优先</option><option value="balanced">均衡探索</option><option value="custom">自定义比例</option></select></label>
+              <div class="weight-controls">
+                <label>近期状态 <input type="range" id="weight-recent" min="0" max="100" step="1"><input type="number" id="weight-recent-number" min="0" max="100" step="1" aria-label="近期状态百分比"><span id="weight-recent-value"></span></label>
+                <label>历史对阵 <input type="range" id="weight-history" min="0" max="100" step="1"><input type="number" id="weight-history-number" min="0" max="100" step="1" aria-label="历史对阵百分比"><span id="weight-history-value"></span></label>
+                <label>位置对位 <input type="range" id="weight-matchup" min="0" max="100" step="1"><input type="number" id="weight-matchup-number" min="0" max="100" step="1" aria-label="位置对位百分比"><span id="weight-matchup-value"></span></label>
+                <label>赔率 <input type="range" id="weight-odds" min="0" max="100" step="1"><input type="number" id="weight-odds-number" min="0" max="100" step="1" aria-label="赔率百分比"><span id="weight-odds-value"></span></label>
+                <label>前五选人 <input type="range" id="weight-crowd" min="0" max="100" step="1"><input type="number" id="weight-crowd-number" min="0" max="100" step="1" aria-label="前五选人百分比"><span id="weight-crowd-value"></span></label>
+              </div>
+              <div class="bento-tile-foot">
+                <span id="weight-total" class="muted">合计不超过 100%</span>
+                <span id="model-pending" class="pending-hint hidden">设置已调整，尚未生效</span>
+              </div>
+            </div>
+
+            <div class="bento-tile bento-tile-constraints">
+              <div class="player-constraints">
+                <span class="constraint-label">指定球员</span>
+                <label class="budget-control" for="lineup-budget">预算上限<input id="lineup-budget" type="number" min="1" max="150" step="1" value="150" inputmode="numeric"><small>1–150 能量，模型会在预算内选出预计分最高的 5 人</small></label>
+                <div class="constraint-picker"><label for="must-have-search">Must have <small>必须包含 · 最多 4 人</small></label><div class="player-search"><input id="must-have-search" autocomplete="off" placeholder="输入球员姓名搜索"><div id="must-have-results" class="player-suggestions hidden"></div></div></div>
+                <div class="constraint-picker"><label for="not-include-search">Not include <small>必须排除 · 不限人数</small></label><div class="player-search"><input id="not-include-search" autocomplete="off" placeholder="输入球员姓名搜索"><div id="not-include-results" class="player-suggestions hidden"></div></div></div>
+                <div class="selected-constraint-players">
+                  <div class="selected-constraint-group"><span>已选包含</span><div id="must-have-chips" class="player-chips"></div></div>
+                  <div class="selected-constraint-group"><span>已排除</span><div id="not-include-chips" class="player-chips"></div></div>
+                </div>
+                <div class="constraint-summary"><span id="constraint-count" class="muted">包含 0/4 · 排除 0 人</span><span id="constraint-message" class="muted">留空时使用模型默认推荐</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bento-composer-footer">
+            <span class="muted">自动模式按已结算日的预测分误差选择策略；调整任何比例会切换到自定义模式</span>
+            <button id="apply-model" class="button button-dark apply-button">应用并重算阵容 <span>↻</span></button>
+          </div>
+        </section>
+
+        <!-- STAGE 3：双栏严选展示（每日候选前 20 + 今日性价比球员） -->
+        <div class="bento-stage-showcase">
           <article class="top20-card">
             <div class="card-heading"><div><p class="eyebrow">TOP 20 · MODEL SCORES</p><h2>每日候选前 20</h2></div><div class="top20-heading-actions"><span id="top20-date" class="muted"></span><button id="copy-top20-image" class="button share-image-button" type="button" aria-label="复制每日候选前二十图片" title="复制每日候选前二十图片">复制前二十图片</button><button id="download-top20-image" class="button share-image-button share-download-button" type="button" aria-label="下载每日候选前二十图片" title="下载每日候选前二十图片到本地">下载图片 ↓</button></div></div>
-            <p class="top20-intro">按当日模型预计分排序；点击球员可查看判断依据。</p>
+            <p class="top20-intro">按当日模型预计分排序；点击球员可查看判断依据与近期折线图。</p>
             <div class="top20-table-wrap"><table class="top20-table"><thead><tr><th>排名</th><th>球员</th><th>预计分</th><th>能量</th></tr></thead><tbody id="top20-rows"></tbody></table></div>
           </article>
           <article class="top20-card value-card">
             <div class="card-heading"><div><p class="eyebrow">VALUE PICKS · TOP 10</p><h2>今日性价比球员</h2></div><div class="top20-heading-actions"><span id="value-date" class="muted"></span><button id="copy-value-image" class="button share-image-button" type="button" aria-label="复制今日性价比球员图片" title="复制今日性价比球员图片">复制性价比图片</button><button id="download-value-image" class="button share-image-button share-download-button" type="button" aria-label="下载今日性价比球员图片" title="下载今日性价比球员图片到本地">下载图片 ↓</button></div></div>
-            <p class="top20-intro">按当日模型预计分 ÷ 能量排序 · 能量 20 及以下 · 点击球员可查看依据</p>
+            <p class="top20-intro">按当日模型预计分 ÷ 能量排序 · 能量 20 及以下 · 点击球员可查看依据。</p>
             <div class="top20-table-wrap"><table class="top20-table value-table"><thead><tr><th>排名</th><th>球员</th><th>预计分</th><th>能量</th><th>分 / 能量</th></tr></thead><tbody id="value-rows"></tbody></table></div>
           </article>
+        </div>
+
+        <!-- STAGE 4：全宽候选球员池（8 列彻底不挤压，大字号阅读极清晰） -->
+        <article class="table-card bento-stage-pool">
+          <div class="card-heading">
+            <div><p class="eyebrow">PLAYER POOL · FULL VIEW</p><h2>候选球员池</h2></div>
+            <div class="candidate-filters">
+              <label>姓名<input id="filter-name" placeholder="球员姓名"></label>
+              <label>球队<select id="filter-team"><option value="">全部球队</option></select></label>
+              <label>对手<select id="filter-opponent"><option value="">全部对手</option></select></label>
+              <div class="sort-control"><label>排序<select id="candidate-sort"><option value="projected">预计分：高到低</option><option value="baseScore">基础分：高到低</option><option value="energy">能量：高到低</option><option value="value">分 / 能量：高到低</option></select></label><button id="candidate-sort-apply" class="button sort-apply" type="button" disabled>确定</button><span id="sort-pending" class="pending-hint hidden">排序待应用</span></div>
+            </div>
+          </div>
+          <div id="candidate-status" class="candidate-status"></div>
+          <div class="table-wrap"><table><thead><tr><th>球员</th><th>对手</th><th>能量</th><th>基础分</th><th>预计分</th><th>预计分钟</th><th>分 / 能量</th><th>状态</th></tr></thead><tbody id="player-rows"></tbody></table></div>
+          <div class="candidate-pagination"><span id="candidate-page-label"></span><div><button id="candidate-prev" class="button">上一页</button><button id="candidate-next" class="button">下一页</button></div></div>
+          <p class="table-note">预计分为模型动态估算值，不是保证得分。点击任意球员可查看近期趋势图与模型依据。</p>
+        </article>
+
+        <!-- STAGE 5：三栏洞察 Bento（排名曲线 + 模型思考 + 硬约束） -->
+        <div class="bento-stage-insights">
+          <article class="side-card rank-card"><div class="side-title"><span class="mini-icon">↑</span><div><p class="eyebrow">MY RANKING</p><h3>我的排名曲线</h3></div><select id="rank-metric" class="rank-metric-select"><option value="dayRank" selected>近七天 · 日排名</option><option value="seasonRank">近七天 · 总榜排名</option><option value="dayScore">近七天 · 日分数</option></select></div><div class="rank-summary" id="rank-summary"></div><div id="my-rank-chart" class="my-rank-chart"></div><div id="official-result" class="official-result" aria-live="polite"></div><p class="rank-note" id="rank-note"></p></article>
           <article class="side-card"><div class="side-title"><span class="mini-icon lilac">✳</span><div><p class="eyebrow">WHY THESE FIVE</p><h3>模型怎么判断</h3></div></div><div id="thinking" class="thinking-list"></div></article>
           <article class="side-card rules-card"><div class="side-title"><span class="mini-icon gold">⌘</span><div><p class="eyebrow">GAME RULES</p><h3>阵容硬约束</h3></div></div><div class="rule-row"><span>阵容人数</span><b>5 人</b></div><div class="rule-row"><span>能量上限</span><b>150</b></div><div class="rule-row"><span>允许阵型</span><b>3前2后 / 2前3后</b></div><div class="rule-row"><span>开赛锁定</span><b>提前 15 分钟</b></div><div class="formula">得分 + 1.2×篮板 + 1.5×助攻<br>+ 3×抢断 + 3×盖帽 − 失误</div></article>
         </div>
-        </section>
-      <section class="bottom-grid"><article class="history-card"><div class="card-heading"><div><p class="eyebrow">MODEL LEARNING LOOP</p><h2>逐日回测记录</h2></div><span class="muted">最近五轮 Top50 门槛与全 NBA 球员预测</span></div><div class="history-filters"><label>月份 <select id="history-month"></select></label><label>日期 <select id="history-date"></select></label></div><div id="history-list" class="history-list"><div class="empty-state">比赛结算后自动回填 BAO5 实际分，并展示总榜前五对比。</div></div><div class="card-heading automation-heading"><div><p class="eyebrow">GITHUB ACTIONS</p><h2>自动更新日志</h2></div><span class="muted">最近运行与处理结果</span></div><div id="automation-log" class="history-list"><div class="empty-state">暂无自动运行记录。</div></div></article><article class="method-card"><p class="eyebrow">SCORING MODEL · V0.3</p><h2>先透明，再学习。</h2><p>基础分优先按本赛季逐场统计计算。常规赛已有样本时，只用 0.25 场同位置先验轻量收缩，避免把高均分球员明显压向普通球员中位数。近期状态以最近 6 场均分为参考，权重随决策模式变化（前五趋势为 45%）；逐球员预计分不套用五人阵容总分校准。队友缺阵时，模型按位置重合与轮换分钟估算可分配的时间，再按个人本季每分钟产出调整预测，每人最多新增 8 分钟、预计分增幅最多 35%；球员自己的伤病概率另行折算。对位和盘口只作小幅修正。常规赛取消季前赛折扣；单日达到 8 场比赛时，每场最多选 2 人分散风险。每日锁定前保存完整球员名单、对手、预计分钟、预计分和模型分项；结算后按球员计算 MAE、RMSE 与方向性偏差。</p><p class="calibration-label">一周试验：11/17–11/23 中锋/PF 对位权重加倍，每名球员保留未加倍对照分，11/24 复盘。高能量（全候选池能量前 25%）且近六场 CV≤20% 时，若预测低于近六场均分，下限设为均分的 102%；高波动或较低能量球员不套用。</p><div class="weight-bars"><div><span>基础技术统计</span><i><b style="width:74%"></b></i><strong>主信号</strong></div><div><span>近期状态</span><i><b style="width:45%"></b></i><strong>45%</strong></div><div><span>盘口与对位</span><i><b style="width:30%"></b></i><strong>小幅修正</strong></div><div><span>伤病与轮换</span><i><b style="width:48%"></b></i><strong>风险折算</strong></div></div><p id="calibration-label" class="calibration-label">五人阵容校准参考：1.000（不乘到逐球员预计分）</p></article></section>
-      <footer><span>BAO5 LINEUP LAB · LOCAL MODEL PREVIEW</span><span>数据刷新 <b id="updated-at">—</b></span></footer>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="history-card">
+          <div class="card-heading"><div><p class="eyebrow">MODEL LEARNING LOOP</p><h2>逐日回测记录</h2></div><span class="muted">最近五轮 Top50 门槛与全 NBA 球员预测</span></div>
+          <div class="history-filters"><label>月份 <select id="history-month"></select></label><label>日期 <select id="history-date"></select></label></div>
+          <div id="history-list" class="history-list"><div class="empty-state">比赛结算后自动回填 BAO5 实际分，并展示总榜前五对比。</div></div>
+          <div class="card-heading automation-heading"><div><p class="eyebrow">GITHUB ACTIONS</p><h2>自动更新日志</h2></div><span class="muted">最近运行与处理结果</span></div>
+          <div id="automation-log" class="history-list"><div class="empty-state">暂无自动运行记录。</div></div>
+        </article>
+        <article class="method-card">
+          <p class="eyebrow">SCORING MODEL · V0.3</p>
+          <h2>先透明，再学习。</h2>
+          <p>基础分优先按本赛季逐场统计计算。常规赛已有样本时，只用 0.25 场同位置先验轻量收缩，避免把高均分球员明显压向普通球员中位数。近期状态以最近 6 场均分为参考，权重随决策模式变化；逐球员预计分不套用五人阵容总分校准。队友缺阵时，模型按位置重合与轮换分钟估算可分配的时间，再按个人本季每分钟产出与跨位置核心球权转移调整预测；球员自己的伤病概率与首场官方首发另行折算。对位和盘口作温和修正，单日达到 8 场比赛时每场最多选 2 人分散风险。</p>
+          <p class="calibration-label">每日锁定前保存完整球员名单、对手、预计分钟、预计分和模型分项；结算后按球员计算 MAE、RMSE 与方向性偏差，每周同口径对比四个实验分支并归档复盘。</p>
+          <div class="weight-bars"><div><span>基础技术统计</span><i><b style="width:74%"></b></i><strong>主信号</strong></div><div><span>近期状态</span><i><b style="width:45%"></b></i><strong>30%</strong></div><div><span>盘口与对位</span><i><b style="width:30%"></b></i><strong>小幅修正</strong></div><div><span>伤病与轮换</span><i><b style="width:48%"></b></i><strong>风险折算</strong></div></div>
+          <p id="calibration-label" class="calibration-label">五人阵容校准参考：1.000（不乘到逐球员预计分）</p>
+        </article>
+      </section>
+      <footer><span>BAO5 LINEUP LAB · SAKUGA SKETCH EDITION</span><span>数据刷新 <b id="updated-at">—</b></span></footer>
     </main>
+
     <section id="fantasy-panel" class="app-view fantasy-panel" hidden>
       <div class="fantasy-hero">
         <div><p class="eyebrow">NBA FANTASY · SEASON PLANNER</p><h1>把赛程优势，<em>留给整支队伍。</em></h1><p>锁定想留下的球员、点名必须带上或坚决不碰的人，按官方预算和每队人数限制补齐阵容；从任意 Game Day 起算、规划到指定比赛日结束（最长 60 个），并规划每周 FT、Wildcard 与 All-Star 的具体使用时机。</p></div>
@@ -156,5 +350,6 @@
   <dialog id="fantasy-explain-dialog" aria-labelledby="fantasy-explain-name"><div class="dialog-head"><div><p class="eyebrow">NBA FANTASY PROJECTION</p><h3 id="fantasy-explain-name">球员预测拆解</h3></div><button id="close-fantasy-explain" class="icon-button" type="button" aria-label="关闭">×</button></div><div id="fantasy-explain-body" class="reason-body fantasy-explain-body"></div></dialog>
   <dialog id="submit-confirm-dialog" aria-labelledby="submit-confirm-title"><div class="dialog-head"><div><p class="eyebrow">SYNC LINEUP</p><h3 id="submit-confirm-title">确认同步到每日一阵</h3></div><button id="cancel-submit-lineup" class="icon-button" type="button" aria-label="关闭">×</button></div><p id="submit-confirm-summary" class="submit-confirm-summary"></p><label id="submit-token-label" class="submit-token-label" for="submit-token">网页提交口令</label><input id="submit-token" class="submit-token-input" type="password" autocomplete="off" placeholder="输入 BAO5_WEB_SUBMIT_TOKEN"><div id="submit-token-error" class="submit-token-error" role="alert"></div><div class="submit-dialog-actions"><button id="cancel-submit-lineup-bottom" class="button" type="button">取消</button><button id="confirm-submit-lineup" class="button button-blue" type="button">确认并提交</button></div></dialog>
   <div id="toast" class="toast"></div>
+  <script type="module" src="/sakuga-vfx.js"></script>
   <script type="module" src="/app.js"></script>
 </body></html>
