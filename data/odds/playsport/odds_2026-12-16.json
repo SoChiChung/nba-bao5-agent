@@ -1,0 +1,51 @@
+{
+  "source": "playsport",
+  "upstream": "actionnetwork+espn",
+  "league": "NBA",
+  "scheduleDate": "2026-12-16",
+  "scheduleTimezone": "Asia/Shanghai",
+  "capturedAt": "2026-12-15T08:22:16.349Z",
+  "marketLabel": "ActionNetwork + ESPN / DraftKings 实时盘口",
+  "games": [
+    {
+      "gameId": "an-295567",
+      "startTimeLocal": "2026-12-16T09:00:00+08:00",
+      "startTime": "2026-12-16T01:00:00.000Z",
+      "away": "SAS",
+      "home": "CLE",
+      "awayName": "San Antonio Spurs",
+      "homeName": "Cleveland Cavaliers",
+      "statusAtCapture": "upcoming",
+      "provider": "ActionNetwork (Consensus)",
+      "international": {
+        "spreadFavorite": "away",
+        "spread": 4.5,
+        "spreadFromHome": 4.5,
+        "spreadText": "SAS -4.5",
+        "total": 225.5,
+        "totalText": "O/U 225.5"
+      },
+      "url": "https://www.actionnetwork.com/nba/odds"
+    },
+    {
+      "gameId": "an-295568",
+      "startTimeLocal": "2026-12-16T12:00:00+08:00",
+      "startTime": "2026-12-16T04:00:00.000Z",
+      "away": "DEN",
+      "home": "POR",
+      "awayName": "Denver Nuggets",
+      "homeName": "Portland Trail Blazers",
+      "statusAtCapture": "upcoming",
+      "provider": "ActionNetwork (Consensus)",
+      "international": {
+        "spreadFavorite": "away",
+        "spread": 1.5,
+        "spreadFromHome": 1.5,
+        "spreadText": "DEN -1.5",
+        "total": 231.5,
+        "totalText": "O/U 231.5"
+      },
+      "url": "https://www.actionnetwork.com/nba/odds"
+    }
+  ]
+}
