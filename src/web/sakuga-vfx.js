@@ -759,7 +759,7 @@ const PRIMARY_BTN_SELECTOR = [
   '#confirm-submit-lineup',
 ].join(',');
 
-const TAB_SELECTOR = '.app-tab, .date-tab, .lineup-view-tab, .icon-button, .sort-apply';
+const TAB_SELECTOR = '.app-tab, .date-tab, .lineup-view-tab, .icon-button, .sort-apply, .slate-dock-tab, .games-ctrl-btn';
 
 function triggerImpactFrame(el) {
   if (REDUCED() || !el) return;

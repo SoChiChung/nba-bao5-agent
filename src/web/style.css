@@ -2272,7 +2272,12 @@ td {
 .bento-dashboard {
   display: flex !important;
   flex-direction: column !important;
+  align-items: stretch !important;
   gap: 20px !important;
+}
+.bento-dashboard > * {
+  width: 100%;
+  min-width: 0;
 }
 
 /* STAGE 1: 首屏左右双栏（左 66% 今日推荐阵容 + 右 34% Liquid Pull-to-Refresh + 比赛与数据） */
@@ -3181,4 +3186,796 @@ td {
 }
 dialog.player-detail-dialog {
   width: min(860px, calc(100% - 24px)) !important;
+}
+
+
+/* ==========================================================================
+   V2.3 OFFSET BRAND BADGE · TEAM LOGO 2-UP LTR MARQUEE · FORECAST FILTERS · PRED/DELTA COLS
+   ========================================================================== */
+
+/* 1. 题头放大错位徽章（俏皮倾斜 + 超出顶栏底线 + 粉色角标贴纸） */
+.topbar {
+  overflow: visible !important;
+}
+.brand {
+  position: relative;
+  gap: 18px !important;
+}
+.brand-mark {
+  position: relative;
+  z-index: 8;
+  width: 74px !important;
+  height: 74px !important;
+  margin: -6px 4px -18px 0 !important;
+  border-radius: 26px 22px 28px 24px !important;
+  border: 3.5px solid var(--sk-ink) !important;
+  box-shadow: 6px 8px 0 var(--sk-lavender), -3px -3px 0 var(--sk-pink) !important;
+  transform: rotate(-6deg);
+  transition: transform 0.22s cubic-bezier(.22, 1.4, .36, 1), box-shadow 0.2s ease !important;
+  overflow: visible !important;
+}
+.brand-mark img {
+  border-radius: 22px 18px 24px 20px !important;
+  display: block;
+}
+.brand-mark::after {
+  content: '★';
+  position: absolute;
+  right: -9px;
+  bottom: -7px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--sk-pink);
+  color: #FFFDF7;
+  border: 2.2px solid var(--sk-ink);
+  box-shadow: 2px 2px 0 var(--sk-lavender);
+  font-size: 12px;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  transform: rotate(12deg);
+}
+.brand:hover .brand-mark {
+  transform: rotate(2deg) scale(1.06);
+  box-shadow: 7px 9px 0 var(--sk-pink), -3px -3px 0 var(--sk-lavender) !important;
+}
+@media (max-width: 780px) {
+  .brand-mark {
+    width: 60px !important;
+    height: 60px !important;
+    margin: -2px 2px -10px 0 !important;
+  }
+}
+
+/* 2. 比赛与数据板块完全重构：右→左动态跑马灯 + Sakuga 弹性情报舱（我的联赛 & 数据源） */
+.slate-stage-card {
+  display: flex !important;
+  flex-direction: column;
+  gap: 14px;
+}
+.slate-stage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.slate-stage-head .side-title {
+  margin-bottom: 0 !important;
+}
+.slate-count-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--sk-lavender-soft);
+  border: 2px solid var(--line-strong);
+  box-shadow: 2px 3px 0 var(--sk-lavender);
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.slate-count-pill i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sk-pink);
+  box-shadow: 0 0 0 3px rgba(255, 95, 168, 0.25);
+  animation: slatePulseDot 1.8s ease-in-out infinite;
+}
+@keyframes slatePulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.28); opacity: 0.72; }
+}
+
+.game-card .games-list {
+  display: flex !important;
+  flex-direction: column;
+  gap: 8px;
+  max-height: none !important;
+  overflow: visible !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+}
+.games-stage-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.games-stage-hint {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.games-stage-ctrls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.games-ctrl-btn {
+  appearance: none;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 2px solid var(--line-strong);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.2;
+  box-shadow: 2px 2px 0 var(--sk-lavender);
+  transition: transform 0.16s cubic-bezier(0.22, 1.35, 0.36, 1), background-color 0.16s, box-shadow 0.16s;
+}
+.games-ctrl-btn:hover {
+  transform: translateY(-1.5px);
+  background: var(--sk-lavender-soft);
+}
+.games-ctrl-btn.is-accent {
+  background: var(--sk-pink-soft);
+  border-color: var(--sk-pink);
+  color: var(--ink);
+  box-shadow: 2px 2px 0 var(--sk-pink);
+}
+.games-ctrl-btn.is-accent:hover {
+  background: var(--sk-pink);
+  color: #FFFDF7;
+}
+
+.games-static-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+.games-static-grid.is-expanded {
+  max-height: 380px;
+  overflow-y: auto;
+  padding: 2px 4px 6px 2px;
+  animation: slateFadeRise 0.24s cubic-bezier(0.22, 1.2, 0.36, 1);
+}
+@keyframes slateFadeRise {
+  from { opacity: 0; transform: translateY(6px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.games-marquee-viewport {
+  overflow: hidden;
+  width: 100%;
+  padding: 4px 2px 10px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(184, 179, 255, 0.14), rgba(255, 95, 168, 0.05));
+  border: 1.5px dashed var(--sk-lavender);
+  mask-image: linear-gradient(90deg, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%);
+}
+.games-marquee-track {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  width: max-content;
+  animation: gamesMarqueeRtl var(--marquee-dur, 30s) linear infinite;
+  will-change: transform;
+}
+.games-marquee-viewport:hover .games-marquee-track,
+.games-marquee-viewport.is-paused .games-marquee-track {
+  animation-play-state: paused;
+}
+@keyframes gamesMarqueeRtl {
+  from { transform: translateX(0%); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .games-marquee-track {
+    animation: none;
+    transform: none;
+  }
+}
+
+.game-card .game-row.is-logo-card,
+.game-row.is-logo-card {
+  appearance: none;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  flex: 0 0 216px;
+  width: 216px;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px !important;
+  border: 2.2px solid var(--line-strong) !important;
+  border-radius: 16px 14px 17px 15px !important;
+  background: var(--card) !important;
+  box-shadow: 3px 4px 0 var(--sk-lavender);
+  transition: transform 0.18s cubic-bezier(0.22, 1.4, 0.36, 1), box-shadow 0.18s, border-color 0.18s, background-color 0.18s;
+}
+.game-row.is-logo-card:hover {
+  transform: translateY(-3px) rotate(-0.6deg);
+  box-shadow: 4px 6px 0 var(--sk-pink);
+  border-color: var(--ink) !important;
+}
+.game-row.is-logo-card.is-hot-slate {
+  background: linear-gradient(180deg, #FFFDF7 0%, #FFF2F8 100%) !important;
+  box-shadow: 3px 4px 0 var(--sk-pink);
+}
+.game-row.is-logo-card.is-selected {
+  border-color: var(--sk-pink) !important;
+  background: var(--sk-lavender-soft) !important;
+  box-shadow: 0 0 0 2px var(--sk-pink), 3px 4px 0 var(--ink);
+}
+.games-static-grid .game-row.is-logo-card {
+  width: 100%;
+  flex: none;
+}
+
+.game-card-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.game-time-chip {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.game-tag-chip {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--sk-lavender-soft);
+  color: var(--ink);
+  border: 1.5px solid var(--sk-lavender);
+  white-space: nowrap;
+}
+.game-tag-chip.is-hot {
+  background: var(--sk-pink-soft);
+  border-color: var(--sk-pink);
+  color: var(--sk-pink);
+}
+
+.game-matchup-teams {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+  padding: 4px 2px;
+}
+.game-team-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+}
+.game-team-side.is-away {
+  justify-self: start;
+}
+.game-team-side.is-home {
+  justify-self: end;
+}
+.game-vs-center {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  justify-self: center;
+}
+.game-vs-center i {
+  width: 10px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--sk-lavender);
+}
+.team-logo-ring {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--sk-lavender-soft);
+  border: 1.6px solid var(--line);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.team-logo-ring em {
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 900;
+  color: var(--ink);
+}
+.team-logo {
+  width: 27px;
+  height: 27px;
+  object-fit: contain;
+  flex: none;
+  filter: drop-shadow(0 1px 1px rgba(29, 26, 74, 0.16));
+}
+.game-team-side b {
+  font-size: 13.5px;
+  font-weight: 900;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.game-vs-at {
+  min-width: 28px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--sk-pink);
+  border: 1.8px solid var(--line-strong);
+  box-shadow: 1.5px 2px 0 var(--sk-lavender);
+  color: #FFFDF7;
+  font-size: 10.5px;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.game-row.is-logo-card .game-lines {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding-top: 7px;
+  border-top: 1.5px dashed var(--sk-lavender);
+}
+.game-row.is-logo-card .game-lines span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-width: 0;
+  text-align: center;
+  background: var(--sk-lavender-soft);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 4px 5px;
+}
+.game-row.is-logo-card .game-lines span.is-pending {
+  background: transparent;
+  border-style: dashed;
+}
+.game-row.is-logo-card .game-lines small {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--muted);
+  line-height: 1.1;
+}
+.game-row.is-logo-card .game-lines b {
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* Sakuga 弹性双标签情报舱（我的联赛 & 数据源同步） */
+.slate-dock {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 2px dashed var(--sk-lavender);
+}
+.slate-dock-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 5px;
+  border-radius: 14px;
+  background: var(--sk-lavender-soft);
+  border: 2px solid var(--line-strong);
+}
+.slate-dock-tab {
+  appearance: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 6px;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: transform 0.16s cubic-bezier(0.22, 1.35, 0.36, 1), background-color 0.16s, color 0.16s, box-shadow 0.16s;
+}
+.slate-dock-tab em {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(29, 26, 74, 0.08);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.slate-dock-tab.is-active {
+  background: var(--card);
+  color: var(--ink);
+  border-color: var(--line-strong);
+  box-shadow: 2px 3px 0 var(--sk-pink);
+}
+.slate-dock-tab.is-active em {
+  background: var(--sk-pink);
+  color: #FFFDF7;
+}
+.slate-dock-panel.is-active {
+  animation: slateFadeRise 0.22s cubic-bezier(0.22, 1.2, 0.36, 1);
+}
+
+/* 联赛战绩卡片（严格三列 KPI 对齐 + 百分位进度条） */
+.slate-stage-card .league-list {
+  display: grid !important;
+  gap: 10px !important;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  border-top: none !important;
+}
+.league-v2-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 11px 12px;
+  border-radius: 15px 13px 16px 14px;
+  border: 2px solid var(--line-strong);
+  background: var(--card);
+  box-shadow: 3px 3px 0 var(--sk-lavender);
+  transition: transform 0.18s cubic-bezier(0.22, 1.35, 0.36, 1), box-shadow 0.18s;
+}
+.league-v2-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 4px 5px 0 var(--sk-pink);
+}
+.league-v2-card.is-elite {
+  background: linear-gradient(135deg, #FFFDF7 0%, #F5F2FF 100%);
+  box-shadow: 3px 3px 0 var(--sk-pink);
+}
+.league-v2-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.league-v2-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.league-v2-name i {
+  font-style: normal;
+  font-size: 15px;
+  flex: none;
+}
+.league-v2-name b {
+  font-size: 14.5px;
+  font-weight: 900;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.league-v2-score {
+  font-size: 12.5px;
+  font-weight: 900;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #FFFDF7;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex: none;
+}
+.league-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+.league-kpi {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 4px;
+  border-radius: 10px;
+  background: var(--sk-lavender-soft);
+  border: 1.5px solid var(--line);
+}
+.league-kpi.is-season {
+  background: var(--sk-pink-soft);
+  border-color: var(--sk-pink-border);
+}
+.league-kpi small {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.league-kpi strong {
+  font-size: 14.5px;
+  font-weight: 900;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.league-kpi strong i {
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.league-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.league-progress-bar {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--sk-lavender-soft);
+  border: 1.5px solid var(--line-strong);
+  overflow: hidden;
+}
+.league-progress-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--sk-lavender) 0%, var(--sk-pink) 100%);
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.league-pct-tag {
+  font-size: 11.5px;
+  font-weight: 900;
+  color: var(--ink);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.league-pct-tag.is-elite {
+  color: var(--sk-pink);
+}
+
+/* 数据源三列状态矩阵 + 对齐时间轴 */
+.source-status-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 10px;
+}
+.source-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 8px;
+  border-radius: 12px;
+  border: 1.8px solid var(--line-strong);
+  background: var(--card);
+  box-shadow: 2px 2px 0 var(--sk-lavender);
+  min-width: 0;
+}
+.source-tile-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.source-tile-head i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #148A5E;
+  flex: none;
+}
+.source-tile.is-warn .source-tile-head i {
+  background: #E08A00;
+}
+.source-tile b {
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.source-tile small {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.source-freshness-list {
+  display: grid;
+  gap: 6px;
+}
+.fresh-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--sk-lavender-soft);
+  border: 1.5px solid var(--line);
+  font-size: 12.5px;
+}
+.fresh-row span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 800;
+  color: var(--ink);
+  min-width: 0;
+}
+.fresh-row span i {
+  font-style: normal;
+  font-size: 13px;
+}
+.fresh-row span small {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.fresh-row b {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .games-static-grid,
+  .source-status-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 3. 球员近期走势：历史预测分折线图图例 + 当日预测 & 差值列样式 */
+dialog.player-detail-dialog {
+  width: min(920px, calc(100% - 24px)) !important;
+}
+.player-logs-table th,
+.player-logs-table td {
+  padding: 7px 6px !important;
+  font-size: 13px !important;
+  white-space: nowrap;
+}
+.player-trend-legend .is-score i {
+  background: #FF5FA8 !important;
+}
+.player-trend-legend .is-hist-pred {
+  color: #5C54D6;
+}
+.player-trend-legend .is-hist-pred i {
+  background: repeating-linear-gradient(90deg, #7B73F0 0 5px, transparent 5px 8px);
+}
+.player-logs-table th.is-pred,
+.player-logs-table td.is-pred,
+.player-logs-table th.is-delta,
+.player-logs-table td.is-delta {
+  text-align: right;
+  padding-right: 8px !important;
+}
+.player-logs-table td.is-pred {
+  font-weight: 700;
+  color: var(--sk-lavender-deep);
+}
+.player-logs-table td.is-delta {
+  font-weight: 800;
+}
+.player-logs-table td.is-delta.is-pos {
+  color: #148A5E;
+}
+.player-logs-table td.is-delta.is-neg {
+  color: var(--sk-pink);
+}
+
+/* 4. 全员预测折叠表：内联筛选条（搜姓名 + 球队 + 排序 + 仅看有赛） */
+.forecast-filter-panel {
+  margin-top: 10px;
+  display: grid;
+  gap: 8px;
+}
+.forecast-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  background: var(--sk-lavender-soft);
+  border: 2px solid var(--line-strong);
+}
+.forecast-filter-bar input[type="search"],
+.forecast-filter-bar select {
+  height: 36px;
+  padding: 0 10px;
+  border: 2px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+}
+.forecast-filter-bar input[type="search"] {
+  min-width: 140px;
+  flex: 1 1 150px;
+}
+.forecast-only-games {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.forecast-only-games input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--sk-pink);
+}
+.forecast-filter-count {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.forecast-filter-count b {
+  color: var(--sk-pink);
+  font-weight: 900;
 }

@@ -163,6 +163,60 @@ let sharedBao5Api = null;
 let sharedBao5ApiAt = 0;
 const playerLogsCache = new Map();
 let seasonLogsDiskCache = null;
+let forecastIndexCache = { sig: '', byPlayer: new Map() };
+
+function getPlayerForecastLookup() {
+  let file = historyPath;
+  let stat = null;
+  for (const candidate of [historyPath, sourceHistoryPath]) {
+    try {
+      stat = fs.statSync(candidate);
+      file = candidate;
+      break;
+    } catch {}
+  }
+  if (!stat) return forecastIndexCache.byPlayer;
+  const sig = `${file}:${stat.mtimeMs}:${stat.size}`;
+  if (forecastIndexCache.sig === sig) return forecastIndexCache.byPlayer;
+  const byPlayer = new Map();
+  try {
+    const rows = JSON.parse(fs.readFileSync(file, 'utf8'));
+    for (const row of Array.isArray(rows) ? rows : []) {
+      const dk = String(row?.dateKey ?? '').slice(0, 10);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dk)) continue;
+      const list = row.lockedPlayerForecasts?.length ? row.lockedPlayerForecasts : row.playerForecasts;
+      if (!Array.isArray(list)) continue;
+      for (const item of list) {
+        const pid = String(item?.id ?? '');
+        const pred = Number(item?.projected ?? item?.predicted);
+        if (!pid || !Number.isFinite(pred) || pred <= 0) continue;
+        let map = byPlayer.get(pid);
+        if (!map) { map = new Map(); byPlayer.set(pid, map); }
+        map.set(dk, Number(pred.toFixed(1)));
+      }
+    }
+  } catch {}
+  forecastIndexCache = { sig, byPlayer };
+  return byPlayer;
+}
+
+function attachHistoricalPredictions(playerId, games) {
+  const byDate = getPlayerForecastLookup().get(String(playerId));
+  if (!byDate || !byDate.size) return games;
+  const shiftOneDay = (dk, delta) => {
+    const d = new Date(`${dk}T12:00:00Z`);
+    d.setUTCDate(d.getUTCDate() + delta);
+    return d.toISOString().slice(0, 10);
+  };
+  return games.map(g => {
+    const dk = String(g.date ?? '').slice(0, 10);
+    // BAO5 逐场日志日期常为美东日，model-history dateKey 为北京时间赛程日（通常 +1 天）
+    const pred = byDate.get(dk) ?? byDate.get(shiftOneDay(dk, 1)) ?? byDate.get(shiftOneDay(dk, -1)) ?? null;
+    if (pred == null) return { ...g, predicted: null, delta: null };
+    const delta = Number((Number(g.fantasy) - pred).toFixed(1));
+    return { ...g, predicted: pred, delta };
+  });
+}
 
 async function getSharedBao5Api() {
   const now = Date.now();
@@ -234,7 +288,7 @@ async function fetchPlayerRecentLogs(playerId, limit = 10) {
     if (response.ok && Array.isArray(response.json?.recent)) {
       const normalized = response.json.recent.map(normalizeRecentLogRow).filter(Boolean);
       const regular = normalized.filter(g => (!g.seasonType || g.seasonType === 'regular' || g.seasonType === 'regularseason') && (!g.seasonLabel || g.seasonLabel === currentSeason));
-      const picked = (regular.length ? regular : normalized).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 15);
+      const picked = attachHistoricalPredictions(key, (regular.length ? regular : normalized).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 15));
       const data = { playerId: key, season: currentSeason, source: 'live-bao5', games: picked };
       playerLogsCache.set(key, { at: now, data });
       return { ...data, games: picked.slice(0, limit) };
@@ -245,11 +299,11 @@ async function fetchPlayerRecentLogs(playerId, limit = 10) {
   if (!seasonLogsDiskCache) {
     seasonLogsDiskCache = readJson('data/history-player/current-season-logs.json', { players: {} });
   }
-  const localRows = (seasonLogsDiskCache?.players?.[key]?.logs ?? [])
+  const localRows = attachHistoricalPredictions(key, (seasonLogsDiskCache?.players?.[key]?.logs ?? [])
     .map(normalizeRecentLogRow)
     .filter(Boolean)
     .sort((a, b) => b.date.localeCompare(a.date))
-    .slice(0, 15);
+    .slice(0, 15));
   const fallback = { playerId: key, season: currentSeason, source: 'local-cache', games: localRows };
   playerLogsCache.set(key, { at: now, data: fallback });
   return { ...fallback, games: localRows.slice(0, limit) };
@@ -1239,6 +1293,24 @@ const server = http.createServer(async (req,res) => {
       const data = await fetchPlayerRecentLogs(playerId, limit);
       res.setHeader('Cache-Control', 'no-store');
       return send(res, 200, data);
+    }
+    if (url.pathname === '/api/team-logo' && req.method === 'GET') {
+      const rawTeam = String(url.searchParams.get('team') ?? '').trim().toUpperCase();
+      if (!/^[A-Z]{2,4}$/.test(rawTeam)) return send(res, 400, { error: '球队代码无效' });
+      const espnSlugMap = {
+        GSW: 'gs', GS: 'gs', NOP: 'no', NO: 'no', NYK: 'ny', NY: 'ny',
+        SAS: 'sa', SA: 'sa', UTA: 'utah', WAS: 'wsh', PHO: 'phx', PHX: 'phx',
+      };
+      const slug = (espnSlugMap[rawTeam] ?? rawTeam).toLowerCase();
+      const logoUrl = `https://a.espncdn.com/i/teamlogos/nba/500/${slug}.png`;
+      try {
+        const image = await fetchPlayerHeadshot(logoUrl);
+        if (image && image.bytes.length > 8) {
+          res.writeHead(200, { 'Content-Type': image.contentType || 'image/png', 'Cache-Control': 'public, max-age=604800', 'X-Content-Type-Options': 'nosniff' });
+          return res.end(image.bytes);
+        }
+      } catch {}
+      return send(res, 404, { error: '球队队徽暂不可用' });
     }
     if (url.pathname === '/api/player-headshot' && req.method === 'GET') {
       const playerIds=[...new Set(String(url.searchParams.get('ids')??url.searchParams.get('id')??'').split(',').filter(id=>/^\d+$/.test(id)))].slice(0,4);

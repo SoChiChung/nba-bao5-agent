@@ -163,12 +163,43 @@
               </div>
             </article>
 
-            <article class="side-card game-card">
-              <div class="side-title"><span class="mini-icon">◉</span><div><p class="eyebrow">TODAY'S SLATE</p><h3>比赛与数据</h3></div></div>
+            <article class="side-card game-card slate-stage-card">
+              <div class="slate-stage-head">
+                <div class="side-title">
+                  <span class="mini-icon">◉</span>
+                  <div>
+                    <p class="eyebrow">TODAY'S SLATE · LIVE TICKER</p>
+                    <h3>比赛与数据</h3>
+                  </div>
+                </div>
+                <span id="games-count-pill" class="slate-count-pill"><i></i><b>0 场</b></span>
+              </div>
+
+              <!-- 动态赛事舞台（右→左跑马灯 / 一键展开网格 / 点击联动筛选） -->
               <div id="games-list" class="games-list"></div>
-              <div class="source-list" id="source-list"></div>
-              <div class="source-list" id="source-freshness"></div>
-              <div id="league-list" class="league-list"></div>
+
+              <!-- Sakuga 弹性双标签情报舱：我的联赛 & 数据源新鲜度 -->
+              <div class="slate-dock" data-active-tab="leagues">
+                <div class="slate-dock-tabs" role="tablist" aria-label="赛程附属情报">
+                  <button type="button" class="slate-dock-tab is-active" role="tab" aria-selected="true" data-slate-tab="leagues">
+                    <span>🏆 我的联赛</span>
+                    <em id="league-count-badge">0</em>
+                  </button>
+                  <button type="button" class="slate-dock-tab" role="tab" aria-selected="false" data-slate-tab="sources">
+                    <span>⚡ 数据源</span>
+                    <em id="source-health-badge">OK</em>
+                  </button>
+                </div>
+                <div class="slate-dock-panels">
+                  <div class="slate-dock-panel is-active" data-slate-panel="leagues">
+                    <div id="league-list" class="league-list"></div>
+                  </div>
+                  <div class="slate-dock-panel" data-slate-panel="sources" hidden>
+                    <div class="source-status-grid" id="source-list"></div>
+                    <div class="source-freshness-list" id="source-freshness"></div>
+                  </div>
+                </div>
+              </div>
             </article>
           </aside>
         </div>
