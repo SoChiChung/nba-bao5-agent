@@ -77,7 +77,8 @@
       "source": "NBA官方",
       "asOf": "2026-12-15",
       "n": "詹姆斯·哈登",
-      "t": "骑士"
+      "t": "骑士",
+      "st": "c:2026-12-16:nba"
     },
     "201939": {
       "key": "available",
@@ -135,7 +136,7 @@
       "key": "questionable",
       "label": "每日观察",
       "probability": "50%",
-      "detail": "ESPN伤病名单：Irving (thumb) has been ruled out for Monday's game against Milwaukee.",
+      "detail": "ESPN伤病名单：Irving (thumb) is questionable for Wednesday's game against the Nets.",
       "source": "ESPN",
       "asOf": "2026-12-15",
       "carry": false,
@@ -249,13 +250,13 @@
       "t": "马刺"
     },
     "203110": {
-      "key": "available",
-      "label": "可以出战",
-      "probability": "100%",
-      "detail": "上次官方报告 12月14日：今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-14",
-      "carry": true,
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：Green (shoulder) is listed as questionable for Wednesday's game against the Pacers.",
+      "source": "ESPN",
+      "asOf": "2026-12-15",
+      "carry": false,
       "n": "德雷蒙德·格林",
       "t": "勇士"
     },
@@ -882,13 +883,13 @@
       "t": "老鹰"
     },
     "1627832": {
-      "key": "questionable",
-      "label": "每日观察",
-      "probability": "50%",
-      "detail": "ESPN伤病名单：VanVleet (knee) has been ruled out for Monday's game against the Knicks.",
-      "source": "ESPN",
-      "asOf": "2026-12-15",
-      "carry": false,
+      "key": "available",
+      "label": "可以出战",
+      "probability": "100%",
+      "detail": "上次官方报告 12月13日：今天已经上场（实时技术统计）",
+      "source": "NBA官方",
+      "asOf": "2026-12-13",
+      "carry": true,
       "n": "弗雷德·范弗利特",
       "t": "火箭"
     },
@@ -924,13 +925,13 @@
       "t": "马刺"
     },
     "1628369": {
-      "key": "questionable",
-      "label": "每日观察",
-      "probability": "50%",
-      "detail": "ESPN伤病名单：Tatum (rest) has been ruled out for Monday's game against the Wizards, Jack Simone of BostonSportsJournal.com reports.",
-      "source": "ESPN",
-      "asOf": "2026-12-15",
-      "carry": false,
+      "key": "available",
+      "label": "可以出战",
+      "probability": "100%",
+      "detail": "上次官方报告 12月13日：今天已经上场（实时技术统计）",
+      "source": "NBA官方",
+      "asOf": "2026-12-13",
+      "carry": true,
       "n": "杰森·塔图姆",
       "t": "凯尔特人"
     },
@@ -986,7 +987,8 @@
       "source": "NBA官方",
       "asOf": "2026-12-15",
       "n": "多诺万·米切尔",
-      "t": "骑士"
+      "t": "骑士",
+      "st": "c:2026-12-16:nba"
     },
     "1628379": {
       "key": "out",
@@ -1040,7 +1042,8 @@
       "source": "NBA官方",
       "asOf": "2026-12-15",
       "n": "贾勒特·阿伦",
-      "t": "骑士"
+      "t": "骑士",
+      "st": "c:2026-12-16:nba"
     },
     "1628389": {
       "key": "available",
@@ -1057,9 +1060,9 @@
       "key": "questionable",
       "label": "每日观察",
       "probability": "50%",
-      "detail": "ESPN伤病名单：Hartenstein (back) has been ruled out for Sunday's game against the Raptors.",
+      "detail": "ESPN伤病名单：Hartenstein (back) is listed as questionable for Wednesday's game against the Kings.",
       "source": "ESPN",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "carry": false,
       "n": "以赛亚·哈尔滕施泰因",
       "t": "雷霆"
@@ -1079,7 +1082,7 @@
       "key": "questionable",
       "label": "每日观察",
       "probability": "50%",
-      "detail": "ESPN伤病名单：Kuzma (adductor) has been ruled out for Monday's game at Dallas.",
+      "detail": "ESPN伤病名单：Kuzma (right adductor injury management) is probable for Wednesday's game against the Rockets.",
       "source": "ESPN",
       "asOf": "2026-12-15",
       "carry": false,
@@ -1087,13 +1090,13 @@
       "t": "雄鹿"
     },
     "1628401": {
-      "key": "available",
-      "label": "可以出战",
-      "probability": "100%",
-      "detail": "上次官方报告 12月13日：今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-13",
-      "carry": true,
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：White (rest) is listed as doubtful for Wednesday's game against Washington, per Justin Turpin of WEEI.com.",
+      "source": "ESPN",
+      "asOf": "2026-12-15",
+      "carry": false,
       "n": "德里克·怀特",
       "t": "凯尔特人"
     },
@@ -1347,13 +1350,13 @@
       "t": "篮网"
     },
     "1629011": {
-      "key": "questionable",
-      "label": "每日观察",
-      "probability": "50%",
-      "detail": "ESPN伤病名单：Robinson (rest) has been ruled out for Monday's game against the Wizards, per Jack Simone of CelticsBlog reports.",
-      "source": "ESPN",
-      "asOf": "2026-12-15",
-      "carry": false,
+      "key": "available",
+      "label": "可以出战",
+      "probability": "100%",
+      "detail": "上次官方报告 12月13日：今天已经上场（实时技术统计）",
+      "source": "NBA官方",
+      "asOf": "2026-12-13",
+      "carry": true,
       "n": "米切尔·罗宾逊",
       "t": "凯尔特人"
     },
@@ -1448,7 +1451,7 @@
       "key": "questionable",
       "label": "每日观察",
       "probability": "50%",
-      "detail": "ESPN伤病名单：Washington was ejected from Monday's game against Milwaukee after being assessed a double technical foul, Mike Curtis of The Dallas Morning News reports. He'll finish with 14 points (5-9 FG, 2-5 3Pt, 2-2 FT), seven rebounds, one assist, two steals and one block in 27 minutes.",
+      "detail": "ESPN伤病名单：Washington (finger) is doubtful for Wednesday's game against the Nets.",
       "source": "ESPN",
       "asOf": "2026-12-15",
       "carry": false,
@@ -1674,13 +1677,13 @@
       "t": "鹈鹕"
     },
     "1629628": {
-      "key": "questionable",
-      "label": "每日观察",
-      "probability": "50%",
-      "detail": "ESPN伤病名单：Barrett (hamstring injury management) has been ruled out for Monday's game against the Hornets, Josh Lewenberg of TSN.ca reports.",
-      "source": "ESPN",
-      "asOf": "2026-12-15",
-      "carry": false,
+      "key": "available",
+      "label": "可以出战",
+      "probability": "100%",
+      "detail": "上次官方报告 12月13日：今天已经上场（实时技术统计）",
+      "source": "NBA官方",
+      "asOf": "2026-12-13",
+      "carry": true,
       "n": "RJ·巴雷特",
       "t": "猛龙"
     },
@@ -2035,9 +2038,9 @@
       "key": "questionable",
       "label": "每日观察",
       "probability": "50%",
-      "detail": "ESPN伤病名单：Haliburton (calf) has been ruled out for Sunday's game against the Pistons, Tony East of Forbes.com reports.",
+      "detail": "ESPN伤病名单：Haliburton (calf) is questionable for Wednesday's game against the Warriors.",
       "source": "ESPN",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "carry": false,
       "n": "泰瑞斯·哈利伯顿",
       "t": "步行者"
@@ -2050,7 +2053,8 @@
       "source": "NBA官方",
       "asOf": "2026-12-15",
       "n": "德文·瓦塞尔",
-      "t": "马刺"
+      "t": "马刺",
+      "st": "c:2026-12-16:nba"
     },
     "1630171": {
       "key": "available",
@@ -2231,7 +2235,7 @@
       "key": "questionable",
       "label": "每日观察",
       "probability": "50%",
-      "detail": "ESPN伤病名单：Pritchard (personal) has been ruled out for Monday's game against the Wizards, Jack Simone of CelticsBlog reports.",
+      "detail": "ESPN伤病名单：Pritchard (personal) is listed as probable for Wednesday's game against Washington, per Zack Cox of the Boston Herald.",
       "source": "ESPN",
       "asOf": "2026-12-15",
       "carry": false,
@@ -2312,7 +2316,8 @@
       "source": "NBA官方",
       "asOf": "2026-12-15",
       "n": "萨姆·梅里尔",
-      "t": "骑士"
+      "t": "骑士",
+      "st": "c:2026-12-16:nba"
     },
     "1630245": {
       "key": "available",
@@ -2423,13 +2428,13 @@
       "t": "鹈鹕"
     },
     "1630530": {
-      "key": "questionable",
-      "label": "每日观察",
-      "probability": "50%",
-      "detail": "ESPN伤病名单：Murphy (knees) has been ruled out for Monday's game against the Pistons.",
-      "source": "ESPN",
-      "asOf": "2026-12-15",
-      "carry": false,
+      "key": "available",
+      "label": "可以出战",
+      "probability": "100%",
+      "detail": "上次官方报告 12月13日：今天已经上场（实时技术统计）",
+      "source": "NBA官方",
+      "asOf": "2026-12-13",
+      "carry": true,
       "n": "特雷·墨菲三世",
       "t": "鹈鹕"
     },
@@ -2478,10 +2483,10 @@
       "t": "森林狼"
     },
     "1630540": {
-      "key": "questionable",
-      "label": "每日观察",
-      "probability": "50%",
-      "detail": "ESPN伤病名单：McBride (groin) has been ruled out for Monday's game against the Rockets.",
+      "key": "out",
+      "label": "缺阵",
+      "probability": "0%",
+      "detail": "ESPN伤病名单：McBride (groin) won't play Wednesday in New Orleans.",
       "source": "ESPN",
       "asOf": "2026-12-15",
       "carry": false,
@@ -2525,7 +2530,7 @@
       "key": "questionable",
       "label": "每日观察",
       "probability": "50%",
-      "detail": "ESPN伤病名单：Shannon (wrist) has been ruled out for Monday's game against Utah.",
+      "detail": "ESPN伤病名单：Shannon (wrist) is questionable for Wednesday's meeting with the Lakers.",
       "source": "ESPN",
       "asOf": "2026-12-15",
       "carry": false,
@@ -2533,13 +2538,13 @@
       "t": "森林狼"
     },
     "1630549": {
-      "key": "available",
-      "label": "可以出战",
-      "probability": "100%",
-      "detail": "上次官方报告 12月14日：今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-14",
-      "carry": true,
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：Sharpe is probable to play Wednesday against the Mavs due to soreness in his left knee, Erik Slater of ClutchPoints.com reports.",
+      "source": "ESPN",
+      "asOf": "2026-12-15",
+      "carry": false,
       "n": "戴罗恩·夏普",
       "t": "篮网"
     },
@@ -2694,13 +2699,14 @@
       "source": "NBA官方",
       "asOf": "2026-12-15",
       "n": "朱利安·尚帕尼",
-      "t": "马刺"
+      "t": "马刺",
+      "st": "c:2026-12-16:nba"
     },
     "1630578": {
       "key": "questionable",
       "label": "每日观察",
       "probability": "50%",
-      "detail": "ESPN伤病名单：Sengun (illness) is listed as out for Monday's game against New York.",
+      "detail": "ESPN伤病名单：Sengun (illness) is questionable to play in Wednesday's game against the Bucks.",
       "source": "ESPN",
       "asOf": "2026-12-15",
       "carry": false,
@@ -2799,11 +2805,13 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "未出现在NBA官方伤病报告中",
+      "detail": "今天已经上场（实时技术统计）",
       "source": "NBA官方",
       "asOf": "2026-12-15",
+      "carry": false,
       "n": "埃文·莫布利",
-      "t": "骑士"
+      "t": "骑士",
+      "st": "c:2026-12-16:nba"
     },
     "1630598": {
       "key": "available",
@@ -3036,9 +3044,9 @@
       "key": "questionable",
       "label": "每日观察",
       "probability": "50%",
-      "detail": "ESPN伤病名单：Murray (ankle) is listed as out for Sunday's game versus New Orleans.",
+      "detail": "ESPN伤病名单：Murray (ankle) is listed as questionable for Wednesday's game against the Thunder.",
       "source": "ESPN",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "carry": false,
       "n": "基根·穆雷",
       "t": "国王"
@@ -3097,13 +3105,13 @@
       "t": "火箭"
     },
     "1631107": {
-      "key": "available",
-      "label": "可以出战",
-      "probability": "100%",
-      "detail": "上次官方报告 12月14日：今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-14",
-      "carry": true,
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：Jovic (elbow) is listed as questionable for Wednesday's game against the Grizzlies.",
+      "source": "ESPN",
+      "asOf": "2026-12-15",
+      "carry": false,
       "n": "尼古拉·约维奇",
       "t": "热火"
     },
@@ -3327,9 +3335,9 @@
       "key": "out",
       "label": "缺阵",
       "probability": "0%",
-      "detail": "ESPN伤病名单：Miller (illness) has been ruled out for Monday's game against the Heat.",
+      "detail": "ESPN伤病名单：Miller (illness) is questionable for Wednesday's game against the Jazz.",
       "source": "ESPN",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "carry": false,
       "n": "伦纳德·米勒",
       "t": "公牛"
@@ -3368,10 +3376,10 @@
       "t": "篮网"
     },
     "1631170": {
-      "key": "questionable",
-      "label": "每日观察",
-      "probability": "50%",
-      "detail": "ESPN伤病名单：Jaquez (ankle) has been ruled out for Monday's game against the Mavericks.",
+      "key": "out",
+      "label": "缺阵",
+      "probability": "0%",
+      "detail": "ESPN伤病名单：Jaquez (left ankle inflammation) is out for Wednesday's game against the Rockets.",
       "source": "ESPN",
       "asOf": "2026-12-15",
       "carry": false,
@@ -3541,10 +3549,10 @@
       "t": "雄鹿"
     },
     "1631221": {
-      "key": "questionable",
-      "label": "每日观察",
-      "probability": "50%",
-      "detail": "ESPN伤病名单：Gillespie suffered a right ankle sprain during Monday's game against Atlanta, Hayden Cilley of ClutchPoints.com reports.",
+      "key": "out",
+      "label": "缺阵",
+      "probability": "0%",
+      "detail": "ESPN伤病名单：Gillespie (right ankle sprain) is out for Wednesday's game against the Pistons, per Kellan Olson of ArizonaSports.com.",
       "source": "ESPN",
       "asOf": "2026-12-15",
       "carry": false,
@@ -3755,7 +3763,8 @@
       "source": "NBA官方",
       "asOf": "2026-12-15",
       "n": "维克托·文班亚马",
-      "t": "马刺"
+      "t": "马刺",
+      "st": "c:2026-12-16:nba"
     },
     "1641706": {
       "key": "available",
@@ -4710,13 +4719,13 @@
       "t": "独行侠"
     },
     "1642259": {
-      "key": "available",
-      "label": "可以出战",
-      "probability": "100%",
-      "detail": "上次官方报告 12月12日：今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-12",
-      "carry": true,
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：Sarr (foot) is questionable for Wednesday's game against the Celtics.",
+      "source": "ESPN",
+      "asOf": "2026-12-15",
+      "carry": false,
       "n": "亚历克斯·萨尔",
       "t": "奇才"
     },
@@ -4772,7 +4781,8 @@
       "source": "NBA官方",
       "asOf": "2026-12-15",
       "n": "斯蒂芬·卡斯尔",
-      "t": "马刺"
+      "t": "马刺",
+      "st": "c:2026-12-16:nba"
     },
     "1642265": {
       "key": "available",
@@ -5078,10 +5088,10 @@
       "t": "掘金"
     },
     "1642355": {
-      "key": "questionable",
-      "label": "每日观察",
-      "probability": "50%",
-      "detail": "ESPN伤病名单：James (illness) has been ruled out for Monday's game against the Pelicans, Trevor Lane of LakersNation.com reports.",
+      "key": "out",
+      "label": "缺阵",
+      "probability": "0%",
+      "detail": "ESPN伤病名单：James (illness) is out for Wednesday's game in Minnesota.",
       "source": "ESPN",
       "asOf": "2026-12-15",
       "carry": false,
@@ -5577,10 +5587,10 @@
       "t": "独行侠"
     },
     "1642844": {
-      "key": "questionable",
-      "label": "出战成疑",
-      "probability": "50%",
-      "detail": "NBA官方伤病报告：出战成疑（右脚踝酸痛）",
+      "key": "out",
+      "label": "缺阵",
+      "probability": "0%",
+      "detail": "NBA官方伤病报告：缺阵（右脚踝酸痛）",
       "source": "NBA官方",
       "n": "迪伦·哈珀",
       "t": "马刺"
@@ -5798,7 +5808,7 @@
       "key": "questionable",
       "label": "每日观察",
       "probability": "50%",
-      "detail": "ESPN伤病名单：Beringer won't return to Monday's game against Utah due to a left knee sprain. He totaled three rebounds and one steal in eight minutes prior to exiting.",
+      "detail": "ESPN伤病名单：Beringer (knee) is questionable to play Wednesday against the Lakers.",
       "source": "ESPN",
       "asOf": "2026-12-15",
       "carry": false,
@@ -5809,7 +5819,7 @@
       "key": "questionable",
       "label": "每日观察",
       "probability": "50%",
-      "detail": "ESPN伤病名单：Murray-Boyles (leg) has been ruled out for Monday's game against the Hornets, Sam Perley of the Hornets' official site reports.",
+      "detail": "ESPN伤病名单：Murray-Boyles (leg) is questionable for Wednesday against the Spurs, per Vivek Jacob of the Raptors' official site.",
       "source": "ESPN",
       "asOf": "2026-12-15",
       "carry": false,
@@ -5824,7 +5834,8 @@
       "source": "NBA官方",
       "asOf": "2026-12-15",
       "n": "卡特·布莱恩特",
-      "t": "马刺"
+      "t": "马刺",
+      "st": "c:2026-12-16:nba"
     },
     "1642869": {
       "key": "out",
@@ -5980,10 +5991,10 @@
       "t": "热火"
     },
     "1642885": {
-      "key": "questionable",
-      "label": "每日观察",
-      "probability": "50%",
-      "detail": "ESPN伤病名单：Diawara won't return to Monday's game against the Rockets due to a left calf injury. He ends the night with zero points (0-3 FG, 0-3 3Pt) and two rebounds in eight minutes.",
+      "key": "out",
+      "label": "缺阵",
+      "probability": "0%",
+      "detail": "ESPN伤病名单：Diawara (calf) has been ruled out for Wednesday's game against the Pelicans.",
       "source": "ESPN",
       "asOf": "2026-12-15",
       "carry": false,
@@ -6035,12 +6046,13 @@
       "t": "勇士"
     },
     "1642905": {
-      "key": "available",
-      "label": "可以出战",
-      "probability": "100%",
-      "detail": "未出现在NBA官方伤病报告中",
-      "source": "NBA官方",
+      "key": "out",
+      "label": "缺阵",
+      "probability": "0%",
+      "detail": "ESPN伤病名单：Hansen (ankle) has been ruled out for Tuesday's game against Denver.",
+      "source": "ESPN",
       "asOf": "2026-12-15",
+      "carry": false,
       "n": "杨瀚森",
       "t": "开拓者"
     },
@@ -6552,12 +6564,11 @@
       "t": "开拓者"
     },
     "1643113": {
-      "key": "available",
-      "label": "可以出战",
-      "probability": "100%",
-      "detail": "未出现在NBA官方伤病报告中",
+      "key": "out",
+      "label": "缺阵",
+      "probability": "0%",
+      "detail": "NBA官方伤病报告：缺阵 · 发展联盟双向合同",
       "source": "NBA官方",
-      "asOf": "2026-12-15",
       "n": "扎克·奥斯汀",
       "t": "骑士"
     },
@@ -6725,10 +6736,10 @@
       "t": "奇才"
     },
     "1643408": {
-      "key": "questionable",
-      "label": "每日观察",
-      "probability": "50%",
-      "detail": "ESPN伤病名单：Peterson has been ruled out for the remainder of Monday's game against Minnesota due to a right adductor injury. He'll end with one point (0-1 FG, 0-1 3Pt, 1-2 FT), one rebound, two assists, one steal and one block in 10 minutes.",
+      "key": "out",
+      "label": "缺阵",
+      "probability": "0%",
+      "detail": "ESPN伤病名单：Peterson is expected to miss one to two weeks with a strained groin, Tim MacMahon of ESPN.com reports.",
       "source": "ESPN",
       "asOf": "2026-12-15",
       "carry": false,
@@ -6824,13 +6835,13 @@
       "t": "凯尔特人"
     },
     "1643417": {
-      "key": "available",
-      "label": "可以出战",
-      "probability": "100%",
-      "detail": "上次官方报告 12月14日：今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-14",
-      "carry": true,
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：Ament (back) is listed as questionable for Wednesday's game against the Rockets.",
+      "source": "ESPN",
+      "asOf": "2026-12-15",
+      "carry": false,
       "n": "内特·阿门特",
       "t": "雄鹿"
     },
@@ -6931,10 +6942,10 @@
       "t": "马刺"
     },
     "1643520": {
-      "key": "questionable",
-      "label": "每日观察",
-      "probability": "50%",
-      "detail": "ESPN伤病名单：Peat (ankle) is out for Monday's game against Atlanta, Kellan Olson of ArizonaSports.com reports.",
+      "key": "out",
+      "label": "缺阵",
+      "probability": "0%",
+      "detail": "ESPN伤病名单：Peat (left ankle boney edema) is out for Wednesday's game against Detroit, per Kellan Olson of ArizonaSports.com.",
       "source": "ESPN",
       "asOf": "2026-12-15",
       "carry": false,
@@ -7010,9 +7021,9 @@
       "key": "out",
       "label": "缺阵",
       "probability": "0%",
-      "detail": "ESPN伤病名单：De Larrea (knee) has been ruled out for Monday's game against the Bucks.",
+      "detail": "ESPN伤病名单：De Larrea (knee) is doubtful to play Wednesday in Brooklyn.",
       "source": "ESPN",
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-15",
       "carry": false,
       "n": "塞尔吉奥·德·拉雷亚",
       "t": "独行侠"
@@ -7960,19 +7971,19 @@
       "t": "爵士"
     }
   },
-  "officialCount": 17,
-  "projectedCount": 84,
+  "officialCount": 19,
+  "projectedCount": 82,
   "filledCount": 0,
-  "espnCount": 29,
+  "espnCount": 31,
   "manualCount": 0,
   "fallbackSource": "none",
   "officialOnly": true,
   "carriedCount": 632,
-  "updatedAt": "2026-12-15T03:00:00",
-  "updatedAtLabel": "12月15日 03:00",
+  "updatedAt": "2026-12-15T19:15:00",
+  "updatedAtLabel": "12月15日 19:15",
   "source": "ak-static.cms.nba.com",
   "sourceLabel": "NBA官方伤病报告",
-  "reportUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_03_00AM.pdf",
-  "message": "已读取官方伤病报告（12月15日 03:00 发布）：列出17人，今日出战的另外84人未被列入（视为可出战）；其余球队按各自最近一次官方结论显示。",
+  "reportUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_07_15PM.pdf",
+  "message": "已读取官方伤病报告（12月15日 19:15 发布）：列出19人，今日出战的另外82人未被列入（视为可出战）；其余球队按各自最近一次官方结论显示。",
   "requestedDate": "2026-12-16"
 }
