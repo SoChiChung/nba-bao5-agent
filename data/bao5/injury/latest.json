@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T04:58:19.054Z",
+  "updatedAt": "2026-12-16T17:40:17.026Z",
   "serverDate": "2026-12-16",
   "requestedDate": "2026-12-17",
   "available": true,
@@ -8,15 +8,15 @@
   "sourceLabel": "NBA官方伤病报告",
   "counts": {
     "total": 734,
-    "available": 596,
-    "out": 115,
-    "questionable": 17,
-    "doubtful": 3,
+    "available": 598,
+    "questionable": 14,
+    "out": 117,
+    "doubtful": 2,
     "probable": 3
   },
   "provenance": {
-    "officialCount": 111,
-    "projectedCount": 433,
+    "officialCount": 112,
+    "projectedCount": 432,
     "filledCount": 0,
     "fallbackSource": "none"
   },
@@ -24,7 +24,7 @@
   "changesFile": "changes/changes_2026-12-16.json",
   "previousDate": "2026-12-15",
   "changeCount": 133,
-  "restrictedCount": 138,
+  "restrictedCount": 136,
   "restricted": [
     {
       "id": "201950",
@@ -256,6 +256,20 @@
       "label": "缺阵",
       "probability": "0%",
       "detail": "NBA官方伤病报告：缺阵（左膝盖）",
+      "source": "NBA官方",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
+      "id": "1629023",
+      "key": "out",
+      "label": "缺阵",
+      "probability": "0%",
+      "detail": "NBA官方伤病报告：缺阵（左手指扭伤）",
       "source": "NBA官方",
       "name": null,
       "englishName": null,
@@ -718,6 +732,20 @@
       "label": "缺阵",
       "probability": "0%",
       "detail": "NBA官方伤病报告：缺阵 · 发展联盟双向合同",
+      "source": "NBA官方",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
+      "id": "1641724",
+      "key": "out",
+      "label": "缺阵",
+      "probability": "0%",
+      "detail": "NBA官方伤病报告：缺阵（右膝盖扭伤）",
       "source": "NBA官方",
       "name": null,
       "englishName": null,
@@ -1665,11 +1693,11 @@
       "energy": null
     },
     {
-      "id": "1629023",
-      "key": "doubtful",
-      "label": "小概率出战",
-      "probability": "25%",
-      "detail": "NBA官方伤病报告：小概率出战（左手指扭伤）",
+      "id": "201939",
+      "key": "questionable",
+      "label": "出战成疑",
+      "probability": "50%",
+      "detail": "NBA官方伤病报告：出战成疑（右肘部酸痛/炎症）",
       "source": "NBA官方",
       "name": null,
       "englishName": null,
@@ -1681,10 +1709,10 @@
     {
       "id": "202681",
       "key": "questionable",
-      "label": "出战成疑",
+      "label": "每日观察",
       "probability": "50%",
-      "detail": "NBA官方伤病报告：出战成疑（左拇指）",
-      "source": "NBA官方",
+      "detail": "ESPN伤病名单：Irving (thumb) is questionable for Wednesday's game against the Nets.",
+      "source": "ESPN",
       "name": null,
       "englishName": null,
       "team": null,
@@ -1805,67 +1833,11 @@
       "energy": null
     },
     {
-      "id": "1631107",
-      "key": "questionable",
-      "label": "出战成疑",
-      "probability": "50%",
-      "detail": "NBA官方伤病报告：出战成疑（左肘部酸痛/炎症）",
-      "source": "NBA官方",
-      "name": null,
-      "englishName": null,
-      "team": null,
-      "teamName": null,
-      "position": null,
-      "energy": null
-    },
-    {
-      "id": "1631159",
-      "key": "questionable",
-      "label": "出战成疑",
-      "probability": "50%",
-      "detail": "NBA官方伤病报告：出战成疑 · 疾病",
-      "source": "NBA官方",
-      "name": null,
-      "englishName": null,
-      "team": null,
-      "teamName": null,
-      "position": null,
-      "energy": null
-    },
-    {
-      "id": "1641724",
-      "key": "questionable",
-      "label": "出战成疑",
-      "probability": "50%",
-      "detail": "NBA官方伤病报告：出战成疑（右膝盖扭伤）",
-      "source": "NBA官方",
-      "name": null,
-      "englishName": null,
-      "team": null,
-      "teamName": null,
-      "position": null,
-      "energy": null
-    },
-    {
       "id": "1641740",
       "key": "questionable",
       "label": "出战成疑",
       "probability": "50%",
       "detail": "NBA官方伤病报告：出战成疑（右腿筋拉伤）",
-      "source": "NBA官方",
-      "name": null,
-      "englishName": null,
-      "team": null,
-      "teamName": null,
-      "position": null,
-      "energy": null
-    },
-    {
-      "id": "1642259",
-      "key": "questionable",
-      "label": "出战成疑",
-      "probability": "50%",
-      "detail": "NBA官方伤病报告：出战成疑（左足部酸痛/炎症）",
       "source": "NBA官方",
       "name": null,
       "englishName": null,
@@ -1959,5 +1931,5 @@
       "energy": null
     }
   ],
-  "message": "已读取官方伤病报告（12月15日 23:45 发布）：列出111人，今日出战的另外433人未被列入（视为可出战）；其余球队按各自最近一次官方结论显示。"
+  "message": "已读取官方伤病报告（12月16日 12:30 发布）：列出112人，今日出战的另外432人未被列入（视为可出战）；其余球队按各自最近一次官方结论显示。"
 }

@@ -77,12 +77,11 @@
       "t": "骑士"
     },
     "201939": {
-      "key": "available",
-      "label": "可以出战",
-      "probability": "100%",
-      "detail": "未出现在NBA官方伤病报告中",
+      "key": "questionable",
+      "label": "出战成疑",
+      "probability": "50%",
+      "detail": "NBA官方伤病报告：出战成疑（右肘部酸痛/炎症）",
       "source": "NBA官方",
-      "asOf": "2026-12-16",
       "n": "斯蒂芬·库里",
       "t": "勇士"
     },
@@ -130,10 +129,12 @@
     },
     "202681": {
       "key": "questionable",
-      "label": "出战成疑",
+      "label": "每日观察",
       "probability": "50%",
-      "detail": "NBA官方伤病报告：出战成疑（左拇指）",
-      "source": "NBA官方",
+      "detail": "ESPN伤病名单：Irving (thumb) is questionable for Wednesday's game against the Nets.",
+      "source": "ESPN",
+      "asOf": "2026-12-15",
+      "carry": false,
       "n": "凯里·欧文",
       "t": "独行侠"
     },
@@ -387,8 +388,7 @@
       "asOf": "2026-12-15",
       "carry": true,
       "n": "阿隆·戈登",
-      "t": "掘金",
-      "st": "c:2026-12-16:nba"
+      "t": "掘金"
     },
     "203935": {
       "key": "available",
@@ -490,8 +490,7 @@
       "asOf": "2026-12-15",
       "carry": true,
       "n": "尼古拉·约基奇",
-      "t": "掘金",
-      "st": "c:2026-12-16:nba"
+      "t": "掘金"
     },
     "204001": {
       "key": "out",
@@ -745,8 +744,7 @@
       "asOf": "2026-12-15",
       "carry": true,
       "n": "贾马尔·穆雷",
-      "t": "掘金",
-      "st": "c:2026-12-16:nba"
+      "t": "掘金"
     },
     "1627751": {
       "key": "available",
@@ -1352,10 +1350,10 @@
       "t": "掘金"
     },
     "1629023": {
-      "key": "doubtful",
-      "label": "小概率出战",
-      "probability": "25%",
-      "detail": "NBA官方伤病报告：小概率出战（左手指扭伤）",
+      "key": "out",
+      "label": "缺阵",
+      "probability": "0%",
+      "detail": "NBA官方伤病报告：缺阵（左手指扭伤）",
       "source": "NBA官方",
       "n": "PJ·华盛顿",
       "t": "独行侠"
@@ -1585,8 +1583,7 @@
       "asOf": "2026-12-15",
       "carry": true,
       "n": "贾·莫兰特",
-      "t": "开拓者",
-      "st": "c:2026-12-16:nba"
+      "t": "开拓者"
     },
     "1629631": {
       "key": "available",
@@ -1740,8 +1737,7 @@
       "asOf": "2026-12-15",
       "carry": true,
       "n": "卡梅伦·约翰逊",
-      "t": "掘金",
-      "st": "c:2026-12-16:nba"
+      "t": "掘金"
     },
     "1629671": {
       "key": "available",
@@ -1884,8 +1880,7 @@
       "asOf": "2026-12-15",
       "carry": true,
       "n": "德尼·阿夫迪亚",
-      "t": "开拓者",
-      "st": "c:2026-12-16:nba"
+      "t": "开拓者"
     },
     "1630167": {
       "key": "available",
@@ -2897,10 +2892,10 @@
       "t": "火箭"
     },
     "1631107": {
-      "key": "questionable",
-      "label": "出战成疑",
-      "probability": "50%",
-      "detail": "NBA官方伤病报告：出战成疑（左肘部酸痛/炎症）",
+      "key": "available",
+      "label": "可以出战",
+      "probability": "100%",
+      "detail": "NBA官方伤病报告：可以出战（左肘部酸痛/炎症）",
       "source": "NBA官方",
       "n": "尼古拉·约维奇",
       "t": "热火"
@@ -3065,8 +3060,7 @@
       "asOf": "2026-12-15",
       "carry": true,
       "n": "克里斯蒂安·布劳恩",
-      "t": "掘金",
-      "st": "c:2026-12-16:nba"
+      "t": "掘金"
     },
     "1631131": {
       "key": "available",
@@ -3110,10 +3104,10 @@
       "t": "雄鹿"
     },
     "1631159": {
-      "key": "questionable",
-      "label": "出战成疑",
-      "probability": "50%",
-      "detail": "NBA官方伤病报告：出战成疑 · 疾病",
+      "key": "available",
+      "label": "可以出战",
+      "probability": "100%",
+      "detail": "NBA官方伤病报告：可以出战",
       "source": "NBA官方",
       "n": "伦纳德·米勒",
       "t": "公牛"
@@ -3653,10 +3647,10 @@
       "t": "爵士"
     },
     "1641724": {
-      "key": "questionable",
-      "label": "出战成疑",
-      "probability": "50%",
-      "detail": "NBA官方伤病报告：出战成疑（右膝盖扭伤）",
+      "key": "out",
+      "label": "缺阵",
+      "probability": "0%",
+      "detail": "NBA官方伤病报告：缺阵（右膝盖扭伤）",
       "source": "NBA官方",
       "n": "杰特·霍华德",
       "t": "独行侠"
@@ -3760,8 +3754,7 @@
       "asOf": "2026-12-15",
       "carry": true,
       "n": "图马尼·卡马拉",
-      "t": "开拓者",
-      "st": "c:2026-12-16:nba"
+      "t": "开拓者"
     },
     "1641740": {
       "key": "questionable",
@@ -4397,10 +4390,10 @@
       "t": "独行侠"
     },
     "1642259": {
-      "key": "questionable",
-      "label": "出战成疑",
-      "probability": "50%",
-      "detail": "NBA官方伤病报告：出战成疑（左足部酸痛/炎症）",
+      "key": "available",
+      "label": "可以出战",
+      "probability": "100%",
+      "detail": "NBA官方伤病报告：可以出战（左足部酸痛/炎症）",
       "source": "NBA官方",
       "n": "亚历克斯·萨尔",
       "t": "奇才"
@@ -4515,8 +4508,7 @@
       "asOf": "2026-12-15",
       "carry": true,
       "n": "多诺万·克林根",
-      "t": "开拓者",
-      "st": "c:2026-12-16:nba"
+      "t": "开拓者"
     },
     "1642271": {
       "key": "available",
@@ -6234,8 +6226,7 @@
       "asOf": "2026-12-15",
       "carry": true,
       "n": "杰森·肯特",
-      "t": "开拓者",
-      "st": "c:2026-12-16:nba"
+      "t": "开拓者"
     },
     "1643265": {
       "key": "out",
@@ -7435,19 +7426,19 @@
       "t": "爵士"
     }
   },
-  "officialCount": 111,
-  "projectedCount": 433,
+  "officialCount": 112,
+  "projectedCount": 432,
   "filledCount": 0,
-  "espnCount": 5,
+  "espnCount": 6,
   "manualCount": 0,
   "fallbackSource": "none",
   "officialOnly": true,
   "carriedCount": 189,
-  "updatedAt": "2026-12-15T23:45:00",
-  "updatedAtLabel": "12月15日 23:45",
+  "updatedAt": "2026-12-16T12:30:00",
+  "updatedAtLabel": "12月16日 12:30",
   "source": "ak-static.cms.nba.com",
   "sourceLabel": "NBA官方伤病报告",
-  "reportUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_11_45PM.pdf",
-  "message": "已读取官方伤病报告（12月15日 23:45 发布）：列出111人，今日出战的另外433人未被列入（视为可出战）；其余球队按各自最近一次官方结论显示。",
+  "reportUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_12_30PM.pdf",
+  "message": "已读取官方伤病报告（12月16日 12:30 发布）：列出112人，今日出战的另外432人未被列入（视为可出战）；其余球队按各自最近一次官方结论显示。",
   "requestedDate": "2026-12-17"
 }

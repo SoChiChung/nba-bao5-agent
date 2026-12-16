@@ -1,27 +1,27 @@
 {
-  "generatedAt": "2026-12-16T04:58:19.054Z",
+  "generatedAt": "2026-12-16T17:40:17.026Z",
   "serverDate": "2026-12-16",
   "requestedDate": "2026-12-17",
   "available": true,
   "season": "2026-27",
   "source": "ak-static.cms.nba.com",
   "sourceLabel": "NBA官方伤病报告",
-  "updatedAt": "2026-12-15T23:45:00",
+  "updatedAt": "2026-12-16T12:30:00",
   "counts": {
     "total": 734,
-    "available": 596,
-    "out": 115,
-    "questionable": 17,
-    "doubtful": 3,
+    "available": 598,
+    "questionable": 14,
+    "out": 117,
+    "doubtful": 2,
     "probable": 3
   },
   "provenance": {
-    "officialCount": 111,
-    "projectedCount": 433,
+    "officialCount": 112,
+    "projectedCount": 432,
     "filledCount": 0,
     "fallbackSource": "none"
   },
-  "message": "已读取官方伤病报告（12月15日 23:45 发布）：列出111人，今日出战的另外433人未被列入（视为可出战）；其余球队按各自最近一次官方结论显示。",
+  "message": "已读取官方伤病报告（12月16日 12:30 发布）：列出112人，今日出战的另外432人未被列入（视为可出战）；其余球队按各自最近一次官方结论显示。",
   "baseline": false,
   "previousDate": "2026-12-15",
   "changeCount": 133,
@@ -147,6 +147,21 @@
       "energy": null
     },
     {
+      "kind": "newInjury",
+      "id": "201939",
+      "from": "available",
+      "to": "questionable",
+      "probability": "50%",
+      "detail": "NBA官方伤病报告：出战成疑（右肘部酸痛/炎症）",
+      "source": "NBA官方",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
       "kind": "worsened",
       "id": "1628401",
       "from": "questionable",
@@ -165,9 +180,24 @@
       "kind": "worsened",
       "id": "1629023",
       "from": "questionable",
-      "to": "doubtful",
-      "probability": "25%",
-      "detail": "NBA官方伤病报告：小概率出战（左手指扭伤）",
+      "to": "out",
+      "probability": "0%",
+      "detail": "NBA官方伤病报告：缺阵（左手指扭伤）",
+      "source": "NBA官方",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
+      "kind": "worsened",
+      "id": "1641724",
+      "from": "questionable",
+      "to": "out",
+      "probability": "0%",
+      "detail": "NBA官方伤病报告：缺阵（右膝盖扭伤）",
       "source": "NBA官方",
       "name": null,
       "englishName": null,
@@ -198,6 +228,36 @@
       "to": "available",
       "probability": "100%",
       "detail": "未出现在NBA官方伤病报告中",
+      "source": "NBA官方",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
+      "kind": "cleared",
+      "id": "1631107",
+      "from": "questionable",
+      "to": "available",
+      "probability": "100%",
+      "detail": "NBA官方伤病报告：可以出战（左肘部酸痛/炎症）",
+      "source": "NBA官方",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
+      "kind": "cleared",
+      "id": "1631159",
+      "from": "out",
+      "to": "available",
+      "probability": "100%",
+      "detail": "NBA官方伤病报告：可以出战",
       "source": "NBA官方",
       "name": null,
       "englishName": null,
@@ -243,6 +303,21 @@
       "to": "available",
       "probability": "100%",
       "detail": "未出现在NBA官方伤病报告中",
+      "source": "NBA官方",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
+      "kind": "cleared",
+      "id": "1642259",
+      "from": "questionable",
+      "to": "available",
+      "probability": "100%",
+      "detail": "NBA官方伤病报告：可以出战（左足部酸痛/炎症）",
       "source": "NBA官方",
       "name": null,
       "englishName": null,
@@ -393,21 +468,6 @@
       "to": "questionable",
       "probability": "50%",
       "detail": "NBA官方伤病报告：出战成疑（右腿筋）",
-      "source": "NBA官方",
-      "name": null,
-      "englishName": null,
-      "team": null,
-      "teamName": null,
-      "position": null,
-      "energy": null
-    },
-    {
-      "kind": "improved",
-      "id": "1631159",
-      "from": "out",
-      "to": "questionable",
-      "probability": "50%",
-      "detail": "NBA官方伤病报告：出战成疑 · 疾病",
       "source": "NBA官方",
       "name": null,
       "englishName": null,
@@ -797,19 +857,6 @@
     },
     {
       "kind": "detailChanged",
-      "id": "1631107",
-      "from": "questionable",
-      "to": "questionable",
-      "note": "NBA官方伤病报告：出战成疑（左肘部酸痛/炎症）",
-      "name": null,
-      "englishName": null,
-      "team": null,
-      "teamName": null,
-      "position": null,
-      "energy": null
-    },
-    {
-      "kind": "detailChanged",
       "id": "1631109",
       "from": "out",
       "to": "out",
@@ -979,19 +1026,6 @@
     },
     {
       "kind": "detailChanged",
-      "id": "1641724",
-      "from": "questionable",
-      "to": "questionable",
-      "note": "NBA官方伤病报告：出战成疑（右膝盖扭伤）",
-      "name": null,
-      "englishName": null,
-      "team": null,
-      "teamName": null,
-      "position": null,
-      "energy": null
-    },
-    {
-      "kind": "detailChanged",
       "id": "1641726",
       "from": "out",
       "to": "out",
@@ -1100,19 +1134,6 @@
       "from": "out",
       "to": "out",
       "note": "NBA官方伤病报告：缺阵（右脚跟）",
-      "name": null,
-      "englishName": null,
-      "team": null,
-      "teamName": null,
-      "position": null,
-      "energy": null
-    },
-    {
-      "kind": "detailChanged",
-      "id": "1642259",
-      "from": "questionable",
-      "to": "questionable",
-      "note": "NBA官方伤病报告：出战成疑（左足部酸痛/炎症）",
       "name": null,
       "englishName": null,
       "team": null,
@@ -1720,19 +1741,6 @@
     },
     {
       "kind": "detailChanged",
-      "id": "202681",
-      "from": "questionable",
-      "to": "questionable",
-      "note": "NBA官方伤病报告：出战成疑（左拇指）",
-      "name": null,
-      "englishName": null,
-      "team": null,
-      "teamName": null,
-      "position": null,
-      "energy": null
-    },
-    {
-      "kind": "detailChanged",
       "id": "202695",
       "from": "out",
       "to": "out",
@@ -1814,17 +1822,17 @@
     {
       "field": "updatedAt",
       "from": "2026-12-15T19:15:00",
-      "to": "2026-12-15T23:45:00"
+      "to": "2026-12-16T12:30:00"
     },
     {
       "field": "officialCount",
       "from": 19,
-      "to": 111
+      "to": 112
     },
     {
       "field": "projectedCount",
       "from": 82,
-      "to": 433
+      "to": 432
     }
   ]
 }
