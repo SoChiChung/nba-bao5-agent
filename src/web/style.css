@@ -3979,3 +3979,686 @@ dialog.player-detail-dialog {
   color: var(--sk-pink);
   font-weight: 900;
 }
+
+/* ==========================================================================
+   V2.4 MOBILE RESPONSIVE OVERHAUL (<= 780px · ZERO HORIZONTAL OVERFLOW)
+   ========================================================================== */
+@media (max-width: 780px) {
+  html,
+  body {
+    overflow-x: clip !important;
+    max-width: 100vw !important;
+  }
+
+  /* 1. 释放两侧无谓留白，把 390px 视口卡片可用宽度从 301px 提升到 ~366px */
+  .page,
+  .shell,
+  .wrap,
+  main {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+    box-sizing: border-box !important;
+  }
+
+  .lineup-card,
+  .side-card,
+  .top20-card,
+  .table-card,
+  .history-card,
+  .method-card,
+  .loading-card,
+  .bento-composer,
+  .bento-tile,
+  .refresh-banner {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    padding: 14px 13px !important;
+  }
+
+  /* 移动端基础字号克制缩放，避免大字在窄屏频繁折行 */
+  body {
+    font-size: 14.5px !important;
+  }
+  .button {
+    font-size: 13.5px !important;
+    padding: 8px 12px !important;
+    white-space: nowrap !important;
+  }
+  .sk-katana-select {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  .sk-katana-trigger {
+    min-height: 36px !important;
+    padding: 6px 10px !important;
+    font-size: 13.5px !important;
+  }
+
+  /* 2. 顶栏双行规整：首行头像 + 品牌名 + 赛季徽章；次行字号 + 主题 + 刷新按钮，彻底不溢出 */
+  .topbar {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 10px 0 12px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    overflow: visible !important;
+  }
+  .brand {
+    width: 100% !important;
+    gap: 10px !important;
+    align-items: center !important;
+  }
+  .brand-mark {
+    width: 48px !important;
+    height: 48px !important;
+    margin: 0 !important;
+    transform: rotate(-3deg) !important;
+    box-shadow: 3px 3px 0 var(--sk-lavender), 0 0 0 2px var(--card) !important;
+  }
+  .brand-mark::after {
+    width: 18px !important;
+    height: 18px !important;
+    font-size: 10px !important;
+    right: -4px !important;
+    bottom: -4px !important;
+  }
+  .top-actions {
+    width: 100% !important;
+    max-width: 100% !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    margin-left: 0 !important;
+  }
+  .season-pill {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+    padding: 5px 10px !important;
+    font-size: 12.5px !important;
+  }
+  .theme-picker,
+  .font-picker {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    font-size: 12.5px !important;
+    white-space: nowrap !important;
+  }
+  .theme-picker .sk-katana-select,
+  .font-picker .sk-katana-select {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+  }
+  #refresh.icon-button {
+    flex: none !important;
+    width: 38px !important;
+    height: 36px !important;
+    margin-left: 0 !important;
+  }
+
+  /* 3. 导航切换条与日期条：日期胶囊改为横向可滑动单行，同步状态卡全宽不溢出 */
+  .nav-hero-strip {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    padding: 8px 0 4px !important;
+  }
+  .app-tabs {
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .app-tab {
+    width: 100% !important;
+    justify-content: center !important;
+    text-align: center !important;
+    padding: 9px 6px !important;
+    font-size: 13px !important;
+    white-space: nowrap !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hero-compact-badge {
+    gap: 8px !important;
+  }
+  .hero-compact-copy h1 {
+    font-size: 20px !important;
+  }
+
+  .bento-top-bar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    padding: 6px 0 12px !important;
+  }
+  .date-tabs {
+    width: 100% !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    gap: 6px !important;
+    padding: 2px 2px 6px !important;
+    scrollbar-width: none;
+  }
+  .date-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .date-tab {
+    flex: none !important;
+    white-space: nowrap !important;
+    padding: 7px 11px !important;
+    font-size: 13.5px !important;
+  }
+  .bento-top-bar .toolbar-right {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    text-align: left !important;
+  }
+  .hero-note-inline {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+    padding: 9px 11px !important;
+    box-sizing: border-box !important;
+  }
+  .hero-note-inline > div {
+    min-width: 0 !important;
+    flex: 1 !important;
+    text-align: left !important;
+  }
+  .hero-note-inline b {
+    font-size: 13.5px !important;
+  }
+  .hero-note-inline small {
+    font-size: 12px !important;
+    white-space: normal !important;
+    word-break: break-word;
+  }
+  .hero-note-inline .live-freshness {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-start !important;
+    gap: 4px 10px !important;
+    font-size: 11.5px !important;
+  }
+
+  /* 4. 今日推荐阵容卡片：题头换行 + 紧凑三列数据条 + 双行网格球员卡（彻底告别竖排挤压） */
+  .lineup-card > .card-heading,
+  .top20-card > .card-heading,
+  .table-card > .card-heading,
+  .history-card > .card-heading {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+  }
+  .lineup-title-row {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+  .lineup-heading-actions,
+  .top20-heading-actions {
+    width: 100% !important;
+    max-width: 100% !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 6px !important;
+  }
+  .lineup-heading-actions .button,
+  .top20-heading-actions .button {
+    font-size: 12.5px !important;
+    padding: 6px 10px !important;
+  }
+  .score-strip {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    padding: 10px 8px !important;
+  }
+  .score-strip > div {
+    min-width: 0 !important;
+    padding: 4px 2px !important;
+  }
+  .score-strip small {
+    font-size: 11.5px !important;
+    white-space: nowrap !important;
+  }
+  .score-strip strong {
+    font-size: 17px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+  }
+  .score-strip strong i {
+    font-size: 11px !important;
+  }
+  .score-strip span {
+    font-size: 11px !important;
+    line-height: 1.3 !important;
+  }
+
+  /* 核心修复：移动端 .player-card 改为 2 行清晰卡片，彻底杜绝 7 列横挤 */
+  .lineup-list .player-card,
+  .player-card {
+    display: grid !important;
+    grid-template-columns: 28px minmax(0, 1fr) auto !important;
+    grid-template-rows: auto auto !important;
+    align-items: center !important;
+    gap: 8px 8px !important;
+    padding: 11px 11px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .player-card .rank {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    font-size: 14px !important;
+    width: 26px !important;
+    text-align: center !important;
+  }
+  .player-card .player-ident {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    min-width: 0 !important;
+    gap: 9px !important;
+  }
+  .player-card .avatar {
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 12px !important;
+  }
+  .player-card .player-name,
+  .lineup-list .player-name.is-marquee {
+    font-size: 15.5px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    width: auto !important;
+    max-width: 100% !important;
+    animation: none !important;
+  }
+  .lineup-list .player-name.is-marquee::after {
+    content: none !important;
+  }
+  .player-card .player-sub {
+    font-size: 12px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  .player-card .reason-arrow {
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+    font-size: 18px !important;
+  }
+  /* 第 2 行：把 4 个 mini-stat 放成一行整齐的 4 列小仪表板 */
+  .player-card .mini-stat {
+    grid-row: 2 !important;
+    min-width: 0 !important;
+    padding: 5px 6px !important;
+    border-radius: 9px !important;
+    background: var(--sk-lavender-soft) !important;
+    border: 1.5px solid var(--line) !important;
+    text-align: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 1px !important;
+  }
+  .player-card .mini-stat small {
+    font-size: 10.5px !important;
+    white-space: nowrap !important;
+  }
+  .player-card .mini-stat b {
+    font-size: 13px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    max-width: 100% !important;
+  }
+  .player-card .mini-stat.highlight {
+    background: var(--sk-pink-soft) !important;
+    border-color: var(--sk-pink-border) !important;
+  }
+  .player-card .mini-stat.highlight b {
+    font-size: 15px !important;
+  }
+  /* 用子网格把 4 个 mini-stat 均匀排满第 2 行（给「健康状态」更宽敞空间避免截断） */
+  .lineup-list .player-card {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.28fr) minmax(0, 0.76fr) minmax(0, 1.06fr) !important;
+  }
+  .lineup-list .player-card .rank {
+    grid-column: 1 / 2 !important;
+    justify-self: start !important;
+  }
+  .lineup-list .player-card .player-ident {
+    grid-column: 1 / 5 !important;
+    padding-left: 30px !important;
+    padding-right: 18px !important;
+  }
+  .lineup-list .player-card .reason-arrow {
+    grid-column: 4 / 5 !important;
+    justify-self: end !important;
+  }
+  .lineup-list .player-card .mini-stat:nth-of-type(1) { grid-column: 1 / 2 !important; }
+  .lineup-list .player-card .mini-stat:nth-of-type(2) { grid-column: 2 / 3 !important; }
+  .lineup-list .player-card .mini-stat:nth-of-type(3) { grid-column: 3 / 4 !important; }
+  .lineup-list .player-card .mini-stat:nth-of-type(4) { grid-column: 4 / 5 !important; }
+
+  .lineup-footer {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+  .lineup-sync-actions {
+    width: 100% !important;
+    min-width: 0 !important;
+    align-items: stretch !important;
+  }
+  .lineup-sync-actions .button {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+  .lineup-sync-status {
+    justify-content: flex-start !important;
+    text-align: left !important;
+  }
+
+  /* 5. Pull-to-Refresh 与比赛跑马灯 */
+  .sk-pull-actions {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr) !important;
+    gap: 8px !important;
+  }
+  .sk-pull-actions .button {
+    font-size: 12px !important;
+    padding: 9px 6px !important;
+    white-space: nowrap !important;
+  }
+  .game-card .game-row.is-logo-card,
+  .game-row.is-logo-card {
+    flex: 0 0 198px !important;
+    width: 198px !important;
+  }
+
+  /* 6. Bento Composer（彻底修复内部 tile 冲出边框的问题） */
+  .bento-composer,
+  .bento-composer > *,
+  .bento-composer-head,
+  .bento-quick-modes,
+  .bento-composer-grid,
+  .bento-tile,
+  .bento-composer-footer,
+  .player-constraints,
+  .budget-control,
+  .constraint-picker,
+  .player-search {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .bento-composer-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+  .bento-mode-pill {
+    padding: 6px 11px !important;
+    font-size: 13px !important;
+  }
+  .bento-tile-mode > label {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 6px !important;
+    width: 100% !important;
+  }
+  .bento-tile-mode .sk-katana-select {
+    width: 100% !important;
+  }
+  .weight-controls {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+  .weight-controls label {
+    display: grid !important;
+    grid-template-columns: 62px minmax(0, 1fr) 48px 36px !important;
+    align-items: center !important;
+    gap: 6px !important;
+    width: 100% !important;
+    font-size: 13px !important;
+  }
+  .weight-controls input[type="range"] {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  .budget-control {
+    flex-wrap: wrap !important;
+  }
+  .bento-composer-footer {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+  .bento-composer-footer .button {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  /* 7. 每日候选前 20 & 今日性价比球员：紧凑表格，告别 1 字竖排高塔 */
+  .top20-table-wrap {
+    display: block !important;
+    width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .top20-table,
+  .value-table {
+    width: 100% !important;
+    min-width: 0 !important;
+    border-collapse: collapse;
+  }
+  .top20-table th,
+  .top20-table td {
+    padding: 8px 5px !important;
+    font-size: 13px !important;
+    white-space: nowrap !important;
+  }
+  .top20-table .top20-player {
+    min-width: 132px !important;
+    white-space: normal !important;
+  }
+  .top20-table .top20-player b {
+    font-size: 13.5px !important;
+    line-height: 1.25 !important;
+    word-break: keep-all;
+  }
+  .top20-table .top20-player .pos-inline {
+    font-size: 11px !important;
+  }
+  .top20-player .avatar {
+    width: 28px !important;
+    height: 28px !important;
+  }
+
+  /* 8. 候选球员池：筛选区两列规整 + 分页按钮绝不竖排 */
+  .candidate-filters {
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .candidate-filters > label {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 4px !important;
+    min-width: 0 !important;
+    font-size: 12.5px !important;
+  }
+  .candidate-filters input,
+  .candidate-filters .sk-katana-select {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .candidate-filters .sort-control {
+    grid-column: 1 / -1 !important;
+    display: flex !important;
+    align-items: flex-end !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+  .candidate-filters .sort-control > label {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+  }
+  .bento-stage-pool .table-wrap {
+    width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .bento-stage-pool th,
+  .bento-stage-pool td {
+    padding: 8px 7px !important;
+    font-size: 13px !important;
+    white-space: nowrap !important;
+  }
+  .candidate-pagination {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+  .candidate-pagination > div {
+    display: inline-flex !important;
+    gap: 8px !important;
+    flex: none !important;
+  }
+  .candidate-pagination .button {
+    white-space: nowrap !important;
+    padding: 7px 12px !important;
+  }
+
+  /* 9. 排名曲线 & 逐日回测历史：修复副标题竖排 10 行 & 日期选择器溢出 */
+  .rank-card .side-title {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+  .rank-card .sk-katana-select {
+    width: 100% !important;
+    margin-left: 0 !important;
+  }
+  .history-card > .card-heading > span.muted {
+    white-space: normal !important;
+    width: 100% !important;
+    font-size: 12.5px !important;
+  }
+  .history-filters {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+  .history-filters label {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    white-space: nowrap !important;
+  }
+  .history-filters .sk-katana-select {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+  .history-overview-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .forecast-filter-bar {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 7px !important;
+  }
+  .forecast-filter-bar input[type="search"],
+  .forecast-filter-bar select {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 10. 球员详情弹窗（居中 + 逐场表精简为 6 核心列，零横向滚条） */
+  dialog.player-detail-dialog,
+  #reason-dialog {
+    width: calc(100vw - 20px) !important;
+    max-width: calc(100vw - 20px) !important;
+    margin: auto !important;
+    padding: 14px 12px !important;
+    max-height: 90dvh !important;
+    box-sizing: border-box !important;
+  }
+  .player-detail-hero {
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+  }
+  .player-detail-badge {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 8px 12px !important;
+  }
+  .player-recent-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 7px !important;
+  }
+  /* 手机端保留最关键 6 列：日期 / 对手 / 得分 / 实际分 / 当日预测 / 差值 */
+  .player-logs-table th:nth-child(3),
+  .player-logs-table td:nth-child(3),
+  .player-logs-table th:nth-child(5),
+  .player-logs-table td:nth-child(5),
+  .player-logs-table th:nth-child(6),
+  .player-logs-table td:nth-child(6),
+  .player-logs-table th:nth-child(7),
+  .player-logs-table td:nth-child(7),
+  .player-logs-table th:nth-child(8),
+  .player-logs-table td:nth-child(8),
+  .player-logs-table th:nth-child(9),
+  .player-logs-table td:nth-child(9) {
+    display: none !important;
+  }
+  .player-logs-table {
+    width: 100% !important;
+  }
+  .player-logs-table th,
+  .player-logs-table td {
+    padding: 6px 3px !important;
+    font-size: 11.5px !important;
+  }
+}

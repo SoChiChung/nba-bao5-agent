@@ -9,12 +9,13 @@ let constraintsApplied=false;
 const $=id=>document.getElementById(id);
 function applyTheme(){const mode=$('theme-mode')?.value??'light';const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Shanghai',hour:'numeric',hour12:false}).formatToParts(new Date());const hour=Number(parts.find(part=>part.type==='hour')?.value??12);const dark=mode==='dark'||(mode==='auto'&&(hour>=19||hour<7));document.documentElement.dataset.theme=dark?'dark':'light';document.querySelector('meta[name="theme-color"]')?.setAttribute('content',dark?'#111111':'#F3EEE3');}
 const savedTheme=localStorage.getItem('bao5-theme-mode');$('theme-mode').value=['auto','light','dark'].includes(savedTheme)?savedTheme:'light';$('theme-mode').onchange=()=>{localStorage.setItem('bao5-theme-mode',$('theme-mode').value);applyTheme();};applyTheme();setInterval(applyTheme,60000);
+const defaultFontScale=window.matchMedia?.('(max-width: 780px)').matches?'normal':'large';
 function applyFontScale(){
-  const scale=$('font-scale')?.value??'large';
-  document.documentElement.dataset.fontScale=['compact','normal','large','xlarge'].includes(scale)?scale:'large';
+  const scale=$('font-scale')?.value??defaultFontScale;
+  document.documentElement.dataset.fontScale=['compact','normal','large','xlarge'].includes(scale)?scale:defaultFontScale;
 }
 const savedFontScale=localStorage.getItem('bao5-font-scale');
-if($('font-scale')){$('font-scale').value=['compact','normal','large','xlarge'].includes(savedFontScale)?savedFontScale:'large';$('font-scale').onchange=()=>{localStorage.setItem('bao5-font-scale',$('font-scale').value);applyFontScale();scheduleDashboardFlow();scheduleLineupNameMarquees();};}
+if($('font-scale')){$('font-scale').value=['compact','normal','large','xlarge'].includes(savedFontScale)?savedFontScale:defaultFontScale;$('font-scale').onchange=()=>{localStorage.setItem('bao5-font-scale',$('font-scale').value);applyFontScale();scheduleDashboardFlow();scheduleLineupNameMarquees();};}
 applyFontScale();
 function initSplashIntro(){
   const splash=$('splash-screen');
