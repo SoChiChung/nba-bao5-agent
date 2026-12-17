@@ -4,7 +4,7 @@
   "league": "NBA",
   "scheduleDate": "2026-12-18",
   "scheduleTimezone": "Asia/Shanghai",
-  "capturedAt": "2026-12-17T01:47:33.958Z",
+  "capturedAt": "2026-12-17T08:29:04.280Z",
   "marketLabel": "ActionNetwork + ESPN / DraftKings 实时盘口",
   "games": [
     {
@@ -19,11 +19,31 @@
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "home",
-        "spread": 5.5,
-        "spreadFromHome": -5.5,
-        "spreadText": "PHI -5.5",
-        "total": 224.5,
-        "totalText": "O/U 224.5"
+        "spread": 7.5,
+        "spreadFromHome": -7.5,
+        "spreadText": "PHI -7.5",
+        "total": 225.5,
+        "totalText": "O/U 225.5"
+      },
+      "url": "https://www.actionnetwork.com/nba/odds"
+    },
+    {
+      "gameId": "an-295583",
+      "startTimeLocal": "2026-12-18T08:00:00+08:00",
+      "startTime": "2026-12-18T00:00:00.000Z",
+      "away": "POR",
+      "home": "IND",
+      "awayName": "Portland Trail Blazers",
+      "homeName": "Indiana Pacers",
+      "statusAtCapture": "upcoming",
+      "provider": "ActionNetwork (Consensus)",
+      "international": {
+        "spreadFavorite": "away",
+        "spread": 1.5,
+        "spreadFromHome": 1.5,
+        "spreadText": "POR -1.5",
+        "total": 226.5,
+        "totalText": "O/U 226.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     },
@@ -39,11 +59,11 @@
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "home",
-        "spread": 7.5,
-        "spreadFromHome": -7.5,
-        "spreadText": "DEN -7.5",
-        "total": 232.5,
-        "totalText": "O/U 232.5"
+        "spread": 4.5,
+        "spreadFromHome": -4.5,
+        "spreadText": "DEN -4.5",
+        "total": 233.5,
+        "totalText": "O/U 233.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     }
