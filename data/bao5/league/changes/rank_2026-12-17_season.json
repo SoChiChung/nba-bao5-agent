@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T17:40:31.559Z",
+  "generatedAt": "2026-12-17T13:54:20.730Z",
   "date": "2026-12-17",
   "requestedDate": null,
   "period": "season",
@@ -25,14 +25,14 @@
         "weekly": false,
         "season": true
       },
-      "todayRank": null,
+      "todayRank": 2,
       "range": {
         "start": "2026-10-21",
         "end": "9999-12-31"
       },
       "myStanding": {
         "rank": 6,
-        "score": 8629.6,
+        "score": 8838.8,
         "of": 12,
         "hasScore": true
       },
@@ -40,8 +40,8 @@
         {
           "userId": "dfe112d5-8193-405b-aa18-9605aa34883f",
           "displayName": "好堡",
-          "avatarKey": "BOS",
-          "score": 9408.1,
+          "avatarKey": "PHX",
+          "score": 9588.5,
           "rank": 1,
           "isMe": false,
           "hasScore": true
@@ -50,7 +50,7 @@
           "userId": "6af7af2f-834c-4080-89db-59825e4e92b0",
           "displayName": "Conan",
           "avatarKey": "badge:F12",
-          "score": 9218.5,
+          "score": 9366.6,
           "rank": 2,
           "isMe": false,
           "hasScore": true
@@ -59,7 +59,7 @@
           "userId": "f8c5dc40-2431-42d0-b03a-5bbc7acfae7f",
           "displayName": "桑滴二大妈",
           "avatarKey": "badge:T12_P",
-          "score": 9021.3,
+          "score": 9224.7,
           "rank": 3,
           "isMe": false,
           "hasScore": true
@@ -68,7 +68,7 @@
           "userId": "6fc91b2c-9e8c-4349-b61d-ea3f014edd66",
           "displayName": "NJSMinji",
           "avatarKey": "badge:T07_S",
-          "score": 8959,
+          "score": 9125.2,
           "rank": 4,
           "isMe": false,
           "hasScore": true
@@ -77,7 +77,7 @@
           "userId": "23b59afa-2583-4764-b29c-bc595d00f508",
           "displayName": "qingary",
           "avatarKey": "badge:F07",
-          "score": 8737.5,
+          "score": 8954.7,
           "rank": 5,
           "isMe": false,
           "hasScore": true
@@ -86,7 +86,7 @@
           "userId": "00a5610a-08c9-4a02-b394-df3266cbf588",
           "displayName": "ZCJenius",
           "avatarKey": "badge:T12_S",
-          "score": 8629.6,
+          "score": 8838.8,
           "rank": 6,
           "isMe": true,
           "hasScore": true
@@ -95,7 +95,7 @@
           "userId": "4fe5bdea-cd7d-47b0-aaee-ff87210f2889",
           "displayName": "org",
           "avatarKey": "badge:F02",
-          "score": 8410,
+          "score": 8492.4,
           "rank": 7,
           "isMe": false,
           "hasScore": true
@@ -104,8 +104,17 @@
           "userId": "5f31973f-2b8b-449b-8487-944ed3c62949",
           "displayName": "mmmmmm",
           "avatarKey": "HOU",
-          "score": 8326.6,
+          "score": 8475.9,
           "rank": 8,
+          "isMe": false,
+          "hasScore": true
+        },
+        {
+          "userId": "529f0d2b-0edb-4b7e-954b-7185b2bad8dd",
+          "displayName": "lawchen",
+          "avatarKey": "badge:T05_P",
+          "score": 7872.7,
+          "rank": 9,
           "isMe": false,
           "hasScore": true
         },
@@ -114,15 +123,6 @@
           "displayName": "鲁西南孙哥",
           "avatarKey": "badge:F06",
           "score": 7774.9,
-          "rank": 9,
-          "isMe": false,
-          "hasScore": true
-        },
-        {
-          "userId": "529f0d2b-0edb-4b7e-954b-7185b2bad8dd",
-          "displayName": "lawchen",
-          "avatarKey": "badge:T05_P",
-          "score": 7736.2,
           "rank": 10,
           "isMe": false,
           "hasScore": true
@@ -131,7 +131,7 @@
           "userId": "36a2eb57-c5c5-49f5-8c31-c24f64211bae",
           "displayName": "换汤不换药",
           "avatarKey": "BOS",
-          "score": 6040.3,
+          "score": 6204.9,
           "rank": 11,
           "isMe": false,
           "hasScore": true
@@ -165,14 +165,14 @@
         "weekly": true,
         "season": true
       },
-      "todayRank": null,
+      "todayRank": 1,
       "range": {
         "start": "2026-10-21",
         "end": "9999-12-31"
       },
       "myStanding": {
         "rank": 4,
-        "score": 8629.6,
+        "score": 8838.8,
         "of": 6,
         "hasScore": true
       },
@@ -181,7 +181,7 @@
           "userId": "f8c5dc40-2431-42d0-b03a-5bbc7acfae7f",
           "displayName": "桑滴二大妈",
           "avatarKey": "badge:T12_P",
-          "score": 9021.3,
+          "score": 9224.7,
           "rank": 1,
           "isMe": false,
           "hasScore": true
@@ -190,7 +190,7 @@
           "userId": "92c74e77-e071-48f4-9a10-c8112919edfb",
           "displayName": "相信过程",
           "avatarKey": "badge:F08",
-          "score": 8873.6,
+          "score": 9053.9,
           "rank": 2,
           "isMe": false,
           "hasScore": true
@@ -199,7 +199,7 @@
           "userId": "e2c13f3c-54b5-4076-a499-4499007c5948",
           "displayName": "刘堡",
           "avatarKey": "MIN",
-          "score": 8807.4,
+          "score": 8954,
           "rank": 3,
           "isMe": false,
           "hasScore": true
@@ -208,7 +208,7 @@
           "userId": "00a5610a-08c9-4a02-b394-df3266cbf588",
           "displayName": "ZCJenius",
           "avatarKey": "badge:T12_S",
-          "score": 8629.6,
+          "score": 8838.8,
           "rank": 4,
           "isMe": true,
           "hasScore": true
@@ -217,7 +217,7 @@
           "userId": "a5e1f26c-86b3-4c88-92a0-ba639c1b6f54",
           "displayName": "rookiew",
           "avatarKey": null,
-          "score": 8582.3,
+          "score": 8763.9,
           "rank": 5,
           "isMe": false,
           "hasScore": true
@@ -226,7 +226,7 @@
           "userId": "5f31973f-2b8b-449b-8487-944ed3c62949",
           "displayName": "mmmmmm",
           "avatarKey": "HOU",
-          "score": 8326.6,
+          "score": 8475.9,
           "rank": 6,
           "isMe": false,
           "hasScore": true
@@ -251,14 +251,14 @@
         "weekly": false,
         "season": true
       },
-      "todayRank": null,
+      "todayRank": 1,
       "range": {
         "start": "2026-10-21",
         "end": "9999-12-31"
       },
       "myStanding": {
         "rank": 2,
-        "score": 8629.6,
+        "score": 8838.8,
         "of": 2,
         "hasScore": true
       },
@@ -267,7 +267,7 @@
           "userId": "e2c13f3c-54b5-4076-a499-4499007c5948",
           "displayName": "刘堡",
           "avatarKey": "MIN",
-          "score": 8807.4,
+          "score": 8954,
           "rank": 1,
           "isMe": false,
           "hasScore": true
@@ -276,7 +276,7 @@
           "userId": "00a5610a-08c9-4a02-b394-df3266cbf588",
           "displayName": "ZCJenius",
           "avatarKey": "badge:T12_S",
-          "score": 8629.6,
+          "score": 8838.8,
           "rank": 2,
           "isMe": true,
           "hasScore": true
@@ -301,7 +301,7 @@
         "weekly": true,
         "season": true
       },
-      "todayRank": null,
+      "todayRank": 2,
       "range": null,
       "myStanding": {
         "rank": null,
@@ -394,7 +394,7 @@
         {
           "userId": "dfe112d5-8193-405b-aa18-9605aa34883f",
           "displayName": "好堡",
-          "avatarKey": "BOS",
+          "avatarKey": "PHX",
           "score": null,
           "rank": null,
           "isMe": false,
@@ -447,14 +447,14 @@
         "weekly": true,
         "season": true
       },
-      "todayRank": null,
+      "todayRank": 1,
       "range": {
         "start": "2026-10-21",
         "end": "9999-12-31"
       },
       "myStanding": {
         "rank": 1,
-        "score": 8629.6,
+        "score": 8838.8,
         "of": 2,
         "hasScore": true
       },
@@ -463,7 +463,7 @@
           "userId": "00a5610a-08c9-4a02-b394-df3266cbf588",
           "displayName": "ZCJenius",
           "avatarKey": "badge:T12_S",
-          "score": 8629.6,
+          "score": 8838.8,
           "rank": 1,
           "isMe": true,
           "hasScore": true
@@ -472,7 +472,7 @@
           "userId": "fecdb959-7e70-4a8e-a96f-c127ced88a21",
           "displayName": "葱小谬",
           "avatarKey": "badge:T11_S",
-          "score": 6641.1,
+          "score": 6802.7,
           "rank": 2,
           "isMe": false,
           "hasScore": true
@@ -497,14 +497,14 @@
         "weekly": true,
         "season": true
       },
-      "todayRank": null,
+      "todayRank": 1,
       "range": {
         "start": "2026-10-21",
         "end": "9999-12-31"
       },
       "myStanding": {
         "rank": 3,
-        "score": 8629.6,
+        "score": 8838.8,
         "of": 4,
         "hasScore": true
       },
@@ -513,7 +513,7 @@
           "userId": "17ca1f53-37ee-4b05-8c79-59dcb0582db0",
           "displayName": "benben",
           "avatarKey": "SAC",
-          "score": 9469.8,
+          "score": 9661.6,
           "rank": 1,
           "isMe": false,
           "hasScore": true
@@ -522,7 +522,7 @@
           "userId": "537aeec8-b139-4ff7-9bae-3a5cd5cf7f06",
           "displayName": "宁波爆胎王",
           "avatarKey": "ATL",
-          "score": 9129.4,
+          "score": 9265.1,
           "rank": 2,
           "isMe": false,
           "hasScore": true
@@ -531,7 +531,7 @@
           "userId": "00a5610a-08c9-4a02-b394-df3266cbf588",
           "displayName": "ZCJenius",
           "avatarKey": "badge:T12_S",
-          "score": 8629.6,
+          "score": 8838.8,
           "rank": 3,
           "isMe": true,
           "hasScore": true
@@ -540,7 +540,7 @@
           "userId": "3412ad5a-fc27-473e-86fc-c6830f6f17dc",
           "displayName": "CoFlagg",
           "avatarKey": "badge:F08",
-          "score": 2775.7,
+          "score": 2893.9,
           "rank": 4,
           "isMe": false,
           "hasScore": true
