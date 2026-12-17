@@ -4,7 +4,7 @@
   "league": "NBA",
   "scheduleDate": "2026-12-19",
   "scheduleTimezone": "Asia/Shanghai",
-  "capturedAt": "2026-12-17T21:19:21.207Z",
+  "capturedAt": "2026-12-17T22:40:17.302Z",
   "marketLabel": "ActionNetwork + ESPN / DraftKings 实时盘口",
   "games": [
     {
@@ -19,9 +19,9 @@
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "away",
-        "spread": 2.5,
-        "spreadFromHome": 2.5,
-        "spreadText": "OKC -2.5",
+        "spread": 3.5,
+        "spreadFromHome": 3.5,
+        "spreadText": "OKC -3.5",
         "total": 213.5,
         "totalText": "O/U 213.5"
       },
@@ -48,6 +48,26 @@
       "url": "https://www.actionnetwork.com/nba/odds"
     },
     {
+      "gameId": "an-295591",
+      "startTimeLocal": "2026-12-19T08:30:00+08:00",
+      "startTime": "2026-12-19T00:30:00.000Z",
+      "away": "ORL",
+      "home": "BKN",
+      "awayName": "Orlando Magic",
+      "homeName": "Brooklyn Nets",
+      "statusAtCapture": "upcoming",
+      "provider": "ActionNetwork (Consensus)",
+      "international": {
+        "spreadFavorite": "away",
+        "spread": 2.5,
+        "spreadFromHome": 2.5,
+        "spreadText": "ORL -2.5",
+        "total": 214.5,
+        "totalText": "O/U 214.5"
+      },
+      "url": "https://www.actionnetwork.com/nba/odds"
+    },
+    {
       "gameId": "an-295594",
       "startTimeLocal": "2026-12-19T09:00:00+08:00",
       "startTime": "2026-12-19T01:00:00.000Z",
@@ -59,11 +79,11 @@
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "away",
-        "spread": 4,
-        "spreadFromHome": 4,
-        "spreadText": "HOU -4.0",
-        "total": 223,
-        "totalText": "O/U 223"
+        "spread": 3.5,
+        "spreadFromHome": 3.5,
+        "spreadText": "HOU -3.5",
+        "total": 222.5,
+        "totalText": "O/U 222.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     },
