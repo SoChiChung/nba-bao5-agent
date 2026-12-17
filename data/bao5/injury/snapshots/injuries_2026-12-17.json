@@ -80,12 +80,12 @@
       "t": "骑士"
     },
     "201939": {
-      "key": "out",
-      "label": "缺阵",
-      "probability": "0%",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
       "detail": "ESPN伤病名单：Curry (elbow) won't play in Wednesday's game against the Pacers, Brett Siegel of ClutchPoints.com reports.",
       "source": "ESPN",
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "carry": false,
       "n": "斯蒂芬·库里",
       "t": "勇士"
@@ -121,12 +121,12 @@
       "t": "开拓者"
     },
     "202331": {
-      "key": "out",
-      "label": "缺阵",
-      "probability": "0%",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
       "detail": "ESPN伤病名单：George (knee) has been ruled out for Wednesday's game against the Wizards, Bobby Manning of CLNS Media Network reports.",
       "source": "ESPN",
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "carry": false,
       "n": "保罗·乔治",
       "t": "凯尔特人"
@@ -176,12 +176,12 @@
       "t": "魔术"
     },
     "202699": {
-      "key": "out",
-      "label": "缺阵",
-      "probability": "0%",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
       "detail": "ESPN伤病名单：Harris (calf) won't play Wednesday in Toronto, per Jared Weiss of The Athletic.",
       "source": "ESPN",
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "carry": false,
       "n": "托拜厄斯·哈里斯",
       "t": "马刺"
@@ -314,13 +314,13 @@
       "t": "森林狼"
     },
     "203500": {
-      "key": "available",
-      "label": "可以出战",
-      "probability": "100%",
-      "detail": "上次官方报告 12月16日：今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-16",
-      "carry": true,
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：Adams did not return to Wednesday's 122-111 win over the Bucks due to a back injury, per Varun Shankar of the Houston Chronicle. He finished with two points (1-1 FG), five rebounds, one assist and one block in nine minutes.",
+      "source": "ESPN",
+      "asOf": "2026-12-17",
+      "carry": false,
       "n": "史蒂文·亚当斯",
       "t": "火箭"
     },
@@ -402,13 +402,13 @@
       "t": "灰熊"
     },
     "203932": {
-      "key": "available",
-      "label": "可以出战",
-      "probability": "100%",
-      "detail": "上次官方报告 12月15日：名单里没有他，视为可以出战",
-      "source": "NBA官方",
-      "asOf": "2026-12-15",
-      "carry": true,
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：The Nuggets are trading Gordon to the Los Angeles Clippers for Rui Hachimura, Derrick Jones and Kris Dunn, Shams Charania of ESPN reports.",
+      "source": "ESPN",
+      "asOf": "2026-12-17",
+      "carry": false,
       "n": "阿隆·戈登",
       "t": "掘金"
     },
@@ -718,12 +718,13 @@
       "t": "国王"
     },
     "1627739": {
-      "key": "available",
-      "label": "可以出战",
-      "probability": "100%",
-      "detail": "未出现在NBA官方伤病报告中",
-      "source": "NBA官方",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：Dunn was traded to the Nuggets on Wednesday in a multi-player swap, Shams Charania of ESPN reports.",
+      "source": "ESPN",
       "asOf": "2026-12-17",
+      "carry": false,
       "n": "克里斯·邓恩",
       "t": "快船"
     },
@@ -889,12 +890,13 @@
       "t": "火箭"
     },
     "1627884": {
-      "key": "available",
-      "label": "可以出战",
-      "probability": "100%",
-      "detail": "未出现在NBA官方伤病报告中",
-      "source": "NBA官方",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：Jones was traded to the Nuggets on Wednesday as part of a multi-player deal, Shams Charania of ESPN reports.",
+      "source": "ESPN",
       "asOf": "2026-12-17",
+      "carry": false,
       "n": "小德里克·琼斯",
       "t": "快船"
     },
@@ -1053,9 +1055,9 @@
       "t": "热火"
     },
     "1628392": {
-      "key": "out",
-      "label": "缺阵",
-      "probability": "0%",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
       "detail": "ESPN伤病名单：Hartenstein (back) has been ruled out for Wednesday's game against Sacramento.",
       "source": "ESPN",
       "asOf": "2026-12-17",
@@ -1086,12 +1088,12 @@
       "t": "雄鹿"
     },
     "1628401": {
-      "key": "out",
-      "label": "缺阵",
-      "probability": "0%",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
       "detail": "ESPN伤病名单：White (rest) has been ruled out for Wednesday's game against Washington, Bobby Manning of CLNS Media Network reports.",
       "source": "ESPN",
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "carry": false,
       "n": "德里克·怀特",
       "t": "凯尔特人"
@@ -1305,12 +1307,12 @@
       "t": "独行侠"
     },
     "1629001": {
-      "key": "out",
-      "label": "缺阵",
-      "probability": "0%",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
       "detail": "ESPN伤病名单：Melton (knee) has been ruled out for Wednesday's game at Indiana.",
       "source": "ESPN",
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "carry": false,
       "n": "丹东尼·梅尔顿",
       "t": "勇士"
@@ -1522,12 +1524,13 @@
       "t": "开拓者"
     },
     "1629060": {
-      "key": "available",
-      "label": "可以出战",
-      "probability": "100%",
-      "detail": "未出现在NBA官方伤病报告中",
-      "source": "NBA官方",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：The Clippers are trading Hachimura to the Nuggets for Aaron Gordon, Zeke Nnaji, a 2031 first-round pick and one second-round pick, Shams Charania of ESPN reports.",
+      "source": "ESPN",
       "asOf": "2026-12-17",
+      "carry": false,
       "n": "八村垒",
       "t": "快船"
     },
@@ -2170,13 +2173,13 @@
       "t": "灰熊"
     },
     "1630192": {
-      "key": "available",
-      "label": "可以出战",
-      "probability": "100%",
-      "detail": "上次官方报告 12月15日：名单里没有他，视为可以出战",
-      "source": "NBA官方",
-      "asOf": "2026-12-15",
-      "carry": true,
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：The Nuggets are trading Nnaji to the Los Angeles Clippers for Rui Hachimura, Derrick Jones and Kris Dunn, Shams Charania of ESPN reports.",
+      "source": "ESPN",
+      "asOf": "2026-12-17",
+      "carry": false,
       "n": "齐克·纳吉",
       "t": "掘金"
     },
@@ -2203,12 +2206,12 @@
       "t": "活塞"
     },
     "1630198": {
-      "key": "out",
-      "label": "缺阵",
-      "probability": "0%",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
       "detail": "ESPN伤病名单：Joe (illness) has been ruled out for Wednesday's game against the Suns.",
       "source": "ESPN",
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "carry": false,
       "n": "以赛亚·乔",
       "t": "活塞"
@@ -2465,9 +2468,9 @@
       "t": "尼克斯"
     },
     "1630538": {
-      "key": "out",
-      "label": "缺阵",
-      "probability": "0%",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
       "detail": "ESPN伤病名单：Hyland (shin) has been ruled out for Wednesday's game against the Lakers, Dane Moore of 'The Dane Moore NBA Podcast' reports.",
       "source": "ESPN",
       "asOf": "2026-12-17",
@@ -2615,13 +2618,13 @@
       "t": "湖人"
     },
     "1630567": {
-      "key": "available",
-      "label": "可以出战",
-      "probability": "100%",
-      "detail": "上次官方报告 12月16日：今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-16",
-      "carry": true,
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：Barnes (knee) was cleared to return but did not re-enter Wednesday's 106-93 loss to San Antonio after suffering a right knee contusion.",
+      "source": "ESPN",
+      "asOf": "2026-12-17",
+      "carry": false,
       "n": "斯科蒂·巴恩斯",
       "t": "猛龙"
     },
@@ -3358,12 +3361,12 @@
       "t": "篮网"
     },
     "1631170": {
-      "key": "out",
-      "label": "缺阵",
-      "probability": "0%",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
       "detail": "ESPN伤病名单：Jaquez (left ankle inflammation) is out for Wednesday's game against the Rockets.",
       "source": "ESPN",
-      "asOf": "2026-12-15",
+      "asOf": "2026-12-17",
       "carry": false,
       "n": "小海梅·哈克斯",
       "t": "雄鹿"
@@ -3534,12 +3537,12 @@
       "t": "雄鹿"
     },
     "1631221": {
-      "key": "out",
-      "label": "缺阵",
-      "probability": "0%",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
       "detail": "ESPN伤病名单：Gillespie (right ankle sprain) is out for Wednesday's game against the Pistons, per Kellan Olson of ArizonaSports.com.",
       "source": "ESPN",
-      "asOf": "2026-12-15",
+      "asOf": "2026-12-17",
       "carry": false,
       "n": "科林·吉莱斯皮",
       "t": "太阳"
@@ -3901,12 +3904,12 @@
       "t": "爵士"
     },
     "1641724": {
-      "key": "out",
-      "label": "缺阵",
-      "probability": "0%",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
       "detail": "ESPN伤病名单：Howard (calf) is available for Saturday's game against the Spurs.",
       "source": "ESPN",
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "carry": false,
       "n": "杰特·霍华德",
       "t": "独行侠"
@@ -5076,12 +5079,12 @@
       "t": "掘金"
     },
     "1642355": {
-      "key": "out",
-      "label": "缺阵",
-      "probability": "0%",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
       "detail": "ESPN伤病名单：James (illness) is out for Wednesday's game in Minnesota.",
       "source": "ESPN",
-      "asOf": "2026-12-15",
+      "asOf": "2026-12-17",
       "carry": false,
       "n": "布朗尼·詹姆斯",
       "t": "湖人"
@@ -5153,9 +5156,9 @@
       "t": "奇才"
     },
     "1642366": {
-      "key": "out",
-      "label": "缺阵",
-      "probability": "0%",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
       "detail": "ESPN伤病名单：Post (ankle) has been ruled out for Wednesday's game against the Heat.",
       "source": "ESPN",
       "asOf": "2026-12-17",
@@ -5370,12 +5373,12 @@
       "t": "爵士"
     },
     "1642419": {
-      "key": "out",
-      "label": "缺阵",
-      "probability": "0%",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
       "detail": "ESPN伤病名单：Battle (back) has been ruled out for Wednesday's game against the Spurs, Zulfi Sheikh reports.",
       "source": "ESPN",
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "carry": false,
       "n": "杰米森·巴特尔",
       "t": "猛龙"
@@ -5694,13 +5697,13 @@
       "t": "老鹰"
     },
     "1642855": {
-      "key": "available",
-      "label": "可以出战",
-      "probability": "100%",
-      "detail": "上次官方报告 12月16日：今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-16",
-      "carry": true,
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：Essengue did not return to Wednesday's 131-96 win over Utah due to lower-back pain, K.C. Johnson of Chicago Sports Network reports. He finished with three points (1-3 FG, 0-1 3Pt, 1-3 FT) and one rebound in eight minutes.",
+      "source": "ESPN",
+      "asOf": "2026-12-17",
+      "carry": false,
       "n": "诺阿·埃森格",
       "t": "公牛"
     },
@@ -5716,13 +5719,13 @@
       "t": "篮网"
     },
     "1642857": {
-      "key": "out",
-      "label": "缺阵",
-      "probability": "0%",
-      "detail": "ESPN伤病名单：Jakucionis was assigned to the G League's Wisconsin Herd on Friday.",
-      "source": "ESPN",
-      "asOf": "2026-12-16",
-      "carry": false,
+      "key": "available",
+      "label": "可以出战",
+      "probability": "100%",
+      "detail": "上次官方报告 12月10日：名单里没有他，视为可以出战",
+      "source": "NBA官方",
+      "asOf": "2026-12-10",
+      "carry": true,
       "n": "卡斯帕拉斯·亚库契奥尼斯",
       "t": "雄鹿"
     },
@@ -5980,12 +5983,12 @@
       "t": "热火"
     },
     "1642885": {
-      "key": "out",
-      "label": "缺阵",
-      "probability": "0%",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
       "detail": "ESPN伤病名单：Diawara (calf) has been ruled out for Wednesday's game against the Pelicans.",
       "source": "ESPN",
-      "asOf": "2026-12-15",
+      "asOf": "2026-12-17",
       "carry": false,
       "n": "穆罕默德·迪亚瓦拉",
       "t": "尼克斯"
@@ -6828,20 +6831,20 @@
       "t": "凯尔特人"
     },
     "1643417": {
-      "key": "out",
-      "label": "缺阵",
-      "probability": "0%",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
       "detail": "ESPN伤病名单：Ament (back) is listed as out for Wednesday's game against the Rockets.",
       "source": "ESPN",
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "carry": false,
       "n": "内特·阿门特",
       "t": "雄鹿"
     },
     "1643418": {
-      "key": "out",
-      "label": "缺阵",
-      "probability": "0%",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
       "detail": "ESPN伤病名单：Carr (illness) won't play in Wednesday's game against the Timberwolves.",
       "source": "ESPN",
       "asOf": "2026-12-17",
@@ -6938,12 +6941,12 @@
       "t": "马刺"
     },
     "1643520": {
-      "key": "out",
-      "label": "缺阵",
-      "probability": "0%",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
       "detail": "ESPN伤病名单：Peat (left ankle boney edema) is out for Wednesday's game against Detroit, per Kellan Olson of ArizonaSports.com.",
       "source": "ESPN",
-      "asOf": "2026-12-15",
+      "asOf": "2026-12-17",
       "carry": false,
       "n": "科阿·皮特",
       "t": "太阳"
@@ -7196,12 +7199,12 @@
       "t": "马刺"
     },
     "1643588": {
-      "key": "out",
-      "label": "缺阵",
-      "probability": "0%",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
       "detail": "ESPN伤病名单：Lawal (ankle) has been ruled out for Wednesday's game against the Nets.",
       "source": "ESPN",
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "carry": false,
       "n": "托比·拉瓦尔",
       "t": "独行侠"
@@ -7968,16 +7971,16 @@
   "officialCount": 17,
   "projectedCount": 81,
   "filledCount": 0,
-  "espnCount": 36,
+  "espnCount": 43,
   "manualCount": 0,
   "fallbackSource": "none",
   "officialOnly": true,
   "carriedCount": 635,
-  "updatedAt": "2026-12-17T08:45:00",
-  "updatedAtLabel": "12月17日 08:45",
+  "updatedAt": "2026-12-17T08:15:00",
+  "updatedAtLabel": "12月17日 08:15",
   "source": "ak-static.cms.nba.com",
   "sourceLabel": "NBA官方伤病报告",
-  "reportUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_08_45AM.pdf",
-  "message": "已读取官方伤病报告（12月17日 08:45 发布）：列出17人，今日出战的另外81人未被列入（视为可出战）；其余球队按各自最近一次官方结论显示。",
+  "reportUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_08_15AM.pdf",
+  "message": "已读取官方伤病报告（12月17日 08:15 发布）：列出17人，今日出战的另外81人未被列入（视为可出战）；其余球队按各自最近一次官方结论显示。",
   "requestedDate": "2026-12-18"
 }
