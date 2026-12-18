@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T13:30:11.432Z",
+  "updatedAt": "2026-12-18T16:39:00.471Z",
   "serverDate": "2026-12-18",
   "requestedDate": "2026-12-19",
   "available": false,
@@ -21,7 +21,7 @@
   "snapshotFile": "snapshots/injuries_2026-12-18.json",
   "changesFile": "changes/changes_2026-12-18.json",
   "previousDate": "2026-12-17",
-  "changeCount": 151,
+  "changeCount": 152,
   "restrictedCount": 115,
   "restricted": [
     {
@@ -264,20 +264,6 @@
     },
     {
       "id": "1628978",
-      "key": "out",
-      "label": "缺阵",
-      "probability": "0%",
-      "detail": "ESPN伤病名单：缺阵",
-      "source": "ESPN",
-      "name": null,
-      "englishName": null,
-      "team": null,
-      "teamName": null,
-      "position": null,
-      "energy": null
-    },
-    {
-      "id": "1629021",
       "key": "out",
       "label": "缺阵",
       "probability": "0%",
@@ -1019,6 +1005,20 @@
       "energy": null
     },
     {
+      "id": "1642885",
+      "key": "out",
+      "label": "缺阵",
+      "probability": "0%",
+      "detail": "ESPN伤病名单：缺阵",
+      "source": "ESPN",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
       "id": "1642905",
       "key": "out",
       "label": "缺阵",
@@ -1565,7 +1565,7 @@
       "energy": null
     },
     {
-      "id": "1642885",
+      "id": "1642856",
       "key": "questionable",
       "label": "出战成疑",
       "probability": "50%",
