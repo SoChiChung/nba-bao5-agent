@@ -1,0 +1,91 @@
+{
+  "source": "playsport",
+  "upstream": "actionnetwork+espn",
+  "league": "NBA",
+  "scheduleDate": "2026-12-20",
+  "scheduleTimezone": "Asia/Shanghai",
+  "capturedAt": "2026-12-19T06:14:20.800Z",
+  "marketLabel": "ActionNetwork + ESPN / DraftKings 实时盘口",
+  "games": [
+    {
+      "gameId": "an-295597",
+      "startTimeLocal": "2026-12-20T07:00:00+08:00",
+      "startTime": "2026-12-19T23:00:00.000Z",
+      "away": "POR",
+      "home": "CHA",
+      "awayName": "Portland Trail Blazers",
+      "homeName": "Charlotte Hornets",
+      "statusAtCapture": "upcoming",
+      "provider": "ActionNetwork (Consensus)",
+      "international": {
+        "spreadFavorite": "away",
+        "spread": 4.5,
+        "spreadFromHome": 4.5,
+        "spreadText": "POR -4.5",
+        "total": 212.5,
+        "totalText": "O/U 212.5"
+      },
+      "url": "https://www.actionnetwork.com/nba/odds"
+    },
+    {
+      "gameId": "an-295598",
+      "startTimeLocal": "2026-12-20T08:00:00+08:00",
+      "startTime": "2026-12-20T00:00:00.000Z",
+      "away": "ORL",
+      "home": "ATL",
+      "awayName": "Orlando Magic",
+      "homeName": "Atlanta Hawks",
+      "statusAtCapture": "upcoming",
+      "provider": "ActionNetwork (Consensus)",
+      "international": {
+        "spreadFavorite": "home",
+        "spread": 4.5,
+        "spreadFromHome": -4.5,
+        "spreadText": "ATL -4.5",
+        "total": 217.5,
+        "totalText": "O/U 217.5"
+      },
+      "url": "https://www.actionnetwork.com/nba/odds"
+    },
+    {
+      "gameId": "an-295599",
+      "startTimeLocal": "2026-12-20T09:00:00+08:00",
+      "startTime": "2026-12-20T01:00:00.000Z",
+      "away": "CHI",
+      "home": "DAL",
+      "awayName": "Chicago Bulls",
+      "homeName": "Dallas Mavericks",
+      "statusAtCapture": "upcoming",
+      "provider": "ActionNetwork (Consensus)",
+      "international": {
+        "spreadFavorite": "home",
+        "spread": 6.5,
+        "spreadFromHome": -6.5,
+        "spreadText": "DAL -6.5",
+        "total": 228.5,
+        "totalText": "O/U 228.5"
+      },
+      "url": "https://www.actionnetwork.com/nba/odds"
+    },
+    {
+      "gameId": "an-295600",
+      "startTimeLocal": "2026-12-20T10:00:00+08:00",
+      "startTime": "2026-12-20T02:00:00.000Z",
+      "away": "LAL",
+      "home": "DEN",
+      "awayName": "Los Angeles Lakers",
+      "homeName": "Denver Nuggets",
+      "statusAtCapture": "upcoming",
+      "provider": "ActionNetwork (Consensus)",
+      "international": {
+        "spreadFavorite": "home",
+        "spread": 4.5,
+        "spreadFromHome": -4.5,
+        "spreadText": "DEN -4.5",
+        "total": 231.5,
+        "totalText": "O/U 231.5"
+      },
+      "url": "https://www.actionnetwork.com/nba/odds"
+    }
+  ]
+}
