@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-20T15:59:03.430Z",
+  "generatedAt": "2026-12-20T18:09:38.126Z",
   "serverDate": "2026-12-20",
   "requestedDate": "2026-12-21",
   "available": true,
   "season": "2026-27",
   "source": "ak-static.cms.nba.com",
   "sourceLabel": "NBA官方伤病报告",
-  "updatedAt": "2026-12-20T10:45:00",
+  "updatedAt": "2026-12-20T04:30:00",
   "counts": {
     "total": 734,
-    "available": 570,
-    "questionable": 29,
+    "available": 568,
+    "questionable": 31,
     "out": 131,
     "doubtful": 2,
     "probable": 2
@@ -21,10 +21,10 @@
     "filledCount": 0,
     "fallbackSource": "none"
   },
-  "message": "已读取官方伤病报告（12月20日 10:45 发布）：列出106人，今日出战的另外356人未被列入（视为可出战）；其余球队按各自最近一次官方结论显示。",
+  "message": "已读取官方伤病报告（12月20日 04:30 发布）：列出106人，今日出战的另外356人未被列入（视为可出战）；其余球队按各自最近一次官方结论显示。",
   "baseline": false,
   "previousDate": "2026-12-19",
-  "changeCount": 167,
+  "changeCount": 169,
   "changes": [
     {
       "kind": "newInjury",
@@ -94,6 +94,21 @@
       "probability": "50%",
       "detail": "NBA官方伤病报告：出战成疑（右挫伤）",
       "source": "NBA官方",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
+      "kind": "newInjury",
+      "id": "1631230",
+      "from": "available",
+      "to": "questionable",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：Barlow (illness) didn't practice Sunday, Adam Aaronson of PhillyVoice.com reports.",
+      "source": "ESPN",
       "name": null,
       "englishName": null,
       "team": null,
@@ -244,6 +259,21 @@
       "probability": "0%",
       "detail": "NBA官方伤病报告：缺阵（左小腿肚）",
       "source": "NBA官方",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
+      "kind": "newInjury",
+      "id": "203954",
+      "from": "available",
+      "to": "questionable",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：Embiid didn't practice Sunday due to a left ankle injury, Adam Aaronson of PhillyVoice.com reports.",
+      "source": "ESPN",
       "name": null,
       "englishName": null,
       "team": null,
@@ -2308,7 +2338,7 @@
     {
       "field": "updatedAt",
       "from": "2026-12-19T10:30:00",
-      "to": "2026-12-20T10:45:00"
+      "to": "2026-12-20T04:30:00"
     },
     {
       "field": "officialCount",
