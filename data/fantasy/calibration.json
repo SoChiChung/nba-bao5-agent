@@ -1,26 +1,26 @@
 {
-  "generatedAt": "2026-12-19T21:35:49.279Z",
+  "generatedAt": "2026-12-20T12:59:12.987Z",
   "modelVersion": "2026.12.fantasy.2",
-  "samples": 7243,
-  "events": 35,
-  "global": 0.9841,
+  "samples": 7582,
+  "events": 36,
+  "global": 0.9816,
   "groups": {
     "1": {
-      "all": 0.9882,
-      "top": 1.0336,
-      "rest": 0.9818
+      "all": 0.9873,
+      "top": 1.031,
+      "rest": 0.9813
     },
     "2": {
-      "all": 0.9808,
-      "top": 1.0194,
-      "rest": 0.976
+      "all": 0.977,
+      "top": 1.0176,
+      "rest": 0.9721
     }
   },
   "metrics": {
-    "mae": 8.301,
-    "rmse": 10.86,
-    "bias": -0.236,
-    "corr": 0.7561
+    "mae": 8.295,
+    "rmse": 10.837,
+    "bias": -0.271,
+    "corr": 0.757
   },
   "byEvent": [
     {
@@ -372,6 +372,16 @@
       "rmse": 9.657,
       "bias": 0.831,
       "corr": 0.8767092872915967
+    },
+    {
+      "eventId": 56,
+      "name": "Gameweek 9 - Day 5",
+      "coverage": 1,
+      "n": 339,
+      "mae": 8.155,
+      "rmse": 10.317,
+      "bias": -1.001,
+      "corr": 0.777374763461576
     }
   ],
   "note": "由 evaluate-predictions.mjs 生成；基于 rawPredicted 的贝叶斯收缩期望值均值比校准，未出场按 0 分计入。"
