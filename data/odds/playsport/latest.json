@@ -1,7 +1,7 @@
 {
   "source": "playsport",
   "sourceLabel": "ActionNetwork + ESPN / DraftKings 实时盘口",
-  "capturedAt": "2026-12-19T23:03:12.957Z",
+  "capturedAt": "2026-12-20T01:57:17.610Z",
   "timezone": "Asia/Shanghai",
   "files": {
     "2026-11-22": {
@@ -112,6 +112,11 @@
     "2026-12-20": {
       "file": "odds_2026-12-20.json",
       "games": 4,
+      "status": "upcoming"
+    },
+    "2026-12-21": {
+      "file": "odds_2026-12-21.json",
+      "games": 5,
       "status": "upcoming"
     }
   },
