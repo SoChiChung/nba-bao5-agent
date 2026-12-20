@@ -4,7 +4,7 @@
   "league": "NBA",
   "scheduleDate": "2026-12-21",
   "scheduleTimezone": "Asia/Shanghai",
-  "capturedAt": "2026-12-20T20:06:27.442Z",
+  "capturedAt": "2026-12-20T23:35:46.276Z",
   "marketLabel": "ActionNetwork + ESPN / DraftKings 实时盘口",
   "games": [
     {
@@ -15,7 +15,7 @@
       "home": "BKN",
       "awayName": "Washington Wizards",
       "homeName": "Brooklyn Nets",
-      "statusAtCapture": "upcoming",
+      "statusAtCapture": "finished",
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "home",
@@ -35,15 +35,15 @@
       "home": "TOR",
       "awayName": "Houston Rockets",
       "homeName": "Toronto Raptors",
-      "statusAtCapture": "upcoming",
+      "statusAtCapture": "finished",
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "away",
         "spread": 8.5,
         "spreadFromHome": 8.5,
         "spreadText": "HOU -8.5",
-        "total": 222.5,
-        "totalText": "O/U 222.5"
+        "total": 223.5,
+        "totalText": "O/U 223.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     },
@@ -55,7 +55,7 @@
       "home": "MEM",
       "awayName": "Phoenix Suns",
       "homeName": "Memphis Grizzlies",
-      "statusAtCapture": "upcoming",
+      "statusAtCapture": "finished",
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "home",
@@ -75,15 +75,15 @@
       "home": "CLE",
       "awayName": "Utah Jazz",
       "homeName": "Cleveland Cavaliers",
-      "statusAtCapture": "upcoming",
+      "statusAtCapture": "live",
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "home",
-        "spread": 7.5,
-        "spreadFromHome": -7.5,
-        "spreadText": "CLE -7.5",
-        "total": 237.5,
-        "totalText": "O/U 237.5"
+        "spread": 8.5,
+        "spreadFromHome": -8.5,
+        "spreadText": "CLE -8.5",
+        "total": 239,
+        "totalText": "O/U 239"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     },
@@ -95,15 +95,15 @@
       "home": "MIA",
       "awayName": "Sacramento Kings",
       "homeName": "Miami Heat",
-      "statusAtCapture": "upcoming",
+      "statusAtCapture": "live",
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "home",
-        "spread": 13.5,
-        "spreadFromHome": -13.5,
-        "spreadText": "MIA -13.5",
-        "total": 232.5,
-        "totalText": "O/U 232.5"
+        "spread": 14.5,
+        "spreadFromHome": -14.5,
+        "spreadText": "MIA -14.5",
+        "total": 236.5,
+        "totalText": "O/U 236.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     },
@@ -118,10 +118,10 @@
       "statusAtCapture": "upcoming",
       "provider": "ActionNetwork (Consensus)",
       "international": {
-        "spreadFavorite": "away",
+        "spreadFavorite": "home",
         "spread": 1.5,
-        "spreadFromHome": 1.5,
-        "spreadText": "OKC -1.5",
+        "spreadFromHome": -1.5,
+        "spreadText": "ATL -1.5",
         "total": 229.5,
         "totalText": "O/U 229.5"
       },
@@ -179,11 +179,11 @@
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "away",
-        "spread": 3.5,
-        "spreadFromHome": 3.5,
-        "spreadText": "GSW -3.5",
-        "total": 232.5,
-        "totalText": "O/U 232.5"
+        "spread": 5.5,
+        "spreadFromHome": 5.5,
+        "spreadText": "GSW -5.5",
+        "total": 231.5,
+        "totalText": "O/U 231.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     },
@@ -199,9 +199,9 @@
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "away",
-        "spread": 5.5,
-        "spreadFromHome": 5.5,
-        "spreadText": "IND -5.5",
+        "spread": 4.5,
+        "spreadFromHome": 4.5,
+        "spreadText": "IND -4.5",
         "total": 224.5,
         "totalText": "O/U 224.5"
       },
