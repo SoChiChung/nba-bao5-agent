@@ -4,7 +4,7 @@
   "league": "NBA",
   "scheduleDate": "2026-12-22",
   "scheduleTimezone": "Asia/Shanghai",
-  "capturedAt": "2026-12-21T21:56:48.450Z",
+  "capturedAt": "2026-12-22T02:41:16.952Z",
   "marketLabel": "ActionNetwork + ESPN / DraftKings 实时盘口",
   "games": [
     {
@@ -15,15 +15,15 @@
       "home": "ORL",
       "awayName": "Sacramento Kings",
       "homeName": "Orlando Magic",
-      "statusAtCapture": "upcoming",
+      "statusAtCapture": "finished",
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "home",
         "spread": 11.5,
         "spreadFromHome": -11.5,
         "spreadText": "ORL -11.5",
-        "total": 216.5,
-        "totalText": "O/U 216.5"
+        "total": 219.5,
+        "totalText": "O/U 219.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     },
@@ -35,15 +35,15 @@
       "home": "CLE",
       "awayName": "New York Knicks",
       "homeName": "Cleveland Cavaliers",
-      "statusAtCapture": "upcoming",
+      "statusAtCapture": "finished",
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "home",
-        "spread": 1.5,
-        "spreadFromHome": -1.5,
-        "spreadText": "CLE -1.5",
-        "total": 218.5,
-        "totalText": "O/U 218.5"
+        "spread": 2.5,
+        "spreadFromHome": -2.5,
+        "spreadText": "CLE -2.5",
+        "total": 220.5,
+        "totalText": "O/U 220.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     },
@@ -55,7 +55,7 @@
       "home": "CHA",
       "awayName": "Philadelphia 76ers",
       "homeName": "Charlotte Hornets",
-      "statusAtCapture": "upcoming",
+      "statusAtCapture": "finished",
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "away",
@@ -75,15 +75,15 @@
       "home": "BKN",
       "awayName": "Portland Trail Blazers",
       "homeName": "Brooklyn Nets",
-      "statusAtCapture": "upcoming",
+      "statusAtCapture": "live",
       "provider": "ActionNetwork (Consensus)",
       "international": {
-        "spreadFavorite": "away",
-        "spread": 9.5,
-        "spreadFromHome": 9.5,
-        "spreadText": "POR -9.5",
-        "total": 220.5,
-        "totalText": "O/U 220.5"
+        "spreadFavorite": "home",
+        "spread": 18,
+        "spreadFromHome": -18,
+        "spreadText": "BKN -18.0",
+        "total": 221.5,
+        "totalText": "O/U 221.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     },
@@ -95,15 +95,15 @@
       "home": "MIA",
       "awayName": "Chicago Bulls",
       "homeName": "Miami Heat",
-      "statusAtCapture": "upcoming",
+      "statusAtCapture": "live",
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "home",
-        "spread": 7.5,
-        "spreadFromHome": -7.5,
-        "spreadText": "MIA -7.5",
-        "total": 235.5,
-        "totalText": "O/U 235.5"
+        "spread": 13.5,
+        "spreadFromHome": -13.5,
+        "spreadText": "MIA -13.5",
+        "total": 240.5,
+        "totalText": "O/U 240.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     },
@@ -115,15 +115,15 @@
       "home": "MIN",
       "awayName": "Phoenix Suns",
       "homeName": "Minnesota Timberwolves",
-      "statusAtCapture": "upcoming",
+      "statusAtCapture": "live",
       "provider": "ActionNetwork (Consensus)",
       "international": {
-        "spreadFavorite": "home",
-        "spread": 8.5,
-        "spreadFromHome": -8.5,
-        "spreadText": "MIN -8.5",
-        "total": 220.5,
-        "totalText": "O/U 220.5"
+        "spreadFavorite": "away",
+        "spread": 1.5,
+        "spreadFromHome": 1.5,
+        "spreadText": "PHX -1.5",
+        "total": 232.5,
+        "totalText": "O/U 232.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     },
@@ -135,15 +135,15 @@
       "home": "SAS",
       "awayName": "Milwaukee Bucks",
       "homeName": "San Antonio Spurs",
-      "statusAtCapture": "upcoming",
+      "statusAtCapture": "live",
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "home",
-        "spread": 11.5,
-        "spreadFromHome": -11.5,
-        "spreadText": "SAS -11.5",
-        "total": 223.5,
-        "totalText": "O/U 223.5"
+        "spread": 11,
+        "spreadFromHome": -11,
+        "spreadText": "SAS -11.0",
+        "total": 215,
+        "totalText": "O/U 215"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     },
@@ -155,15 +155,15 @@
       "home": "NOP",
       "awayName": "Memphis Grizzlies",
       "homeName": "New Orleans Pelicans",
-      "statusAtCapture": "upcoming",
+      "statusAtCapture": "live",
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "away",
-        "spread": 4.5,
-        "spreadFromHome": 4.5,
-        "spreadText": "MEM -4.5",
-        "total": 228.5,
-        "totalText": "O/U 228.5"
+        "spread": 3.5,
+        "spreadFromHome": 3.5,
+        "spreadText": "MEM -3.5",
+        "total": 191.5,
+        "totalText": "O/U 191.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     },
@@ -179,11 +179,11 @@
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "home",
-        "spread": 10.5,
-        "spreadFromHome": -10.5,
-        "spreadText": "LAL -10.5",
-        "total": 230.5,
-        "totalText": "O/U 230.5"
+        "spread": 9.5,
+        "spreadFromHome": -9.5,
+        "spreadText": "LAL -9.5",
+        "total": 231.5,
+        "totalText": "O/U 231.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     },
@@ -199,11 +199,11 @@
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "away",
-        "spread": 11.5,
-        "spreadFromHome": 11.5,
-        "spreadText": "DEN -11.5",
-        "total": 231.5,
-        "totalText": "O/U 231.5"
+        "spread": 10.5,
+        "spreadFromHome": 10.5,
+        "spreadText": "DEN -10.5",
+        "total": 229.5,
+        "totalText": "O/U 229.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     }
