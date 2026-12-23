@@ -29,16 +29,16 @@
       "t": "火箭"
     },
     "201143": {
-      "key": "out",
-      "label": "缺阵",
-      "probability": "0%",
-      "detail": "ESPN伤病名单：缺阵",
+      "key": "questionable",
+      "label": "出战成疑",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：出战成疑",
       "source": "ESPN",
       "others": [
         {
           "source": "Sleeper",
-          "label": "缺阵",
-          "detail": "Sleeper伤病名单：缺阵"
+          "label": "出战成疑",
+          "detail": "Sleeper伤病名单：出战成疑"
         }
       ],
       "n": "艾尔·霍福德",
@@ -81,16 +81,16 @@
       "t": "骑士"
     },
     "201939": {
-      "key": "out",
-      "label": "缺阵",
-      "probability": "0%",
-      "detail": "ESPN伤病名单：缺阵",
+      "key": "questionable",
+      "label": "出战成疑",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：出战成疑",
       "source": "ESPN",
       "others": [
         {
           "source": "Sleeper",
-          "label": "缺阵",
-          "detail": "Sleeper伤病名单：缺阵"
+          "label": "出战成疑",
+          "detail": "Sleeper伤病名单：出战成疑"
         }
       ],
       "n": "斯蒂芬·库里",
@@ -208,11 +208,13 @@
       "t": "勇士"
     },
     "203076": {
-      "key": "available",
-      "label": "可以出战",
-      "probability": "100%",
-      "detail": "未出现在伤病名单中",
-      "source": "公开名单",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：Davis (back) is listed as questionable for Wednesday's game against Cleveland.",
+      "source": "ESPN",
+      "asOf": "2026-12-23",
+      "carry": false,
       "n": "安东尼·戴维斯",
       "t": "奇才"
     },
@@ -280,8 +282,8 @@
       "others": [
         {
           "source": "Sleeper",
-          "label": "缺阵",
-          "detail": "Sleeper伤病名单：缺阵"
+          "label": "出战成疑",
+          "detail": "Sleeper伤病名单：出战成疑"
         }
       ],
       "n": "德雷蒙德·格林",
@@ -794,16 +796,16 @@
       "t": "掘金"
     },
     "1627751": {
-      "key": "out",
-      "label": "缺阵",
-      "probability": "0%",
-      "detail": "ESPN伤病名单：缺阵",
+      "key": "questionable",
+      "label": "出战成疑",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：出战成疑",
       "source": "ESPN",
       "others": [
         {
           "source": "Sleeper",
-          "label": "缺阵",
-          "detail": "Sleeper伤病名单：缺阵"
+          "label": "出战成疑",
+          "detail": "Sleeper伤病名单：出战成疑"
         }
       ],
       "n": "雅各布·珀尔特尔",
@@ -913,8 +915,8 @@
       "others": [
         {
           "source": "Sleeper",
-          "label": "缺阵",
-          "detail": "Sleeper伤病名单：缺阵"
+          "label": "出战成疑",
+          "detail": "Sleeper伤病名单：出战成疑"
         }
       ],
       "n": "亚历克斯·卡鲁索",
@@ -1167,11 +1169,12 @@
       "t": "尼克斯"
     },
     "1628970": {
-      "key": "available",
-      "label": "可以出战",
-      "probability": "100%",
-      "detail": "未出现在伤病名单中",
-      "source": "公开名单",
+      "key": "questionable",
+      "label": "出战成疑",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：出战成疑",
+      "source": "ESPN",
+      "others": [],
       "n": "迈尔斯·布里奇斯",
       "t": "太阳"
     },
@@ -1288,8 +1291,8 @@
       "others": [
         {
           "source": "Sleeper",
-          "label": "缺阵",
-          "detail": "Sleeper伤病名单：缺阵"
+          "label": "出战成疑",
+          "detail": "Sleeper伤病名单：出战成疑"
         }
       ],
       "n": "丹东尼·梅尔顿",
@@ -1994,11 +1997,18 @@
       "t": "公牛"
     },
     "1630172": {
-      "key": "available",
-      "label": "可以出战",
-      "probability": "100%",
-      "detail": "未出现在伤病名单中",
-      "source": "公开名单",
+      "key": "questionable",
+      "label": "出战成疑",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：出战成疑",
+      "source": "ESPN",
+      "others": [
+        {
+          "source": "Sleeper",
+          "label": "出战成疑",
+          "detail": "Sleeper伤病名单：出战成疑"
+        }
+      ],
       "n": "帕特里克·威廉姆斯",
       "t": "公牛"
     },
@@ -2428,34 +2438,27 @@
       "t": "奇才"
     },
     "1630545": {
-      "key": "questionable",
-      "label": "出战成疑",
-      "probability": "50%",
-      "detail": "ESPN伤病名单：出战成疑",
+      "key": "out",
+      "label": "缺阵",
+      "probability": "0%",
+      "detail": "ESPN伤病名单：缺阵",
       "source": "ESPN",
       "others": [
         {
           "source": "Sleeper",
-          "label": "出战成疑",
-          "detail": "Sleeper伤病名单：出战成疑"
+          "label": "缺阵",
+          "detail": "Sleeper伤病名单：缺阵"
         }
       ],
       "n": "小特伦斯·香农",
       "t": "森林狼"
     },
     "1630549": {
-      "key": "questionable",
-      "label": "出战成疑",
-      "probability": "50%",
-      "detail": "ESPN伤病名单：出战成疑",
-      "source": "ESPN",
-      "others": [
-        {
-          "source": "Sleeper",
-          "label": "出战成疑",
-          "detail": "Sleeper伤病名单：出战成疑"
-        }
-      ],
+      "key": "available",
+      "label": "可以出战",
+      "probability": "100%",
+      "detail": "未出现在伤病名单中",
+      "source": "公开名单",
       "n": "戴罗恩·夏普",
       "t": "篮网"
     },
@@ -3003,8 +3006,8 @@
       "others": [
         {
           "source": "Sleeper",
-          "label": "缺阵",
-          "detail": "Sleeper伤病名单：缺阵"
+          "label": "出战成疑",
+          "detail": "Sleeper伤病名单：出战成疑"
         }
       ],
       "n": "杰伦·杜伦",
@@ -3122,16 +3125,16 @@
       "t": "湖人"
     },
     "1631119": {
-      "key": "out",
-      "label": "缺阵",
-      "probability": "0%",
-      "detail": "ESPN伤病名单：缺阵",
+      "key": "questionable",
+      "label": "出战成疑",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：出战成疑",
       "source": "ESPN",
       "others": [
         {
           "source": "Sleeper",
-          "label": "缺阵",
-          "detail": "Sleeper伤病名单：缺阵"
+          "label": "出战成疑",
+          "detail": "Sleeper伤病名单：出战成疑"
         }
       ],
       "n": "杰林·威廉姆斯",
@@ -3815,8 +3818,8 @@
       "others": [
         {
           "source": "Sleeper",
-          "label": "缺阵",
-          "detail": "Sleeper伤病名单：缺阵"
+          "label": "出战成疑",
+          "detail": "Sleeper伤病名单：出战成疑"
         }
       ],
       "n": "杰特·霍华德",
@@ -4379,8 +4382,8 @@
       "others": [
         {
           "source": "Sleeper",
-          "label": "缺阵",
-          "detail": "Sleeper伤病名单：缺阵"
+          "label": "出战成疑",
+          "detail": "Sleeper伤病名单：出战成疑"
         }
       ],
       "n": "塔里克·比贝罗维奇",
@@ -5462,11 +5465,12 @@
       "t": "雄鹿"
     },
     "1642859": {
-      "key": "available",
-      "label": "可以出战",
-      "probability": "100%",
-      "detail": "未出现在伤病名单中",
-      "source": "公开名单",
+      "key": "out",
+      "label": "缺阵",
+      "probability": "0%",
+      "detail": "ESPN伤病名单：缺阵",
+      "source": "ESPN",
+      "others": [],
       "n": "杰斯·理查德森",
       "t": "魔术"
     },
@@ -5580,11 +5584,18 @@
       "t": "凯尔特人"
     },
     "1642873": {
-      "key": "available",
-      "label": "可以出战",
-      "probability": "100%",
-      "detail": "未出现在伤病名单中",
-      "source": "公开名单",
+      "key": "out",
+      "label": "缺阵",
+      "probability": "0%",
+      "detail": "ESPN伤病名单：缺阵",
+      "source": "ESPN",
+      "others": [
+        {
+          "source": "Sleeper",
+          "label": "缺阵",
+          "detail": "Sleeper伤病名单：缺阵"
+        }
+      ],
       "n": "阿马里·威廉姆斯",
       "t": "凯尔特人"
     },
@@ -6367,8 +6378,8 @@
       "others": [
         {
           "source": "Sleeper",
-          "label": "出战成疑",
-          "detail": "Sleeper伤病名单：出战成疑"
+          "label": "缺阵",
+          "detail": "Sleeper伤病名单：缺阵"
         }
       ],
       "n": "凯莱布·威尔逊",
@@ -7445,9 +7456,9 @@
     }
   },
   "officialCount": 0,
-  "projectedCount": 611,
-  "filledCount": 121,
-  "espnCount": 2,
+  "projectedCount": 607,
+  "filledCount": 124,
+  "espnCount": 3,
   "manualCount": 0,
   "fallbackSource": "mixed",
   "officialOnly": false,
@@ -7457,6 +7468,6 @@
   "source": "ak-static.cms.nba.com",
   "sourceLabel": "ESPN、RotoWire、Sleeper伤病名单",
   "reportUrl": null,
-  "message": "暂无官方伤病报告（当天还没发布），当前以ESPN、RotoWire、Sleeper名单为准：列出121人，其余611人未被列入（视为可出战）。",
+  "message": "暂无官方伤病报告（当天还没发布），当前以ESPN、RotoWire、Sleeper名单为准：列出124人，其余607人未被列入（视为可出战）。",
   "requestedDate": "2026-12-24"
 }

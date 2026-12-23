@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T14:30:34.040Z",
+  "generatedAt": "2026-12-23T17:46:41.950Z",
   "serverDate": "2026-12-23",
   "requestedDate": "2026-12-24",
   "available": false,
@@ -9,20 +9,20 @@
   "updatedAt": null,
   "counts": {
     "total": 734,
-    "out": 93,
-    "available": 611,
-    "questionable": 30
+    "out": 92,
+    "available": 607,
+    "questionable": 35
   },
   "provenance": {
     "officialCount": 0,
-    "projectedCount": 611,
-    "filledCount": 121,
+    "projectedCount": 607,
+    "filledCount": 124,
     "fallbackSource": "mixed"
   },
-  "message": "暂无官方伤病报告（当天还没发布），当前以ESPN、RotoWire、Sleeper名单为准：列出121人，其余611人未被列入（视为可出战）。",
+  "message": "暂无官方伤病报告（当天还没发布），当前以ESPN、RotoWire、Sleeper名单为准：列出124人，其余607人未被列入（视为可出战）。",
   "baseline": false,
   "previousDate": "2026-12-22",
-  "changeCount": 35,
+  "changeCount": 37,
   "changes": [
     {
       "kind": "newInjury",
@@ -56,11 +56,41 @@
     },
     {
       "kind": "newInjury",
-      "id": "1630545",
+      "id": "1628970",
       "from": "available",
       "to": "questionable",
       "probability": "50%",
       "detail": "ESPN伤病名单：出战成疑",
+      "source": "ESPN",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
+      "kind": "newInjury",
+      "id": "1630172",
+      "from": "available",
+      "to": "questionable",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：出战成疑",
+      "source": "ESPN",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
+      "kind": "newInjury",
+      "id": "1630545",
+      "from": "available",
+      "to": "out",
+      "probability": "0%",
+      "detail": "ESPN伤病名单：缺阵",
       "source": "ESPN",
       "name": null,
       "englishName": null,
@@ -176,6 +206,36 @@
     },
     {
       "kind": "newInjury",
+      "id": "1642859",
+      "from": "available",
+      "to": "out",
+      "probability": "0%",
+      "detail": "ESPN伤病名单：缺阵",
+      "source": "ESPN",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
+      "kind": "newInjury",
+      "id": "1642873",
+      "from": "available",
+      "to": "out",
+      "probability": "0%",
+      "detail": "ESPN伤病名单：缺阵",
+      "source": "ESPN",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
+      "kind": "newInjury",
       "id": "1642907",
       "from": "available",
       "to": "questionable",
@@ -221,6 +281,21 @@
     },
     {
       "kind": "newInjury",
+      "id": "203076",
+      "from": "available",
+      "to": "questionable",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：Davis (back) is listed as questionable for Wednesday's game against Cleveland.",
+      "source": "ESPN",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
+      "kind": "newInjury",
       "id": "203935",
       "from": "available",
       "to": "questionable",
@@ -238,21 +313,6 @@
       "kind": "newInjury",
       "id": "2544",
       "from": "available",
-      "to": "out",
-      "probability": "0%",
-      "detail": "ESPN伤病名单：缺阵",
-      "source": "ESPN",
-      "name": null,
-      "englishName": null,
-      "team": null,
-      "teamName": null,
-      "position": null,
-      "energy": null
-    },
-    {
-      "kind": "worsened",
-      "id": "1627751",
-      "from": "questionable",
       "to": "out",
       "probability": "0%",
       "detail": "ESPN伤病名单：缺阵",
@@ -311,52 +371,7 @@
     },
     {
       "kind": "worsened",
-      "id": "1631119",
-      "from": "questionable",
-      "to": "out",
-      "probability": "0%",
-      "detail": "ESPN伤病名单：缺阵",
-      "source": "ESPN",
-      "name": null,
-      "englishName": null,
-      "team": null,
-      "teamName": null,
-      "position": null,
-      "energy": null
-    },
-    {
-      "kind": "worsened",
       "id": "1642350",
-      "from": "questionable",
-      "to": "out",
-      "probability": "0%",
-      "detail": "ESPN伤病名单：缺阵",
-      "source": "ESPN",
-      "name": null,
-      "englishName": null,
-      "team": null,
-      "teamName": null,
-      "position": null,
-      "energy": null
-    },
-    {
-      "kind": "worsened",
-      "id": "201143",
-      "from": "questionable",
-      "to": "out",
-      "probability": "0%",
-      "detail": "ESPN伤病名单：缺阵",
-      "source": "ESPN",
-      "name": null,
-      "englishName": null,
-      "team": null,
-      "teamName": null,
-      "position": null,
-      "energy": null
-    },
-    {
-      "kind": "worsened",
-      "id": "201939",
       "from": "questionable",
       "to": "out",
       "probability": "0%",
@@ -491,6 +506,21 @@
     },
     {
       "kind": "cleared",
+      "id": "1630549",
+      "from": "questionable",
+      "to": "available",
+      "probability": "100%",
+      "detail": "未出现在伤病名单中",
+      "source": "公开名单",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
+      "kind": "cleared",
       "id": "1641705",
       "from": "questionable",
       "to": "available",
@@ -554,12 +584,12 @@
     {
       "field": "projectedCount",
       "from": 615,
-      "to": 611
+      "to": 607
     },
     {
       "field": "filledCount",
       "from": 117,
-      "to": 121
+      "to": 124
     }
   ]
 }
