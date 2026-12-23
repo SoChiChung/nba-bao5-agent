@@ -4,7 +4,7 @@
   "league": "NBA",
   "scheduleDate": "2026-12-23",
   "scheduleTimezone": "Asia/Shanghai",
-  "capturedAt": "2026-12-23T03:20:40.695Z",
+  "capturedAt": "2026-12-23T14:30:34.296Z",
   "marketLabel": "ActionNetwork + ESPN / DraftKings 实时盘口",
   "games": [
     {
@@ -35,15 +35,15 @@
       "home": "OKC",
       "awayName": "Detroit Pistons",
       "homeName": "Oklahoma City Thunder",
-      "statusAtCapture": "live",
+      "statusAtCapture": "finished",
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "away",
         "spread": 1.5,
         "spreadFromHome": 1.5,
         "spreadText": "DET -1.5",
-        "total": 248.5,
-        "totalText": "O/U 248.5"
+        "total": 218.5,
+        "totalText": "O/U 218.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     },
@@ -55,7 +55,7 @@
       "home": "GSW",
       "awayName": "Dallas Mavericks",
       "homeName": "Golden State Warriors",
-      "statusAtCapture": "upcoming",
+      "statusAtCapture": "finished",
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "away",
