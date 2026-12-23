@@ -4,7 +4,7 @@
   "league": "NBA",
   "scheduleDate": "2026-12-24",
   "scheduleTimezone": "Asia/Shanghai",
-  "capturedAt": "2026-12-22T23:09:29.929Z",
+  "capturedAt": "2026-12-23T03:20:40.695Z",
   "marketLabel": "ActionNetwork + ESPN / DraftKings 实时盘口",
   "games": [
     {
@@ -22,8 +22,28 @@
         "spread": 3.5,
         "spreadFromHome": -3.5,
         "spreadText": "ORL -3.5",
-        "total": 206.5,
-        "totalText": "O/U 206.5"
+        "total": 207.5,
+        "totalText": "O/U 207.5"
+      },
+      "url": "https://www.actionnetwork.com/nba/odds"
+    },
+    {
+      "gameId": "an-295627",
+      "startTimeLocal": "2026-12-24T08:30:00+08:00",
+      "startTime": "2026-12-24T00:30:00.000Z",
+      "away": "UTA",
+      "home": "NYK",
+      "awayName": "Utah Jazz",
+      "homeName": "New York Knicks",
+      "statusAtCapture": "upcoming",
+      "provider": "ActionNetwork (Consensus)",
+      "international": {
+        "spreadFavorite": "home",
+        "spread": 8.5,
+        "spreadFromHome": -8.5,
+        "spreadText": "NYK -8.5",
+        "total": 223.5,
+        "totalText": "O/U 223.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     },
@@ -39,9 +59,9 @@
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "home",
-        "spread": 9.5,
-        "spreadFromHome": -9.5,
-        "spreadText": "BOS -9.5",
+        "spread": 10.5,
+        "spreadFromHome": -10.5,
+        "spreadText": "BOS -10.5",
         "total": 217.5,
         "totalText": "O/U 217.5"
       },
@@ -88,6 +108,46 @@
       "url": "https://www.actionnetwork.com/nba/odds"
     },
     {
+      "gameId": "an-295631",
+      "startTimeLocal": "2026-12-24T08:30:00+08:00",
+      "startTime": "2026-12-24T00:30:00.000Z",
+      "away": "CHI",
+      "home": "MIA",
+      "awayName": "Chicago Bulls",
+      "homeName": "Miami Heat",
+      "statusAtCapture": "upcoming",
+      "provider": "ActionNetwork (Consensus)",
+      "international": {
+        "spreadFavorite": "home",
+        "spread": 8.5,
+        "spreadFromHome": -8.5,
+        "spreadText": "MIA -8.5",
+        "total": 236.5,
+        "totalText": "O/U 236.5"
+      },
+      "url": "https://www.actionnetwork.com/nba/odds"
+    },
+    {
+      "gameId": "an-295633",
+      "startTimeLocal": "2026-12-24T09:00:00+08:00",
+      "startTime": "2026-12-24T01:00:00.000Z",
+      "away": "MIN",
+      "home": "MIL",
+      "awayName": "Minnesota Timberwolves",
+      "homeName": "Milwaukee Bucks",
+      "statusAtCapture": "upcoming",
+      "provider": "ActionNetwork (Consensus)",
+      "international": {
+        "spreadFavorite": "away",
+        "spread": 10.5,
+        "spreadFromHome": 10.5,
+        "spreadText": "MIN -10.5",
+        "total": 229.5,
+        "totalText": "O/U 229.5"
+      },
+      "url": "https://www.actionnetwork.com/nba/odds"
+    },
+    {
       "gameId": "an-295635",
       "startTimeLocal": "2026-12-24T10:00:00+08:00",
       "startTime": "2026-12-24T02:00:00.000Z",
@@ -99,9 +159,9 @@
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "home",
-        "spread": 2.5,
-        "spreadFromHome": -2.5,
-        "spreadText": "PHX -2.5",
+        "spread": 3.5,
+        "spreadFromHome": -3.5,
+        "spreadText": "PHX -3.5",
         "total": 224.5,
         "totalText": "O/U 224.5"
       },
@@ -122,8 +182,8 @@
         "spread": 4.5,
         "spreadFromHome": -4.5,
         "spreadText": "LAL -4.5",
-        "total": 235.5,
-        "totalText": "O/U 235.5"
+        "total": 233.5,
+        "totalText": "O/U 233.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     }
