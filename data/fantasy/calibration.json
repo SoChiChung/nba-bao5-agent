@@ -1,26 +1,26 @@
 {
-  "generatedAt": "2026-12-23T19:47:51.915Z",
+  "generatedAt": "2026-12-23T23:57:53.326Z",
   "modelVersion": "2026.12.fantasy.2",
-  "samples": 8243,
-  "events": 39,
-  "global": 0.9796,
+  "samples": 8654,
+  "events": 40,
+  "global": 0.942,
   "groups": {
     "1": {
-      "all": 0.9842,
-      "top": 1.0266,
-      "rest": 0.9788
+      "all": 0.9467,
+      "top": 1.0057,
+      "rest": 0.9414
     },
     "2": {
-      "all": 0.9761,
-      "top": 1.0135,
-      "rest": 0.9719
+      "all": 0.9392,
+      "top": 1.0005,
+      "rest": 0.934
     }
   },
   "metrics": {
-    "mae": 8.282,
-    "rmse": 10.815,
-    "bias": -0.281,
-    "corr": 0.7584
+    "mae": 8.642,
+    "rmse": 11.414,
+    "bias": -0.947,
+    "corr": 0.7277
   },
   "byEvent": [
     {
@@ -412,6 +412,16 @@
       "rmse": 10.699,
       "bias": -0.195,
       "corr": 0.7318137024714136
+    },
+    {
+      "eventId": 61,
+      "name": "Gameweek 10 - Day 3",
+      "coverage": 1,
+      "n": 411,
+      "mae": 15.87,
+      "rmse": 19.934,
+      "bias": -14.287,
+      "corr": 0.27712399821669836
     }
   ],
   "note": "由 evaluate-predictions.mjs 生成；基于 rawPredicted 的贝叶斯收缩期望值均值比校准，未出场按 0 分计入。"
