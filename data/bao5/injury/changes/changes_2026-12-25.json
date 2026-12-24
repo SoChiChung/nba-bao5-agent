@@ -1,0 +1,59 @@
+{
+  "generatedAt": "2026-12-24T17:35:45.706Z",
+  "serverDate": "2026-12-25",
+  "requestedDate": "2026-12-26",
+  "available": false,
+  "season": "2026-27",
+  "source": "ak-static.cms.nba.com",
+  "sourceLabel": "ESPN、RotoWire、Sleeper伤病名单",
+  "updatedAt": null,
+  "counts": {
+    "total": 734,
+    "out": 104,
+    "available": 620,
+    "questionable": 10
+  },
+  "provenance": {
+    "officialCount": 0,
+    "projectedCount": 620,
+    "filledCount": 112,
+    "fallbackSource": "mixed"
+  },
+  "message": "暂无官方伤病报告（当天还没发布），当前以ESPN、RotoWire、Sleeper名单为准：列出112人，其余620人未被列入（视为可出战）。",
+  "baseline": false,
+  "previousDate": "2026-12-23",
+  "changeCount": 2,
+  "changes": [
+    {
+      "kind": "newInjury",
+      "id": "1629636",
+      "from": "available",
+      "to": "questionable",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：出战成疑",
+      "source": "ESPN",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
+      "kind": "cleared",
+      "id": "1628978",
+      "from": "out",
+      "to": "available",
+      "probability": "100%",
+      "detail": "未出现在伤病名单中",
+      "source": "公开名单",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    }
+  ],
+  "meta": []
+}
