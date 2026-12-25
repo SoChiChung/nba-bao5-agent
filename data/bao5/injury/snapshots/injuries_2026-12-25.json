@@ -189,12 +189,12 @@
       "t": "勇士"
     },
     "203076": {
-      "key": "out",
-      "label": "缺阵",
-      "probability": "0%",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
       "detail": "ESPN伤病名单：Davis (back) has been ruled out for Wednesday's game against Cleveland.",
       "source": "ESPN",
-      "asOf": "2026-12-23",
+      "asOf": "2026-12-25",
       "carry": false,
       "n": "安东尼·戴维斯",
       "t": "奇才"
@@ -357,13 +357,11 @@
       "t": "国王"
     },
     "203903": {
-      "key": "out",
-      "label": "缺阵",
-      "probability": "0%",
-      "detail": "ESPN伤病名单：Clarkson (right plantar fasciitis) is questionable for Friday's game against the Spurs.",
-      "source": "ESPN",
-      "asOf": "2026-12-24",
-      "carry": false,
+      "key": "questionable",
+      "label": "出战成疑",
+      "probability": "50%",
+      "detail": "NBA官方伤病报告：出战成疑 · 右",
+      "source": "NBA官方",
       "n": "乔丹·克拉克森",
       "t": "尼克斯"
     },
@@ -554,7 +552,8 @@
       "source": "NBA官方",
       "asOf": "2026-12-25",
       "n": "卡尔-安东尼·唐斯",
-      "t": "尼克斯"
+      "t": "尼克斯",
+      "st": "c:2026-12-26:nba"
     },
     "1626162": {
       "key": "available",
@@ -1001,7 +1000,8 @@
       "source": "NBA官方",
       "asOf": "2026-12-25",
       "n": "OG·阿奴诺比",
-      "t": "尼克斯"
+      "t": "尼克斯",
+      "st": "c:2026-12-26:nba"
     },
     "1628386": {
       "key": "available",
@@ -1074,7 +1074,8 @@
       "source": "NBA官方",
       "asOf": "2026-12-25",
       "n": "约什·哈特",
-      "t": "尼克斯"
+      "t": "尼克斯",
+      "st": "c:2026-12-26:nba"
     },
     "1628415": {
       "key": "out",
@@ -1148,7 +1149,8 @@
       "source": "NBA官方",
       "asOf": "2026-12-25",
       "n": "米卡尔·布里奇斯",
-      "t": "尼克斯"
+      "t": "尼克斯",
+      "st": "c:2026-12-26:nba"
     },
     "1628970": {
       "key": "available",
@@ -1179,7 +1181,8 @@
       "source": "NBA官方",
       "asOf": "2026-12-25",
       "n": "杰伦·布伦森",
-      "t": "尼克斯"
+      "t": "尼克斯",
+      "st": "c:2026-12-26:nba"
     },
     "1628975": {
       "key": "available",
@@ -1613,12 +1616,12 @@
       "t": "快船"
     },
     "1629627": {
-      "key": "out",
-      "label": "缺阵",
-      "probability": "0%",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
       "detail": "ESPN伤病名单：Williamson (personal) has been ruled out for Wednesday's game against Oklahoma City, according to the Pelicans.",
       "source": "ESPN",
-      "asOf": "2026-12-23",
+      "asOf": "2026-12-25",
       "carry": false,
       "n": "锡安·威廉森",
       "t": "鹈鹕"
@@ -1635,12 +1638,12 @@
       "t": "猛龙"
     },
     "1629630": {
-      "key": "out",
-      "label": "缺阵",
-      "probability": "0%",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
       "detail": "ESPN伤病名单：Morant (nose) is out for Wednesday's game against the Celtics.",
       "source": "ESPN",
-      "asOf": "2026-12-23",
+      "asOf": "2026-12-25",
       "carry": false,
       "n": "贾·莫兰特",
       "t": "开拓者"
@@ -1991,7 +1994,8 @@
       "source": "NBA官方",
       "asOf": "2026-12-25",
       "n": "德文·瓦塞尔",
-      "t": "马刺"
+      "t": "马刺",
+      "st": "c:2026-12-26:nba"
     },
     "1630171": {
       "key": "available",
@@ -2005,12 +2009,12 @@
       "t": "公牛"
     },
     "1630172": {
-      "key": "out",
-      "label": "缺阵",
-      "probability": "0%",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
       "detail": "ESPN伤病名单：Williams (hamstring) has been ruled out for Wednesday's game at Miami.",
       "source": "ESPN",
-      "asOf": "2026-12-23",
+      "asOf": "2026-12-25",
       "carry": false,
       "n": "帕特里克·威廉姆斯",
       "t": "公牛"
@@ -2219,12 +2223,12 @@
       "t": "森林狼"
     },
     "1630230": {
-      "key": "out",
-      "label": "缺阵",
-      "probability": "0%",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
       "detail": "ESPN伤病名单：Marshall (shoulder) has been ruled out for Wednesday's game against the Kings.",
       "source": "ESPN",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "carry": false,
       "n": "纳吉·马绍尔",
       "t": "独行侠"
@@ -2614,7 +2618,8 @@
       "source": "NBA官方",
       "asOf": "2026-12-25",
       "n": "朱利安·尚帕尼",
-      "t": "马刺"
+      "t": "马刺",
+      "st": "c:2026-12-26:nba"
     },
     "1630578": {
       "key": "available",
@@ -3419,12 +3424,12 @@
       "t": "鹈鹕"
     },
     "1631217": {
-      "key": "out",
-      "label": "缺阵",
-      "probability": "0%",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
       "detail": "ESPN伤病名单：Diabate (concussion) is out for Wednesday's game against the Magic.",
       "source": "ESPN",
-      "asOf": "2026-12-22",
+      "asOf": "2026-12-25",
       "carry": false,
       "n": "穆萨·迪亚巴特",
       "t": "黄蜂"
@@ -3661,7 +3666,8 @@
       "source": "NBA官方",
       "asOf": "2026-12-25",
       "n": "维克托·文班亚马",
-      "t": "马刺"
+      "t": "马刺",
+      "st": "c:2026-12-26:nba"
     },
     "1641706": {
       "key": "available",
@@ -4667,7 +4673,8 @@
       "source": "NBA官方",
       "asOf": "2026-12-25",
       "n": "斯蒂芬·卡斯尔",
-      "t": "马刺"
+      "t": "马刺",
+      "st": "c:2026-12-26:nba"
     },
     "1642265": {
       "key": "available",
@@ -5256,12 +5263,12 @@
       "t": "爵士"
     },
     "1642419": {
-      "key": "out",
-      "label": "缺阵",
-      "probability": "0%",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
       "detail": "ESPN伤病名单：Battle (ankle) is out for Wednesday's game in Memphis, Vivek Jacob of the Raptors' official site reports.",
       "source": "ESPN",
-      "asOf": "2026-12-23",
+      "asOf": "2026-12-25",
       "carry": false,
       "n": "杰米森·巴特尔",
       "t": "猛龙"
@@ -5467,7 +5474,8 @@
       "source": "NBA官方",
       "asOf": "2026-12-25",
       "n": "迪伦·哈珀",
-      "t": "马刺"
+      "t": "马刺",
+      "st": "c:2026-12-26:nba"
     },
     "1642845": {
       "key": "available",
@@ -5577,12 +5585,12 @@
       "t": "老鹰"
     },
     "1642855": {
-      "key": "out",
-      "label": "缺阵",
-      "probability": "0%",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
       "detail": "ESPN伤病名单：Essengue (hip) has been ruled out for Wednesday's game at Miami.",
       "source": "ESPN",
-      "asOf": "2026-12-23",
+      "asOf": "2026-12-25",
       "carry": false,
       "n": "诺阿·埃森格",
       "t": "公牛"
@@ -5610,12 +5618,12 @@
       "t": "雄鹿"
     },
     "1642859": {
-      "key": "out",
-      "label": "缺阵",
-      "probability": "0%",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
       "detail": "ESPN伤病名单：Richardson (concussion) has been ruled out for Wednesday's game against Charlotte.",
       "source": "ESPN",
-      "asOf": "2026-12-23",
+      "asOf": "2026-12-25",
       "carry": false,
       "n": "杰斯·理查德森",
       "t": "魔术"
@@ -6640,12 +6648,12 @@
       "t": "老鹰"
     },
     "1643413": {
-      "key": "out",
-      "label": "缺阵",
-      "probability": "0%",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
       "detail": "ESPN伤病名单：Head coach Tyronn Lue said that Wagler is day-to-day due to groin soreness, Tomer Azarly of ClutchPoints.com reports.",
       "source": "ESPN",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "carry": false,
       "n": "基顿·瓦格勒",
       "t": "快船"
@@ -7806,16 +7814,16 @@
   "officialCount": 36,
   "projectedCount": 207,
   "filledCount": 0,
-  "espnCount": 21,
+  "espnCount": 20,
   "manualCount": 0,
   "fallbackSource": "none",
   "officialOnly": true,
   "carriedCount": 490,
-  "updatedAt": "2026-12-25T09:15:00",
-  "updatedAtLabel": "12月25日 09:15",
+  "updatedAt": "2026-12-25T04:30:00",
+  "updatedAtLabel": "12月25日 04:30",
   "source": "ak-static.cms.nba.com",
   "sourceLabel": "NBA官方伤病报告",
-  "reportUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_09_15AM.pdf",
-  "message": "已读取官方伤病报告（12月25日 09:15 发布）：列出36人，今日出战的另外207人未被列入（视为可出战）；其余球队按各自最近一次官方结论显示。",
+  "reportUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_04_30AM.pdf",
+  "message": "已读取官方伤病报告（12月25日 04:30 发布）：列出36人，今日出战的另外207人未被列入（视为可出战）；其余球队按各自最近一次官方结论显示。",
   "requestedDate": "2026-12-26"
 }
