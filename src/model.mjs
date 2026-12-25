@@ -903,8 +903,9 @@ export function buildDashboardData({ players, schedule, injuries, odds, playspor
     const slateInjuryProfiles=dateKey===slateKeys[0]?injuryPlayProfiles:buildInjuryPlayProfileIndex({dateKey,players,schedule:games});
     const starReturnIndex=preseason?null:getStarReturnIndex(siteInjuries);
     const advancedContextIndex=preseason?null:buildAdvancedContextForSlate({dateKey,players,injuries,siteInjuries,scoredGames,injuryPlayProfiles:slateInjuryProfiles});
-    // Plan G ①②：预计算「近 10 场指数衰减 EWMA (decay=0.72)」与「队内本季产出排名 teamRank」
+    // Plan G ①② + Plan I：预计算「近 10 场指数衰减 EWMA (0.72)」「近一周(3场)涨跌双向判别档案」与「队内本季产出排名 teamRank」
     const ewmaRecentIndex=new Map();
+    const momentumProfileIndex=new Map();
     const teamRankIndex=new Map();
     if(!preseason){
       const logPlayers=loadCurrentSeasonLogsCached();
@@ -921,6 +922,26 @@ export function buildDashboardData({ players, schedule, injuries, odds, playspor
             w*=0.72;
           }
           if(den>0)ewmaRecentIndex.set(pid,Number((num/den).toFixed(2)));
+          if(logs.length>=6){
+            const scAll=logs.map(g=>Number(g.bao5??calcBao5Score(g)));
+            const minAll=logs.map(g=>Number(g.minutes??0));
+            const stkAll=logs.map(g=>3*Number(g.steals??0)+3*Number(g.blocks??0));
+            const seasonAvg=scAll.reduce((a,b)=>a+b,0)/scAll.length;
+            const seasonMin=minAll.reduce((a,b)=>a+b,0)/minAll.length;
+            const seasonStk=stkAll.reduce((a,b)=>a+b,0)/stkAll.length;
+            const last3Avg=scAll.slice(-3).reduce((a,b)=>a+b,0)/3;
+            const last3Min=minAll.slice(-3).reduce((a,b)=>a+b,0)/3;
+            const last3Stk=stkAll.slice(-3).reduce((a,b)=>a+b,0)/3;
+            const lift=last3Avg-seasonAvg;
+            const minLift=last3Min-seasonMin;
+            const stocksShare=lift>0?(last3Stk-seasonStk)/lift:0;
+            momentumProfileIndex.set(pid,{
+              last3Avg:Number(last3Avg.toFixed(2)),
+              lift:Number(lift.toFixed(2)),
+              minLift:Number(minLift.toFixed(2)),
+              stocksShare:Number(stocksShare.toFixed(3)),
+            });
+          }
         }
       }
       const byTeam=new Map();
@@ -937,7 +958,7 @@ export function buildDashboardData({ players, schedule, injuries, odds, playspor
     }
     const slatePlayers=players.filter(p=>p.active!==false&&teams.has(p.team));
     const candidates = slatePlayers.map(p =>
-      scorePlayer(p, { dateKey, dayGames, gameOdds, injuries, siteInjuries, defenseRows, defenseIndex, positionEstimate:playerPositionIndex.get(String(p.id))??null, positionIndex:playerPositionIndex, replacementIndex, usageRedistributionIndex, starReturnIndex, advancedContextIndex, injuryPlayProfiles:slateInjuryProfiles, ewmaRecentIndex, teamRankIndex, playersById, popularityIndex, calibrationFactor:calibrationForPhase(preseason?'preseason':'regular'), preseason, priorTeamGameDate:priorGameByTeam.get(p.team)??null, weights, players, lineupFeedback, positionBaselines })
+      scorePlayer(p, { dateKey, dayGames, gameOdds, injuries, siteInjuries, defenseRows, defenseIndex, positionEstimate:playerPositionIndex.get(String(p.id))??null, positionIndex:playerPositionIndex, replacementIndex, usageRedistributionIndex, starReturnIndex, advancedContextIndex, injuryPlayProfiles:slateInjuryProfiles, ewmaRecentIndex, momentumProfileIndex, teamRankIndex, playersById, popularityIndex, calibrationFactor:calibrationForPhase(preseason?'preseason':'regular'), preseason, priorTeamGameDate:priorGameByTeam.get(p.team)??null, weights, players, lineupFeedback, positionBaselines })
     );
     // 背包 DP 在优化总预计分时已天然衡量「分/能量」，不再对低能量叠加双重性价比加权；
     // 改为仅在选阵评分上对 <=15 能量的低分钟（<20m）或高波动（近 6 场 CV > 40%）边缘底薪加温和防爆雷折扣（预计分展示不变）。
@@ -1013,7 +1034,7 @@ export function buildDashboardData({ players, schedule, injuries, odds, playspor
   return { slates, mode, modeLabel:weights.label, weights, modes:MODEL_MODES };
 }
 
-function scorePlayer(p, { dateKey, dayGames, gameOdds, injuries, siteInjuries, defenseRows, defenseIndex, positionEstimate, positionIndex, replacementIndex, usageRedistributionIndex=null, starReturnIndex=null, advancedContextIndex=null, injuryPlayProfiles=null, ewmaRecentIndex=null, teamRankIndex=null, playersById, popularityIndex, calibrationFactor, preseason, priorTeamGameDate, weights, players, lineupFeedback, positionBaselines }) {
+function scorePlayer(p, { dateKey, dayGames, gameOdds, injuries, siteInjuries, defenseRows, defenseIndex, positionEstimate, positionIndex, replacementIndex, usageRedistributionIndex=null, starReturnIndex=null, advancedContextIndex=null, injuryPlayProfiles=null, ewmaRecentIndex=null, momentumProfileIndex=null, teamRankIndex=null, playersById, popularityIndex, calibrationFactor, preseason, priorTeamGameDate, weights, players, lineupFeedback, positionBaselines }) {
   const currentStatBase = statScore(p);
   const currentSeasonStats=p.currentSeasonStats;
   const currentSeasonAverage=Number(currentSeasonStats?.averageFantasy);
@@ -1068,12 +1089,27 @@ function scorePlayer(p, { dateKey, dayGames, gameOdds, injuries, siteInjuries, d
   const advCtx=!preseason?(advancedContextIndex?.get(String(p.id))??null):null;
   const starReturn=hasCurrentSeasonLog&&!preseason?(starReturnIndex?.get(String(p.id))??null):null;
   const starReturnFactor=advCtx?.recentDilutionFactor!=null&&advCtx.recentDilutionFactor<1?advCtx.recentDilutionFactor:(starReturn?.factor??1);
-  const recentSignal=rawRecentSignal==null?null:rawRecentSignal*starReturnFactor;
+  // Plan I：近一周（近3场）涨跌双向判别器
+  // - 假涨回跌（无时间涨 / 抢断盖帽虚火 / 大哥复出收球权）：近期权重从 0.30 强压至 0.10，防追假涨；
+  // - 真涨延续（无大哥复出 + 时间跃升 >=+3.5m + 基本盘驱动）：近期权重温和升至 0.36~0.40，并轻度融合近3场脉冲。
+  const mom=(!preseason&&hasCurrentSeasonLog)?(momentumProfileIndex?.get(String(p.id))??null):null;
+  const isHotLift=Boolean(mom&&mom.lift>=4.0);
+  const isFakeHot=isHotLift&&(starReturnFactor<0.985||mom.minLift<1.0||(mom.minLift<2.0&&mom.stocksShare>=0.35));
+  const isTrueRise=isHotLift&&!isFakeHot&&starReturnFactor>=0.99&&mom.minLift>=3.5&&mom.stocksShare<0.30;
+  const blendedRawRecent=(isTrueRise&&rawRecentSignal!=null&&mom?.last3Avg!=null)
+    ?(0.72*rawRecentSignal+0.28*mom.last3Avg)
+    :rawRecentSignal;
+  const recentSignal=blendedRawRecent==null?null:blendedRawRecent*starReturnFactor;
   const preseasonGames=Number(preseasonStats?.games??0);
   const baseRecentWeight=Math.max(0,Number(weights.recent)||0);
+  const adaptiveRecentWeight=isFakeHot
+    ?Math.min(baseRecentWeight,0.10)
+    :isTrueRise
+      ?clamp(baseRecentWeight+(mom.minLift-3.0)*0.015,baseRecentWeight,0.40)
+      :baseRecentWeight;
   const recentWeight=(!hasCurrentSeasonLog&&!hasCurrentSeasonSample&&hasPreseasonSample)
     ?(useRookiePrior?Math.min(0.5,0.35+0.03*Math.max(0,Math.min(5,preseasonGames-1))):baseRecentWeight*Math.min(1,preseasonGames/2))
-    :baseRecentWeight;
+    :adaptiveRecentWeight;
   const activeSignals=[{value:recentSignal,weight:recentWeight,kind:'recent'},{value:historySignal,weight:weights.history,kind:'history'}].filter(s=>s.value!=null);
   const baselineWeight=Math.max(0,1-activeSignals.reduce((sum,s)=>sum+s.weight,0));
   const personalized=statBase*baselineWeight+activeSignals.reduce((sum,s)=>sum+s.value*s.weight,0);
