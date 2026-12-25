@@ -4,7 +4,7 @@
   "league": "NBA",
   "scheduleDate": "2026-12-26",
   "scheduleTimezone": "Asia/Shanghai",
-  "capturedAt": "2026-12-25T17:31:02.708Z",
+  "capturedAt": "2026-12-25T22:57:29.280Z",
   "marketLabel": "ActionNetwork + ESPN / DraftKings 实时盘口",
   "games": [
     {
@@ -15,15 +15,15 @@
       "home": "NYK",
       "awayName": "San Antonio Spurs",
       "homeName": "New York Knicks",
-      "statusAtCapture": "live",
+      "statusAtCapture": "finished",
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "away",
         "spread": 4.5,
         "spreadFromHome": 4.5,
         "spreadText": "SAS -4.5",
-        "total": 204.5,
-        "totalText": "O/U 204.5"
+        "total": 212.5,
+        "totalText": "O/U 212.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     },
@@ -35,7 +35,7 @@
       "home": "BOS",
       "awayName": "Miami Heat",
       "homeName": "Boston Celtics",
-      "statusAtCapture": "upcoming",
+      "statusAtCapture": "finished",
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "home",
@@ -55,15 +55,15 @@
       "home": "LAL",
       "awayName": "Philadelphia 76ers",
       "homeName": "Los Angeles Lakers",
-      "statusAtCapture": "upcoming",
+      "statusAtCapture": "live",
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "home",
         "spread": 1.5,
         "spreadFromHome": -1.5,
         "spreadText": "LAL -1.5",
-        "total": 219.5,
-        "totalText": "O/U 219.5"
+        "total": 230.5,
+        "totalText": "O/U 230.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     },
