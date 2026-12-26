@@ -4,7 +4,7 @@
   "league": "NBA",
   "scheduleDate": "2026-12-27",
   "scheduleTimezone": "Asia/Shanghai",
-  "capturedAt": "2026-12-26T03:03:28.673Z",
+  "capturedAt": "2026-12-26T10:02:33.189Z",
   "marketLabel": "ActionNetwork + ESPN / DraftKings 实时盘口",
   "games": [
     {
@@ -39,11 +39,11 @@
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "home",
-        "spread": 4.5,
-        "spreadFromHome": -4.5,
-        "spreadText": "ATL -4.5",
-        "total": 214.5,
-        "totalText": "O/U 214.5"
+        "spread": 5.5,
+        "spreadFromHome": -5.5,
+        "spreadText": "ATL -5.5",
+        "total": 215.5,
+        "totalText": "O/U 215.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     },
@@ -59,11 +59,11 @@
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "away",
-        "spread": 2.5,
-        "spreadFromHome": 2.5,
-        "spreadText": "IND -2.5",
-        "total": 233.5,
-        "totalText": "O/U 233.5"
+        "spread": 3.5,
+        "spreadFromHome": 3.5,
+        "spreadText": "IND -3.5",
+        "total": 232.5,
+        "totalText": "O/U 232.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     },
@@ -82,8 +82,8 @@
         "spread": 2.5,
         "spreadFromHome": -2.5,
         "spreadText": "BKN -2.5",
-        "total": 225.5,
-        "totalText": "O/U 225.5"
+        "total": 224.5,
+        "totalText": "O/U 224.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     },
@@ -108,6 +108,26 @@
       "url": "https://www.actionnetwork.com/nba/odds"
     },
     {
+      "gameId": "an-295644",
+      "startTimeLocal": "2026-12-27T09:00:00+08:00",
+      "startTime": "2026-12-27T01:00:00.000Z",
+      "away": "DET",
+      "home": "CHI",
+      "awayName": "Detroit Pistons",
+      "homeName": "Chicago Bulls",
+      "statusAtCapture": "upcoming",
+      "provider": "ActionNetwork (Consensus)",
+      "international": {
+        "spreadFavorite": "away",
+        "spread": 3.5,
+        "spreadFromHome": 3.5,
+        "spreadText": "DET -3.5",
+        "total": 226.5,
+        "totalText": "O/U 226.5"
+      },
+      "url": "https://www.actionnetwork.com/nba/odds"
+    },
+    {
       "gameId": "an-295645",
       "startTimeLocal": "2026-12-27T09:00:00+08:00",
       "startTime": "2026-12-27T01:00:00.000Z",
@@ -122,8 +142,8 @@
         "spread": 3.5,
         "spreadFromHome": -3.5,
         "spreadText": "DAL -3.5",
-        "total": 222.5,
-        "totalText": "O/U 222.5"
+        "total": 221.5,
+        "totalText": "O/U 221.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     },
