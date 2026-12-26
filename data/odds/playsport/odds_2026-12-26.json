@@ -4,7 +4,7 @@
   "league": "NBA",
   "scheduleDate": "2026-12-26",
   "scheduleTimezone": "Asia/Shanghai",
-  "capturedAt": "2026-12-25T22:57:29.280Z",
+  "capturedAt": "2026-12-26T03:03:28.673Z",
   "marketLabel": "ActionNetwork + ESPN / DraftKings 实时盘口",
   "games": [
     {
@@ -55,15 +55,15 @@
       "home": "LAL",
       "awayName": "Philadelphia 76ers",
       "homeName": "Los Angeles Lakers",
-      "statusAtCapture": "live",
+      "statusAtCapture": "finished",
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "home",
         "spread": 1.5,
         "spreadFromHome": -1.5,
         "spreadText": "LAL -1.5",
-        "total": 230.5,
-        "totalText": "O/U 230.5"
+        "total": 218.5,
+        "totalText": "O/U 218.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     },
@@ -75,15 +75,15 @@
       "home": "MIN",
       "awayName": "Oklahoma City Thunder",
       "homeName": "Minnesota Timberwolves",
-      "statusAtCapture": "upcoming",
+      "statusAtCapture": "live",
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "home",
-        "spread": 4.5,
-        "spreadFromHome": -4.5,
-        "spreadText": "MIN -4.5",
-        "total": 223.5,
-        "totalText": "O/U 223.5"
+        "spread": 1.5,
+        "spreadFromHome": -1.5,
+        "spreadText": "MIN -1.5",
+        "total": 217.5,
+        "totalText": "O/U 217.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     },
@@ -99,11 +99,11 @@
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "away",
-        "spread": 4.5,
-        "spreadFromHome": 4.5,
-        "spreadText": "DEN -4.5",
-        "total": 235.5,
-        "totalText": "O/U 235.5"
+        "spread": 3.5,
+        "spreadFromHome": 3.5,
+        "spreadText": "DEN -3.5",
+        "total": 236.5,
+        "totalText": "O/U 236.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     }
