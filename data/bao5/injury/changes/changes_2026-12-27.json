@@ -1,30 +1,30 @@
 {
-  "generatedAt": "2026-12-27T14:07:36.751Z",
+  "generatedAt": "2026-12-27T17:20:24.121Z",
   "serverDate": "2026-12-27",
   "requestedDate": "2026-12-28",
   "available": true,
   "season": "2026-27",
   "source": "ak-static.cms.nba.com",
   "sourceLabel": "NBA官方伤病报告",
-  "updatedAt": "2026-12-27T09:00:00",
+  "updatedAt": "2026-12-27T12:15:00",
   "counts": {
     "total": 734,
-    "available": 594,
-    "probable": 3,
+    "available": 596,
+    "probable": 2,
     "out": 126,
     "doubtful": 4,
-    "questionable": 7
+    "questionable": 6
   },
   "provenance": {
-    "officialCount": 58,
-    "projectedCount": 257,
+    "officialCount": 66,
+    "projectedCount": 276,
     "filledCount": 0,
     "fallbackSource": "none"
   },
-  "message": "已读取官方伤病报告（12月27日 09:00 发布）：列出58人，今日出战的另外257人未被列入（视为可出战）；其余球队按各自最近一次官方结论显示。",
+  "message": "已读取官方伤病报告（12月27日 12:15 发布）：列出66人，今日出战的另外276人未被列入（视为可出战）；其余球队按各自最近一次官方结论显示。",
   "baseline": false,
   "previousDate": "2026-12-26",
-  "changeCount": 151,
+  "changeCount": 144,
   "changes": [
     {
       "kind": "newInjury",
@@ -122,8 +122,8 @@
       "from": "available",
       "to": "questionable",
       "probability": "50%",
-      "detail": "ESPN伤病名单：Porter (hip) won't return to Saturday's game against Toronto.",
-      "source": "ESPN",
+      "detail": "NBA官方伤病报告：出战成疑（左髋部酸痛）",
+      "source": "NBA官方",
       "name": null,
       "englishName": null,
       "team": null,
@@ -243,21 +243,6 @@
       "to": "out",
       "probability": "0%",
       "detail": "上次官方报告 12月26日：缺阵 · 发展联盟双向合同",
-      "source": "NBA官方",
-      "name": null,
-      "englishName": null,
-      "team": null,
-      "teamName": null,
-      "position": null,
-      "energy": null
-    },
-    {
-      "kind": "newInjury",
-      "id": "1642276",
-      "from": "available",
-      "to": "questionable",
-      "probability": "50%",
-      "detail": "NBA官方伤病报告：出战成疑（左腿筋酸痛）",
       "source": "NBA官方",
       "name": null,
       "englishName": null,
@@ -482,7 +467,7 @@
       "from": "questionable",
       "to": "out",
       "probability": "0%",
-      "detail": "上次官方报告 12月26日：缺阵（脑震荡）",
+      "detail": "NBA官方伤病报告：缺阵（脑震荡）",
       "source": "NBA官方",
       "name": null,
       "englishName": null,
@@ -543,6 +528,21 @@
       "to": "out",
       "probability": "0%",
       "detail": "上次官方报告 12月26日：缺阵（右足部）",
+      "source": "NBA官方",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
+      "kind": "cleared",
+      "id": "1627747",
+      "from": "out",
+      "to": "available",
+      "probability": "100%",
+      "detail": "NBA官方伤病报告：可以出战 · 左",
       "source": "NBA官方",
       "name": null,
       "englishName": null,
@@ -748,21 +748,6 @@
     },
     {
       "kind": "improved",
-      "id": "1627747",
-      "from": "out",
-      "to": "probable",
-      "probability": "75%",
-      "detail": "NBA官方伤病报告：大概率出战 · 左",
-      "source": "NBA官方",
-      "name": null,
-      "englishName": null,
-      "team": null,
-      "teamName": null,
-      "position": null,
-      "energy": null
-    },
-    {
-      "kind": "improved",
       "id": "1629013",
       "from": "out",
       "to": "questionable",
@@ -782,7 +767,7 @@
       "from": "out",
       "to": "doubtful",
       "probability": "25%",
-      "detail": "NBA官方伤病报告：小概率出战（右股四头肌）",
+      "detail": "NBA官方伤病报告：小概率出战（右股四头肌挫伤）",
       "source": "NBA官方",
       "name": null,
       "englishName": null,
@@ -920,19 +905,6 @@
     },
     {
       "kind": "detailChanged",
-      "id": "1628371",
-      "from": "out",
-      "to": "out",
-      "note": "上次官方报告 12月26日：缺阵（左膝盖）",
-      "name": null,
-      "englishName": null,
-      "team": null,
-      "teamName": null,
-      "position": null,
-      "energy": null
-    },
-    {
-      "kind": "detailChanged",
       "id": "1628415",
       "from": "out",
       "to": "out",
@@ -963,19 +935,6 @@
       "from": "out",
       "to": "out",
       "note": "上次官方报告 12月26日：缺阵（左手指扭伤）",
-      "name": null,
-      "englishName": null,
-      "team": null,
-      "teamName": null,
-      "position": null,
-      "energy": null
-    },
-    {
-      "kind": "detailChanged",
-      "id": "1629048",
-      "from": "out",
-      "to": "out",
-      "note": "上次官方报告 12月26日：缺阵 · 左",
       "name": null,
       "englishName": null,
       "team": null,
@@ -1093,19 +1052,6 @@
       "from": "out",
       "to": "out",
       "note": "上次官方报告 12月26日：缺阵（左脚踝骨折）",
-      "name": null,
-      "englishName": null,
-      "team": null,
-      "teamName": null,
-      "position": null,
-      "energy": null
-    },
-    {
-      "kind": "detailChanged",
-      "id": "1630532",
-      "from": "out",
-      "to": "out",
-      "note": "上次官方报告 12月26日：缺阵（左脚踝扭伤）",
       "name": null,
       "englishName": null,
       "team": null,
@@ -1236,19 +1182,6 @@
       "from": "out",
       "to": "out",
       "note": "上次官方报告 12月26日：缺阵（左跟腱肌腱炎）",
-      "name": null,
-      "englishName": null,
-      "team": null,
-      "teamName": null,
-      "position": null,
-      "energy": null
-    },
-    {
-      "kind": "detailChanged",
-      "id": "1631094",
-      "from": "out",
-      "to": "out",
-      "note": "上次官方报告 12月26日：缺阵（右脚踝）",
       "name": null,
       "englishName": null,
       "team": null,
@@ -1739,19 +1672,6 @@
     },
     {
       "kind": "detailChanged",
-      "id": "1642869",
-      "from": "out",
-      "to": "out",
-      "note": "上次官方报告 12月26日：缺阵（右腿筋）",
-      "name": null,
-      "englishName": null,
-      "team": null,
-      "teamName": null,
-      "position": null,
-      "energy": null
-    },
-    {
-      "kind": "detailChanged",
       "id": "1642879",
       "from": "out",
       "to": "out",
@@ -1960,19 +1880,6 @@
     },
     {
       "kind": "detailChanged",
-      "id": "1643593",
-      "from": "out",
-      "to": "out",
-      "note": "上次官方报告 12月26日：缺阵（左脚踝）",
-      "name": null,
-      "englishName": null,
-      "team": null,
-      "teamName": null,
-      "position": null,
-      "energy": null
-    },
-    {
-      "kind": "detailChanged",
       "id": "1643640",
       "from": "out",
       "to": "out",
@@ -2106,17 +2013,17 @@
     {
       "field": "updatedAt",
       "from": "2026-12-26T00:00:00",
-      "to": "2026-12-27T09:00:00"
+      "to": "2026-12-27T12:15:00"
     },
     {
       "field": "officialCount",
       "from": 83,
-      "to": 58
+      "to": 66
     },
     {
       "field": "projectedCount",
       "from": 313,
-      "to": 257
+      "to": 276
     }
   ]
 }

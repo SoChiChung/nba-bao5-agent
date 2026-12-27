@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T14:07:36.751Z",
+  "updatedAt": "2026-12-27T17:20:24.121Z",
   "serverDate": "2026-12-27",
   "requestedDate": "2026-12-28",
   "available": true,
@@ -8,23 +8,23 @@
   "sourceLabel": "NBA官方伤病报告",
   "counts": {
     "total": 734,
-    "available": 594,
-    "probable": 3,
+    "available": 596,
+    "probable": 2,
     "out": 126,
     "doubtful": 4,
-    "questionable": 7
+    "questionable": 6
   },
   "provenance": {
-    "officialCount": 58,
-    "projectedCount": 257,
+    "officialCount": 66,
+    "projectedCount": 276,
     "filledCount": 0,
     "fallbackSource": "none"
   },
   "snapshotFile": "snapshots/injuries_2026-12-27.json",
   "changesFile": "changes/changes_2026-12-27.json",
   "previousDate": "2026-12-26",
-  "changeCount": 151,
-  "restrictedCount": 140,
+  "changeCount": 144,
+  "restrictedCount": 138,
   "restricted": [
     {
       "id": "201942",
@@ -241,7 +241,7 @@
       "key": "out",
       "label": "缺阵",
       "probability": "0%",
-      "detail": "上次官方报告 12月26日：缺阵（左膝盖）",
+      "detail": "NBA官方伤病报告：缺阵（左膝盖）",
       "source": "NBA官方",
       "name": null,
       "englishName": null,
@@ -367,7 +367,7 @@
       "key": "out",
       "label": "缺阵",
       "probability": "0%",
-      "detail": "上次官方报告 12月26日：缺阵 · 左",
+      "detail": "NBA官方伤病报告：缺阵 · 左",
       "source": "NBA官方",
       "name": null,
       "englishName": null,
@@ -535,7 +535,7 @@
       "key": "out",
       "label": "缺阵",
       "probability": "0%",
-      "detail": "上次官方报告 12月26日：缺阵（左脚踝扭伤）",
+      "detail": "NBA官方伤病报告：缺阵（左脚踝扭伤）",
       "source": "NBA官方",
       "name": null,
       "englishName": null,
@@ -703,7 +703,7 @@
       "key": "out",
       "label": "缺阵",
       "probability": "0%",
-      "detail": "上次官方报告 12月26日：缺阵（右脚踝）",
+      "detail": "NBA官方伤病报告：缺阵（右脚踝扭伤）",
       "source": "NBA官方",
       "name": null,
       "englishName": null,
@@ -1361,7 +1361,7 @@
       "key": "out",
       "label": "缺阵",
       "probability": "0%",
-      "detail": "上次官方报告 12月26日：缺阵（脑震荡）",
+      "detail": "NBA官方伤病报告：缺阵（脑震荡）",
       "source": "NBA官方",
       "name": null,
       "englishName": null,
@@ -1389,7 +1389,7 @@
       "key": "out",
       "label": "缺阵",
       "probability": "0%",
-      "detail": "上次官方报告 12月26日：缺阵（右腿筋）",
+      "detail": "NBA官方伤病报告：缺阵（右腿筋）",
       "source": "NBA官方",
       "name": null,
       "englishName": null,
@@ -1739,7 +1739,7 @@
       "key": "out",
       "label": "缺阵",
       "probability": "0%",
-      "detail": "上次官方报告 12月26日：缺阵（左脚踝）",
+      "detail": "NBA官方伤病报告：缺阵（左脚踝）",
       "source": "NBA官方",
       "name": null,
       "englishName": null,
@@ -1809,7 +1809,7 @@
       "key": "doubtful",
       "label": "小概率出战",
       "probability": "25%",
-      "detail": "NBA官方伤病报告：小概率出战（右股四头肌）",
+      "detail": "NBA官方伤病报告：小概率出战（右股四头肌挫伤）",
       "source": "NBA官方",
       "name": null,
       "englishName": null,
@@ -1877,10 +1877,10 @@
     {
       "id": "1629645",
       "key": "questionable",
-      "label": "每日观察",
+      "label": "出战成疑",
       "probability": "50%",
-      "detail": "ESPN伤病名单：Porter (hip) won't return to Saturday's game against Toronto.",
-      "source": "ESPN",
+      "detail": "NBA官方伤病报告：出战成疑（左髋部酸痛）",
+      "source": "NBA官方",
       "name": null,
       "englishName": null,
       "team": null,
@@ -1894,20 +1894,6 @@
       "label": "出战成疑",
       "probability": "50%",
       "detail": "NBA官方伤病报告：出战成疑（右足部）",
-      "source": "NBA官方",
-      "name": null,
-      "englishName": null,
-      "team": null,
-      "teamName": null,
-      "position": null,
-      "energy": null
-    },
-    {
-      "id": "1642276",
-      "key": "questionable",
-      "label": "出战成疑",
-      "probability": "50%",
-      "detail": "NBA官方伤病报告：出战成疑（左腿筋酸痛）",
       "source": "NBA官方",
       "name": null,
       "englishName": null,
@@ -1959,20 +1945,6 @@
       "energy": null
     },
     {
-      "id": "1627747",
-      "key": "probable",
-      "label": "大概率出战",
-      "probability": "75%",
-      "detail": "NBA官方伤病报告：大概率出战 · 左",
-      "source": "NBA官方",
-      "name": null,
-      "englishName": null,
-      "team": null,
-      "teamName": null,
-      "position": null,
-      "energy": null
-    },
-    {
       "id": "1631095",
       "key": "probable",
       "label": "大概率出战",
@@ -1987,5 +1959,5 @@
       "energy": null
     }
   ],
-  "message": "已读取官方伤病报告（12月27日 09:00 发布）：列出58人，今日出战的另外257人未被列入（视为可出战）；其余球队按各自最近一次官方结论显示。"
+  "message": "已读取官方伤病报告（12月27日 12:15 发布）：列出66人，今日出战的另外276人未被列入（视为可出战）；其余球队按各自最近一次官方结论显示。"
 }
