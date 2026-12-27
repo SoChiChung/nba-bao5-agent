@@ -1,0 +1,4030 @@
+{
+  "generatedAt": "2026-12-27T11:33:40.121Z",
+  "dates": [
+    "2026-12-19",
+    "2026-12-20",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-26"
+  ],
+  "holdoutDates": [
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-26"
+  ],
+  "summary": {
+    "planA": {
+      "label": "Plan A",
+      "ref": "exp/plan-a-replacement-floor",
+      "commit": "1fbd422",
+      "week7Total": 1277.4,
+      "week7Avg": 182.5,
+      "avgRank": 119.9,
+      "top50": 1,
+      "top100": 4,
+      "busts": 2,
+      "zeros": 0,
+      "weekErr": {
+        "n": 1652,
+        "mae": 7.886,
+        "rmse": 10.524,
+        "bias": -2.252
+      },
+      "holdErr": {
+        "n": 999,
+        "mae": 8.234,
+        "rmse": 11.196,
+        "bias": -2.962
+      },
+      "posHold": {
+        "C": {
+          "n": 206,
+          "mae": 7.847,
+          "rmse": 10.855,
+          "bias": -2.235
+        },
+        "PF": {
+          "n": 211,
+          "mae": 8.56,
+          "rmse": 12.345,
+          "bias": -4.022
+        },
+        "SF": {
+          "n": 200,
+          "mae": 7.682,
+          "rmse": 9.824,
+          "bias": -2.65
+        },
+        "SG": {
+          "n": 198,
+          "mae": 7.795,
+          "rmse": 10.367,
+          "bias": -2.729
+        },
+        "PG": {
+          "n": 184,
+          "mae": 9.367,
+          "rmse": 12.386,
+          "bias": -3.148
+        }
+      },
+      "prior24": 3827,
+      "cum31Total": 5104.4,
+      "cum31Avg": 164.7,
+      "days": [
+        {
+          "dateKey": "2026-12-19",
+          "games": 12,
+          "entrants": 372,
+          "top50Line": 197.6,
+          "expected": 193.9,
+          "energy": 150,
+          "actualTotal": 140.5,
+          "rank": 252,
+          "picks": [
+            {
+              "id": "1641709",
+              "name": "奥萨尔·汤普森",
+              "energy": 36,
+              "projected": 44.8,
+              "actual": 39.6
+            },
+            {
+              "id": "1642907",
+              "name": "塞德里克·考沃德",
+              "energy": 34,
+              "projected": 43.8,
+              "actual": 15
+            },
+            {
+              "id": "1642285",
+              "name": "卡梅隆·斯宾塞",
+              "energy": 27,
+              "projected": 37,
+              "actual": 36.5
+            },
+            {
+              "id": "1642276",
+              "name": "凯莱尔·韦尔",
+              "energy": 27,
+              "projected": 34.8,
+              "actual": 38.1
+            },
+            {
+              "id": "1643530",
+              "name": "阿代·马拉",
+              "energy": 26,
+              "projected": 33.5,
+              "actual": 11.3
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-20",
+          "games": 4,
+          "entrants": 361,
+          "top50Line": 216.5,
+          "expected": 189,
+          "energy": 150,
+          "actualTotal": 195.1,
+          "rank": 185,
+          "picks": [
+            {
+              "id": "1642843",
+              "name": "库珀·弗拉格",
+              "energy": 49,
+              "projected": 58,
+              "actual": 79.4
+            },
+            {
+              "id": "1630559",
+              "name": "奥斯汀·里夫斯",
+              "energy": 37,
+              "projected": 45.5,
+              "actual": 46.8
+            },
+            {
+              "id": "1629655",
+              "name": "丹尼尔·加福德",
+              "energy": 27,
+              "projected": 34.3,
+              "actual": 14
+            },
+            {
+              "id": "1630591",
+              "name": "杰伦·萨格斯",
+              "energy": 25,
+              "projected": 31.5,
+              "actual": 31.3
+            },
+            {
+              "id": "1630583",
+              "name": "桑迪·阿尔达马",
+              "energy": 12,
+              "projected": 19.7,
+              "actual": 23.6
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-21",
+          "games": 10,
+          "entrants": 358,
+          "top50Line": 205.2,
+          "expected": 191.6,
+          "energy": 150,
+          "actualTotal": 208.4,
+          "rank": 42,
+          "picks": [
+            {
+              "id": "203076",
+              "name": "安东尼·戴维斯",
+              "energy": 48,
+              "projected": 54.2,
+              "actual": 55.3
+            },
+            {
+              "id": "1642285",
+              "name": "卡梅隆·斯宾塞",
+              "energy": 27,
+              "projected": 39.2,
+              "actual": 29.7
+            },
+            {
+              "id": "1629638",
+              "name": "尼基尔·亚历山大·沃克",
+              "energy": 32,
+              "projected": 38.5,
+              "actual": 26.6
+            },
+            {
+              "id": "1642867",
+              "name": "科林·穆雷·博伊尔斯",
+              "energy": 24,
+              "projected": 33.4,
+              "actual": 60.6
+            },
+            {
+              "id": "1643412",
+              "name": "金斯顿·弗莱明斯",
+              "energy": 19,
+              "projected": 26.3,
+              "actual": 36.2
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-22",
+          "games": 10,
+          "entrants": 374,
+          "top50Line": 197.3,
+          "expected": 190,
+          "energy": 150,
+          "actualTotal": 184.9,
+          "rank": 90,
+          "picks": [
+            {
+              "id": "1643409",
+              "name": "卡梅隆·布泽尔",
+              "energy": 37,
+              "projected": 45.5,
+              "actual": 22.2
+            },
+            {
+              "id": "1630163",
+              "name": "拉梅洛·鲍尔",
+              "energy": 35,
+              "projected": 44.3,
+              "actual": 59.3
+            },
+            {
+              "id": "1642285",
+              "name": "卡梅隆·斯宾塞",
+              "energy": 29,
+              "projected": 38.3,
+              "actual": 33.1
+            },
+            {
+              "id": "1642276",
+              "name": "凯莱尔·韦尔",
+              "energy": 27,
+              "projected": 34.1,
+              "actual": 32
+            },
+            {
+              "id": "1630174",
+              "name": "阿隆·内史密斯",
+              "energy": 22,
+              "projected": 27.8,
+              "actual": 38.3
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-23",
+          "games": 3,
+          "entrants": 367,
+          "top50Line": 212.7,
+          "expected": 186.6,
+          "energy": 150,
+          "actualTotal": 206.3,
+          "rank": 65,
+          "picks": [
+            {
+              "id": "1642843",
+              "name": "库珀·弗拉格",
+              "energy": 52,
+              "projected": 60.6,
+              "actual": 54.1
+            },
+            {
+              "id": "201939",
+              "name": "斯蒂芬·库里",
+              "energy": 40,
+              "projected": 44.9,
+              "actual": 56.5
+            },
+            {
+              "id": "1642867",
+              "name": "科林·穆雷·博伊尔斯",
+              "energy": 25,
+              "projected": 37.7,
+              "actual": 59.2
+            },
+            {
+              "id": "1630583",
+              "name": "桑迪·阿尔达马",
+              "energy": 15,
+              "projected": 21.9,
+              "actual": 20.1
+            },
+            {
+              "id": "1629026",
+              "name": "肯里奇·威廉姆斯",
+              "energy": 18,
+              "projected": 21.5,
+              "actual": 16.4
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-24",
+          "games": 15,
+          "entrants": 383,
+          "top50Line": 196.1,
+          "expected": 180.8,
+          "energy": 150,
+          "actualTotal": 182.2,
+          "rank": 91,
+          "picks": [
+            {
+              "id": "1642843",
+              "name": "库珀·弗拉格",
+              "energy": 52,
+              "projected": 58.2,
+              "actual": 70.9
+            },
+            {
+              "id": "1626164",
+              "name": "德文·布克",
+              "energy": 38,
+              "projected": 43.1,
+              "actual": 29.9
+            },
+            {
+              "id": "1642867",
+              "name": "科林·穆雷·博伊尔斯",
+              "energy": 25,
+              "projected": 33.5,
+              "actual": 33.2
+            },
+            {
+              "id": "1631157",
+              "name": "瑞安·罗林斯",
+              "energy": 25,
+              "projected": 30.1,
+              "actual": 37
+            },
+            {
+              "id": "1642868",
+              "name": "卡特·布莱恩特",
+              "energy": 10,
+              "projected": 15.9,
+              "actual": 11.2
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-26",
+          "games": 5,
+          "entrants": 365,
+          "top50Line": 170,
+          "expected": 183.1,
+          "energy": 150,
+          "actualTotal": 160,
+          "rank": 114,
+          "picks": [
+            {
+              "id": "1630163",
+              "name": "拉梅洛·鲍尔",
+              "energy": 35,
+              "projected": 42.4,
+              "actual": 37.2
+            },
+            {
+              "id": "1641764",
+              "name": "布兰丁·波杰姆斯基",
+              "energy": 31,
+              "projected": 36.6,
+              "actual": 32.5
+            },
+            {
+              "id": "203497",
+              "name": "鲁迪·戈贝尔",
+              "energy": 28,
+              "projected": 35.4,
+              "actual": 27.1
+            },
+            {
+              "id": "1643530",
+              "name": "阿代·马拉",
+              "energy": 27,
+              "projected": 34.6,
+              "actual": 30
+            },
+            {
+              "id": "1628401",
+              "name": "德里克·怀特",
+              "energy": 29,
+              "projected": 34.1,
+              "actual": 33.2
+            }
+          ]
+        }
+      ]
+    },
+    "planB": {
+      "label": "Plan B",
+      "ref": "exp/plan-b-dnp-b2b-guard",
+      "commit": "a7ab61a",
+      "week7Total": 1344.9,
+      "week7Avg": 192.1,
+      "avgRank": 75.6,
+      "top50": 1,
+      "top100": 5,
+      "busts": 1,
+      "zeros": 0,
+      "weekErr": {
+        "n": 1652,
+        "mae": 7.84,
+        "rmse": 10.536,
+        "bias": -2.303
+      },
+      "holdErr": {
+        "n": 999,
+        "mae": 8.044,
+        "rmse": 11.08,
+        "bias": -2.65
+      },
+      "posHold": {
+        "C": {
+          "n": 206,
+          "mae": 7.566,
+          "rmse": 10.687,
+          "bias": -1.772
+        },
+        "PF": {
+          "n": 211,
+          "mae": 8.416,
+          "rmse": 12.19,
+          "bias": -3.62
+        },
+        "SF": {
+          "n": 200,
+          "mae": 7.437,
+          "rmse": 9.698,
+          "bias": -2.436
+        },
+        "SG": {
+          "n": 198,
+          "mae": 7.7,
+          "rmse": 10.37,
+          "bias": -2.584
+        },
+        "PG": {
+          "n": 184,
+          "mae": 9.182,
+          "rmse": 12.262,
+          "bias": -2.825
+        }
+      },
+      "prior24": 3935,
+      "cum31Total": 5279.9,
+      "cum31Avg": 170.3,
+      "days": [
+        {
+          "dateKey": "2026-12-19",
+          "games": 12,
+          "entrants": 372,
+          "top50Line": 197.6,
+          "expected": 208.1,
+          "energy": 148,
+          "actualTotal": 184.6,
+          "rank": 78,
+          "picks": [
+            {
+              "id": "1641709",
+              "name": "奥萨尔·汤普森",
+              "energy": 36,
+              "projected": 48.3,
+              "actual": 39.6
+            },
+            {
+              "id": "1642907",
+              "name": "塞德里克·考沃德",
+              "energy": 34,
+              "projected": 47,
+              "actual": 15
+            },
+            {
+              "id": "1642285",
+              "name": "卡梅隆·斯宾塞",
+              "energy": 27,
+              "projected": 39.8,
+              "actual": 36.5
+            },
+            {
+              "id": "1642276",
+              "name": "凯莱尔·韦尔",
+              "energy": 27,
+              "projected": 37.6,
+              "actual": 38.1
+            },
+            {
+              "id": "1642867",
+              "name": "科林·穆雷·博伊尔斯",
+              "energy": 24,
+              "projected": 35.4,
+              "actual": 55.4
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-20",
+          "games": 4,
+          "entrants": 361,
+          "top50Line": 216.5,
+          "expected": 201.2,
+          "energy": 150,
+          "actualTotal": 221,
+          "rank": 36,
+          "picks": [
+            {
+              "id": "1642843",
+              "name": "库珀·弗拉格",
+              "energy": 49,
+              "projected": 63.7,
+              "actual": 79.4
+            },
+            {
+              "id": "1630700",
+              "name": "戴森·丹尼尔斯",
+              "energy": 35,
+              "projected": 44.5,
+              "actual": 43.3
+            },
+            {
+              "id": "1629630",
+              "name": "贾·莫兰特",
+              "energy": 28,
+              "projected": 37.1,
+              "actual": 44.1
+            },
+            {
+              "id": "1641824",
+              "name": "马塔斯·布泽利斯",
+              "energy": 26,
+              "projected": 33.3,
+              "actual": 30.6
+            },
+            {
+              "id": "1630583",
+              "name": "桑迪·阿尔达马",
+              "energy": 12,
+              "projected": 22.6,
+              "actual": 23.6
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-21",
+          "games": 10,
+          "entrants": 358,
+          "top50Line": 205.2,
+          "expected": 207.5,
+          "energy": 148,
+          "actualTotal": 198.4,
+          "rank": 73,
+          "picks": [
+            {
+              "id": "203076",
+              "name": "安东尼·戴维斯",
+              "energy": 48,
+              "projected": 56.4,
+              "actual": 55.3
+            },
+            {
+              "id": "1642285",
+              "name": "卡梅隆·斯宾塞",
+              "energy": 27,
+              "projected": 42.2,
+              "actual": 29.7
+            },
+            {
+              "id": "1642867",
+              "name": "科林·穆雷·博伊尔斯",
+              "energy": 24,
+              "projected": 37.7,
+              "actual": 60.6
+            },
+            {
+              "id": "1643415",
+              "name": "布雷登·伯里斯",
+              "energy": 25,
+              "projected": 36.6,
+              "actual": 24.2
+            },
+            {
+              "id": "1631106",
+              "name": "塔里·伊森",
+              "energy": 24,
+              "projected": 34.6,
+              "actual": 28.6
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-22",
+          "games": 10,
+          "entrants": 374,
+          "top50Line": 197.3,
+          "expected": 199.4,
+          "energy": 150,
+          "actualTotal": 194.2,
+          "rank": 58,
+          "picks": [
+            {
+              "id": "1630559",
+              "name": "奥斯汀·里夫斯",
+              "energy": 40,
+              "projected": 51.8,
+              "actual": 24.4
+            },
+            {
+              "id": "1630163",
+              "name": "拉梅洛·鲍尔",
+              "energy": 35,
+              "projected": 47.3,
+              "actual": 59.3
+            },
+            {
+              "id": "1642907",
+              "name": "塞德里克·考沃德",
+              "energy": 35,
+              "projected": 45.4,
+              "actual": 36.8
+            },
+            {
+              "id": "203497",
+              "name": "鲁迪·戈贝尔",
+              "energy": 28,
+              "projected": 36,
+              "actual": 37.8
+            },
+            {
+              "id": "202696",
+              "name": "尼古拉·武切维奇",
+              "energy": 12,
+              "projected": 18.9,
+              "actual": 35.9
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-23",
+          "games": 3,
+          "entrants": 367,
+          "top50Line": 212.7,
+          "expected": 202.5,
+          "energy": 150,
+          "actualTotal": 206.3,
+          "rank": 65,
+          "picks": [
+            {
+              "id": "1642843",
+              "name": "库珀·弗拉格",
+              "energy": 52,
+              "projected": 65.2,
+              "actual": 54.1
+            },
+            {
+              "id": "201939",
+              "name": "斯蒂芬·库里",
+              "energy": 40,
+              "projected": 47,
+              "actual": 56.5
+            },
+            {
+              "id": "1642867",
+              "name": "科林·穆雷·博伊尔斯",
+              "energy": 25,
+              "projected": 42.1,
+              "actual": 59.2
+            },
+            {
+              "id": "1630583",
+              "name": "桑迪·阿尔达马",
+              "energy": 15,
+              "projected": 24.6,
+              "actual": 20.1
+            },
+            {
+              "id": "1629026",
+              "name": "肯里奇·威廉姆斯",
+              "energy": 18,
+              "projected": 23.6,
+              "actual": 16.4
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-24",
+          "games": 15,
+          "entrants": 383,
+          "top50Line": 196.1,
+          "expected": 187.2,
+          "energy": 150,
+          "actualTotal": 180.4,
+          "rank": 105,
+          "picks": [
+            {
+              "id": "1642843",
+              "name": "库珀·弗拉格",
+              "energy": 52,
+              "projected": 64.6,
+              "actual": 70.9
+            },
+            {
+              "id": "1642264",
+              "name": "斯蒂芬·卡斯尔",
+              "energy": 37,
+              "projected": 42.4,
+              "actual": 28.7
+            },
+            {
+              "id": "1643415",
+              "name": "布雷登·伯里斯",
+              "energy": 26,
+              "projected": 32.5,
+              "actual": 36.4
+            },
+            {
+              "id": "1642867",
+              "name": "科林·穆雷·博伊尔斯",
+              "energy": 25,
+              "projected": 31.8,
+              "actual": 33.2
+            },
+            {
+              "id": "1642868",
+              "name": "卡特·布莱恩特",
+              "energy": 10,
+              "projected": 15.9,
+              "actual": 11.2
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-26",
+          "games": 5,
+          "entrants": 365,
+          "top50Line": 170,
+          "expected": 194.4,
+          "energy": 150,
+          "actualTotal": 160,
+          "rank": 114,
+          "picks": [
+            {
+              "id": "1630163",
+              "name": "拉梅洛·鲍尔",
+              "energy": 35,
+              "projected": 45.3,
+              "actual": 37.2
+            },
+            {
+              "id": "1641764",
+              "name": "布兰丁·波杰姆斯基",
+              "energy": 31,
+              "projected": 38.7,
+              "actual": 32.5
+            },
+            {
+              "id": "1628401",
+              "name": "德里克·怀特",
+              "energy": 29,
+              "projected": 37.3,
+              "actual": 33.2
+            },
+            {
+              "id": "203497",
+              "name": "鲁迪·戈贝尔",
+              "energy": 28,
+              "projected": 37.3,
+              "actual": 27.1
+            },
+            {
+              "id": "1643530",
+              "name": "阿代·马拉",
+              "energy": 27,
+              "projected": 35.8,
+              "actual": 30
+            }
+          ]
+        }
+      ]
+    },
+    "planC": {
+      "label": "Plan C",
+      "ref": "exp/plan-c-mode-selector",
+      "commit": "c054d3b",
+      "week7Total": 1345,
+      "week7Avg": 192.1,
+      "avgRank": 90.4,
+      "top50": 2,
+      "top100": 5,
+      "busts": 1,
+      "zeros": 0,
+      "weekErr": {
+        "n": 1652,
+        "mae": 8.071,
+        "rmse": 10.692,
+        "bias": -2.939
+      },
+      "holdErr": {
+        "n": 999,
+        "mae": 8.312,
+        "rmse": 11.275,
+        "bias": -3.383
+      },
+      "posHold": {
+        "C": {
+          "n": 206,
+          "mae": 7.958,
+          "rmse": 10.92,
+          "bias": -2.616
+        },
+        "PF": {
+          "n": 211,
+          "mae": 8.718,
+          "rmse": 12.508,
+          "bias": -4.406
+        },
+        "SF": {
+          "n": 200,
+          "mae": 7.805,
+          "rmse": 9.945,
+          "bias": -3.13
+        },
+        "SG": {
+          "n": 198,
+          "mae": 7.739,
+          "rmse": 10.399,
+          "bias": -3.199
+        },
+        "PG": {
+          "n": 184,
+          "mae": 9.41,
+          "rmse": 12.386,
+          "bias": -3.545
+        }
+      },
+      "prior24": 3869.1,
+      "cum31Total": 5214.1,
+      "cum31Avg": 168.2,
+      "days": [
+        {
+          "dateKey": "2026-12-19",
+          "games": 12,
+          "entrants": 372,
+          "top50Line": 197.6,
+          "expected": 203.2,
+          "energy": 149,
+          "actualTotal": 183.8,
+          "rank": 80,
+          "picks": [
+            {
+              "id": "1641709",
+              "name": "奥萨尔·汤普森",
+              "energy": 36,
+              "projected": 47.5,
+              "actual": 39.6
+            },
+            {
+              "id": "1642907",
+              "name": "塞德里克·考沃德",
+              "energy": 34,
+              "projected": 46.2,
+              "actual": 15
+            },
+            {
+              "id": "1628401",
+              "name": "德里克·怀特",
+              "energy": 28,
+              "projected": 38.3,
+              "actual": 35.7
+            },
+            {
+              "id": "1642276",
+              "name": "凯莱尔·韦尔",
+              "energy": 27,
+              "projected": 36.7,
+              "actual": 38.1
+            },
+            {
+              "id": "1642867",
+              "name": "科林·穆雷·博伊尔斯",
+              "energy": 24,
+              "projected": 34.5,
+              "actual": 55.4
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-20",
+          "games": 4,
+          "entrants": 361,
+          "top50Line": 216.5,
+          "expected": 201.8,
+          "energy": 150,
+          "actualTotal": 221,
+          "rank": 36,
+          "picks": [
+            {
+              "id": "1642843",
+              "name": "库珀·弗拉格",
+              "energy": 49,
+              "projected": 63.7,
+              "actual": 79.4
+            },
+            {
+              "id": "1630700",
+              "name": "戴森·丹尼尔斯",
+              "energy": 35,
+              "projected": 44.2,
+              "actual": 43.3
+            },
+            {
+              "id": "1629630",
+              "name": "贾·莫兰特",
+              "energy": 28,
+              "projected": 37,
+              "actual": 44.1
+            },
+            {
+              "id": "1641824",
+              "name": "马塔斯·布泽利斯",
+              "energy": 26,
+              "projected": 35.2,
+              "actual": 30.6
+            },
+            {
+              "id": "1630583",
+              "name": "桑迪·阿尔达马",
+              "energy": 12,
+              "projected": 21.7,
+              "actual": 23.6
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-21",
+          "games": 10,
+          "entrants": 358,
+          "top50Line": 205.2,
+          "expected": 202.3,
+          "energy": 150,
+          "actualTotal": 191.8,
+          "rank": 100,
+          "picks": [
+            {
+              "id": "1628369",
+              "name": "杰森·塔图姆",
+              "energy": 47,
+              "projected": 54.2,
+              "actual": 53.8
+            },
+            {
+              "id": "1642285",
+              "name": "卡梅隆·斯宾塞",
+              "energy": 27,
+              "projected": 40.2,
+              "actual": 29.7
+            },
+            {
+              "id": "1642867",
+              "name": "科林·穆雷·博伊尔斯",
+              "energy": 24,
+              "projected": 36.2,
+              "actual": 60.6
+            },
+            {
+              "id": "1642852",
+              "name": "德里克·奎因",
+              "energy": 27,
+              "projected": 36.2,
+              "actual": 23.5
+            },
+            {
+              "id": "1643415",
+              "name": "布雷登·伯里斯",
+              "energy": 25,
+              "projected": 35.5,
+              "actual": 24.2
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-22",
+          "games": 10,
+          "entrants": 374,
+          "top50Line": 197.3,
+          "expected": 199.3,
+          "energy": 150,
+          "actualTotal": 152.1,
+          "rank": 246,
+          "picks": [
+            {
+              "id": "1630559",
+              "name": "奥斯汀·里夫斯",
+              "energy": 40,
+              "projected": 51.8,
+              "actual": 24.4
+            },
+            {
+              "id": "1643409",
+              "name": "卡梅隆·布泽尔",
+              "energy": 37,
+              "projected": 48.5,
+              "actual": 22.2
+            },
+            {
+              "id": "1642907",
+              "name": "塞德里克·考沃德",
+              "energy": 35,
+              "projected": 46.5,
+              "actual": 36.8
+            },
+            {
+              "id": "1642856",
+              "name": "叶戈尔·杰明",
+              "energy": 19,
+              "projected": 27.3,
+              "actual": 28.4
+            },
+            {
+              "id": "1629651",
+              "name": "尼古拉斯·克拉克斯顿",
+              "energy": 19,
+              "projected": 25.2,
+              "actual": 40.3
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-23",
+          "games": 3,
+          "entrants": 367,
+          "top50Line": 212.7,
+          "expected": 198.5,
+          "energy": 150,
+          "actualTotal": 206.3,
+          "rank": 65,
+          "picks": [
+            {
+              "id": "1642843",
+              "name": "库珀·弗拉格",
+              "energy": 52,
+              "projected": 65.2,
+              "actual": 54.1
+            },
+            {
+              "id": "201939",
+              "name": "斯蒂芬·库里",
+              "energy": 40,
+              "projected": 46.7,
+              "actual": 56.5
+            },
+            {
+              "id": "1642867",
+              "name": "科林·穆雷·博伊尔斯",
+              "energy": 25,
+              "projected": 40,
+              "actual": 59.2
+            },
+            {
+              "id": "1629026",
+              "name": "肯里奇·威廉姆斯",
+              "energy": 18,
+              "projected": 23.5,
+              "actual": 16.4
+            },
+            {
+              "id": "1630583",
+              "name": "桑迪·阿尔达马",
+              "energy": 15,
+              "projected": 23.1,
+              "actual": 20.1
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-24",
+          "games": 15,
+          "entrants": 383,
+          "top50Line": 196.1,
+          "expected": 185.5,
+          "energy": 150,
+          "actualTotal": 180.4,
+          "rank": 105,
+          "picks": [
+            {
+              "id": "1642843",
+              "name": "库珀·弗拉格",
+              "energy": 52,
+              "projected": 64.6,
+              "actual": 70.9
+            },
+            {
+              "id": "1642264",
+              "name": "斯蒂芬·卡斯尔",
+              "energy": 37,
+              "projected": 42.4,
+              "actual": 28.7
+            },
+            {
+              "id": "1643415",
+              "name": "布雷登·伯里斯",
+              "energy": 26,
+              "projected": 32.5,
+              "actual": 36.4
+            },
+            {
+              "id": "1642867",
+              "name": "科林·穆雷·博伊尔斯",
+              "energy": 25,
+              "projected": 31.6,
+              "actual": 33.2
+            },
+            {
+              "id": "1642868",
+              "name": "卡特·布莱恩特",
+              "energy": 10,
+              "projected": 14.4,
+              "actual": 11.2
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-26",
+          "games": 5,
+          "entrants": 365,
+          "top50Line": 170,
+          "expected": 190.7,
+          "energy": 150,
+          "actualTotal": 209.6,
+          "rank": 1,
+          "picks": [
+            {
+              "id": "1628983",
+              "name": "谢伊·吉尔杰斯-亚历山大",
+              "energy": 47,
+              "projected": 54,
+              "actual": 66.3
+            },
+            {
+              "id": "1630163",
+              "name": "拉梅洛·鲍尔",
+              "energy": 35,
+              "projected": 43.9,
+              "actual": 37.2
+            },
+            {
+              "id": "1629661",
+              "name": "卡梅伦·约翰逊",
+              "energy": 23,
+              "projected": 31.4,
+              "actual": 32
+            },
+            {
+              "id": "1642272",
+              "name": "贾里德·麦凯恩",
+              "energy": 23,
+              "projected": 30.9,
+              "actual": 40.5
+            },
+            {
+              "id": "1627884",
+              "name": "小德里克·琼斯",
+              "energy": 22,
+              "projected": 30.5,
+              "actual": 33.6
+            }
+          ]
+        }
+      ]
+    },
+    "planD": {
+      "label": "Plan D",
+      "ref": "exp/plan-d-legacy-main",
+      "commit": "395319c",
+      "week7Total": 1293.5,
+      "week7Avg": 184.8,
+      "avgRank": 107.4,
+      "top50": 1,
+      "top100": 4,
+      "busts": 1,
+      "zeros": 0,
+      "weekErr": {
+        "n": 1652,
+        "mae": 8.06,
+        "rmse": 10.694,
+        "bias": -2.937
+      },
+      "holdErr": {
+        "n": 999,
+        "mae": 8.306,
+        "rmse": 11.276,
+        "bias": -3.384
+      },
+      "posHold": {
+        "C": {
+          "n": 206,
+          "mae": 7.92,
+          "rmse": 10.9,
+          "bias": -2.612
+        },
+        "PF": {
+          "n": 211,
+          "mae": 8.678,
+          "rmse": 12.446,
+          "bias": -4.405
+        },
+        "SF": {
+          "n": 200,
+          "mae": 7.789,
+          "rmse": 9.977,
+          "bias": -3.106
+        },
+        "SG": {
+          "n": 198,
+          "mae": 7.793,
+          "rmse": 10.441,
+          "bias": -3.201
+        },
+        "PG": {
+          "n": 184,
+          "mae": 9.426,
+          "rmse": 12.417,
+          "bias": -3.574
+        }
+      },
+      "prior24": 3917.1,
+      "cum31Total": 5210.6,
+      "cum31Avg": 168.1,
+      "days": [
+        {
+          "dateKey": "2026-12-19",
+          "games": 12,
+          "entrants": 372,
+          "top50Line": 197.6,
+          "expected": 208.1,
+          "energy": 148,
+          "actualTotal": 184.6,
+          "rank": 78,
+          "picks": [
+            {
+              "id": "1641709",
+              "name": "奥萨尔·汤普森",
+              "energy": 36,
+              "projected": 48.3,
+              "actual": 39.6
+            },
+            {
+              "id": "1642907",
+              "name": "塞德里克·考沃德",
+              "energy": 34,
+              "projected": 47,
+              "actual": 15
+            },
+            {
+              "id": "1642285",
+              "name": "卡梅隆·斯宾塞",
+              "energy": 27,
+              "projected": 39.8,
+              "actual": 36.5
+            },
+            {
+              "id": "1642276",
+              "name": "凯莱尔·韦尔",
+              "energy": 27,
+              "projected": 37.6,
+              "actual": 38.1
+            },
+            {
+              "id": "1642867",
+              "name": "科林·穆雷·博伊尔斯",
+              "energy": 24,
+              "projected": 35.4,
+              "actual": 55.4
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-20",
+          "games": 4,
+          "entrants": 361,
+          "top50Line": 216.5,
+          "expected": 202.9,
+          "energy": 150,
+          "actualTotal": 221,
+          "rank": 36,
+          "picks": [
+            {
+              "id": "1642843",
+              "name": "库珀·弗拉格",
+              "energy": 49,
+              "projected": 63.7,
+              "actual": 79.4
+            },
+            {
+              "id": "1630700",
+              "name": "戴森·丹尼尔斯",
+              "energy": 35,
+              "projected": 44.5,
+              "actual": 43.3
+            },
+            {
+              "id": "1629630",
+              "name": "贾·莫兰特",
+              "energy": 28,
+              "projected": 37.1,
+              "actual": 44.1
+            },
+            {
+              "id": "1641824",
+              "name": "马塔斯·布泽利斯",
+              "energy": 26,
+              "projected": 35,
+              "actual": 30.6
+            },
+            {
+              "id": "1630583",
+              "name": "桑迪·阿尔达马",
+              "energy": 12,
+              "projected": 22.6,
+              "actual": 23.6
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-21",
+          "games": 10,
+          "entrants": 358,
+          "top50Line": 205.2,
+          "expected": 207.5,
+          "energy": 148,
+          "actualTotal": 198.4,
+          "rank": 73,
+          "picks": [
+            {
+              "id": "203076",
+              "name": "安东尼·戴维斯",
+              "energy": 48,
+              "projected": 56.4,
+              "actual": 55.3
+            },
+            {
+              "id": "1642285",
+              "name": "卡梅隆·斯宾塞",
+              "energy": 27,
+              "projected": 42.2,
+              "actual": 29.7
+            },
+            {
+              "id": "1642867",
+              "name": "科林·穆雷·博伊尔斯",
+              "energy": 24,
+              "projected": 37.7,
+              "actual": 60.6
+            },
+            {
+              "id": "1643415",
+              "name": "布雷登·伯里斯",
+              "energy": 25,
+              "projected": 36.6,
+              "actual": 24.2
+            },
+            {
+              "id": "1631106",
+              "name": "塔里·伊森",
+              "energy": 24,
+              "projected": 34.6,
+              "actual": 28.6
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-22",
+          "games": 10,
+          "entrants": 374,
+          "top50Line": 197.3,
+          "expected": 203.1,
+          "energy": 150,
+          "actualTotal": 142.8,
+          "rank": 281,
+          "picks": [
+            {
+              "id": "1630559",
+              "name": "奥斯汀·里夫斯",
+              "energy": 40,
+              "projected": 51.8,
+              "actual": 24.4
+            },
+            {
+              "id": "1643409",
+              "name": "卡梅隆·布泽尔",
+              "energy": 37,
+              "projected": 49,
+              "actual": 22.2
+            },
+            {
+              "id": "1642907",
+              "name": "塞德里克·考沃德",
+              "energy": 35,
+              "projected": 47.7,
+              "actual": 36.8
+            },
+            {
+              "id": "1643415",
+              "name": "布雷登·伯里斯",
+              "energy": 26,
+              "projected": 35.7,
+              "actual": 23.5
+            },
+            {
+              "id": "202696",
+              "name": "尼古拉·武切维奇",
+              "energy": 12,
+              "projected": 18.9,
+              "actual": 35.9
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-23",
+          "games": 3,
+          "entrants": 367,
+          "top50Line": 212.7,
+          "expected": 202.5,
+          "energy": 150,
+          "actualTotal": 206.3,
+          "rank": 65,
+          "picks": [
+            {
+              "id": "1642843",
+              "name": "库珀·弗拉格",
+              "energy": 52,
+              "projected": 65.2,
+              "actual": 54.1
+            },
+            {
+              "id": "201939",
+              "name": "斯蒂芬·库里",
+              "energy": 40,
+              "projected": 47,
+              "actual": 56.5
+            },
+            {
+              "id": "1642867",
+              "name": "科林·穆雷·博伊尔斯",
+              "energy": 25,
+              "projected": 42.1,
+              "actual": 59.2
+            },
+            {
+              "id": "1630583",
+              "name": "桑迪·阿尔达马",
+              "energy": 15,
+              "projected": 24.6,
+              "actual": 20.1
+            },
+            {
+              "id": "1629026",
+              "name": "肯里奇·威廉姆斯",
+              "energy": 18,
+              "projected": 23.6,
+              "actual": 16.4
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-24",
+          "games": 15,
+          "entrants": 383,
+          "top50Line": 196.1,
+          "expected": 188.9,
+          "energy": 150,
+          "actualTotal": 180.4,
+          "rank": 105,
+          "picks": [
+            {
+              "id": "1642843",
+              "name": "库珀·弗拉格",
+              "energy": 52,
+              "projected": 64.6,
+              "actual": 70.9
+            },
+            {
+              "id": "1642264",
+              "name": "斯蒂芬·卡斯尔",
+              "energy": 37,
+              "projected": 42.4,
+              "actual": 28.7
+            },
+            {
+              "id": "1642867",
+              "name": "科林·穆雷·博伊尔斯",
+              "energy": 25,
+              "projected": 33.5,
+              "actual": 33.2
+            },
+            {
+              "id": "1643415",
+              "name": "布雷登·伯里斯",
+              "energy": 26,
+              "projected": 32.5,
+              "actual": 36.4
+            },
+            {
+              "id": "1642868",
+              "name": "卡特·布莱恩特",
+              "energy": 10,
+              "projected": 15.9,
+              "actual": 11.2
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-26",
+          "games": 5,
+          "entrants": 365,
+          "top50Line": 170,
+          "expected": 194.4,
+          "energy": 150,
+          "actualTotal": 160,
+          "rank": 114,
+          "picks": [
+            {
+              "id": "1630163",
+              "name": "拉梅洛·鲍尔",
+              "energy": 35,
+              "projected": 45.3,
+              "actual": 37.2
+            },
+            {
+              "id": "1641764",
+              "name": "布兰丁·波杰姆斯基",
+              "energy": 31,
+              "projected": 38.7,
+              "actual": 32.5
+            },
+            {
+              "id": "1628401",
+              "name": "德里克·怀特",
+              "energy": 29,
+              "projected": 37.3,
+              "actual": 33.2
+            },
+            {
+              "id": "203497",
+              "name": "鲁迪·戈贝尔",
+              "energy": 28,
+              "projected": 37.3,
+              "actual": 27.1
+            },
+            {
+              "id": "1643530",
+              "name": "阿代·马拉",
+              "energy": 27,
+              "projected": 35.8,
+              "actual": 30
+            }
+          ]
+        }
+      ]
+    },
+    "comboABC": {
+      "label": "Combo ABC",
+      "ref": "exp/combo-abc",
+      "commit": "6558e75",
+      "week7Total": 1281.6,
+      "week7Avg": 183.1,
+      "avgRank": 116.6,
+      "top50": 2,
+      "top100": 4,
+      "busts": 2,
+      "zeros": 0,
+      "weekErr": {
+        "n": 1652,
+        "mae": 7.757,
+        "rmse": 10.413,
+        "bias": -1.991
+      },
+      "holdErr": {
+        "n": 999,
+        "mae": 8.04,
+        "rmse": 11.032,
+        "bias": -2.509
+      },
+      "posHold": {
+        "C": {
+          "n": 206,
+          "mae": 7.566,
+          "rmse": 10.552,
+          "bias": -1.652
+        },
+        "PF": {
+          "n": 211,
+          "mae": 8.443,
+          "rmse": 12.292,
+          "bias": -3.47
+        },
+        "SF": {
+          "n": 200,
+          "mae": 7.45,
+          "rmse": 9.671,
+          "bias": -2.233
+        },
+        "SG": {
+          "n": 198,
+          "mae": 7.694,
+          "rmse": 10.24,
+          "bias": -2.452
+        },
+        "PG": {
+          "n": 184,
+          "mae": 9.122,
+          "rmse": 12.179,
+          "bias": -2.727
+        }
+      },
+      "prior24": 3928.4,
+      "cum31Total": 5210,
+      "cum31Avg": 168.1,
+      "days": [
+        {
+          "dateKey": "2026-12-19",
+          "games": 12,
+          "entrants": 372,
+          "top50Line": 197.6,
+          "expected": 204.7,
+          "energy": 150,
+          "actualTotal": 140.5,
+          "rank": 252,
+          "picks": [
+            {
+              "id": "1641709",
+              "name": "奥萨尔·汤普森",
+              "energy": 36,
+              "projected": 49.4,
+              "actual": 39.6
+            },
+            {
+              "id": "1642907",
+              "name": "塞德里克·考沃德",
+              "energy": 34,
+              "projected": 48.1,
+              "actual": 15
+            },
+            {
+              "id": "1642285",
+              "name": "卡梅隆·斯宾塞",
+              "energy": 27,
+              "projected": 39.1,
+              "actual": 36.5
+            },
+            {
+              "id": "1643530",
+              "name": "阿代·马拉",
+              "energy": 26,
+              "projected": 34.5,
+              "actual": 11.3
+            },
+            {
+              "id": "1642276",
+              "name": "凯莱尔·韦尔",
+              "energy": 27,
+              "projected": 33.6,
+              "actual": 38.1
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-20",
+          "games": 4,
+          "entrants": 361,
+          "top50Line": 216.5,
+          "expected": 197.5,
+          "energy": 150,
+          "actualTotal": 195.1,
+          "rank": 185,
+          "picks": [
+            {
+              "id": "1642843",
+              "name": "库珀·弗拉格",
+              "energy": 49,
+              "projected": 59,
+              "actual": 79.4
+            },
+            {
+              "id": "1630559",
+              "name": "奥斯汀·里夫斯",
+              "energy": 37,
+              "projected": 48.5,
+              "actual": 46.8
+            },
+            {
+              "id": "1629655",
+              "name": "丹尼尔·加福德",
+              "energy": 27,
+              "projected": 36.1,
+              "actual": 14
+            },
+            {
+              "id": "1630591",
+              "name": "杰伦·萨格斯",
+              "energy": 25,
+              "projected": 35.1,
+              "actual": 31.3
+            },
+            {
+              "id": "1630583",
+              "name": "桑迪·阿尔达马",
+              "energy": 12,
+              "projected": 18.8,
+              "actual": 23.6
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-21",
+          "games": 10,
+          "entrants": 358,
+          "top50Line": 205.2,
+          "expected": 201.2,
+          "energy": 150,
+          "actualTotal": 197.6,
+          "rank": 75,
+          "picks": [
+            {
+              "id": "203944",
+              "name": "朱利叶斯·兰德尔",
+              "energy": 37,
+              "projected": 48.1,
+              "actual": 33.6
+            },
+            {
+              "id": "1642264",
+              "name": "斯蒂芬·卡斯尔",
+              "energy": 36,
+              "projected": 45.6,
+              "actual": 40.3
+            },
+            {
+              "id": "1642285",
+              "name": "卡梅隆·斯宾塞",
+              "energy": 27,
+              "projected": 39.7,
+              "actual": 29.7
+            },
+            {
+              "id": "1643530",
+              "name": "阿代·马拉",
+              "energy": 26,
+              "projected": 34.7,
+              "actual": 33.4
+            },
+            {
+              "id": "1642867",
+              "name": "科林·穆雷·博伊尔斯",
+              "energy": 24,
+              "projected": 33.1,
+              "actual": 60.6
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-22",
+          "games": 10,
+          "entrants": 374,
+          "top50Line": 197.3,
+          "expected": 188.5,
+          "energy": 150,
+          "actualTotal": 197.9,
+          "rank": 49,
+          "picks": [
+            {
+              "id": "1642264",
+              "name": "斯蒂芬·卡斯尔",
+              "energy": 37,
+              "projected": 46.4,
+              "actual": 37.6
+            },
+            {
+              "id": "1630163",
+              "name": "拉梅洛·鲍尔",
+              "energy": 35,
+              "projected": 44.2,
+              "actual": 59.3
+            },
+            {
+              "id": "1643409",
+              "name": "卡梅隆·布泽尔",
+              "energy": 37,
+              "projected": 42.9,
+              "actual": 22.2
+            },
+            {
+              "id": "1630591",
+              "name": "杰伦·萨格斯",
+              "energy": 29,
+              "projected": 38.9,
+              "actual": 42.9
+            },
+            {
+              "id": "202696",
+              "name": "尼古拉·武切维奇",
+              "energy": 12,
+              "projected": 16.1,
+              "actual": 35.9
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-23",
+          "games": 3,
+          "entrants": 367,
+          "top50Line": 212.7,
+          "expected": 193.6,
+          "energy": 150,
+          "actualTotal": 206,
+          "rank": 72,
+          "picks": [
+            {
+              "id": "1628983",
+              "name": "谢伊·吉尔杰斯-亚历山大",
+              "energy": 47,
+              "projected": 56.1,
+              "actual": 51.4
+            },
+            {
+              "id": "1642867",
+              "name": "科林·穆雷·博伊尔斯",
+              "energy": 25,
+              "projected": 37.7,
+              "actual": 59.2
+            },
+            {
+              "id": "1643530",
+              "name": "阿代·马拉",
+              "energy": 27,
+              "projected": 35.5,
+              "actual": 36.4
+            },
+            {
+              "id": "1628381",
+              "name": "约翰·科林斯",
+              "energy": 24,
+              "projected": 32.3,
+              "actual": 24
+            },
+            {
+              "id": "1642450",
+              "name": "丹尼斯·詹金斯",
+              "energy": 27,
+              "projected": 32,
+              "actual": 35
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-24",
+          "games": 15,
+          "entrants": 383,
+          "top50Line": 196.1,
+          "expected": 172.6,
+          "energy": 150,
+          "actualTotal": 168.7,
+          "rank": 160,
+          "picks": [
+            {
+              "id": "203507",
+              "name": "扬尼斯·阿德托昆博",
+              "energy": 54,
+              "projected": 59.2,
+              "actual": 50.3
+            },
+            {
+              "id": "1630163",
+              "name": "拉梅洛·鲍尔",
+              "energy": 35,
+              "projected": 40.3,
+              "actual": 23
+            },
+            {
+              "id": "1643530",
+              "name": "阿代·马拉",
+              "energy": 27,
+              "projected": 31.3,
+              "actual": 55.9
+            },
+            {
+              "id": "1629011",
+              "name": "米切尔·罗宾逊",
+              "energy": 18,
+              "projected": 22.1,
+              "actual": 25.2
+            },
+            {
+              "id": "1631248",
+              "name": "贝勒·沙伊尔曼",
+              "energy": 16,
+              "projected": 19.7,
+              "actual": 14.3
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-26",
+          "games": 5,
+          "entrants": 365,
+          "top50Line": 170,
+          "expected": 188.6,
+          "energy": 150,
+          "actualTotal": 175.8,
+          "rank": 23,
+          "picks": [
+            {
+              "id": "1628983",
+              "name": "谢伊·吉尔杰斯-亚历山大",
+              "energy": 47,
+              "projected": 57.1,
+              "actual": 66.3
+            },
+            {
+              "id": "1630163",
+              "name": "拉梅洛·鲍尔",
+              "energy": 35,
+              "projected": 43.2,
+              "actual": 37.2
+            },
+            {
+              "id": "1641764",
+              "name": "布兰丁·波杰姆斯基",
+              "energy": 31,
+              "projected": 37.5,
+              "actual": 32.5
+            },
+            {
+              "id": "1643530",
+              "name": "阿代·马拉",
+              "energy": 27,
+              "projected": 36,
+              "actual": 30
+            },
+            {
+              "id": "1642868",
+              "name": "卡特·布莱恩特",
+              "energy": 10,
+              "projected": 14.8,
+              "actual": 9.8
+            }
+          ]
+        }
+      ]
+    },
+    "planE": {
+      "label": "Plan E (原28分混合)",
+      "ref": "exp/plan-e-fused-28pt-cutoff",
+      "commit": "068de4a",
+      "week7Total": 1297.3,
+      "week7Avg": 185.3,
+      "avgRank": 116,
+      "top50": 2,
+      "top100": 5,
+      "busts": 1,
+      "zeros": 0,
+      "weekErr": {
+        "n": 1652,
+        "mae": 7.78,
+        "rmse": 10.501,
+        "bias": -2.048
+      },
+      "holdErr": {
+        "n": 999,
+        "mae": 8.097,
+        "rmse": 11.183,
+        "bias": -2.554
+      },
+      "posHold": {
+        "C": {
+          "n": 206,
+          "mae": 7.764,
+          "rmse": 11.114,
+          "bias": -1.8
+        },
+        "PF": {
+          "n": 211,
+          "mae": 8.453,
+          "rmse": 12.291,
+          "bias": -3.453
+        },
+        "SF": {
+          "n": 200,
+          "mae": 7.413,
+          "rmse": 9.642,
+          "bias": -2.235
+        },
+        "SG": {
+          "n": 198,
+          "mae": 7.669,
+          "rmse": 10.22,
+          "bias": -2.417
+        },
+        "PG": {
+          "n": 184,
+          "mae": 9.267,
+          "rmse": 12.412,
+          "bias": -2.862
+        }
+      },
+      "prior24": 3907.4,
+      "cum31Total": 5204.7,
+      "cum31Avg": 167.9,
+      "days": [
+        {
+          "dateKey": "2026-12-19",
+          "games": 12,
+          "entrants": 372,
+          "top50Line": 197.6,
+          "expected": 201.5,
+          "energy": 150,
+          "actualTotal": 140.5,
+          "rank": 252,
+          "picks": [
+            {
+              "id": "1642907",
+              "name": "塞德里克·考沃德",
+              "energy": 34,
+              "projected": 48.1,
+              "actual": 15
+            },
+            {
+              "id": "1641709",
+              "name": "奥萨尔·汤普森",
+              "energy": 36,
+              "projected": 46.5,
+              "actual": 39.6
+            },
+            {
+              "id": "1642285",
+              "name": "卡梅隆·斯宾塞",
+              "energy": 27,
+              "projected": 39.1,
+              "actual": 36.5
+            },
+            {
+              "id": "1643530",
+              "name": "阿代·马拉",
+              "energy": 26,
+              "projected": 34.2,
+              "actual": 11.3
+            },
+            {
+              "id": "1642276",
+              "name": "凯莱尔·韦尔",
+              "energy": 27,
+              "projected": 33.6,
+              "actual": 38.1
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-20",
+          "games": 4,
+          "entrants": 361,
+          "top50Line": 216.5,
+          "expected": 197.8,
+          "energy": 150,
+          "actualTotal": 166,
+          "rank": 283,
+          "picks": [
+            {
+              "id": "1630559",
+              "name": "奥斯汀·里夫斯",
+              "energy": 37,
+              "projected": 48.5,
+              "actual": 46.8
+            },
+            {
+              "id": "1630700",
+              "name": "戴森·丹尼尔斯",
+              "energy": 35,
+              "projected": 44.3,
+              "actual": 43.3
+            },
+            {
+              "id": "1629655",
+              "name": "丹尼尔·加福德",
+              "energy": 27,
+              "projected": 36.1,
+              "actual": 14
+            },
+            {
+              "id": "1630591",
+              "name": "杰伦·萨格斯",
+              "energy": 25,
+              "projected": 35.1,
+              "actual": 31.3
+            },
+            {
+              "id": "1641824",
+              "name": "马塔斯·布泽利斯",
+              "energy": 26,
+              "projected": 33.8,
+              "actual": 30.6
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-21",
+          "games": 10,
+          "entrants": 358,
+          "top50Line": 205.2,
+          "expected": 200.8,
+          "energy": 150,
+          "actualTotal": 197.6,
+          "rank": 75,
+          "picks": [
+            {
+              "id": "203944",
+              "name": "朱利叶斯·兰德尔",
+              "energy": 37,
+              "projected": 48.1,
+              "actual": 33.6
+            },
+            {
+              "id": "1642264",
+              "name": "斯蒂芬·卡斯尔",
+              "energy": 36,
+              "projected": 45.1,
+              "actual": 40.3
+            },
+            {
+              "id": "1642285",
+              "name": "卡梅隆·斯宾塞",
+              "energy": 27,
+              "projected": 39.8,
+              "actual": 29.7
+            },
+            {
+              "id": "1643530",
+              "name": "阿代·马拉",
+              "energy": 26,
+              "projected": 34.7,
+              "actual": 33.4
+            },
+            {
+              "id": "1642867",
+              "name": "科林·穆雷·博伊尔斯",
+              "energy": 24,
+              "projected": 33.1,
+              "actual": 60.6
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-22",
+          "games": 10,
+          "entrants": 374,
+          "top50Line": 197.3,
+          "expected": 188.6,
+          "energy": 150,
+          "actualTotal": 199.5,
+          "rank": 43,
+          "picks": [
+            {
+              "id": "1642907",
+              "name": "塞德里克·考沃德",
+              "energy": 35,
+              "projected": 43.9,
+              "actual": 36.8
+            },
+            {
+              "id": "1630591",
+              "name": "杰伦·萨格斯",
+              "energy": 29,
+              "projected": 38.9,
+              "actual": 42.9
+            },
+            {
+              "id": "1630581",
+              "name": "约什·吉迪",
+              "energy": 31,
+              "projected": 38.4,
+              "actual": 50
+            },
+            {
+              "id": "203497",
+              "name": "鲁迪·戈贝尔",
+              "energy": 28,
+              "projected": 34.5,
+              "actual": 37.8
+            },
+            {
+              "id": "1642276",
+              "name": "凯莱尔·韦尔",
+              "energy": 27,
+              "projected": 32.9,
+              "actual": 32
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-23",
+          "games": 3,
+          "entrants": 367,
+          "top50Line": 212.7,
+          "expected": 194.1,
+          "energy": 150,
+          "actualTotal": 206,
+          "rank": 72,
+          "picks": [
+            {
+              "id": "1628983",
+              "name": "谢伊·吉尔杰斯-亚历山大",
+              "energy": 47,
+              "projected": 56.1,
+              "actual": 51.4
+            },
+            {
+              "id": "1642867",
+              "name": "科林·穆雷·博伊尔斯",
+              "energy": 25,
+              "projected": 37.7,
+              "actual": 59.2
+            },
+            {
+              "id": "1643530",
+              "name": "阿代·马拉",
+              "energy": 27,
+              "projected": 35.5,
+              "actual": 36.4
+            },
+            {
+              "id": "1642450",
+              "name": "丹尼斯·詹金斯",
+              "energy": 27,
+              "projected": 32.5,
+              "actual": 35
+            },
+            {
+              "id": "1628381",
+              "name": "约翰·科林斯",
+              "energy": 24,
+              "projected": 32.3,
+              "actual": 24
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-24",
+          "games": 15,
+          "entrants": 383,
+          "top50Line": 196.1,
+          "expected": 173,
+          "energy": 150,
+          "actualTotal": 184.8,
+          "rank": 86,
+          "picks": [
+            {
+              "id": "203507",
+              "name": "扬尼斯·阿德托昆博",
+              "energy": 54,
+              "projected": 59.2,
+              "actual": 50.3
+            },
+            {
+              "id": "1630163",
+              "name": "拉梅洛·鲍尔",
+              "energy": 35,
+              "projected": 40.3,
+              "actual": 23
+            },
+            {
+              "id": "203497",
+              "name": "鲁迪·戈贝尔",
+              "energy": 28,
+              "projected": 32.2,
+              "actual": 58.1
+            },
+            {
+              "id": "1643414",
+              "name": "小迈克尔·布朗",
+              "energy": 23,
+              "projected": 26.9,
+              "actual": 21.7
+            },
+            {
+              "id": "1642394",
+              "name": "巴巴·米勒",
+              "energy": 10,
+              "projected": 14.4,
+              "actual": 31.7
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-26",
+          "games": 5,
+          "entrants": 365,
+          "top50Line": 170,
+          "expected": 187.1,
+          "energy": 150,
+          "actualTotal": 202.9,
+          "rank": 1,
+          "picks": [
+            {
+              "id": "1628983",
+              "name": "谢伊·吉尔杰斯-亚历山大",
+              "energy": 47,
+              "projected": 57.1,
+              "actual": 66.3
+            },
+            {
+              "id": "1641764",
+              "name": "布兰丁·波杰姆斯基",
+              "energy": 31,
+              "projected": 37.5,
+              "actual": 32.5
+            },
+            {
+              "id": "1643530",
+              "name": "阿代·马拉",
+              "energy": 27,
+              "projected": 36,
+              "actual": 30
+            },
+            {
+              "id": "1642272",
+              "name": "贾里德·麦凯恩",
+              "energy": 23,
+              "projected": 29.7,
+              "actual": 40.5
+            },
+            {
+              "id": "1627884",
+              "name": "小德里克·琼斯",
+              "energy": 22,
+              "projected": 26.8,
+              "actual": 33.6
+            }
+          ]
+        }
+      ]
+    },
+    "planF": {
+      "label": "Plan F (天花板实验)",
+      "ref": "exp/plan-f-top50-ceiling-selector",
+      "commit": "0f66c7c",
+      "week7Total": 1225.1,
+      "week7Avg": 175,
+      "avgRank": 166,
+      "top50": 1,
+      "top100": 2,
+      "busts": 0,
+      "zeros": 0,
+      "weekErr": {
+        "n": 1652,
+        "mae": 7.781,
+        "rmse": 10.497,
+        "bias": -2.041
+      },
+      "holdErr": {
+        "n": 999,
+        "mae": 8.104,
+        "rmse": 11.197,
+        "bias": -2.543
+      },
+      "posHold": {
+        "C": {
+          "n": 206,
+          "mae": 7.742,
+          "rmse": 11.102,
+          "bias": -1.7
+        },
+        "PF": {
+          "n": 211,
+          "mae": 8.462,
+          "rmse": 12.316,
+          "bias": -3.448
+        },
+        "SF": {
+          "n": 200,
+          "mae": 7.457,
+          "rmse": 9.682,
+          "bias": -2.233
+        },
+        "SG": {
+          "n": 198,
+          "mae": 7.666,
+          "rmse": 10.249,
+          "bias": -2.417
+        },
+        "PG": {
+          "n": 184,
+          "mae": 9.271,
+          "rmse": 12.404,
+          "bias": -2.921
+        }
+      },
+      "prior24": null,
+      "cum31Total": null,
+      "cum31Avg": null,
+      "days": [
+        {
+          "dateKey": "2026-12-19",
+          "games": 12,
+          "entrants": 372,
+          "top50Line": 197.6,
+          "expected": 199.6,
+          "energy": 150,
+          "actualTotal": 135.8,
+          "rank": 266,
+          "picks": [
+            {
+              "id": "1629627",
+              "name": "锡安·威廉森",
+              "energy": 40,
+              "projected": 47.4,
+              "actual": 29.7
+            },
+            {
+              "id": "1642907",
+              "name": "塞德里克·考沃德",
+              "energy": 34,
+              "projected": 45.9,
+              "actual": 15
+            },
+            {
+              "id": "1642285",
+              "name": "卡梅隆·斯宾塞",
+              "energy": 27,
+              "projected": 40.6,
+              "actual": 36.5
+            },
+            {
+              "id": "1630198",
+              "name": "以赛亚·乔",
+              "energy": 26,
+              "projected": 36.2,
+              "actual": 18.5
+            },
+            {
+              "id": "1628381",
+              "name": "约翰·科林斯",
+              "energy": 23,
+              "projected": 29.5,
+              "actual": 36.1
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-20",
+          "games": 4,
+          "entrants": 361,
+          "top50Line": 216.5,
+          "expected": 199.3,
+          "energy": 150,
+          "actualTotal": 195.1,
+          "rank": 185,
+          "picks": [
+            {
+              "id": "1642843",
+              "name": "库珀·弗拉格",
+              "energy": 49,
+              "projected": 60.4,
+              "actual": 79.4
+            },
+            {
+              "id": "1630559",
+              "name": "奥斯汀·里夫斯",
+              "energy": 37,
+              "projected": 51.5,
+              "actual": 46.8
+            },
+            {
+              "id": "1630591",
+              "name": "杰伦·萨格斯",
+              "energy": 25,
+              "projected": 35.1,
+              "actual": 31.3
+            },
+            {
+              "id": "1629655",
+              "name": "丹尼尔·加福德",
+              "energy": 27,
+              "projected": 33.6,
+              "actual": 14
+            },
+            {
+              "id": "1630583",
+              "name": "桑迪·阿尔达马",
+              "energy": 12,
+              "projected": 18.7,
+              "actual": 23.6
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-21",
+          "games": 10,
+          "entrants": 358,
+          "top50Line": 205.2,
+          "expected": 202.3,
+          "energy": 150,
+          "actualTotal": 193.3,
+          "rank": 93,
+          "picks": [
+            {
+              "id": "203944",
+              "name": "朱利叶斯·兰德尔",
+              "energy": 37,
+              "projected": 47.3,
+              "actual": 33.6
+            },
+            {
+              "id": "1642264",
+              "name": "斯蒂芬·卡斯尔",
+              "energy": 36,
+              "projected": 45.7,
+              "actual": 40.3
+            },
+            {
+              "id": "1642285",
+              "name": "卡梅隆·斯宾塞",
+              "energy": 27,
+              "projected": 41.6,
+              "actual": 29.7
+            },
+            {
+              "id": "1630168",
+              "name": "奥涅卡·奥孔古",
+              "energy": 31,
+              "projected": 39.4,
+              "actual": 53.5
+            },
+            {
+              "id": "1643412",
+              "name": "金斯顿·弗莱明斯",
+              "energy": 19,
+              "projected": 28.3,
+              "actual": 36.2
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-22",
+          "games": 10,
+          "entrants": 374,
+          "top50Line": 197.3,
+          "expected": 189.8,
+          "energy": 150,
+          "actualTotal": 198.7,
+          "rank": 48,
+          "picks": [
+            {
+              "id": "1630163",
+              "name": "拉梅洛·鲍尔",
+              "energy": 35,
+              "projected": 45.6,
+              "actual": 59.3
+            },
+            {
+              "id": "1642907",
+              "name": "塞德里克·考沃德",
+              "energy": 35,
+              "projected": 43.9,
+              "actual": 36.8
+            },
+            {
+              "id": "1630591",
+              "name": "杰伦·萨格斯",
+              "energy": 29,
+              "projected": 38.9,
+              "actual": 42.9
+            },
+            {
+              "id": "203497",
+              "name": "鲁迪·戈贝尔",
+              "energy": 28,
+              "projected": 34.5,
+              "actual": 37.8
+            },
+            {
+              "id": "1630173",
+              "name": "普雷舍斯·阿丘瓦",
+              "energy": 23,
+              "projected": 26.9,
+              "actual": 21.9
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-23",
+          "games": 3,
+          "entrants": 367,
+          "top50Line": 212.7,
+          "expected": 192,
+          "energy": 150,
+          "actualTotal": 186.3,
+          "rank": 195,
+          "picks": [
+            {
+              "id": "1642843",
+              "name": "库珀·弗拉格",
+              "energy": 52,
+              "projected": 63.7,
+              "actual": 54.1
+            },
+            {
+              "id": "1642867",
+              "name": "科林·穆雷·博伊尔斯",
+              "energy": 25,
+              "projected": 36.2,
+              "actual": 59.2
+            },
+            {
+              "id": "1642450",
+              "name": "丹尼斯·詹金斯",
+              "energy": 27,
+              "projected": 34.2,
+              "actual": 35
+            },
+            {
+              "id": "1628381",
+              "name": "约翰·科林斯",
+              "energy": 24,
+              "projected": 32.1,
+              "actual": 24
+            },
+            {
+              "id": "1642266",
+              "name": "贾科比·沃尔特",
+              "energy": 22,
+              "projected": 25.8,
+              "actual": 14
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-24",
+          "games": 15,
+          "entrants": 383,
+          "top50Line": 196.1,
+          "expected": 171.1,
+          "energy": 150,
+          "actualTotal": 168.7,
+          "rank": 160,
+          "picks": [
+            {
+              "id": "203507",
+              "name": "扬尼斯·阿德托昆博",
+              "energy": 54,
+              "projected": 59.2,
+              "actual": 50.3
+            },
+            {
+              "id": "1630163",
+              "name": "拉梅洛·鲍尔",
+              "energy": 35,
+              "projected": 39.9,
+              "actual": 23
+            },
+            {
+              "id": "1643530",
+              "name": "阿代·马拉",
+              "energy": 27,
+              "projected": 31,
+              "actual": 55.9
+            },
+            {
+              "id": "1629011",
+              "name": "米切尔·罗宾逊",
+              "energy": 18,
+              "projected": 21.7,
+              "actual": 25.2
+            },
+            {
+              "id": "1631248",
+              "name": "贝勒·沙伊尔曼",
+              "energy": 16,
+              "projected": 19.3,
+              "actual": 14.3
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-26",
+          "games": 5,
+          "entrants": 365,
+          "top50Line": 170,
+          "expected": 186.1,
+          "energy": 150,
+          "actualTotal": 147.2,
+          "rank": 215,
+          "picks": [
+            {
+              "id": "1630559",
+              "name": "奥斯汀·里夫斯",
+              "energy": 40,
+              "projected": 50.7,
+              "actual": 36.4
+            },
+            {
+              "id": "1630163",
+              "name": "拉梅洛·鲍尔",
+              "energy": 35,
+              "projected": 45.3,
+              "actual": 37.2
+            },
+            {
+              "id": "203497",
+              "name": "鲁迪·戈贝尔",
+              "energy": 28,
+              "projected": 33.8,
+              "actual": 27.1
+            },
+            {
+              "id": "1643530",
+              "name": "阿代·马拉",
+              "energy": 27,
+              "projected": 32.4,
+              "actual": 30
+            },
+            {
+              "id": "1631222",
+              "name": "杰克·拉拉维亚",
+              "energy": 20,
+              "projected": 23.9,
+              "actual": 16.5
+            }
+          ]
+        }
+      ]
+    },
+    "planG0": {
+      "label": "Plan G0 (旧主干·免淘汰)",
+      "ref": "exp/plan-g0-pre-ewma-main",
+      "commit": "7602dfe",
+      "week7Total": 1282.5,
+      "week7Avg": 183.2,
+      "avgRank": 136.3,
+      "top50": 1,
+      "top100": 3,
+      "busts": 0,
+      "zeros": 0,
+      "weekErr": {
+        "n": 1652,
+        "mae": 7.786,
+        "rmse": 10.5,
+        "bias": -2.061
+      },
+      "holdErr": {
+        "n": 999,
+        "mae": 8.106,
+        "rmse": 11.197,
+        "bias": -2.563
+      },
+      "posHold": {
+        "C": {
+          "n": 206,
+          "mae": 7.743,
+          "rmse": 11.1,
+          "bias": -1.721
+        },
+        "PF": {
+          "n": 211,
+          "mae": 8.457,
+          "rmse": 12.306,
+          "bias": -3.465
+        },
+        "SF": {
+          "n": 200,
+          "mae": 7.459,
+          "rmse": 9.681,
+          "bias": -2.253
+        },
+        "SG": {
+          "n": 198,
+          "mae": 7.677,
+          "rmse": 10.261,
+          "bias": -2.434
+        },
+        "PG": {
+          "n": 184,
+          "mae": 9.276,
+          "rmse": 12.407,
+          "bias": -2.944
+        }
+      },
+      "prior24": 3972.8,
+      "cum31Total": 5255.3,
+      "cum31Avg": 169.5,
+      "days": [
+        {
+          "dateKey": "2026-12-19",
+          "games": 12,
+          "entrants": 372,
+          "top50Line": 197.6,
+          "expected": 200.5,
+          "energy": 150,
+          "actualTotal": 153.7,
+          "rank": 206,
+          "picks": [
+            {
+              "id": "1629627",
+              "name": "锡安·威廉森",
+              "energy": 40,
+              "projected": 47.4,
+              "actual": 29.7
+            },
+            {
+              "id": "1642907",
+              "name": "塞德里克·考沃德",
+              "energy": 34,
+              "projected": 45.9,
+              "actual": 15
+            },
+            {
+              "id": "1630163",
+              "name": "拉梅洛·鲍尔",
+              "energy": 33,
+              "projected": 42.2,
+              "actual": 40.6
+            },
+            {
+              "id": "1642285",
+              "name": "卡梅隆·斯宾塞",
+              "energy": 27,
+              "projected": 41.1,
+              "actual": 36.5
+            },
+            {
+              "id": "1629048",
+              "name": "戈加·比塔泽",
+              "energy": 16,
+              "projected": 23.9,
+              "actual": 31.9
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-20",
+          "games": 4,
+          "entrants": 361,
+          "top50Line": 216.5,
+          "expected": 201.1,
+          "energy": 149,
+          "actualTotal": 204.8,
+          "rank": 146,
+          "picks": [
+            {
+              "id": "1642843",
+              "name": "库珀·弗拉格",
+              "energy": 49,
+              "projected": 61.1,
+              "actual": 79.4
+            },
+            {
+              "id": "1630559",
+              "name": "奥斯汀·里夫斯",
+              "energy": 37,
+              "projected": 52,
+              "actual": 46.8
+            },
+            {
+              "id": "1630591",
+              "name": "杰伦·萨格斯",
+              "energy": 25,
+              "projected": 35.5,
+              "actual": 31.3
+            },
+            {
+              "id": "1643412",
+              "name": "金斯顿·弗莱明斯",
+              "energy": 19,
+              "projected": 28.5,
+              "actual": 22.4
+            },
+            {
+              "id": "1631222",
+              "name": "杰克·拉拉维亚",
+              "energy": 19,
+              "projected": 24,
+              "actual": 24.9
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-21",
+          "games": 10,
+          "entrants": 358,
+          "top50Line": 205.2,
+          "expected": 203.4,
+          "energy": 150,
+          "actualTotal": 193.3,
+          "rank": 93,
+          "picks": [
+            {
+              "id": "203944",
+              "name": "朱利叶斯·兰德尔",
+              "energy": 37,
+              "projected": 47.3,
+              "actual": 33.6
+            },
+            {
+              "id": "1642264",
+              "name": "斯蒂芬·卡斯尔",
+              "energy": 36,
+              "projected": 45.7,
+              "actual": 40.3
+            },
+            {
+              "id": "1642285",
+              "name": "卡梅隆·斯宾塞",
+              "energy": 27,
+              "projected": 42.3,
+              "actual": 29.7
+            },
+            {
+              "id": "1630168",
+              "name": "奥涅卡·奥孔古",
+              "energy": 31,
+              "projected": 39.4,
+              "actual": 53.5
+            },
+            {
+              "id": "1643412",
+              "name": "金斯顿·弗莱明斯",
+              "energy": 19,
+              "projected": 28.7,
+              "actual": 36.2
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-22",
+          "games": 10,
+          "entrants": 374,
+          "top50Line": 197.3,
+          "expected": 191.6,
+          "energy": 149,
+          "actualTotal": 212.4,
+          "rank": 13,
+          "picks": [
+            {
+              "id": "1630163",
+              "name": "拉梅洛·鲍尔",
+              "energy": 35,
+              "projected": 45.7,
+              "actual": 59.3
+            },
+            {
+              "id": "1630591",
+              "name": "杰伦·萨格斯",
+              "energy": 29,
+              "projected": 39.5,
+              "actual": 42.9
+            },
+            {
+              "id": "1630217",
+              "name": "德斯蒙德·贝恩",
+              "energy": 30,
+              "projected": 39.4,
+              "actual": 40.4
+            },
+            {
+              "id": "203497",
+              "name": "鲁迪·戈贝尔",
+              "energy": 28,
+              "projected": 34.5,
+              "actual": 37.8
+            },
+            {
+              "id": "1642276",
+              "name": "凯莱尔·韦尔",
+              "energy": 27,
+              "projected": 32.5,
+              "actual": 32
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-23",
+          "games": 3,
+          "entrants": 367,
+          "top50Line": 212.7,
+          "expected": 193.7,
+          "energy": 150,
+          "actualTotal": 186.3,
+          "rank": 195,
+          "picks": [
+            {
+              "id": "1642843",
+              "name": "库珀·弗拉格",
+              "energy": 52,
+              "projected": 64.5,
+              "actual": 54.1
+            },
+            {
+              "id": "1642867",
+              "name": "科林·穆雷·博伊尔斯",
+              "energy": 25,
+              "projected": 36.9,
+              "actual": 59.2
+            },
+            {
+              "id": "1642450",
+              "name": "丹尼斯·詹金斯",
+              "energy": 27,
+              "projected": 34.2,
+              "actual": 35
+            },
+            {
+              "id": "1628381",
+              "name": "约翰·科林斯",
+              "energy": 24,
+              "projected": 32.3,
+              "actual": 24
+            },
+            {
+              "id": "1642266",
+              "name": "贾科比·沃尔特",
+              "energy": 22,
+              "projected": 25.8,
+              "actual": 14
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-24",
+          "games": 15,
+          "entrants": 383,
+          "top50Line": 196.1,
+          "expected": 173,
+          "energy": 150,
+          "actualTotal": 184.8,
+          "rank": 86,
+          "picks": [
+            {
+              "id": "203507",
+              "name": "扬尼斯·阿德托昆博",
+              "energy": 54,
+              "projected": 59.2,
+              "actual": 50.3
+            },
+            {
+              "id": "1630163",
+              "name": "拉梅洛·鲍尔",
+              "energy": 35,
+              "projected": 40.3,
+              "actual": 23
+            },
+            {
+              "id": "203497",
+              "name": "鲁迪·戈贝尔",
+              "energy": 28,
+              "projected": 32.2,
+              "actual": 58.1
+            },
+            {
+              "id": "1643414",
+              "name": "小迈克尔·布朗",
+              "energy": 23,
+              "projected": 26.9,
+              "actual": 21.7
+            },
+            {
+              "id": "1642394",
+              "name": "巴巴·米勒",
+              "energy": 10,
+              "projected": 14.4,
+              "actual": 31.7
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-26",
+          "games": 5,
+          "entrants": 365,
+          "top50Line": 170,
+          "expected": 187.4,
+          "energy": 150,
+          "actualTotal": 147.2,
+          "rank": 215,
+          "picks": [
+            {
+              "id": "1630559",
+              "name": "奥斯汀·里夫斯",
+              "energy": 40,
+              "projected": 50.7,
+              "actual": 36.4
+            },
+            {
+              "id": "1630163",
+              "name": "拉梅洛·鲍尔",
+              "energy": 35,
+              "projected": 45.7,
+              "actual": 37.2
+            },
+            {
+              "id": "203497",
+              "name": "鲁迪·戈贝尔",
+              "energy": 28,
+              "projected": 34.1,
+              "actual": 27.1
+            },
+            {
+              "id": "1643530",
+              "name": "阿代·马拉",
+              "energy": 27,
+              "projected": 33,
+              "actual": 30
+            },
+            {
+              "id": "1631222",
+              "name": "杰克·拉拉维亚",
+              "energy": 20,
+              "projected": 23.9,
+              "actual": 16.5
+            }
+          ]
+        }
+      ]
+    },
+    "planG": {
+      "label": "Plan G (EWMA·免淘汰)",
+      "ref": "exp/plan-g-midtier-ewma-star",
+      "commit": "b4db6c3",
+      "week7Total": 1259.1,
+      "week7Avg": 179.9,
+      "avgRank": 144.3,
+      "top50": 2,
+      "top100": 2,
+      "busts": 2,
+      "zeros": 0,
+      "weekErr": {
+        "n": 1652,
+        "mae": 7.712,
+        "rmse": 10.409,
+        "bias": -1.815
+      },
+      "holdErr": {
+        "n": 999,
+        "mae": 8.056,
+        "rmse": 11.123,
+        "bias": -2.423
+      },
+      "posHold": {
+        "C": {
+          "n": 206,
+          "mae": 7.768,
+          "rmse": 11.074,
+          "bias": -1.644
+        },
+        "PF": {
+          "n": 211,
+          "mae": 8.329,
+          "rmse": 12.132,
+          "bias": -3.346
+        },
+        "SF": {
+          "n": 200,
+          "mae": 7.401,
+          "rmse": 9.592,
+          "bias": -2.066
+        },
+        "SG": {
+          "n": 198,
+          "mae": 7.626,
+          "rmse": 10.202,
+          "bias": -2.185
+        },
+        "PG": {
+          "n": 184,
+          "mae": 9.242,
+          "rmse": 12.396,
+          "bias": -2.881
+        }
+      },
+      "prior24": null,
+      "cum31Total": null,
+      "cum31Avg": null,
+      "days": [
+        {
+          "dateKey": "2026-12-19",
+          "games": 12,
+          "entrants": 372,
+          "top50Line": 197.6,
+          "expected": 200.3,
+          "energy": 150,
+          "actualTotal": 153.7,
+          "rank": 206,
+          "picks": [
+            {
+              "id": "1642907",
+              "name": "塞德里克·考沃德",
+              "energy": 34,
+              "projected": 46.7,
+              "actual": 15
+            },
+            {
+              "id": "1629627",
+              "name": "锡安·威廉森",
+              "energy": 40,
+              "projected": 46.6,
+              "actual": 29.7
+            },
+            {
+              "id": "1630163",
+              "name": "拉梅洛·鲍尔",
+              "energy": 33,
+              "projected": 42.6,
+              "actual": 40.6
+            },
+            {
+              "id": "1642285",
+              "name": "卡梅隆·斯宾塞",
+              "energy": 27,
+              "projected": 40.1,
+              "actual": 36.5
+            },
+            {
+              "id": "1629048",
+              "name": "戈加·比塔泽",
+              "energy": 16,
+              "projected": 24.3,
+              "actual": 31.9
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-20",
+          "games": 4,
+          "entrants": 361,
+          "top50Line": 216.5,
+          "expected": 200,
+          "energy": 149,
+          "actualTotal": 204.8,
+          "rank": 146,
+          "picks": [
+            {
+              "id": "1642843",
+              "name": "库珀·弗拉格",
+              "energy": 49,
+              "projected": 59.9,
+              "actual": 79.4
+            },
+            {
+              "id": "1630559",
+              "name": "奥斯汀·里夫斯",
+              "energy": 37,
+              "projected": 51.2,
+              "actual": 46.8
+            },
+            {
+              "id": "1630591",
+              "name": "杰伦·萨格斯",
+              "energy": 25,
+              "projected": 37.1,
+              "actual": 31.3
+            },
+            {
+              "id": "1643412",
+              "name": "金斯顿·弗莱明斯",
+              "energy": 19,
+              "projected": 27.6,
+              "actual": 22.4
+            },
+            {
+              "id": "1631222",
+              "name": "杰克·拉拉维亚",
+              "energy": 19,
+              "projected": 24.2,
+              "actual": 24.9
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-21",
+          "games": 10,
+          "entrants": 358,
+          "top50Line": 205.2,
+          "expected": 195.1,
+          "energy": 150,
+          "actualTotal": 208.4,
+          "rank": 42,
+          "picks": [
+            {
+              "id": "203076",
+              "name": "安东尼·戴维斯",
+              "energy": 48,
+              "projected": 52.9,
+              "actual": 55.3
+            },
+            {
+              "id": "1629638",
+              "name": "尼基尔·亚历山大·沃克",
+              "energy": 32,
+              "projected": 41.6,
+              "actual": 26.6
+            },
+            {
+              "id": "1642285",
+              "name": "卡梅隆·斯宾塞",
+              "energy": 27,
+              "projected": 40.4,
+              "actual": 29.7
+            },
+            {
+              "id": "1642867",
+              "name": "科林·穆雷·博伊尔斯",
+              "energy": 24,
+              "projected": 32.8,
+              "actual": 60.6
+            },
+            {
+              "id": "1643412",
+              "name": "金斯顿·弗莱明斯",
+              "energy": 19,
+              "projected": 27.4,
+              "actual": 36.2
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-22",
+          "games": 10,
+          "entrants": 374,
+          "top50Line": 197.3,
+          "expected": 188,
+          "energy": 149,
+          "actualTotal": 182.7,
+          "rank": 102,
+          "picks": [
+            {
+              "id": "1630166",
+              "name": "德尼·阿夫迪亚",
+              "energy": 43,
+              "projected": 50.3,
+              "actual": 30.2
+            },
+            {
+              "id": "1630163",
+              "name": "拉梅洛·鲍尔",
+              "energy": 35,
+              "projected": 44.9,
+              "actual": 59.3
+            },
+            {
+              "id": "1630591",
+              "name": "杰伦·萨格斯",
+              "energy": 29,
+              "projected": 40,
+              "actual": 42.9
+            },
+            {
+              "id": "1631157",
+              "name": "瑞安·罗林斯",
+              "energy": 25,
+              "projected": 33.6,
+              "actual": 38.6
+            },
+            {
+              "id": "1629731",
+              "name": "迪恩·韦德",
+              "energy": 17,
+              "projected": 19.2,
+              "actual": 11.7
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-23",
+          "games": 3,
+          "entrants": 367,
+          "top50Line": 212.7,
+          "expected": 193.1,
+          "energy": 150,
+          "actualTotal": 186.3,
+          "rank": 195,
+          "picks": [
+            {
+              "id": "1642843",
+              "name": "库珀·弗拉格",
+              "energy": 52,
+              "projected": 64.1,
+              "actual": 54.1
+            },
+            {
+              "id": "1642867",
+              "name": "科林·穆雷·博伊尔斯",
+              "energy": 25,
+              "projected": 38.4,
+              "actual": 59.2
+            },
+            {
+              "id": "1642450",
+              "name": "丹尼斯·詹金斯",
+              "energy": 27,
+              "projected": 32.3,
+              "actual": 35
+            },
+            {
+              "id": "1628381",
+              "name": "约翰·科林斯",
+              "energy": 24,
+              "projected": 32.1,
+              "actual": 24
+            },
+            {
+              "id": "1642266",
+              "name": "贾科比·沃尔特",
+              "energy": 22,
+              "projected": 26.2,
+              "actual": 14
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-24",
+          "games": 15,
+          "entrants": 383,
+          "top50Line": 196.1,
+          "expected": 174.5,
+          "energy": 150,
+          "actualTotal": 147.4,
+          "rank": 296,
+          "picks": [
+            {
+              "id": "203507",
+              "name": "扬尼斯·阿德托昆博",
+              "energy": 54,
+              "projected": 58.7,
+              "actual": 50.3
+            },
+            {
+              "id": "1630163",
+              "name": "拉梅洛·鲍尔",
+              "energy": 35,
+              "projected": 41,
+              "actual": 23
+            },
+            {
+              "id": "1642867",
+              "name": "科林·穆雷·博伊尔斯",
+              "energy": 25,
+              "projected": 30.7,
+              "actual": 33.2
+            },
+            {
+              "id": "1629011",
+              "name": "米切尔·罗宾逊",
+              "energy": 18,
+              "projected": 22.6,
+              "actual": 25.2
+            },
+            {
+              "id": "1630241",
+              "name": "萨姆·梅里尔",
+              "energy": 18,
+              "projected": 21.5,
+              "actual": 15.7
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-26",
+          "games": 5,
+          "entrants": 365,
+          "top50Line": 170,
+          "expected": 182.1,
+          "energy": 150,
+          "actualTotal": 175.8,
+          "rank": 23,
+          "picks": [
+            {
+              "id": "1628983",
+              "name": "谢伊·吉尔杰斯-亚历山大",
+              "energy": 47,
+              "projected": 54.4,
+              "actual": 66.3
+            },
+            {
+              "id": "1630163",
+              "name": "拉梅洛·鲍尔",
+              "energy": 35,
+              "projected": 42.1,
+              "actual": 37.2
+            },
+            {
+              "id": "1641764",
+              "name": "布兰丁·波杰姆斯基",
+              "energy": 31,
+              "projected": 38.3,
+              "actual": 32.5
+            },
+            {
+              "id": "1643530",
+              "name": "阿代·马拉",
+              "energy": 27,
+              "projected": 32.6,
+              "actual": 30
+            },
+            {
+              "id": "1642868",
+              "name": "卡特·布莱恩特",
+              "energy": 10,
+              "projected": 14.7,
+              "actual": 9.8
+            }
+          ]
+        }
+      ]
+    },
+    "main": {
+      "label": "Current Main (Plan I)",
+      "ref": "origin/main",
+      "commit": "9748cac",
+      "week7Total": 1277.7,
+      "week7Avg": 182.5,
+      "avgRank": 124.9,
+      "top50": 0,
+      "top100": 3,
+      "busts": 1,
+      "zeros": 0,
+      "weekErr": {
+        "n": 1652,
+        "mae": 7.701,
+        "rmse": 10.396,
+        "bias": -1.798
+      },
+      "holdErr": {
+        "n": 999,
+        "mae": 8.044,
+        "rmse": 11.102,
+        "bias": -2.4
+      },
+      "posHold": {
+        "C": {
+          "n": 206,
+          "mae": 7.769,
+          "rmse": 11.048,
+          "bias": -1.636
+        },
+        "PF": {
+          "n": 211,
+          "mae": 8.313,
+          "rmse": 12.114,
+          "bias": -3.323
+        },
+        "SF": {
+          "n": 200,
+          "mae": 7.394,
+          "rmse": 9.578,
+          "bias": -2.048
+        },
+        "SG": {
+          "n": 198,
+          "mae": 7.619,
+          "rmse": 10.18,
+          "bias": -2.16
+        },
+        "PG": {
+          "n": 184,
+          "mae": 9.207,
+          "rmse": 12.368,
+          "bias": -2.835
+        }
+      },
+      "prior24": 3972.8,
+      "cum31Total": 5250.5,
+      "cum31Avg": 169.4,
+      "days": [
+        {
+          "dateKey": "2026-12-19",
+          "games": 12,
+          "entrants": 372,
+          "top50Line": 197.6,
+          "expected": 202.3,
+          "energy": 150,
+          "actualTotal": 153.7,
+          "rank": 206,
+          "picks": [
+            {
+              "id": "1642907",
+              "name": "塞德里克·考沃德",
+              "energy": 34,
+              "projected": 46.7,
+              "actual": 15
+            },
+            {
+              "id": "1629627",
+              "name": "锡安·威廉森",
+              "energy": 40,
+              "projected": 46.6,
+              "actual": 29.7
+            },
+            {
+              "id": "1630163",
+              "name": "拉梅洛·鲍尔",
+              "energy": 33,
+              "projected": 43.1,
+              "actual": 40.6
+            },
+            {
+              "id": "1642285",
+              "name": "卡梅隆·斯宾塞",
+              "energy": 27,
+              "projected": 40.1,
+              "actual": 36.5
+            },
+            {
+              "id": "1629048",
+              "name": "戈加·比塔泽",
+              "energy": 16,
+              "projected": 25.8,
+              "actual": 31.9
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-20",
+          "games": 4,
+          "entrants": 361,
+          "top50Line": 216.5,
+          "expected": 202.9,
+          "energy": 149,
+          "actualTotal": 204.8,
+          "rank": 146,
+          "picks": [
+            {
+              "id": "1642843",
+              "name": "库珀·弗拉格",
+              "energy": 49,
+              "projected": 60.5,
+              "actual": 79.4
+            },
+            {
+              "id": "1630559",
+              "name": "奥斯汀·里夫斯",
+              "energy": 37,
+              "projected": 51.2,
+              "actual": 46.8
+            },
+            {
+              "id": "1630591",
+              "name": "杰伦·萨格斯",
+              "energy": 25,
+              "projected": 37.1,
+              "actual": 31.3
+            },
+            {
+              "id": "1643412",
+              "name": "金斯顿·弗莱明斯",
+              "energy": 19,
+              "projected": 29.6,
+              "actual": 22.4
+            },
+            {
+              "id": "1631222",
+              "name": "杰克·拉拉维亚",
+              "energy": 19,
+              "projected": 24.5,
+              "actual": 24.9
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-21",
+          "games": 10,
+          "entrants": 358,
+          "top50Line": 205.2,
+          "expected": 195.2,
+          "energy": 150,
+          "actualTotal": 198.9,
+          "rank": 72,
+          "picks": [
+            {
+              "id": "203076",
+              "name": "安东尼·戴维斯",
+              "energy": 48,
+              "projected": 52.9,
+              "actual": 55.3
+            },
+            {
+              "id": "1642285",
+              "name": "卡梅隆·斯宾塞",
+              "energy": 27,
+              "projected": 40.4,
+              "actual": 29.7
+            },
+            {
+              "id": "1630168",
+              "name": "奥涅卡·奥孔古",
+              "energy": 31,
+              "projected": 39.1,
+              "actual": 53.5
+            },
+            {
+              "id": "1643415",
+              "name": "布雷登·伯里斯",
+              "energy": 25,
+              "projected": 34.7,
+              "actual": 24.2
+            },
+            {
+              "id": "1643412",
+              "name": "金斯顿·弗莱明斯",
+              "energy": 19,
+              "projected": 28.1,
+              "actual": 36.2
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-22",
+          "games": 10,
+          "entrants": 374,
+          "top50Line": 197.3,
+          "expected": 188.6,
+          "energy": 149,
+          "actualTotal": 182.7,
+          "rank": 102,
+          "picks": [
+            {
+              "id": "1630166",
+              "name": "德尼·阿夫迪亚",
+              "energy": 43,
+              "projected": 50.3,
+              "actual": 30.2
+            },
+            {
+              "id": "1630163",
+              "name": "拉梅洛·鲍尔",
+              "energy": 35,
+              "projected": 45.5,
+              "actual": 59.3
+            },
+            {
+              "id": "1630591",
+              "name": "杰伦·萨格斯",
+              "energy": 29,
+              "projected": 40,
+              "actual": 42.9
+            },
+            {
+              "id": "1631157",
+              "name": "瑞安·罗林斯",
+              "energy": 25,
+              "projected": 33.6,
+              "actual": 38.6
+            },
+            {
+              "id": "1629731",
+              "name": "迪恩·韦德",
+              "energy": 17,
+              "projected": 19.2,
+              "actual": 11.7
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-23",
+          "games": 3,
+          "entrants": 367,
+          "top50Line": 212.7,
+          "expected": 193.3,
+          "energy": 150,
+          "actualTotal": 186.3,
+          "rank": 195,
+          "picks": [
+            {
+              "id": "1642843",
+              "name": "库珀·弗拉格",
+              "energy": 52,
+              "projected": 64.1,
+              "actual": 54.1
+            },
+            {
+              "id": "1642867",
+              "name": "科林·穆雷·博伊尔斯",
+              "energy": 25,
+              "projected": 38.4,
+              "actual": 59.2
+            },
+            {
+              "id": "1628381",
+              "name": "约翰·科林斯",
+              "energy": 24,
+              "projected": 32.3,
+              "actual": 24
+            },
+            {
+              "id": "1642450",
+              "name": "丹尼斯·詹金斯",
+              "energy": 27,
+              "projected": 32.3,
+              "actual": 35
+            },
+            {
+              "id": "1642266",
+              "name": "贾科比·沃尔特",
+              "energy": 22,
+              "projected": 26.2,
+              "actual": 14
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-24",
+          "games": 15,
+          "entrants": 383,
+          "top50Line": 196.1,
+          "expected": 174.3,
+          "energy": 150,
+          "actualTotal": 184.8,
+          "rank": 86,
+          "picks": [
+            {
+              "id": "203507",
+              "name": "扬尼斯·阿德托昆博",
+              "energy": 54,
+              "projected": 58.5,
+              "actual": 50.3
+            },
+            {
+              "id": "1630163",
+              "name": "拉梅洛·鲍尔",
+              "energy": 35,
+              "projected": 41.9,
+              "actual": 23
+            },
+            {
+              "id": "203497",
+              "name": "鲁迪·戈贝尔",
+              "energy": 28,
+              "projected": 31.9,
+              "actual": 58.1
+            },
+            {
+              "id": "1643414",
+              "name": "小迈克尔·布朗",
+              "energy": 23,
+              "projected": 26.8,
+              "actual": 21.7
+            },
+            {
+              "id": "1642394",
+              "name": "巴巴·米勒",
+              "energy": 10,
+              "projected": 15.2,
+              "actual": 31.7
+            }
+          ]
+        },
+        {
+          "dateKey": "2026-12-26",
+          "games": 5,
+          "entrants": 365,
+          "top50Line": 170,
+          "expected": 180.9,
+          "energy": 149,
+          "actualTotal": 166.5,
+          "rank": 67,
+          "picks": [
+            {
+              "id": "1630559",
+              "name": "奥斯汀·里夫斯",
+              "energy": 40,
+              "projected": 46.9,
+              "actual": 36.4
+            },
+            {
+              "id": "1641764",
+              "name": "布兰丁·波杰姆斯基",
+              "energy": 31,
+              "projected": 38.3,
+              "actual": 32.5
+            },
+            {
+              "id": "203497",
+              "name": "鲁迪·戈贝尔",
+              "energy": 28,
+              "projected": 34.9,
+              "actual": 27.1
+            },
+            {
+              "id": "1643530",
+              "name": "阿代·马拉",
+              "energy": 27,
+              "projected": 32.6,
+              "actual": 30
+            },
+            {
+              "id": "1642272",
+              "name": "贾里德·麦凯恩",
+              "energy": 23,
+              "projected": 28.2,
+              "actual": 40.5
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "cvCounterfactual": {
+    "cv_0": {
+      "triggered": 0,
+      "qualN": 404,
+      "holdout": {
+        "n": 999,
+        "mae": 8.044,
+        "rmse": 11.102,
+        "bias": -2.4
+      },
+      "week": {
+        "n": 1652,
+        "mae": 7.701,
+        "rmse": 10.396,
+        "bias": -1.798
+      },
+      "qualPool": {
+        "n": 404,
+        "mae": 10.268,
+        "rmse": 13.471,
+        "bias": -4.172
+      }
+    },
+    "cv_15": {
+      "triggered": 18,
+      "qualN": 404,
+      "holdout": {
+        "n": 999,
+        "mae": 8.07,
+        "rmse": 11.151,
+        "bias": -2.456
+      },
+      "week": {
+        "n": 1652,
+        "mae": 7.712,
+        "rmse": 10.424,
+        "bias": -1.84
+      },
+      "qualPool": {
+        "n": 404,
+        "mae": 10.309,
+        "rmse": 13.557,
+        "bias": -4.347
+      }
+    },
+    "cv_20": {
+      "triggered": 47,
+      "qualN": 404,
+      "holdout": {
+        "n": 999,
+        "mae": 8.064,
+        "rmse": 11.161,
+        "bias": -2.517
+      },
+      "week": {
+        "n": 1652,
+        "mae": 7.706,
+        "rmse": 10.43,
+        "bias": -1.887
+      },
+      "qualPool": {
+        "n": 404,
+        "mae": 10.286,
+        "rmse": 13.575,
+        "bias": -4.538
+      }
+    },
+    "cv_25": {
+      "triggered": 77,
+      "qualN": 404,
+      "holdout": {
+        "n": 999,
+        "mae": 8.097,
+        "rmse": 11.21,
+        "bias": -2.585
+      },
+      "week": {
+        "n": 1652,
+        "mae": 7.734,
+        "rmse": 10.479,
+        "bias": -1.937
+      },
+      "qualPool": {
+        "n": 404,
+        "mae": 10.4,
+        "rmse": 13.73,
+        "bias": -4.741
+      }
+    }
+  },
+  "lowSalaryGuard": {
+    "triggered": {
+      "n": 763,
+      "mae": 5.736,
+      "rmse": 7.526,
+      "bias": -0.495,
+      "playedRate": 62.1,
+      "avgPred": 7.3,
+      "avgAct": 6.8
+    },
+    "control": {
+      "n": 37,
+      "mae": 8.773,
+      "rmse": 10.968,
+      "bias": -0.043,
+      "playedRate": 97.3,
+      "avgPred": 15.5,
+      "avgAct": 15.4
+    }
+  }
+}
