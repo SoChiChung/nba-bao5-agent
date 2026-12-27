@@ -1,0 +1,51 @@
+{
+  "source": "playsport",
+  "upstream": "actionnetwork+espn",
+  "league": "NBA",
+  "scheduleDate": "2026-12-28",
+  "scheduleTimezone": "Asia/Shanghai",
+  "capturedAt": "2026-12-27T00:51:43.446Z",
+  "marketLabel": "ActionNetwork + ESPN / DraftKings 实时盘口",
+  "games": [
+    {
+      "gameId": "an-295647",
+      "startTimeLocal": "2026-12-28T04:30:00+08:00",
+      "startTime": "2026-12-27T20:30:00.000Z",
+      "away": "OKC",
+      "home": "HOU",
+      "awayName": "Oklahoma City Thunder",
+      "homeName": "Houston Rockets",
+      "statusAtCapture": "upcoming",
+      "provider": "ActionNetwork (Consensus)",
+      "international": {
+        "spreadFavorite": "home",
+        "spread": 14.5,
+        "spreadFromHome": -14.5,
+        "spreadText": "HOU -14.5",
+        "total": 216.5,
+        "totalText": "O/U 216.5"
+      },
+      "url": "https://www.actionnetwork.com/nba/odds"
+    },
+    {
+      "gameId": "an-295650",
+      "startTimeLocal": "2026-12-28T07:00:00+08:00",
+      "startTime": "2026-12-27T23:00:00.000Z",
+      "away": "WAS",
+      "home": "CLE",
+      "awayName": "Washington Wizards",
+      "homeName": "Cleveland Cavaliers",
+      "statusAtCapture": "upcoming",
+      "provider": "ActionNetwork (Consensus)",
+      "international": {
+        "spreadFavorite": "home",
+        "spread": 11.5,
+        "spreadFromHome": -11.5,
+        "spreadText": "CLE -11.5",
+        "total": 227.5,
+        "totalText": "O/U 227.5"
+      },
+      "url": "https://www.actionnetwork.com/nba/odds"
+    }
+  ]
+}
