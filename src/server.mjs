@@ -9,6 +9,7 @@ import { promisify } from 'node:util';
 import { Bao5, loadConfig } from '../data/bao5/bao1/bao5.mjs';
 import { loadPlaySportMeta, loadPlaySportOdds, mergePublicOddsFixtures, refreshRuntimePublicOdds } from '../data/odds/playsport/loader.mjs';
 import { buildDashboardData, calcBao5Score, compareSubmittedWithModel, deriveCalibration, filterTodayInjuryChanges, mergeTodayInjuryChanges, playerForecastSnapshot, prepareHistoryForCalibration, ROOT, RUNTIME_ROOT, writePicks, selectAutoMode } from './model.mjs';
+import { predictSlateHot5, predictSlateCutoffs, loadDefaultHeatHistory, computeTheoreticalOptimal150 } from './hot-forecast.mjs';
 import { appendLineupChangeLog, buildLineupChangeDiff } from './advanced-context.mjs';
 import { attachPreseasonStats, currentNBASeasonLabel, isPreseasonGame } from './preseason-stats.mjs';
 import { datasetHealth, matchupSignal } from '../data/history-player/matchup.mjs';
@@ -164,6 +165,94 @@ let sharedBao5ApiAt = 0;
 const playerLogsCache = new Map();
 let seasonLogsDiskCache = null;
 let forecastIndexCache = { sig: '', byPlayer: new Map() };
+let hotPriorCutoffCache = { sig: '', records: [] };
+
+function loadHotPriorCutoffRecords(histories = []) {
+  const sig = `${histories.length}:${histories.at(-1)?.dateKey ?? ''}`;
+  if (hotPriorCutoffCache.sig === sig && hotPriorCutoffCache.records.length) {
+    return hotPriorCutoffCache.records;
+  }
+  const records = [];
+  for (const row of Array.isArray(histories) ? histories : []) {
+    const dk = String(row?.dateKey ?? '').slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dk) || !row?.settled) continue;
+    const rk = readJson(`data/bao5/scores/rankings_${dk}.json`, null);
+    const board = rk?.board ?? [];
+    if (board.length < 100) continue;
+    const s50 = Number(board[49]?.score ?? 0);
+    const s100 = Number(board[99]?.score ?? 0);
+    if (!(s50 > 0 && s100 > 0)) continue;
+    const fcs = row.lockedPlayerForecasts?.length ? row.lockedPlayerForecasts : row.playerForecasts;
+    let dpOpt = Number(row.expected ?? 0);
+    let gamesCount = 6;
+    if (Array.isArray(fcs) && fcs.length >= 40) {
+      const teams = new Set();
+      const pool = [];
+      for (const p of fcs) {
+        const proj = Number(p.predicted ?? p.projected ?? 0);
+        if (p.hasGame === false || proj <= 0) continue;
+        if (p.team) teams.add(String(p.team));
+        pool.push({
+          position: p.position,
+          energy: Number(p.energy ?? 15),
+          projected: proj,
+          chance: Number(p.chance ?? p.scoreComponents?.injuryFactor ?? 0.95),
+          hardExclude: Boolean(p.injury?.hardExclude),
+        });
+      }
+      if (teams.size >= 2) gamesCount = Math.max(1, Math.round(teams.size / 2));
+      const calcOpt = computeTheoreticalOptimal150(pool);
+      if (calcOpt > 100) dpOpt = calcOpt;
+    }
+    if (dpOpt > 100) {
+      records.push({ dateKey: dk, gamesCount, dpOptimalExpected: dpOpt, actualTop50: s50, actualTop100: s100 });
+    }
+  }
+  hotPriorCutoffCache = { sig, records };
+  return records;
+}
+
+function attachHotForecastsToData(data, currentSeasonLogs = null) {
+  if (!data || !Array.isArray(data.slates) || !data.slates.length) return data;
+  const heatDatesMap = loadDefaultHeatHistory(ROOT);
+  const seasonLogs = currentSeasonLogs ?? readJson('data/history-player/current-season-logs.json', {});
+  const logsByPlayer = new Map();
+  for (const [pid, entry] of Object.entries(seasonLogs?.players ?? {})) {
+    const logs = (entry?.logs ?? []).filter(g => (!g.seasonType || g.seasonType === 'regular') && Number(g.minutes ?? 0) > 0);
+    if (logs.length) logsByPlayer.set(String(pid), logs);
+  }
+  const priorCutoffRecords = loadHotPriorCutoffRecords(data.history ?? []);
+  for (const slate of data.slates) {
+    if (!slate || !Array.isArray(slate.players) || !slate.players.length) continue;
+    try {
+      const hotPred = predictSlateHot5({
+        dateKey: slate.dateKey,
+        players: slate.players,
+        logsByPlayer,
+        heatDatesMap,
+        gamesCount: slate.games?.length || null,
+      });
+      const cutoffs = predictSlateCutoffs({
+        dateKey: slate.dateKey,
+        hotPrediction: hotPred,
+        priorCutoffRecords,
+      });
+      const actualHeat = heatDatesMap?.[slate.dateKey]?.hot ?? null;
+      slate.hotForecast = {
+        dateKey: slate.dateKey,
+        gamesCount: hotPred.gamesCount,
+        habitSampleDays: hotPred.habitSampleDays,
+        front: hotPred.hot5.front.map(({ _simSd, _simChance, ...rest }) => rest),
+        back: hotPred.hot5.back.map(({ _simSd, _simChance, ...rest }) => rest),
+        cutoffs,
+        actualHeat,
+      };
+    } catch (err) {
+      console.error(`[hot-forecast] ${slate.dateKey} 计算失败:`, err.message);
+    }
+  }
+  return data;
+}
 
 function getPlayerForecastLookup() {
   let file = historyPath;
@@ -623,6 +712,7 @@ async function getDashboard({ refresh = false, forceInjury = false } = {}) {
       if (zeroProjection.length === slate.players.length && slate.players.length) data.diagnostics.warnings.push(`${slate.dateKey} 全部候选球员预计分为 0，请检查 BAO5 赛季数据和球员日志接口`);
     }
     data.live = { fetchedAt:new Date().toISOString(), players:players.length, games:games.length };
+    attachHotForecastsToData(data, currentSeasonLogs);
     cache = data;
     // 记录本次计算所依据的数据指纹：下次请求比对，指纹变了就重算。
     // ⚠️ 必须强制重探一次（忽略 30 秒探针缓存）：全量计算内部会更新探针缓存，
@@ -1350,6 +1440,9 @@ const server = http.createServer(async (req,res) => {
         lastRecordedDashboardAt=data.live.fetchedAt;
       }
       exposePlayerForecastHistory(data);
+      if (Array.isArray(data.slates) && data.slates.some(s => s && !s.hotForecast)) {
+        attachHotForecastsToData(data);
+      }
       res.setHeader('Cache-Control','no-store, no-cache, must-revalidate');
       res.setHeader('Server-Timing',`dashboard;dur=${Date.now()-reqStart}`);
       const stillRefreshing = Boolean(data.needsClientRefresh || (!forceRefresh && refreshing));

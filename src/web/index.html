@@ -280,6 +280,60 @@
           </article>
         </div>
 
+        <!-- STAGE 3.5：Hot 5 热度风向标 & 明日分数线预测（前场 / 后场双列） -->
+        <section class="bento-stage-hot5-wrap" id="hot5-section">
+          <div class="hot5-cutoff-bar" id="hot5-cutoff-bar">
+            <div class="hot5-cutoff-title">
+              <p class="eyebrow">HOT 5 &amp; CUTOFF FORECAST</p>
+              <div class="hot5-title-row">
+                <h3>明日 Hot 5 热度 &amp; 冲榜分数线预测</h3>
+                <div class="top20-heading-actions">
+                  <button id="copy-hot5-image" class="button share-image-button" type="button" title="复制明日 Hot 5 竖屏预测图片（前场+后场+分数线）">复制 Hot 5 图片</button>
+                  <button id="download-hot5-image" class="button share-image-button share-download-button" type="button" title="下载明日 Hot 5 竖屏预测图片到本地">下载图片 ↓</button>
+                </div>
+              </div>
+            </div>
+            <div class="hot5-cutoff-pills" id="hot5-cutoff-pills">
+              <div class="hot5-cutoff-pill is-top50">
+                <small>预计前 50 分数线</small>
+                <strong id="hot5-cutoff-50">—</strong>
+                <span id="hot5-cutoff-50-range">等待计算</span>
+              </div>
+              <div class="hot5-cutoff-pill is-top100">
+                <small>预计前 100 分数线</small>
+                <strong id="hot5-cutoff-100">—</strong>
+                <span id="hot5-cutoff-100-range">等待计算</span>
+              </div>
+            </div>
+          </div>
+          <div class="bento-stage-hot5">
+            <article class="top20-card hot5-card is-front">
+              <div class="card-heading">
+                <div><p class="eyebrow">HOT 5 · FRONTCOURT</p><h2>前场 Hot 5 预测</h2></div>
+                <span id="hot5-front-date" class="muted"></span>
+              </div>
+              <div class="top20-table-wrap">
+                <table class="top20-table hot5-table">
+                  <thead><tr><th>排名</th><th>球员</th><th>预计分</th><th>能量</th><th>预计持有率</th></tr></thead>
+                  <tbody id="hot5-front-rows"></tbody>
+                </table>
+              </div>
+            </article>
+            <article class="top20-card hot5-card is-back">
+              <div class="card-heading">
+                <div><p class="eyebrow">HOT 5 · BACKCOURT</p><h2>后场 Hot 5 预测</h2></div>
+                <span id="hot5-back-date" class="muted"></span>
+              </div>
+              <div class="top20-table-wrap">
+                <table class="top20-table hot5-table">
+                  <thead><tr><th>排名</th><th>球员</th><th>预计分</th><th>能量</th><th>预计持有率</th></tr></thead>
+                  <tbody id="hot5-back-rows"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+
         <!-- STAGE 4：全宽候选球员池（8 列彻底不挤压，大字号阅读极清晰） -->
         <article class="table-card bento-stage-pool">
           <div class="card-heading">
