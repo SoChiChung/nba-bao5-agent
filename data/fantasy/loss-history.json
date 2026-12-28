@@ -284,5 +284,16 @@
     "bias": -0.33,
     "corr": 0.7619,
     "global": 0.9758
+  },
+  {
+    "generatedAt": "2026-12-28T17:23:45.170Z",
+    "modelVersion": "2026.12.fantasy.2",
+    "samples": 9415,
+    "events": 44,
+    "mae": 8.218,
+    "rmse": 10.715,
+    "bias": -0.332,
+    "corr": 0.7628,
+    "global": 0.9746
   }
 ]
