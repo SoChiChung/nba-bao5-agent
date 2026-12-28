@@ -1,0 +1,71 @@
+{
+  "source": "playsport",
+  "upstream": "actionnetwork+espn",
+  "league": "NBA",
+  "scheduleDate": "2026-12-30",
+  "scheduleTimezone": "Asia/Shanghai",
+  "capturedAt": "2026-12-28T23:39:57.898Z",
+  "marketLabel": "ActionNetwork + ESPN / DraftKings 实时盘口",
+  "games": [
+    {
+      "gameId": "an-295664",
+      "startTimeLocal": "2026-12-30T08:00:00+08:00",
+      "startTime": "2026-12-30T00:00:00.000Z",
+      "away": "ORL",
+      "home": "CHA",
+      "awayName": "Orlando Magic",
+      "homeName": "Charlotte Hornets",
+      "statusAtCapture": "upcoming",
+      "provider": "ActionNetwork (DraftKings)",
+      "international": {
+        "spreadFavorite": "away",
+        "spread": 1.5,
+        "spreadFromHome": 1.5,
+        "spreadText": "ORL -1.5",
+        "total": 205.5,
+        "totalText": "O/U 205.5"
+      },
+      "url": "https://www.actionnetwork.com/nba/odds"
+    },
+    {
+      "gameId": "an-295665",
+      "startTimeLocal": "2026-12-30T08:00:00+08:00",
+      "startTime": "2026-12-30T00:00:00.000Z",
+      "away": "CHI",
+      "home": "ATL",
+      "awayName": "Chicago Bulls",
+      "homeName": "Atlanta Hawks",
+      "statusAtCapture": "upcoming",
+      "provider": "ActionNetwork (Consensus)",
+      "international": {
+        "spreadFavorite": "home",
+        "spread": 4.5,
+        "spreadFromHome": -4.5,
+        "spreadText": "ATL -4.5",
+        "total": 231.5,
+        "totalText": "O/U 231.5"
+      },
+      "url": "https://www.actionnetwork.com/nba/odds"
+    },
+    {
+      "gameId": "an-295668",
+      "startTimeLocal": "2026-12-30T09:00:00+08:00",
+      "startTime": "2026-12-30T01:00:00.000Z",
+      "away": "MIA",
+      "home": "DAL",
+      "awayName": "Miami Heat",
+      "homeName": "Dallas Mavericks",
+      "statusAtCapture": "upcoming",
+      "provider": "ActionNetwork (Consensus)",
+      "international": {
+        "spreadFavorite": "away",
+        "spread": 1.5,
+        "spreadFromHome": 1.5,
+        "spreadText": "MIA -1.5",
+        "total": 231.5,
+        "totalText": "O/U 231.5"
+      },
+      "url": "https://www.actionnetwork.com/nba/odds"
+    }
+  ]
+}
