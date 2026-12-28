@@ -4,7 +4,7 @@
   "league": "NBA",
   "scheduleDate": "2026-12-29",
   "scheduleTimezone": "Asia/Shanghai",
-  "capturedAt": "2026-12-28T02:52:03.890Z",
+  "capturedAt": "2026-12-28T11:34:18.034Z",
   "marketLabel": "ActionNetwork + ESPN / DraftKings 实时盘口",
   "games": [
     {
@@ -19,9 +19,9 @@
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "home",
-        "spread": 6.5,
-        "spreadFromHome": -6.5,
-        "spreadText": "TOR -6.5",
+        "spread": 4.5,
+        "spreadFromHome": -4.5,
+        "spreadText": "TOR -4.5",
         "total": 223.5,
         "totalText": "O/U 223.5"
       },
@@ -39,11 +39,51 @@
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "home",
+        "spread": 10.5,
+        "spreadFromHome": -10.5,
+        "spreadText": "BOS -10.5",
+        "total": 222.5,
+        "totalText": "O/U 222.5"
+      },
+      "url": "https://www.actionnetwork.com/nba/odds"
+    },
+    {
+      "gameId": "an-295661",
+      "startTimeLocal": "2026-12-29T10:00:00+08:00",
+      "startTime": "2026-12-29T02:00:00.000Z",
+      "away": "GSW",
+      "home": "PHX",
+      "awayName": "Golden State Warriors",
+      "homeName": "Phoenix Suns",
+      "statusAtCapture": "upcoming",
+      "provider": "ActionNetwork (Consensus)",
+      "international": {
+        "spreadFavorite": "home",
         "spread": 9.5,
         "spreadFromHome": -9.5,
-        "spreadText": "BOS -9.5",
-        "total": 223.5,
-        "totalText": "O/U 223.5"
+        "spreadText": "PHX -9.5",
+        "total": 218.5,
+        "totalText": "O/U 218.5"
+      },
+      "url": "https://www.actionnetwork.com/nba/odds"
+    },
+    {
+      "gameId": "an-295662",
+      "startTimeLocal": "2026-12-29T11:30:00+08:00",
+      "startTime": "2026-12-29T03:30:00.000Z",
+      "away": "MIN",
+      "home": "DEN",
+      "awayName": "Minnesota Timberwolves",
+      "homeName": "Denver Nuggets",
+      "statusAtCapture": "upcoming",
+      "provider": "ActionNetwork (Consensus)",
+      "international": {
+        "spreadFavorite": "home",
+        "spread": 5.5,
+        "spreadFromHome": -5.5,
+        "spreadText": "DEN -5.5",
+        "total": 229.5,
+        "totalText": "O/U 229.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     }
