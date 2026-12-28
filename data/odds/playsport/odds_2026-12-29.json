@@ -1,0 +1,51 @@
+{
+  "source": "playsport",
+  "upstream": "actionnetwork+espn",
+  "league": "NBA",
+  "scheduleDate": "2026-12-29",
+  "scheduleTimezone": "Asia/Shanghai",
+  "capturedAt": "2026-12-28T02:52:03.890Z",
+  "marketLabel": "ActionNetwork + ESPN / DraftKings 实时盘口",
+  "games": [
+    {
+      "gameId": "an-295659",
+      "startTimeLocal": "2026-12-29T08:30:00+08:00",
+      "startTime": "2026-12-29T00:30:00.000Z",
+      "away": "NOP",
+      "home": "TOR",
+      "awayName": "New Orleans Pelicans",
+      "homeName": "Toronto Raptors",
+      "statusAtCapture": "upcoming",
+      "provider": "ActionNetwork (Consensus)",
+      "international": {
+        "spreadFavorite": "home",
+        "spread": 6.5,
+        "spreadFromHome": -6.5,
+        "spreadText": "TOR -6.5",
+        "total": 223.5,
+        "totalText": "O/U 223.5"
+      },
+      "url": "https://www.actionnetwork.com/nba/odds"
+    },
+    {
+      "gameId": "an-295660",
+      "startTimeLocal": "2026-12-29T09:00:00+08:00",
+      "startTime": "2026-12-29T01:00:00.000Z",
+      "away": "CLE",
+      "home": "BOS",
+      "awayName": "Cleveland Cavaliers",
+      "homeName": "Boston Celtics",
+      "statusAtCapture": "upcoming",
+      "provider": "ActionNetwork (Consensus)",
+      "international": {
+        "spreadFavorite": "home",
+        "spread": 9.5,
+        "spreadFromHome": -9.5,
+        "spreadText": "BOS -9.5",
+        "total": 223.5,
+        "totalText": "O/U 223.5"
+      },
+      "url": "https://www.actionnetwork.com/nba/odds"
+    }
+  ]
+}
