@@ -1,7 +1,7 @@
 {
  "_meta": {
-  "generatedAt": "2026-12-28T21:24:33.823Z",
-  "dateKey": "2026-12-29",
+  "generatedAt": "2026-12-29T18:36:41.741Z",
+  "dateKey": "2026-12-30",
   "seasonYear": 2027,
   "seasonLabel": "2026-27",
   "source": "Basketball-Reference Position Estimate (play-by-play 分钟加权)",
@@ -11,8 +11,8 @@
    "players": 506,
    "onRoster": 504,
    "ambiguous": 0,
-   "windowBasis": 272,
-   "seasonBasis": 234
+   "windowBasis": 276,
+   "seasonBasis": 230
   },
   "unmatched": [
    "Gabe Vincent (SAC)",
@@ -30,6 +30,132 @@
   "caveat": "BR 无逐场位置数据，近 N 场由「两次累计快照相减」求得；快照历史不足时回落 season。"
  },
  "players": [
+  {
+   "nameEn": "Jaden McDaniels",
+   "nameCn": "杰登·麦克丹尼尔斯",
+   "bao5Id": 1630183,
+   "onRoster": true,
+   "brSlug": "mcdanja02",
+   "team": "MIN",
+   "brPosLabel": "PF",
+   "games": 33,
+   "gamesStarted": 33,
+   "minutes": 1131,
+   "primary": "PF",
+   "secondary": "SF",
+   "primaryPct": 72.8,
+   "secondaryPct": 26.2,
+   "gap": 46.6,
+   "confidence": 0.73,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-25",
+   "distribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 26.2,
+    "PF": 72.8,
+    "C": 1
+   },
+   "minutesByPosition": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 138,
+    "PF": 383,
+    "C": 5
+   },
+   "seasonDistribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 23,
+    "PF": 76,
+    "C": 1
+   }
+  },
+  {
+   "nameEn": "Ayo Dosunmu",
+   "nameCn": "阿约·多森姆",
+   "bao5Id": 1630245,
+   "onRoster": true,
+   "brSlug": "dosunay01",
+   "team": "MIN",
+   "brPosLabel": "SG",
+   "games": 34,
+   "gamesStarted": 30,
+   "minutes": 1129,
+   "primary": "SG",
+   "secondary": "PG",
+   "primaryPct": 61.3,
+   "secondaryPct": 36.6,
+   "gap": 24.8,
+   "confidence": 0.51,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-27",
+   "distribution": {
+    "PG": 36.6,
+    "SG": 61.3,
+    "SF": 2.1,
+    "PF": 0,
+    "C": 0
+   },
+   "minutesByPosition": {
+    "PG": 196,
+    "SG": 329,
+    "SF": 11,
+    "PF": 0,
+    "C": 0
+   },
+   "seasonDistribution": {
+    "PG": 27,
+    "SG": 73,
+    "SF": 1,
+    "PF": 0,
+    "C": 0
+   }
+  },
+  {
+   "nameEn": "Devin Booker",
+   "nameCn": "德文·布克",
+   "bao5Id": 1626164,
+   "onRoster": true,
+   "brSlug": "bookede01",
+   "team": "PHO",
+   "brPosLabel": "SG",
+   "games": 32,
+   "gamesStarted": 32,
+   "minutes": 1127,
+   "primary": "SG",
+   "secondary": "SF",
+   "primaryPct": 60.9,
+   "secondaryPct": 38.1,
+   "gap": 22.8,
+   "confidence": 0.46,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-27",
+   "distribution": {
+    "PG": 0,
+    "SG": 60.9,
+    "SF": 38.1,
+    "PF": 1,
+    "C": 0
+   },
+   "minutesByPosition": {
+    "PG": 0,
+    "SG": 328,
+    "SF": 205,
+    "PF": 5,
+    "C": 0
+   },
+   "seasonDistribution": {
+    "PG": 0,
+    "SG": 62,
+    "SF": 37,
+    "PF": 1,
+    "C": 0
+   }
+  },
   {
    "nameEn": "Trae Young",
    "nameCn": "特雷·杨",
@@ -70,6 +196,48 @@
     "SF": 0,
     "PF": 0,
     "C": 0
+   }
+  },
+  {
+   "nameEn": "Nikola Jokić",
+   "nameCn": "尼古拉·约基奇",
+   "bao5Id": 203999,
+   "onRoster": true,
+   "brSlug": "jokicni01",
+   "team": "DEN",
+   "brPosLabel": "C",
+   "games": 31,
+   "gamesStarted": 31,
+   "minutes": 1108,
+   "primary": "C",
+   "secondary": null,
+   "primaryPct": 100,
+   "secondaryPct": 0,
+   "gap": 100,
+   "confidence": 1,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-26",
+   "distribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 100
+   },
+   "minutesByPosition": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 518
+   },
+   "seasonDistribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 100
    }
   },
   {
@@ -157,85 +325,43 @@
    }
   },
   {
-   "nameEn": "Jaden McDaniels",
-   "nameCn": "杰登·麦克丹尼尔斯",
-   "bao5Id": 1630183,
+   "nameEn": "Donovan Mitchell",
+   "nameCn": "多诺万·米切尔",
+   "bao5Id": 1628378,
    "onRoster": true,
-   "brSlug": "mcdanja02",
-   "team": "MIN",
-   "brPosLabel": "PF",
+   "brSlug": "mitchdo01",
+   "team": "CLE",
+   "brPosLabel": "SG",
    "games": 32,
    "gamesStarted": 32,
-   "minutes": 1097,
-   "primary": "PF",
-   "secondary": "SF",
-   "primaryPct": 71.6,
-   "secondaryPct": 27.4,
-   "gap": 44.1,
-   "confidence": 0.72,
-   "basis": "window",
-   "windowGames": 15,
-   "windowFrom": "2026-11-23",
-   "distribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 27.4,
-    "PF": 71.6,
-    "C": 1
-   },
-   "minutesByPosition": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 143,
-    "PF": 372,
-    "C": 5
-   },
-   "seasonDistribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 23,
-    "PF": 76,
-    "C": 1
-   }
-  },
-  {
-   "nameEn": "Ayo Dosunmu",
-   "nameCn": "阿约·多森姆",
-   "bao5Id": 1630245,
-   "onRoster": true,
-   "brSlug": "dosunay01",
-   "team": "MIN",
-   "brPosLabel": "SG",
-   "games": 33,
-   "gamesStarted": 29,
-   "minutes": 1096,
+   "minutes": 1095,
    "primary": "SG",
    "secondary": "PG",
-   "primaryPct": 63.6,
-   "secondaryPct": 34.3,
-   "gap": 29.3,
-   "confidence": 0.62,
+   "primaryPct": 77.4,
+   "secondaryPct": 13.9,
+   "gap": 63.5,
+   "confidence": 0.77,
    "basis": "window",
    "windowGames": 15,
    "windowFrom": "2026-11-25",
    "distribution": {
-    "PG": 34.3,
-    "SG": 63.6,
-    "SF": 2.1,
+    "PG": 13.9,
+    "SG": 77.4,
+    "SF": 8.6,
     "PF": 0,
     "C": 0
    },
    "minutesByPosition": {
-    "PG": 182,
-    "SG": 338,
-    "SF": 11,
+    "PG": 74,
+    "SG": 409,
+    "SF": 46,
     "PF": 0,
     "C": 0
    },
    "seasonDistribution": {
-    "PG": 26,
-    "SG": 73,
-    "SF": 1,
+    "PG": 15,
+    "SG": 71,
+    "SF": 14,
     "PF": 0,
     "C": 0
    }
@@ -279,48 +405,6 @@
     "SG": 0,
     "SF": 0,
     "PF": 0,
-    "C": 0
-   }
-  },
-  {
-   "nameEn": "Devin Booker",
-   "nameCn": "德文·布克",
-   "bao5Id": 1626164,
-   "onRoster": true,
-   "brSlug": "bookede01",
-   "team": "PHO",
-   "brPosLabel": "SG",
-   "games": 31,
-   "gamesStarted": 31,
-   "minutes": 1089,
-   "primary": "SG",
-   "secondary": "SF",
-   "primaryPct": 59.9,
-   "secondaryPct": 39.1,
-   "gap": 20.9,
-   "confidence": 0.42,
-   "basis": "window",
-   "windowGames": 15,
-   "windowFrom": "2026-11-25",
-   "distribution": {
-    "PG": 0,
-    "SG": 59.9,
-    "SF": 39.1,
-    "PF": 1,
-    "C": 0
-   },
-   "minutesByPosition": {
-    "PG": 0,
-    "SG": 322,
-    "SF": 210,
-    "PF": 5,
-    "C": 0
-   },
-   "seasonDistribution": {
-    "PG": 0,
-    "SG": 62,
-    "SF": 37,
-    "PF": 1,
     "C": 0
    }
   },
@@ -451,45 +535,87 @@
    }
   },
   {
-   "nameEn": "Nikola Jokić",
-   "nameCn": "尼古拉·约基奇",
-   "bao5Id": 203999,
+   "nameEn": "Jamal Murray",
+   "nameCn": "贾马尔·穆雷",
+   "bao5Id": 1627750,
    "onRoster": true,
-   "brSlug": "jokicni01",
+   "brSlug": "murraja01",
    "team": "DEN",
-   "brPosLabel": "C",
+   "brPosLabel": "PG",
    "games": 30,
    "gamesStarted": 30,
-   "minutes": 1072,
-   "primary": "C",
-   "secondary": null,
-   "primaryPct": 100,
-   "secondaryPct": 0,
-   "gap": 100,
-   "confidence": 1,
+   "minutes": 1075,
+   "primary": "PG",
+   "secondary": "SG",
+   "primaryPct": 84.5,
+   "secondaryPct": 15.5,
+   "gap": 69,
+   "confidence": 0.85,
    "basis": "window",
    "windowGames": 15,
    "windowFrom": "2026-11-24",
    "distribution": {
-    "PG": 0,
-    "SG": 0,
+    "PG": 84.5,
+    "SG": 15.5,
     "SF": 0,
     "PF": 0,
-    "C": 100
+    "C": 0
+   },
+   "minutesByPosition": {
+    "PG": 439,
+    "SG": 80,
+    "SF": 0,
+    "PF": 0,
+    "C": 0
+   },
+   "seasonDistribution": {
+    "PG": 92,
+    "SG": 8,
+    "SF": 0,
+    "PF": 0,
+    "C": 0
+   }
+  },
+  {
+   "nameEn": "Yaxel Lendeborg",
+   "nameCn": "亚克塞尔·伦德博格",
+   "bao5Id": 1642865,
+   "onRoster": true,
+   "brSlug": "lendeya01",
+   "team": "GSW",
+   "brPosLabel": "SF",
+   "games": 33,
+   "gamesStarted": 33,
+   "minutes": 1062,
+   "primary": "SF",
+   "secondary": "PF",
+   "primaryPct": 76,
+   "secondaryPct": 21.2,
+   "gap": 54.8,
+   "confidence": 0.76,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-27",
+   "distribution": {
+    "PG": 0,
+    "SG": 2.8,
+    "SF": 76,
+    "PF": 21.2,
+    "C": 0
    },
    "minutesByPosition": {
     "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 515
+    "SG": 14,
+    "SF": 372,
+    "PF": 104,
+    "C": 0
    },
    "seasonDistribution": {
     "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 100
+    "SG": 4,
+    "SF": 69,
+    "PF": 27,
+    "C": 0
    }
   },
   {
@@ -530,6 +656,48 @@
     "PG": 7,
     "SG": 84,
     "SF": 10,
+    "PF": 0,
+    "C": 0
+   }
+  },
+  {
+   "nameEn": "Jeremiah Fears",
+   "nameCn": "杰里迈亚·费尔斯",
+   "bao5Id": 1642847,
+   "onRoster": true,
+   "brSlug": "fearsje01",
+   "team": "NOP",
+   "brPosLabel": "PG",
+   "games": 34,
+   "gamesStarted": 34,
+   "minutes": 1059,
+   "primary": "PG",
+   "secondary": null,
+   "primaryPct": 100,
+   "secondaryPct": 0,
+   "gap": 100,
+   "confidence": 1,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-25",
+   "distribution": {
+    "PG": 100,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 0
+   },
+   "minutesByPosition": {
+    "PG": 474,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 0
+   },
+   "seasonDistribution": {
+    "PG": 100,
+    "SG": 0,
+    "SF": 0,
     "PF": 0,
     "C": 0
    }
@@ -577,43 +745,43 @@
    }
   },
   {
-   "nameEn": "Donovan Mitchell",
-   "nameCn": "多诺万·米切尔",
-   "bao5Id": 1628378,
+   "nameEn": "James Harden",
+   "nameCn": "詹姆斯·哈登",
+   "bao5Id": 201935,
    "onRoster": true,
-   "brSlug": "mitchdo01",
+   "brSlug": "hardeja01",
    "team": "CLE",
-   "brPosLabel": "SG",
+   "brPosLabel": "PG",
    "games": 31,
    "gamesStarted": 31,
-   "minutes": 1059,
-   "primary": "SG",
-   "secondary": "PG",
-   "primaryPct": 77,
-   "secondaryPct": 15,
-   "gap": 62,
-   "confidence": 0.77,
+   "minutes": 1055,
+   "primary": "PG",
+   "secondary": "SG",
+   "primaryPct": 73.2,
+   "secondaryPct": 26.8,
+   "gap": 46.4,
+   "confidence": 0.73,
    "basis": "window",
    "windowGames": 15,
    "windowFrom": "2026-11-23",
    "distribution": {
-    "PG": 15,
-    "SG": 77,
-    "SF": 8,
+    "PG": 73.2,
+    "SG": 26.8,
+    "SF": 0,
     "PF": 0,
     "C": 0
    },
    "minutesByPosition": {
-    "PG": 79,
-    "SG": 407,
-    "SF": 42,
+    "PG": 379,
+    "SG": 139,
+    "SF": 0,
     "PF": 0,
     "C": 0
    },
    "seasonDistribution": {
-    "PG": 16,
-    "SG": 70,
-    "SF": 14,
+    "PG": 66,
+    "SG": 32,
+    "SF": 2,
     "PF": 0,
     "C": 0
    }
@@ -703,48 +871,6 @@
    }
   },
   {
-   "nameEn": "Jamal Murray",
-   "nameCn": "贾马尔·穆雷",
-   "bao5Id": 1627750,
-   "onRoster": true,
-   "brSlug": "murraja01",
-   "team": "DEN",
-   "brPosLabel": "PG",
-   "games": 29,
-   "gamesStarted": 29,
-   "minutes": 1038,
-   "primary": "PG",
-   "secondary": "SG",
-   "primaryPct": 89.2,
-   "secondaryPct": 10.8,
-   "gap": 78.3,
-   "confidence": 0.89,
-   "basis": "window",
-   "windowGames": 15,
-   "windowFrom": "2026-11-23",
-   "distribution": {
-    "PG": 89.2,
-    "SG": 10.8,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   },
-   "minutesByPosition": {
-    "PG": 471,
-    "SG": 57,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   },
-   "seasonDistribution": {
-    "PG": 94,
-    "SG": 6,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   }
-  },
-  {
    "nameEn": "Toumani Camara",
    "nameCn": "图马尼·卡马拉",
    "bao5Id": 1641739,
@@ -829,86 +955,44 @@
    }
   },
   {
-   "nameEn": "Yaxel Lendeborg",
-   "nameCn": "亚克塞尔·伦德博格",
-   "bao5Id": 1642865,
+   "nameEn": "Brandin Podziemski",
+   "nameCn": "布兰丁·波杰姆斯基",
+   "bao5Id": 1641764,
    "onRoster": true,
-   "brSlug": "lendeya01",
+   "brSlug": "podzibr01",
    "team": "GSW",
-   "brPosLabel": "SF",
-   "games": 32,
-   "gamesStarted": 32,
+   "brPosLabel": "SG",
+   "games": 31,
+   "gamesStarted": 31,
    "minutes": 1031,
-   "primary": "SF",
-   "secondary": "PF",
-   "primaryPct": 76.7,
-   "secondaryPct": 20.4,
-   "gap": 56.3,
-   "confidence": 0.77,
+   "primary": "SG",
+   "secondary": "SF",
+   "primaryPct": 66.4,
+   "secondaryPct": 27.7,
+   "gap": 38.6,
+   "confidence": 0.66,
    "basis": "window",
    "windowGames": 15,
-   "windowFrom": "2026-11-24",
+   "windowFrom": "2026-11-27",
    "distribution": {
-    "PG": 0,
-    "SG": 2.9,
-    "SF": 76.7,
-    "PF": 20.4,
+    "PG": 5,
+    "SG": 66.4,
+    "SF": 27.7,
+    "PF": 1,
     "C": 0
    },
    "minutesByPosition": {
-    "PG": 0,
-    "SG": 14,
-    "SF": 377,
-    "PF": 100,
+    "PG": 26,
+    "SG": 345,
+    "SF": 144,
+    "PF": 5,
     "C": 0
    },
    "seasonDistribution": {
-    "PG": 0,
-    "SG": 4,
-    "SF": 69,
-    "PF": 27,
-    "C": 0
-   }
-  },
-  {
-   "nameEn": "Jeremiah Fears",
-   "nameCn": "杰里迈亚·费尔斯",
-   "bao5Id": 1642847,
-   "onRoster": true,
-   "brSlug": "fearsje01",
-   "team": "NOP",
-   "brPosLabel": "PG",
-   "games": 33,
-   "gamesStarted": 33,
-   "minutes": 1030,
-   "primary": "PG",
-   "secondary": null,
-   "primaryPct": 100,
-   "secondaryPct": 0,
-   "gap": 100,
-   "confidence": 1,
-   "basis": "window",
-   "windowGames": 15,
-   "windowFrom": "2026-11-23",
-   "distribution": {
-    "PG": 100,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   },
-   "minutesByPosition": {
-    "PG": 485,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   },
-   "seasonDistribution": {
-    "PG": 100,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
+    "PG": 3,
+    "SG": 60,
+    "SF": 37,
+    "PF": 1,
     "C": 0
    }
   },
@@ -1039,48 +1123,6 @@
    }
   },
   {
-   "nameEn": "James Harden",
-   "nameCn": "詹姆斯·哈登",
-   "bao5Id": 201935,
-   "onRoster": true,
-   "brSlug": "hardeja01",
-   "team": "CLE",
-   "brPosLabel": "PG",
-   "games": 30,
-   "gamesStarted": 30,
-   "minutes": 1019,
-   "primary": "PG",
-   "secondary": "SG",
-   "primaryPct": 71.1,
-   "secondaryPct": 28.9,
-   "gap": 42.2,
-   "confidence": 0.71,
-   "basis": "window",
-   "windowGames": 15,
-   "windowFrom": "2026-11-20",
-   "distribution": {
-    "PG": 71.1,
-    "SG": 28.9,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   },
-   "minutesByPosition": {
-    "PG": 374,
-    "SG": 152,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   },
-   "seasonDistribution": {
-    "PG": 66,
-    "SG": 32,
-    "SF": 2,
-    "PF": 0,
-    "C": 0
-   }
-  },
-  {
    "nameEn": "Ace Bailey",
    "nameCn": "埃斯·贝利",
    "bao5Id": 1642846,
@@ -1120,6 +1162,90 @@
     "SF": 39,
     "PF": 59,
     "C": 0
+   }
+  },
+  {
+   "nameEn": "Jayson Tatum",
+   "nameCn": "杰森·塔图姆",
+   "bao5Id": 1628369,
+   "onRoster": true,
+   "brSlug": "tatumja01",
+   "team": "BOS",
+   "brPosLabel": "SF",
+   "games": 29,
+   "gamesStarted": 29,
+   "minutes": 1016,
+   "primary": "SF",
+   "secondary": "SG",
+   "primaryPct": 52.2,
+   "secondaryPct": 34.3,
+   "gap": 17.9,
+   "confidence": 0.31,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-20",
+   "distribution": {
+    "PG": 0,
+    "SG": 34.3,
+    "SF": 52.2,
+    "PF": 13.4,
+    "C": 0
+   },
+   "minutesByPosition": {
+    "PG": 0,
+    "SG": 185,
+    "SF": 282,
+    "PF": 72,
+    "C": 0
+   },
+   "seasonDistribution": {
+    "PG": 0,
+    "SG": 37,
+    "SF": 54,
+    "PF": 9,
+    "C": 0
+   }
+  },
+  {
+   "nameEn": "Zion Williamson",
+   "nameCn": "锡安·威廉森",
+   "bao5Id": 1629627,
+   "onRoster": true,
+   "brSlug": "willizi01",
+   "team": "NOP",
+   "brPosLabel": "PF",
+   "games": 30,
+   "gamesStarted": 30,
+   "minutes": 1011,
+   "primary": "PF",
+   "secondary": "C",
+   "primaryPct": 83.4,
+   "secondaryPct": 12.7,
+   "gap": 70.6,
+   "confidence": 0.83,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-20",
+   "distribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 3.9,
+    "PF": 83.4,
+    "C": 12.7
+   },
+   "minutesByPosition": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 21,
+    "PF": 442,
+    "C": 67
+   },
+   "seasonDistribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 3,
+    "PF": 87,
+    "C": 10
    }
   },
   {
@@ -1249,48 +1375,6 @@
    }
   },
   {
-   "nameEn": "Brandin Podziemski",
-   "nameCn": "布兰丁·波杰姆斯基",
-   "bao5Id": 1641764,
-   "onRoster": true,
-   "brSlug": "podzibr01",
-   "team": "GSW",
-   "brPosLabel": "SG",
-   "games": 30,
-   "gamesStarted": 30,
-   "minutes": 1000,
-   "primary": "SG",
-   "secondary": "SF",
-   "primaryPct": 68.4,
-   "secondaryPct": 27.6,
-   "gap": 40.8,
-   "confidence": 0.68,
-   "basis": "window",
-   "windowGames": 15,
-   "windowFrom": "2026-11-24",
-   "distribution": {
-    "PG": 2.9,
-    "SG": 68.4,
-    "SF": 27.6,
-    "PF": 1,
-    "C": 0
-   },
-   "minutesByPosition": {
-    "PG": 15,
-    "SG": 353,
-    "SF": 143,
-    "PF": 5,
-    "C": 0
-   },
-   "seasonDistribution": {
-    "PG": 2,
-    "SG": 60,
-    "SF": 37,
-    "PF": 1,
-    "C": 0
-   }
-  },
-  {
    "nameEn": "Naz Reid",
    "nameCn": "纳兹·里德",
    "bao5Id": 1629675,
@@ -1375,6 +1459,48 @@
    }
   },
   {
+   "nameEn": "Rudy Gobert",
+   "nameCn": "鲁迪·戈贝尔",
+   "bao5Id": 203497,
+   "onRoster": true,
+   "brSlug": "goberru01",
+   "team": "MIN",
+   "brPosLabel": "C",
+   "games": 32,
+   "gamesStarted": 32,
+   "minutes": 996,
+   "primary": "C",
+   "secondary": null,
+   "primaryPct": 100,
+   "secondaryPct": 0,
+   "gap": 100,
+   "confidence": 1,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-25",
+   "distribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 100
+   },
+   "minutesByPosition": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 499
+   },
+   "seasonDistribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 100
+   }
+  },
+  {
    "nameEn": "Karl-Anthony Towns",
    "nameCn": "卡尔-安东尼·唐斯",
    "bao5Id": 1626157,
@@ -1414,6 +1540,48 @@
     "SF": 0,
     "PF": 0,
     "C": 100
+   }
+  },
+  {
+   "nameEn": "Ja'Kobe Walter",
+   "nameCn": "贾科比·沃尔特",
+   "bao5Id": 1642266,
+   "onRoster": true,
+   "brSlug": "walteja01",
+   "team": "TOR",
+   "brPosLabel": "SG",
+   "games": 32,
+   "gamesStarted": 24,
+   "minutes": 988,
+   "primary": "SG",
+   "secondary": "SF",
+   "primaryPct": 87,
+   "secondaryPct": 13,
+   "gap": 73.9,
+   "confidence": 0.87,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-25",
+   "distribution": {
+    "PG": 0,
+    "SG": 87,
+    "SF": 13,
+    "PF": 0,
+    "C": 0
+   },
+   "minutesByPosition": {
+    "PG": 0,
+    "SG": 396,
+    "SF": 59,
+    "PF": 0,
+    "C": 0
+   },
+   "seasonDistribution": {
+    "PG": 1,
+    "SG": 88,
+    "SF": 12,
+    "PF": 0,
+    "C": 0
    }
   },
   {
@@ -1540,90 +1708,6 @@
     "SF": 20,
     "PF": 0,
     "C": 0
-   }
-  },
-  {
-   "nameEn": "Jayson Tatum",
-   "nameCn": "杰森·塔图姆",
-   "bao5Id": 1628369,
-   "onRoster": true,
-   "brSlug": "tatumja01",
-   "team": "BOS",
-   "brPosLabel": "SF",
-   "games": 28,
-   "gamesStarted": 28,
-   "minutes": 982,
-   "primary": "SF",
-   "secondary": "SG",
-   "primaryPct": 55.5,
-   "secondaryPct": 32,
-   "gap": 23.5,
-   "confidence": 0.43,
-   "basis": "window",
-   "windowGames": 15,
-   "windowFrom": "2026-11-18",
-   "distribution": {
-    "PG": 0,
-    "SG": 32,
-    "SF": 55.5,
-    "PF": 12.6,
-    "C": 0
-   },
-   "minutesByPosition": {
-    "PG": 0,
-    "SG": 169,
-    "SF": 293,
-    "PF": 66,
-    "C": 0
-   },
-   "seasonDistribution": {
-    "PG": 0,
-    "SG": 36,
-    "SF": 54,
-    "PF": 9,
-    "C": 0
-   }
-  },
-  {
-   "nameEn": "Zion Williamson",
-   "nameCn": "锡安·威廉森",
-   "bao5Id": 1629627,
-   "onRoster": true,
-   "brSlug": "willizi01",
-   "team": "NOP",
-   "brPosLabel": "PF",
-   "games": 29,
-   "gamesStarted": 29,
-   "minutes": 981,
-   "primary": "PF",
-   "secondary": "C",
-   "primaryPct": 82.8,
-   "secondaryPct": 13.4,
-   "gap": 69.4,
-   "confidence": 0.83,
-   "basis": "window",
-   "windowGames": 15,
-   "windowFrom": "2026-11-18",
-   "distribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 3.8,
-    "PF": 82.8,
-    "C": 13.4
-   },
-   "minutesByPosition": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 20,
-    "PF": 440,
-    "C": 71
-   },
-   "seasonDistribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 3,
-    "PF": 87,
-    "C": 10
    }
   },
   {
@@ -1837,87 +1921,87 @@
    }
   },
   {
-   "nameEn": "Ja'Kobe Walter",
-   "nameCn": "贾科比·沃尔特",
-   "bao5Id": 1642266,
+   "nameEn": "Saddiq Bey",
+   "nameCn": "萨迪克·贝",
+   "bao5Id": 1630180,
    "onRoster": true,
-   "brSlug": "walteja01",
-   "team": "TOR",
-   "brPosLabel": "SG",
-   "games": 31,
-   "gamesStarted": 23,
-   "minutes": 967,
-   "primary": "SG",
-   "secondary": "SF",
-   "primaryPct": 85.8,
-   "secondaryPct": 14.2,
-   "gap": 71.7,
-   "confidence": 0.86,
+   "brSlug": "beysa01",
+   "team": "NOP",
+   "brPosLabel": "SF",
+   "games": 34,
+   "gamesStarted": 8,
+   "minutes": 965,
+   "primary": "SF",
+   "secondary": "PF",
+   "primaryPct": 80,
+   "secondaryPct": 14.9,
+   "gap": 65.1,
+   "confidence": 0.8,
    "basis": "window",
    "windowGames": 15,
-   "windowFrom": "2026-11-23",
+   "windowFrom": "2026-11-25",
    "distribution": {
     "PG": 0,
-    "SG": 85.8,
-    "SF": 14.2,
-    "PF": 0,
+    "SG": 5,
+    "SF": 80,
+    "PF": 14.9,
     "C": 0
    },
    "minutesByPosition": {
     "PG": 0,
-    "SG": 399,
-    "SF": 66,
-    "PF": 0,
+    "SG": 19,
+    "SF": 307,
+    "PF": 57,
     "C": 0
    },
    "seasonDistribution": {
-    "PG": 1,
-    "SG": 87,
-    "SF": 12,
-    "PF": 0,
+    "PG": 0,
+    "SG": 2,
+    "SF": 77,
+    "PF": 21,
     "C": 0
    }
   },
   {
-   "nameEn": "Rudy Gobert",
-   "nameCn": "鲁迪·戈贝尔",
-   "bao5Id": 203497,
+   "nameEn": "Miles Bridges",
+   "nameCn": "迈尔斯·布里奇斯",
+   "bao5Id": 1628970,
    "onRoster": true,
-   "brSlug": "goberru01",
-   "team": "MIN",
-   "brPosLabel": "C",
-   "games": 31,
-   "gamesStarted": 31,
-   "minutes": 961,
-   "primary": "C",
-   "secondary": null,
-   "primaryPct": 100,
-   "secondaryPct": 0,
-   "gap": 100,
-   "confidence": 1,
+   "brSlug": "bridgmi02",
+   "team": "PHO",
+   "brPosLabel": "PF",
+   "games": 32,
+   "gamesStarted": 32,
+   "minutes": 963,
+   "primary": "PF",
+   "secondary": "SF",
+   "primaryPct": 87.4,
+   "secondaryPct": 8,
+   "gap": 79.4,
+   "confidence": 0.87,
    "basis": "window",
    "windowGames": 15,
-   "windowFrom": "2026-11-23",
+   "windowFrom": "2026-11-27",
    "distribution": {
     "PG": 0,
     "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 100
+    "SF": 8,
+    "PF": 87.4,
+    "C": 4.6
    },
    "minutesByPosition": {
     "PG": 0,
     "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 491
+    "SF": 39,
+    "PF": 419,
+    "C": 22
    },
    "seasonDistribution": {
     "PG": 0,
     "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 100
+    "SF": 4,
+    "PF": 85,
+    "C": 12
    }
   },
   {
@@ -2043,6 +2127,48 @@
     "SG": 5,
     "SF": 66,
     "PF": 29,
+    "C": 0
+   }
+  },
+  {
+   "nameEn": "Christian Braun",
+   "nameCn": "克里斯蒂安·布劳恩",
+   "bao5Id": 1631128,
+   "onRoster": true,
+   "brSlug": "braunch01",
+   "team": "DEN",
+   "brPosLabel": "SG",
+   "games": 30,
+   "gamesStarted": 30,
+   "minutes": 948,
+   "primary": "SG",
+   "secondary": "SF",
+   "primaryPct": 82.8,
+   "secondaryPct": 15.1,
+   "gap": 67.7,
+   "confidence": 0.83,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-24",
+   "distribution": {
+    "PG": 0,
+    "SG": 82.8,
+    "SF": 15.1,
+    "PF": 2.2,
+    "C": 0
+   },
+   "minutesByPosition": {
+    "PG": 0,
+    "SG": 364,
+    "SF": 66,
+    "PF": 9,
+    "C": 0
+   },
+   "seasonDistribution": {
+    "PG": 1,
+    "SG": 91,
+    "SF": 7,
+    "PF": 1,
     "C": 0
    }
   },
@@ -2215,48 +2341,6 @@
    }
   },
   {
-   "nameEn": "Saddiq Bey",
-   "nameCn": "萨迪克·贝",
-   "bao5Id": 1630180,
-   "onRoster": true,
-   "brSlug": "beysa01",
-   "team": "NOP",
-   "brPosLabel": "SF",
-   "games": 33,
-   "gamesStarted": 8,
-   "minutes": 943,
-   "primary": "SF",
-   "secondary": "PF",
-   "primaryPct": 79.7,
-   "secondaryPct": 15.6,
-   "gap": 64.1,
-   "confidence": 0.8,
-   "basis": "window",
-   "windowGames": 15,
-   "windowFrom": "2026-11-23",
-   "distribution": {
-    "PG": 0,
-    "SG": 4.7,
-    "SF": 79.7,
-    "PF": 15.6,
-    "C": 0
-   },
-   "minutesByPosition": {
-    "PG": 0,
-    "SG": 19,
-    "SF": 320,
-    "PF": 63,
-    "C": 0
-   },
-   "seasonDistribution": {
-    "PG": 0,
-    "SG": 2,
-    "SF": 77,
-    "PF": 21,
-    "C": 0
-   }
-  },
-  {
    "nameEn": "Alperen Şengün",
    "nameCn": "阿尔佩伦·申京",
    "bao5Id": 1630578,
@@ -2336,6 +2420,48 @@
     "PG": 23,
     "SG": 75,
     "SF": 2,
+    "PF": 0,
+    "C": 0
+   }
+  },
+  {
+   "nameEn": "Immanuel Quickley",
+   "nameCn": "伊曼纽尔·奎克利",
+   "bao5Id": 1630193,
+   "onRoster": true,
+   "brSlug": "quickim01",
+   "team": "TOR",
+   "brPosLabel": "PG",
+   "games": 29,
+   "gamesStarted": 29,
+   "minutes": 932,
+   "primary": "PG",
+   "secondary": "SG",
+   "primaryPct": 73.1,
+   "secondaryPct": 26.9,
+   "gap": 46.3,
+   "confidence": 0.73,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-23",
+   "distribution": {
+    "PG": 73.1,
+    "SG": 26.9,
+    "SF": 0,
+    "PF": 0,
+    "C": 0
+   },
+   "minutesByPosition": {
+    "PG": 354,
+    "SG": 130,
+    "SF": 0,
+    "PF": 0,
+    "C": 0
+   },
+   "seasonDistribution": {
+    "PG": 75,
+    "SG": 25,
+    "SF": 0,
     "PF": 0,
     "C": 0
    }
@@ -2425,48 +2551,6 @@
    }
   },
   {
-   "nameEn": "Miles Bridges",
-   "nameCn": "迈尔斯·布里奇斯",
-   "bao5Id": 1628970,
-   "onRoster": true,
-   "brSlug": "bridgmi02",
-   "team": "PHO",
-   "brPosLabel": "PF",
-   "games": 31,
-   "gamesStarted": 31,
-   "minutes": 928,
-   "primary": "PF",
-   "secondary": "SF",
-   "primaryPct": 87.3,
-   "secondaryPct": 7.9,
-   "gap": 79.4,
-   "confidence": 0.87,
-   "basis": "window",
-   "windowGames": 15,
-   "windowFrom": "2026-11-25",
-   "distribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 7.9,
-    "PF": 87.3,
-    "C": 4.8
-   },
-   "minutesByPosition": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 37,
-    "PF": 410,
-    "C": 22
-   },
-   "seasonDistribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 4,
-    "PF": 85,
-    "C": 12
-   }
-  },
-  {
    "nameEn": "Brandon Miller",
    "nameCn": "布兰登·米勒",
    "bao5Id": 1641706,
@@ -2551,43 +2635,43 @@
    }
   },
   {
-   "nameEn": "Christian Braun",
-   "nameCn": "克里斯蒂安·布劳恩",
-   "bao5Id": 1631128,
+   "nameEn": "Derrick White",
+   "nameCn": "德里克·怀特",
+   "bao5Id": 1628401,
    "onRoster": true,
-   "brSlug": "braunch01",
-   "team": "DEN",
-   "brPosLabel": "SG",
-   "games": 29,
-   "gamesStarted": 29,
+   "brSlug": "whitede01",
+   "team": "BOS",
+   "brPosLabel": "PG",
+   "games": 30,
+   "gamesStarted": 30,
    "minutes": 913,
-   "primary": "SG",
-   "secondary": "SF",
-   "primaryPct": 89.6,
-   "secondaryPct": 10.4,
-   "gap": 79.1,
-   "confidence": 0.9,
+   "primary": "PG",
+   "secondary": "SG",
+   "primaryPct": 56.5,
+   "secondaryPct": 43.5,
+   "gap": 12.9,
+   "confidence": 0.24,
    "basis": "window",
    "windowGames": 15,
-   "windowFrom": "2026-11-23",
+   "windowFrom": "2026-11-20",
    "distribution": {
-    "PG": 0,
-    "SG": 89.6,
-    "SF": 10.4,
+    "PG": 56.5,
+    "SG": 43.5,
+    "SF": 0,
     "PF": 0,
     "C": 0
    },
    "minutesByPosition": {
-    "PG": 0,
-    "SG": 392,
-    "SF": 46,
+    "PG": 265,
+    "SG": 204,
+    "SF": 0,
     "PF": 0,
     "C": 0
    },
    "seasonDistribution": {
-    "PG": 1,
-    "SG": 93,
-    "SF": 5,
+    "PG": 57,
+    "SG": 43,
+    "SF": 0,
     "PF": 0,
     "C": 0
    }
@@ -2671,48 +2755,6 @@
    "seasonDistribution": {
     "PG": 71,
     "SG": 29,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   }
-  },
-  {
-   "nameEn": "Immanuel Quickley",
-   "nameCn": "伊曼纽尔·奎克利",
-   "bao5Id": 1630193,
-   "onRoster": true,
-   "brSlug": "quickim01",
-   "team": "TOR",
-   "brPosLabel": "PG",
-   "games": 28,
-   "gamesStarted": 28,
-   "minutes": 903,
-   "primary": "PG",
-   "secondary": "SG",
-   "primaryPct": 74.1,
-   "secondaryPct": 25.9,
-   "gap": 48.3,
-   "confidence": 0.74,
-   "basis": "window",
-   "windowGames": 15,
-   "windowFrom": "2026-11-20",
-   "distribution": {
-    "PG": 74.1,
-    "SG": 25.9,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   },
-   "minutesByPosition": {
-    "PG": 361,
-    "SG": 126,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   },
-   "seasonDistribution": {
-    "PG": 75,
-    "SG": 25,
     "SF": 0,
     "PF": 0,
     "C": 0
@@ -2883,48 +2925,6 @@
     "SG": 63,
     "SF": 36,
     "PF": 1,
-    "C": 0
-   }
-  },
-  {
-   "nameEn": "Derrick White",
-   "nameCn": "德里克·怀特",
-   "bao5Id": 1628401,
-   "onRoster": true,
-   "brSlug": "whitede01",
-   "team": "BOS",
-   "brPosLabel": "PG",
-   "games": 29,
-   "gamesStarted": 29,
-   "minutes": 881,
-   "primary": "PG",
-   "secondary": "SG",
-   "primaryPct": 57.5,
-   "secondaryPct": 42.5,
-   "gap": 15,
-   "confidence": 0.29,
-   "basis": "window",
-   "windowGames": 15,
-   "windowFrom": "2026-11-18",
-   "distribution": {
-    "PG": 57.5,
-    "SG": 42.5,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   },
-   "minutesByPosition": {
-    "PG": 271,
-    "SG": 201,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   },
-   "seasonDistribution": {
-    "PG": 58,
-    "SG": 42,
-    "SF": 0,
-    "PF": 0,
     "C": 0
    }
   },
@@ -3307,6 +3307,48 @@
    }
   },
   {
+   "nameEn": "Jarrett Allen",
+   "nameCn": "贾勒特·阿伦",
+   "bao5Id": 1628386,
+   "onRoster": true,
+   "brSlug": "allenja01",
+   "team": "CLE",
+   "brPosLabel": "C",
+   "games": 30,
+   "gamesStarted": 30,
+   "minutes": 846,
+   "primary": "C",
+   "secondary": null,
+   "primaryPct": 100,
+   "secondaryPct": 0,
+   "gap": 100,
+   "confidence": 1,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-25",
+   "distribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 100
+   },
+   "minutesByPosition": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 440
+   },
+   "seasonDistribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 100
+   }
+  },
+  {
    "nameEn": "Kevin Huerter",
    "nameCn": "凯文·赫尔特",
    "bao5Id": 1628989,
@@ -3385,6 +3427,48 @@
    "seasonDistribution": {
     "PG": 90,
     "SG": 10,
+    "SF": 0,
+    "PF": 0,
+    "C": 0
+   }
+  },
+  {
+   "nameEn": "Payton Pritchard",
+   "nameCn": "佩顿·普里查德",
+   "bao5Id": 1630202,
+   "onRoster": true,
+   "brSlug": "pritcpa01",
+   "team": "BOS",
+   "brPosLabel": "PG",
+   "games": 29,
+   "gamesStarted": 1,
+   "minutes": 832,
+   "primary": "PG",
+   "secondary": null,
+   "primaryPct": 97.2,
+   "secondaryPct": 2.8,
+   "gap": 94.3,
+   "confidence": 0.97,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-18",
+   "distribution": {
+    "PG": 97.2,
+    "SG": 2.8,
+    "SF": 0,
+    "PF": 0,
+    "C": 0
+   },
+   "minutesByPosition": {
+    "PG": 440,
+    "SG": 13,
+    "SF": 0,
+    "PF": 0,
+    "C": 0
+   },
+   "seasonDistribution": {
+    "PG": 98,
+    "SG": 2,
     "SF": 0,
     "PF": 0,
     "C": 0
@@ -3514,48 +3598,6 @@
     "SF": 15,
     "PF": 0,
     "C": 0
-   }
-  },
-  {
-   "nameEn": "Jarrett Allen",
-   "nameCn": "贾勒特·阿伦",
-   "bao5Id": 1628386,
-   "onRoster": true,
-   "brSlug": "allenja01",
-   "team": "CLE",
-   "brPosLabel": "C",
-   "games": 29,
-   "gamesStarted": 29,
-   "minutes": 819,
-   "primary": "C",
-   "secondary": null,
-   "primaryPct": 100,
-   "secondaryPct": 0,
-   "gap": 100,
-   "confidence": 1,
-   "basis": "window",
-   "windowGames": 15,
-   "windowFrom": "2026-11-23",
-   "distribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 100
-   },
-   "minutesByPosition": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 442
-   },
-   "seasonDistribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 100
    }
   },
   {
@@ -3811,42 +3853,42 @@
    }
   },
   {
-   "nameEn": "Payton Pritchard",
-   "nameCn": "佩顿·普里查德",
-   "bao5Id": 1630202,
+   "nameEn": "LaMelo Ball",
+   "nameCn": "拉梅洛·鲍尔",
+   "bao5Id": 1630163,
    "onRoster": true,
-   "brSlug": "pritcpa01",
-   "team": "BOS",
+   "brSlug": "ballla01",
+   "team": "MIN",
    "brPosLabel": "PG",
-   "games": 28,
-   "gamesStarted": 1,
-   "minutes": 797,
+   "games": 27,
+   "gamesStarted": 27,
+   "minutes": 799,
    "primary": "PG",
-   "secondary": null,
-   "primaryPct": 98,
-   "secondaryPct": 2,
-   "gap": 96,
-   "confidence": 0.98,
+   "secondary": "SG",
+   "primaryPct": 95,
+   "secondaryPct": 5,
+   "gap": 90,
+   "confidence": 0.95,
    "basis": "window",
    "windowGames": 15,
-   "windowFrom": "2026-11-16",
+   "windowFrom": "2026-11-14",
    "distribution": {
-    "PG": 98,
-    "SG": 2,
+    "PG": 95,
+    "SG": 5,
     "SF": 0,
     "PF": 0,
     "C": 0
    },
    "minutesByPosition": {
-    "PG": 438,
-    "SG": 9,
+    "PG": 446,
+    "SG": 23,
     "SF": 0,
     "PF": 0,
     "C": 0
    },
    "seasonDistribution": {
-    "PG": 98,
-    "SG": 2,
+    "PG": 95,
+    "SG": 5,
     "SF": 0,
     "PF": 0,
     "C": 0
@@ -3976,6 +4018,48 @@
     "SF": 87,
     "PF": 3,
     "C": 0
+   }
+  },
+  {
+   "nameEn": "Paul George",
+   "nameCn": "保罗·乔治",
+   "bao5Id": 202331,
+   "onRoster": true,
+   "brSlug": "georgpa01",
+   "team": "BOS",
+   "brPosLabel": "PF",
+   "games": 26,
+   "gamesStarted": 26,
+   "minutes": 792,
+   "primary": "PF",
+   "secondary": null,
+   "primaryPct": 96.7,
+   "secondaryPct": 1.7,
+   "gap": 95,
+   "confidence": 0.97,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-16",
+   "distribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 1.6,
+    "PF": 96.7,
+    "C": 1.7
+   },
+   "minutesByPosition": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 7,
+    "PF": 451,
+    "C": 8
+   },
+   "seasonDistribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 3,
+    "PF": 96,
+    "C": 1
    }
   },
   {
@@ -4273,44 +4357,86 @@
    }
   },
   {
-   "nameEn": "LaMelo Ball",
-   "nameCn": "拉梅洛·鲍尔",
-   "bao5Id": 1630163,
+   "nameEn": "Cameron Johnson",
+   "nameCn": "卡梅伦·约翰逊",
+   "bao5Id": 1629661,
    "onRoster": true,
-   "brSlug": "ballla01",
-   "team": "MIN",
-   "brPosLabel": "PG",
-   "games": 26,
-   "gamesStarted": 26,
-   "minutes": 771,
-   "primary": "PG",
-   "secondary": "SG",
-   "primaryPct": 95,
-   "secondaryPct": 5,
-   "gap": 90,
-   "confidence": 0.95,
+   "brSlug": "johnsca02",
+   "team": "DEN",
+   "brPosLabel": "PF",
+   "games": 28,
+   "gamesStarted": 28,
+   "minutes": 772,
+   "primary": "SF",
+   "secondary": "PF",
+   "primaryPct": 70.4,
+   "secondaryPct": 29.6,
+   "gap": 40.7,
+   "confidence": 0.7,
    "basis": "window",
    "windowGames": 15,
-   "windowFrom": "2026-11-09",
+   "windowFrom": "2026-11-26",
    "distribution": {
-    "PG": 95,
-    "SG": 5,
-    "SF": 0,
-    "PF": 0,
+    "PG": 0,
+    "SG": 0,
+    "SF": 70.4,
+    "PF": 29.6,
     "C": 0
    },
    "minutesByPosition": {
-    "PG": 443,
-    "SG": 23,
-    "SF": 0,
-    "PF": 0,
+    "PG": 0,
+    "SG": 0,
+    "SF": 277,
+    "PF": 117,
     "C": 0
    },
    "seasonDistribution": {
-    "PG": 95,
-    "SG": 5,
-    "SF": 0,
-    "PF": 0,
+    "PG": 0,
+    "SG": 0,
+    "SF": 80,
+    "PF": 20,
+    "C": 0
+   }
+  },
+  {
+   "nameEn": "RJ Barrett",
+   "nameCn": "RJ·巴雷特",
+   "bao5Id": 1629628,
+   "onRoster": true,
+   "brSlug": "barrerj01",
+   "team": "TOR",
+   "brPosLabel": "SF",
+   "games": 23,
+   "gamesStarted": 23,
+   "minutes": 772,
+   "primary": "SF",
+   "secondary": "SG",
+   "primaryPct": 74,
+   "secondaryPct": 14,
+   "gap": 60,
+   "confidence": 0.74,
+   "basis": "season",
+   "windowGames": null,
+   "windowFrom": null,
+   "distribution": {
+    "PG": 0,
+    "SG": 14,
+    "SF": 74,
+    "PF": 12,
+    "C": 0
+   },
+   "minutesByPosition": {
+    "PG": 0,
+    "SG": 108,
+    "SF": 571,
+    "PF": 93,
+    "C": 0
+   },
+   "seasonDistribution": {
+    "PG": 0,
+    "SG": 14,
+    "SF": 74,
+    "PF": 12,
     "C": 0
    }
   },
@@ -4441,45 +4567,87 @@
    }
   },
   {
-   "nameEn": "Paul George",
-   "nameCn": "保罗·乔治",
-   "bao5Id": 202331,
+   "nameEn": "Peyton Watson",
+   "nameCn": "佩顿·沃特森",
+   "bao5Id": 1631212,
    "onRoster": true,
-   "brSlug": "georgpa01",
-   "team": "BOS",
-   "brPosLabel": "PF",
-   "games": 25,
-   "gamesStarted": 25,
-   "minutes": 757,
+   "brSlug": "watsope01",
+   "team": "CLE",
+   "brPosLabel": "SF",
+   "games": 28,
+   "gamesStarted": 20,
+   "minutes": 758,
    "primary": "PF",
-   "secondary": null,
-   "primaryPct": 95.1,
-   "secondaryPct": 3.3,
-   "gap": 91.8,
-   "confidence": 0.95,
+   "secondary": "SF",
+   "primaryPct": 80,
+   "secondaryPct": 18.1,
+   "gap": 61.9,
+   "confidence": 0.8,
    "basis": "window",
    "windowGames": 15,
-   "windowFrom": "2026-11-12",
+   "windowFrom": "2026-11-23",
    "distribution": {
     "PG": 0,
     "SG": 0,
-    "SF": 3.3,
-    "PF": 95.1,
-    "C": 1.6
+    "SF": 18.1,
+    "PF": 80,
+    "C": 1.9
    },
    "minutesByPosition": {
     "PG": 0,
     "SG": 0,
-    "SF": 15,
-    "PF": 441,
+    "SF": 73,
+    "PF": 324,
     "C": 8
    },
    "seasonDistribution": {
     "PG": 0,
     "SG": 0,
-    "SF": 4,
-    "PF": 96,
+    "SF": 33,
+    "PF": 67,
     "C": 1
+   }
+  },
+  {
+   "nameEn": "Jamal Shead",
+   "nameCn": "贾马尔·谢德",
+   "bao5Id": 1642347,
+   "onRoster": true,
+   "brSlug": "sheadja01",
+   "team": "TOR",
+   "brPosLabel": "PG",
+   "games": 32,
+   "gamesStarted": 7,
+   "minutes": 753,
+   "primary": "PG",
+   "secondary": null,
+   "primaryPct": 100,
+   "secondaryPct": 0,
+   "gap": 100,
+   "confidence": 1,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-25",
+   "distribution": {
+    "PG": 100,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 0
+   },
+   "minutesByPosition": {
+    "PG": 355,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 0
+   },
+   "seasonDistribution": {
+    "PG": 100,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 0
    }
   },
   {
@@ -4522,6 +4690,48 @@
     "SF": 25,
     "PF": 73,
     "C": 2
+   }
+  },
+  {
+   "nameEn": "Herbert Jones",
+   "nameCn": "赫伯特·琼斯",
+   "bao5Id": 1630529,
+   "onRoster": true,
+   "brSlug": "joneshe01",
+   "team": "NOP",
+   "brPosLabel": "SF",
+   "games": 32,
+   "gamesStarted": 17,
+   "minutes": 751,
+   "primary": "SG",
+   "secondary": "SF",
+   "primaryPct": 84.2,
+   "secondaryPct": 11.8,
+   "gap": 72.4,
+   "confidence": 0.84,
+   "basis": "window",
+   "windowGames": 16,
+   "windowFrom": "2026-11-20",
+   "distribution": {
+    "PG": 3,
+    "SG": 84.2,
+    "SF": 11.8,
+    "PF": 1,
+    "C": 0
+   },
+   "minutesByPosition": {
+    "PG": 11,
+    "SG": 307,
+    "SF": 43,
+    "PF": 4,
+    "C": 0
+   },
+   "seasonDistribution": {
+    "PG": 2,
+    "SG": 71,
+    "SF": 27,
+    "PF": 1,
+    "C": 0
    }
   },
   {
@@ -4777,48 +4987,6 @@
    }
   },
   {
-   "nameEn": "Cameron Johnson",
-   "nameCn": "卡梅伦·约翰逊",
-   "bao5Id": 1629661,
-   "onRoster": true,
-   "brSlug": "johnsca02",
-   "team": "DEN",
-   "brPosLabel": "PF",
-   "games": 27,
-   "gamesStarted": 27,
-   "minutes": 747,
-   "primary": "SF",
-   "secondary": "PF",
-   "primaryPct": 76.1,
-   "secondaryPct": 23.9,
-   "gap": 52.2,
-   "confidence": 0.76,
-   "basis": "window",
-   "windowGames": 15,
-   "windowFrom": "2026-11-24",
-   "distribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 76.1,
-    "PF": 23.9,
-    "C": 0
-   },
-   "minutesByPosition": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 305,
-    "PF": 96,
-    "C": 0
-   },
-   "seasonDistribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 83,
-    "PF": 17,
-    "C": 0
-   }
-  },
-  {
    "nameEn": "Daniel Gafford",
    "nameCn": "丹尼尔·加福德",
    "bao5Id": 1629655,
@@ -5029,45 +5197,45 @@
    }
   },
   {
-   "nameEn": "RJ Barrett",
-   "nameCn": "RJ·巴雷特",
-   "bao5Id": 1629628,
+   "nameEn": "Derik Queen",
+   "nameCn": "德里克·奎因",
+   "bao5Id": 1642852,
    "onRoster": true,
-   "brSlug": "barrerj01",
-   "team": "TOR",
-   "brPosLabel": "SF",
-   "games": 22,
-   "gamesStarted": 22,
-   "minutes": 736,
-   "primary": "SF",
-   "secondary": "SG",
-   "primaryPct": 73,
-   "secondaryPct": 14,
-   "gap": 59,
-   "confidence": 0.73,
-   "basis": "season",
-   "windowGames": null,
-   "windowFrom": null,
+   "brSlug": "queende01",
+   "team": "NOP",
+   "brPosLabel": "C",
+   "games": 34,
+   "gamesStarted": 1,
+   "minutes": 731,
+   "primary": "C",
+   "secondary": null,
+   "primaryPct": 100,
+   "secondaryPct": 0,
+   "gap": 100,
+   "confidence": 1,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-25",
    "distribution": {
     "PG": 0,
-    "SG": 14,
-    "SF": 73,
-    "PF": 13,
-    "C": 0
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 100
    },
    "minutesByPosition": {
     "PG": 0,
-    "SG": 103,
-    "SF": 537,
-    "PF": 96,
-    "C": 0
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 312
    },
    "seasonDistribution": {
     "PG": 0,
-    "SG": 14,
-    "SF": 73,
-    "PF": 13,
-    "C": 0
+    "SG": 0,
+    "SF": 0,
+    "PF": 6,
+    "C": 94
    }
   },
   {
@@ -5113,90 +5281,6 @@
    }
   },
   {
-   "nameEn": "Herbert Jones",
-   "nameCn": "赫伯特·琼斯",
-   "bao5Id": 1630529,
-   "onRoster": true,
-   "brSlug": "joneshe01",
-   "team": "NOP",
-   "brPosLabel": "SF",
-   "games": 31,
-   "gamesStarted": 17,
-   "minutes": 729,
-   "primary": "SG",
-   "secondary": "SF",
-   "primaryPct": 85.1,
-   "secondaryPct": 10.8,
-   "gap": 74.3,
-   "confidence": 0.85,
-   "basis": "window",
-   "windowGames": 15,
-   "windowFrom": "2026-11-20",
-   "distribution": {
-    "PG": 3.1,
-    "SG": 85.1,
-    "SF": 10.8,
-    "PF": 1,
-    "C": 0
-   },
-   "minutesByPosition": {
-    "PG": 11,
-    "SG": 291,
-    "SF": 37,
-    "PF": 3,
-    "C": 0
-   },
-   "seasonDistribution": {
-    "PG": 2,
-    "SG": 71,
-    "SF": 27,
-    "PF": 1,
-    "C": 0
-   }
-  },
-  {
-   "nameEn": "Jamal Shead",
-   "nameCn": "贾马尔·谢德",
-   "bao5Id": 1642347,
-   "onRoster": true,
-   "brSlug": "sheadja01",
-   "team": "TOR",
-   "brPosLabel": "PG",
-   "games": 31,
-   "gamesStarted": 7,
-   "minutes": 728,
-   "primary": "PG",
-   "secondary": null,
-   "primaryPct": 100,
-   "secondaryPct": 0,
-   "gap": 100,
-   "confidence": 1,
-   "basis": "window",
-   "windowGames": 15,
-   "windowFrom": "2026-11-23",
-   "distribution": {
-    "PG": 100,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   },
-   "minutesByPosition": {
-    "PG": 356,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   },
-   "seasonDistribution": {
-    "PG": 100,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   }
-  },
-  {
    "nameEn": "Mikel Brown Jr.",
    "nameCn": "小迈克尔·布朗",
    "bao5Id": 1643414,
@@ -5236,48 +5320,6 @@
     "SF": 0,
     "PF": 0,
     "C": 0
-   }
-  },
-  {
-   "nameEn": "Peyton Watson",
-   "nameCn": "佩顿·沃特森",
-   "bao5Id": 1631212,
-   "onRoster": true,
-   "brSlug": "watsope01",
-   "team": "CLE",
-   "brPosLabel": "SF",
-   "games": 27,
-   "gamesStarted": 20,
-   "minutes": 728,
-   "primary": "PF",
-   "secondary": "SF",
-   "primaryPct": 78.8,
-   "secondaryPct": 19.4,
-   "gap": 59.4,
-   "confidence": 0.79,
-   "basis": "window",
-   "windowGames": 15,
-   "windowFrom": "2026-11-18",
-   "distribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 19.4,
-    "PF": 78.8,
-    "C": 1.8
-   },
-   "minutesByPosition": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 78,
-    "PF": 318,
-    "C": 7
-   },
-   "seasonDistribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 34,
-    "PF": 66,
-    "C": 1
    }
   },
   {
@@ -5365,45 +5407,87 @@
    }
   },
   {
-   "nameEn": "Derik Queen",
-   "nameCn": "德里克·奎因",
-   "bao5Id": 1642852,
+   "nameEn": "Trey Lyles",
+   "nameCn": "特雷·莱尔斯",
+   "bao5Id": 1626168,
    "onRoster": true,
-   "brSlug": "queende01",
-   "team": "NOP",
-   "brPosLabel": "C",
-   "games": 33,
+   "brSlug": "lylestr01",
+   "team": "MIN",
+   "brPosLabel": "PF",
+   "games": 34,
    "gamesStarted": 1,
-   "minutes": 712,
-   "primary": "C",
-   "secondary": null,
-   "primaryPct": 100,
-   "secondaryPct": 0,
-   "gap": 100,
-   "confidence": 1,
+   "minutes": 716,
+   "primary": "PF",
+   "secondary": "C",
+   "primaryPct": 84,
+   "secondaryPct": 16,
+   "gap": 67.9,
+   "confidence": 0.84,
    "basis": "window",
    "windowGames": 15,
-   "windowFrom": "2026-11-23",
+   "windowFrom": "2026-11-27",
    "distribution": {
     "PG": 0,
     "SG": 0,
     "SF": 0,
-    "PF": 0,
-    "C": 100
+    "PF": 84,
+    "C": 16
    },
    "minutesByPosition": {
     "PG": 0,
     "SG": 0,
     "SF": 0,
-    "PF": 0,
-    "C": 314
+    "PF": 296,
+    "C": 57
    },
    "seasonDistribution": {
     "PG": 0,
     "SG": 0,
     "SF": 0,
-    "PF": 6,
-    "C": 94
+    "PF": 85,
+    "C": 15
+   }
+  },
+  {
+   "nameEn": "Evan Mobley",
+   "nameCn": "埃文·莫布利",
+   "bao5Id": 1630596,
+   "onRoster": true,
+   "brSlug": "mobleev01",
+   "team": "CLE",
+   "brPosLabel": "PF",
+   "games": 22,
+   "gamesStarted": 22,
+   "minutes": 715,
+   "primary": "PF",
+   "secondary": "C",
+   "primaryPct": 52,
+   "secondaryPct": 48,
+   "gap": 4,
+   "confidence": 0.07,
+   "basis": "season",
+   "windowGames": null,
+   "windowFrom": null,
+   "distribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 52,
+    "C": 48
+   },
+   "minutesByPosition": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 372,
+    "C": 343
+   },
+   "seasonDistribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 52,
+    "C": 48
    }
   },
   {
@@ -5523,6 +5607,48 @@
     "SF": 0,
     "PF": 0,
     "C": 417
+   },
+   "seasonDistribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 100
+   }
+  },
+  {
+   "nameEn": "Jakob Poeltl",
+   "nameCn": "雅各布·珀尔特尔",
+   "bao5Id": 1627751,
+   "onRoster": true,
+   "brSlug": "poeltja01",
+   "team": "TOR",
+   "brPosLabel": "C",
+   "games": 27,
+   "gamesStarted": 24,
+   "minutes": 701,
+   "primary": "C",
+   "secondary": null,
+   "primaryPct": 100,
+   "secondaryPct": 0,
+   "gap": 100,
+   "confidence": 1,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-19",
+   "distribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 100
+   },
+   "minutesByPosition": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 427
    },
    "seasonDistribution": {
     "PG": 0,
@@ -5701,48 +5827,6 @@
    }
   },
   {
-   "nameEn": "Trey Lyles",
-   "nameCn": "特雷·莱尔斯",
-   "bao5Id": 1626168,
-   "onRoster": true,
-   "brSlug": "lylestr01",
-   "team": "MIN",
-   "brPosLabel": "PF",
-   "games": 33,
-   "gamesStarted": 1,
-   "minutes": 692,
-   "primary": "PF",
-   "secondary": "C",
-   "primaryPct": 83.4,
-   "secondaryPct": 16.6,
-   "gap": 66.7,
-   "confidence": 0.83,
-   "basis": "window",
-   "windowGames": 15,
-   "windowFrom": "2026-11-25",
-   "distribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 83.4,
-    "C": 16.6
-   },
-   "minutesByPosition": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 299,
-    "C": 60
-   },
-   "seasonDistribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 85,
-    "C": 16
-   }
-  },
-  {
    "nameEn": "Anfernee Simons",
    "nameCn": "安芬尼·西蒙斯",
    "bao5Id": 1629014,
@@ -5780,6 +5864,174 @@
     "PG": 36,
     "SG": 62,
     "SF": 3,
+    "PF": 0,
+    "C": 0
+   }
+  },
+  {
+   "nameEn": "Oso Ighodaro",
+   "nameCn": "奥索·伊戈达罗",
+   "bao5Id": 1642345,
+   "onRoster": true,
+   "brSlug": "ighodos01",
+   "team": "PHO",
+   "brPosLabel": "C",
+   "games": 30,
+   "gamesStarted": 14,
+   "minutes": 689,
+   "primary": "C",
+   "secondary": null,
+   "primaryPct": 100,
+   "secondaryPct": 0,
+   "gap": 100,
+   "confidence": 1,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-27",
+   "distribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 100
+   },
+   "minutesByPosition": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 341
+   },
+   "seasonDistribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 100
+   }
+  },
+  {
+   "nameEn": "Sam Merrill",
+   "nameCn": "萨姆·梅里尔",
+   "bao5Id": 1630241,
+   "onRoster": true,
+   "brSlug": "merrisa01",
+   "team": "CLE",
+   "brPosLabel": "SG",
+   "games": 27,
+   "gamesStarted": 12,
+   "minutes": 688,
+   "primary": "SF",
+   "secondary": "SG",
+   "primaryPct": 82.6,
+   "secondaryPct": 13.5,
+   "gap": 69,
+   "confidence": 0.83,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-25",
+   "distribution": {
+    "PG": 0,
+    "SG": 13.5,
+    "SF": 82.6,
+    "PF": 3.9,
+    "C": 0
+   },
+   "minutesByPosition": {
+    "PG": 0,
+    "SG": 55,
+    "SF": 335,
+    "PF": 16,
+    "C": 0
+   },
+   "seasonDistribution": {
+    "PG": 0,
+    "SG": 17,
+    "SF": 77,
+    "PF": 6,
+    "C": 0
+   }
+  },
+  {
+   "nameEn": "Neemias Queta",
+   "nameCn": "内米亚斯·克塔",
+   "bao5Id": 1629674,
+   "onRoster": true,
+   "brSlug": "quetane01",
+   "team": "BOS",
+   "brPosLabel": "C",
+   "games": 29,
+   "gamesStarted": 24,
+   "minutes": 687,
+   "primary": "C",
+   "secondary": null,
+   "primaryPct": 100,
+   "secondaryPct": 0,
+   "gap": 100,
+   "confidence": 1,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-20",
+   "distribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 100
+   },
+   "minutesByPosition": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 374
+   },
+   "seasonDistribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 100
+   }
+  },
+  {
+   "nameEn": "Collin Gillespie",
+   "nameCn": "科林·吉莱斯皮",
+   "bao5Id": 1631221,
+   "onRoster": true,
+   "brSlug": "gilleco01",
+   "team": "PHO",
+   "brPosLabel": "PG",
+   "games": 27,
+   "gamesStarted": 5,
+   "minutes": 685,
+   "primary": "PG",
+   "secondary": null,
+   "primaryPct": 99,
+   "secondaryPct": 1,
+   "gap": 98,
+   "confidence": 0.99,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-16",
+   "distribution": {
+    "PG": 99,
+    "SG": 1,
+    "SF": 0,
+    "PF": 0,
+    "C": 0
+   },
+   "minutesByPosition": {
+    "PG": 384,
+    "SG": 4,
+    "SF": 0,
+    "PF": 0,
+    "C": 0
+   },
+   "seasonDistribution": {
+    "PG": 99,
+    "SG": 1,
+    "SF": 0,
     "PF": 0,
     "C": 0
    }
@@ -5824,48 +6076,6 @@
     "SF": 55,
     "PF": 32,
     "C": 0
-   }
-  },
-  {
-   "nameEn": "Evan Mobley",
-   "nameCn": "埃文·莫布利",
-   "bao5Id": 1630596,
-   "onRoster": true,
-   "brSlug": "mobleev01",
-   "team": "CLE",
-   "brPosLabel": "PF",
-   "games": 21,
-   "gamesStarted": 21,
-   "minutes": 681,
-   "primary": "PF",
-   "secondary": "C",
-   "primaryPct": 51,
-   "secondaryPct": 49,
-   "gap": 2,
-   "confidence": 0.03,
-   "basis": "season",
-   "windowGames": null,
-   "windowFrom": null,
-   "distribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 51,
-    "C": 49
-   },
-   "minutesByPosition": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 347,
-    "C": 334
-   },
-   "seasonDistribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 51,
-    "C": 49
    }
   },
   {
@@ -5995,90 +6205,6 @@
    }
   },
   {
-   "nameEn": "Jakob Poeltl",
-   "nameCn": "雅各布·珀尔特尔",
-   "bao5Id": 1627751,
-   "onRoster": true,
-   "brSlug": "poeltja01",
-   "team": "TOR",
-   "brPosLabel": "C",
-   "games": 26,
-   "gamesStarted": 23,
-   "minutes": 672,
-   "primary": "C",
-   "secondary": null,
-   "primaryPct": 100,
-   "secondaryPct": 0,
-   "gap": 100,
-   "confidence": 1,
-   "basis": "window",
-   "windowGames": 15,
-   "windowFrom": "2026-11-16",
-   "distribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 100
-   },
-   "minutesByPosition": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 416
-   },
-   "seasonDistribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 100
-   }
-  },
-  {
-   "nameEn": "Oso Ighodaro",
-   "nameCn": "奥索·伊戈达罗",
-   "bao5Id": 1642345,
-   "onRoster": true,
-   "brSlug": "ighodos01",
-   "team": "PHO",
-   "brPosLabel": "C",
-   "games": 29,
-   "gamesStarted": 14,
-   "minutes": 671,
-   "primary": "C",
-   "secondary": null,
-   "primaryPct": 100,
-   "secondaryPct": 0,
-   "gap": 100,
-   "confidence": 1,
-   "basis": "window",
-   "windowGames": 15,
-   "windowFrom": "2026-11-25",
-   "distribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 100
-   },
-   "minutesByPosition": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 343
-   },
-   "seasonDistribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 100
-   }
-  },
-  {
    "nameEn": "P.J. Washington",
    "nameCn": "PJ·华盛顿",
    "bao5Id": 1629023,
@@ -6205,48 +6331,6 @@
    }
   },
   {
-   "nameEn": "Collin Gillespie",
-   "nameCn": "科林·吉莱斯皮",
-   "bao5Id": 1631221,
-   "onRoster": true,
-   "brSlug": "gilleco01",
-   "team": "PHO",
-   "brPosLabel": "PG",
-   "games": 26,
-   "gamesStarted": 5,
-   "minutes": 668,
-   "primary": "PG",
-   "secondary": null,
-   "primaryPct": 99,
-   "secondaryPct": 1,
-   "gap": 98,
-   "confidence": 0.99,
-   "basis": "window",
-   "windowGames": 15,
-   "windowFrom": "2026-11-14",
-   "distribution": {
-    "PG": 99,
-    "SG": 1,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   },
-   "minutesByPosition": {
-    "PG": 395,
-    "SG": 4,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   },
-   "seasonDistribution": {
-    "PG": 99,
-    "SG": 1,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   }
-  },
-  {
    "nameEn": "Aaron Wiggins",
    "nameCn": "阿隆·威金斯",
    "bao5Id": 1630598,
@@ -6289,45 +6373,45 @@
    }
   },
   {
-   "nameEn": "Neemias Queta",
-   "nameCn": "内米亚斯·克塔",
-   "bao5Id": 1629674,
+   "nameEn": "Sam Hauser",
+   "nameCn": "萨姆·豪瑟",
+   "bao5Id": 1630573,
    "onRoster": true,
-   "brSlug": "quetane01",
+   "brSlug": "hausesa01",
    "team": "BOS",
-   "brPosLabel": "C",
-   "games": 28,
-   "gamesStarted": 23,
+   "brPosLabel": "PF",
+   "games": 32,
+   "gamesStarted": 6,
    "minutes": 664,
-   "primary": "C",
-   "secondary": null,
-   "primaryPct": 100,
-   "secondaryPct": 0,
-   "gap": 100,
-   "confidence": 1,
+   "primary": "PF",
+   "secondary": "SF",
+   "primaryPct": 67.7,
+   "secondaryPct": 32.3,
+   "gap": 35.5,
+   "confidence": 0.68,
    "basis": "window",
    "windowGames": 15,
-   "windowFrom": "2026-11-16",
+   "windowFrom": "2026-11-24",
    "distribution": {
     "PG": 0,
     "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 100
+    "SF": 32.3,
+    "PF": 67.7,
+    "C": 0
    },
    "minutesByPosition": {
     "PG": 0,
     "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 378
+    "SF": 98,
+    "PF": 206,
+    "C": 0
    },
    "seasonDistribution": {
     "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 100
+    "SG": 1,
+    "SF": 32,
+    "PF": 66,
+    "C": 0
    }
   },
   {
@@ -6373,6 +6457,48 @@
    }
   },
   {
+   "nameEn": "Allen Graves",
+   "nameCn": "艾伦·格雷夫斯",
+   "bao5Id": 1643512,
+   "onRoster": true,
+   "brSlug": "graveal01",
+   "team": "TOR",
+   "brPosLabel": "PF",
+   "games": 32,
+   "gamesStarted": 13,
+   "minutes": 663,
+   "primary": "PF",
+   "secondary": "C",
+   "primaryPct": 56.9,
+   "secondaryPct": 43.1,
+   "gap": 13.9,
+   "confidence": 0.26,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-25",
+   "distribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 56.9,
+    "C": 43.1
+   },
+   "minutesByPosition": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 213,
+    "C": 162
+   },
+   "seasonDistribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 60,
+    "C": 40
+   }
+  },
+  {
    "nameEn": "Aday Mara",
    "nameCn": "阿代·马拉",
    "bao5Id": 1643530,
@@ -6412,48 +6538,6 @@
     "SF": 0,
     "PF": 0,
     "C": 100
-   }
-  },
-  {
-   "nameEn": "Sam Merrill",
-   "nameCn": "萨姆·梅里尔",
-   "bao5Id": 1630241,
-   "onRoster": true,
-   "brSlug": "merrisa01",
-   "team": "CLE",
-   "brPosLabel": "SG",
-   "games": 26,
-   "gamesStarted": 11,
-   "minutes": 657,
-   "primary": "SF",
-   "secondary": "SG",
-   "primaryPct": 79.8,
-   "secondaryPct": 14.8,
-   "gap": 65,
-   "confidence": 0.8,
-   "basis": "window",
-   "windowGames": 15,
-   "windowFrom": "2026-11-23",
-   "distribution": {
-    "PG": 0,
-    "SG": 14.8,
-    "SF": 79.8,
-    "PF": 5.4,
-    "C": 0
-   },
-   "minutesByPosition": {
-    "PG": 0,
-    "SG": 59,
-    "SF": 320,
-    "PF": 22,
-    "C": 0
-   },
-   "seasonDistribution": {
-    "PG": 0,
-    "SG": 18,
-    "SF": 76,
-    "PF": 6,
-    "C": 0
    }
   },
   {
@@ -6541,45 +6625,87 @@
    }
   },
   {
-   "nameEn": "Sam Hauser",
-   "nameCn": "萨姆·豪瑟",
-   "bao5Id": 1630573,
+   "nameEn": "Khaman Maluach",
+   "nameCn": "卡曼·马卢阿奇",
+   "bao5Id": 1642863,
    "onRoster": true,
-   "brSlug": "hausesa01",
-   "team": "BOS",
-   "brPosLabel": "PF",
-   "games": 31,
-   "gamesStarted": 6,
-   "minutes": 647,
-   "primary": "PF",
-   "secondary": "SF",
-   "primaryPct": 69.2,
-   "secondaryPct": 29.8,
-   "gap": 39.4,
-   "confidence": 0.69,
+   "brSlug": "maluakh01",
+   "team": "PHO",
+   "brPosLabel": "C",
+   "games": 32,
+   "gamesStarted": 18,
+   "minutes": 650,
+   "primary": "C",
+   "secondary": null,
+   "primaryPct": 100,
+   "secondaryPct": 0,
+   "gap": 100,
+   "confidence": 1,
    "basis": "window",
    "windowGames": 15,
-   "windowFrom": "2026-11-23",
+   "windowFrom": "2026-11-27",
    "distribution": {
     "PG": 0,
-    "SG": 0.9,
-    "SF": 29.8,
-    "PF": 69.2,
-    "C": 0
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 100
    },
    "minutesByPosition": {
     "PG": 0,
-    "SG": 3,
-    "SF": 93,
-    "PF": 215,
-    "C": 0
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 332
    },
    "seasonDistribution": {
     "PG": 0,
-    "SG": 2,
-    "SF": 32,
-    "PF": 66,
-    "C": 0
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 100
+   }
+  },
+  {
+   "nameEn": "Gui Santos",
+   "nameCn": "桂·桑托斯",
+   "bao5Id": 1630611,
+   "onRoster": true,
+   "brSlug": "santogu01",
+   "team": "GSW",
+   "brPosLabel": "PF",
+   "games": 30,
+   "gamesStarted": 19,
+   "minutes": 648,
+   "primary": "PF",
+   "secondary": "C",
+   "primaryPct": 68.8,
+   "secondaryPct": 31,
+   "gap": 37.8,
+   "confidence": 0.69,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-27",
+   "distribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0.2,
+    "PF": 68.8,
+    "C": 31
+   },
+   "minutesByPosition": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 1,
+    "PF": 245,
+    "C": 110
+   },
+   "seasonDistribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 1,
+    "PF": 68,
+    "C": 31
    }
   },
   {
@@ -6625,45 +6751,45 @@
    }
   },
   {
-   "nameEn": "Allen Graves",
-   "nameCn": "艾伦·格雷夫斯",
-   "bao5Id": 1643512,
+   "nameEn": "Collin Murray-Boyles",
+   "nameCn": "科林·穆雷·博伊尔斯",
+   "bao5Id": 1642867,
    "onRoster": true,
-   "brSlug": "graveal01",
+   "brSlug": "murraco01",
    "team": "TOR",
    "brPosLabel": "PF",
-   "games": 31,
+   "games": 26,
    "gamesStarted": 13,
-   "minutes": 645,
+   "minutes": 646,
    "primary": "PF",
-   "secondary": "C",
-   "primaryPct": 60.3,
-   "secondaryPct": 39.7,
-   "gap": 20.7,
-   "confidence": 0.42,
+   "secondary": "SF",
+   "primaryPct": 67.7,
+   "secondaryPct": 17.1,
+   "gap": 50.6,
+   "confidence": 0.68,
    "basis": "window",
    "windowGames": 15,
-   "windowFrom": "2026-11-23",
+   "windowFrom": "2026-11-14",
    "distribution": {
     "PG": 0,
     "SG": 0,
-    "SF": 0,
-    "PF": 60.3,
-    "C": 39.7
+    "SF": 17.1,
+    "PF": 67.7,
+    "C": 15.2
    },
    "minutesByPosition": {
     "PG": 0,
     "SG": 0,
-    "SF": 0,
-    "PF": 234,
-    "C": 154
+    "SF": 67,
+    "PF": 268,
+    "C": 60
    },
    "seasonDistribution": {
     "PG": 0,
     "SG": 0,
-    "SF": 0,
-    "PF": 61,
-    "C": 39
+    "SF": 12,
+    "PF": 69,
+    "C": 19
    }
   },
   {
@@ -6877,90 +7003,6 @@
    }
   },
   {
-   "nameEn": "Khaman Maluach",
-   "nameCn": "卡曼·马卢阿奇",
-   "bao5Id": 1642863,
-   "onRoster": true,
-   "brSlug": "maluakh01",
-   "team": "PHO",
-   "brPosLabel": "C",
-   "games": 31,
-   "gamesStarted": 17,
-   "minutes": 621,
-   "primary": "C",
-   "secondary": null,
-   "primaryPct": 100,
-   "secondaryPct": 0,
-   "gap": 100,
-   "confidence": 1,
-   "basis": "window",
-   "windowGames": 15,
-   "windowFrom": "2026-11-25",
-   "distribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 100
-   },
-   "minutesByPosition": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 328
-   },
-   "seasonDistribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 100
-   }
-  },
-  {
-   "nameEn": "Gui Santos",
-   "nameCn": "桂·桑托斯",
-   "bao5Id": 1630611,
-   "onRoster": true,
-   "brSlug": "santogu01",
-   "team": "GSW",
-   "brPosLabel": "PF",
-   "games": 29,
-   "gamesStarted": 18,
-   "minutes": 621,
-   "primary": "PF",
-   "secondary": "C",
-   "primaryPct": 65.5,
-   "secondaryPct": 34.3,
-   "gap": 31.2,
-   "confidence": 0.65,
-   "basis": "window",
-   "windowGames": 15,
-   "windowFrom": "2026-11-24",
-   "distribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0.2,
-    "PF": 65.5,
-    "C": 34.3
-   },
-   "minutesByPosition": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 1,
-    "PF": 231,
-    "C": 121
-   },
-   "seasonDistribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 1,
-    "PF": 67,
-    "C": 32
-   }
-  },
-  {
    "nameEn": "Draymond Green",
    "nameCn": "德雷蒙德·格林",
    "bao5Id": 203110,
@@ -7087,48 +7129,6 @@
    }
   },
   {
-   "nameEn": "Collin Murray-Boyles",
-   "nameCn": "科林·穆雷·博伊尔斯",
-   "bao5Id": 1642867,
-   "onRoster": true,
-   "brSlug": "murraco01",
-   "team": "TOR",
-   "brPosLabel": "PF",
-   "games": 25,
-   "gamesStarted": 12,
-   "minutes": 616,
-   "primary": "PF",
-   "secondary": "C",
-   "primaryPct": 65,
-   "secondaryPct": 19,
-   "gap": 46,
-   "confidence": 0.65,
-   "basis": "window",
-   "windowGames": 15,
-   "windowFrom": "2026-11-13",
-   "distribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 15.9,
-    "PF": 65,
-    "C": 19
-   },
-   "minutesByPosition": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 63,
-    "PF": 257,
-    "C": 75
-   },
-   "seasonDistribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 12,
-    "PF": 68,
-    "C": 20
-   }
-  },
-  {
    "nameEn": "Kyrie Irving",
    "nameCn": "凯里·欧文",
    "bao5Id": 202681,
@@ -7213,6 +7213,90 @@
    }
   },
   {
+   "nameEn": "Baylor Scheierman",
+   "nameCn": "贝勒·沙伊尔曼",
+   "bao5Id": 1631248,
+   "onRoster": true,
+   "brSlug": "scheiba01",
+   "team": "BOS",
+   "brPosLabel": "SF",
+   "games": 31,
+   "gamesStarted": 3,
+   "minutes": 610,
+   "primary": "SG",
+   "secondary": "SF",
+   "primaryPct": 60.9,
+   "secondaryPct": 35,
+   "gap": 25.9,
+   "confidence": 0.53,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-23",
+   "distribution": {
+    "PG": 3,
+    "SG": 60.9,
+    "SF": 35,
+    "PF": 1,
+    "C": 0
+   },
+   "minutesByPosition": {
+    "PG": 9,
+    "SG": 183,
+    "SF": 105,
+    "PF": 3,
+    "C": 0
+   },
+   "seasonDistribution": {
+    "PG": 2,
+    "SG": 63,
+    "SF": 34,
+    "PF": 1,
+    "C": 0
+   }
+  },
+  {
+   "nameEn": "Jordan Goodwin",
+   "nameCn": "乔丹·古德温",
+   "bao5Id": 1630692,
+   "onRoster": true,
+   "brSlug": "goodwjo01",
+   "team": "PHO",
+   "brPosLabel": "PG",
+   "games": 28,
+   "gamesStarted": 0,
+   "minutes": 604,
+   "primary": "SG",
+   "secondary": "PG",
+   "primaryPct": 84.3,
+   "secondaryPct": 13.9,
+   "gap": 70.4,
+   "confidence": 0.84,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-27",
+   "distribution": {
+    "PG": 13.9,
+    "SG": 84.3,
+    "SF": 1.8,
+    "PF": 0,
+    "C": 0
+   },
+   "minutesByPosition": {
+    "PG": 48,
+    "SG": 288,
+    "SF": 6,
+    "PF": 0,
+    "C": 0
+   },
+   "seasonDistribution": {
+    "PG": 17,
+    "SG": 82,
+    "SF": 1,
+    "PF": 0,
+    "C": 0
+   }
+  },
+  {
    "nameEn": "Ryan Conwell",
    "nameCn": "瑞安·康威尔",
    "bao5Id": 1643553,
@@ -7255,44 +7339,44 @@
    }
   },
   {
-   "nameEn": "Baylor Scheierman",
-   "nameCn": "贝勒·沙伊尔曼",
-   "bao5Id": 1631248,
+   "nameEn": "Meleek Thomas",
+   "nameCn": "米利克·托马斯",
+   "bao5Id": 1643509,
    "onRoster": true,
-   "brSlug": "scheiba01",
-   "team": "BOS",
-   "brPosLabel": "SF",
-   "games": 30,
-   "gamesStarted": 3,
-   "minutes": 594,
-   "primary": "SG",
-   "secondary": "SF",
-   "primaryPct": 60.7,
-   "secondaryPct": 36.3,
-   "gap": 24.4,
-   "confidence": 0.49,
+   "brSlug": "thomame01",
+   "team": "CLE",
+   "brPosLabel": "SG",
+   "games": 28,
+   "gamesStarted": 4,
+   "minutes": 596,
+   "primary": "SF",
+   "secondary": "SG",
+   "primaryPct": 56.9,
+   "secondaryPct": 42.2,
+   "gap": 14.7,
+   "confidence": 0.28,
    "basis": "window",
    "windowGames": 15,
    "windowFrom": "2026-11-20",
    "distribution": {
-    "PG": 2,
-    "SG": 60.7,
-    "SF": 36.3,
-    "PF": 1,
+    "PG": 0,
+    "SG": 42.2,
+    "SF": 56.9,
+    "PF": 0.9,
     "C": 0
    },
    "minutesByPosition": {
-    "PG": 6,
-    "SG": 182,
-    "SF": 109,
+    "PG": 0,
+    "SG": 119,
+    "SF": 161,
     "PF": 3,
     "C": 0
    },
    "seasonDistribution": {
-    "PG": 2,
-    "SG": 62,
-    "SF": 35,
-    "PF": 1,
+    "PG": 0,
+    "SG": 45,
+    "SF": 53,
+    "PF": 2,
     "C": 0
    }
   },
@@ -7339,48 +7423,6 @@
    }
   },
   {
-   "nameEn": "Meleek Thomas",
-   "nameCn": "米利克·托马斯",
-   "bao5Id": 1643509,
-   "onRoster": true,
-   "brSlug": "thomame01",
-   "team": "CLE",
-   "brPosLabel": "SG",
-   "games": 27,
-   "gamesStarted": 4,
-   "minutes": 589,
-   "primary": "SF",
-   "secondary": "SG",
-   "primaryPct": 55.9,
-   "secondaryPct": 42.1,
-   "gap": 13.7,
-   "confidence": 0.26,
-   "basis": "window",
-   "windowGames": 15,
-   "windowFrom": "2026-11-18",
-   "distribution": {
-    "PG": 0,
-    "SG": 42.1,
-    "SF": 55.9,
-    "PF": 2,
-    "C": 0
-   },
-   "minutesByPosition": {
-    "PG": 0,
-    "SG": 127,
-    "SF": 168,
-    "PF": 6,
-    "C": 0
-   },
-   "seasonDistribution": {
-    "PG": 0,
-    "SG": 45,
-    "SF": 53,
-    "PF": 2,
-    "C": 0
-   }
-  },
-  {
    "nameEn": "Obi Toppin",
    "nameCn": "奥比·托平",
    "bao5Id": 1630167,
@@ -7420,6 +7462,48 @@
     "SF": 2,
     "PF": 70,
     "C": 27
+   }
+  },
+  {
+   "nameEn": "Georges Niang",
+   "nameCn": "乔治·尼昂",
+   "bao5Id": 1627777,
+   "onRoster": true,
+   "brSlug": "niangge01",
+   "team": "GSW",
+   "brPosLabel": "PF",
+   "games": 33,
+   "gamesStarted": 2,
+   "minutes": 584,
+   "primary": "PF",
+   "secondary": "SF",
+   "primaryPct": 72.1,
+   "secondaryPct": 25.6,
+   "gap": 46.5,
+   "confidence": 0.72,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-27",
+   "distribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 25.6,
+    "PF": 72.1,
+    "C": 2.3
+   },
+   "minutesByPosition": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 65,
+    "PF": 184,
+    "C": 6
+   },
+   "seasonDistribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 23,
+    "PF": 76,
+    "C": 1
    }
   },
   {
@@ -7546,48 +7630,6 @@
     "SF": 30,
     "PF": 68,
     "C": 2
-   }
-  },
-  {
-   "nameEn": "Jordan Goodwin",
-   "nameCn": "乔丹·古德温",
-   "bao5Id": 1630692,
-   "onRoster": true,
-   "brSlug": "goodwjo01",
-   "team": "PHO",
-   "brPosLabel": "PG",
-   "games": 27,
-   "gamesStarted": 0,
-   "minutes": 581,
-   "primary": "SG",
-   "secondary": "PG",
-   "primaryPct": 82.5,
-   "secondaryPct": 15.8,
-   "gap": 66.6,
-   "confidence": 0.82,
-   "basis": "window",
-   "windowGames": 15,
-   "windowFrom": "2026-11-25",
-   "distribution": {
-    "PG": 15.8,
-    "SG": 82.5,
-    "SF": 1.7,
-    "PF": 0,
-    "C": 0
-   },
-   "minutesByPosition": {
-    "PG": 53,
-    "SG": 277,
-    "SF": 6,
-    "PF": 0,
-    "C": 0
-   },
-   "seasonDistribution": {
-    "PG": 18,
-    "SG": 81,
-    "SF": 1,
-    "PF": 0,
-    "C": 0
    }
   },
   {
@@ -7801,6 +7843,48 @@
    }
   },
   {
+   "nameEn": "Jamison Battle",
+   "nameCn": "杰米森·巴特尔",
+   "bao5Id": 1642419,
+   "onRoster": true,
+   "brSlug": "battlja01",
+   "team": "TOR",
+   "brPosLabel": "SF",
+   "games": 28,
+   "gamesStarted": 3,
+   "minutes": 574,
+   "primary": "SF",
+   "secondary": "PF",
+   "primaryPct": 64.5,
+   "secondaryPct": 26.8,
+   "gap": 37.7,
+   "confidence": 0.64,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-16",
+   "distribution": {
+    "PG": 0,
+    "SG": 8.7,
+    "SF": 64.5,
+    "PF": 26.8,
+    "C": 0
+   },
+   "minutesByPosition": {
+    "PG": 0,
+    "SG": 29,
+    "SF": 215,
+    "PF": 90,
+    "C": 0
+   },
+   "seasonDistribution": {
+    "PG": 0,
+    "SG": 8,
+    "SF": 58,
+    "PF": 34,
+    "C": 0
+   }
+  },
+  {
    "nameEn": "Ryan Kalkbrenner",
    "nameCn": "瑞安·卡尔克布伦纳",
    "bao5Id": 1641750,
@@ -7969,45 +8053,45 @@
    }
   },
   {
-   "nameEn": "Georges Niang",
-   "nameCn": "乔治·尼昂",
-   "bao5Id": 1627777,
+   "nameEn": "Charles Bassey",
+   "nameCn": "查尔斯·巴锡",
+   "bao5Id": 1629646,
    "onRoster": true,
-   "brSlug": "niangge01",
+   "brSlug": "bassech01",
    "team": "GSW",
-   "brPosLabel": "PF",
-   "games": 32,
-   "gamesStarted": 2,
+   "brPosLabel": "C",
+   "games": 31,
+   "gamesStarted": 15,
    "minutes": 560,
-   "primary": "PF",
-   "secondary": "SF",
-   "primaryPct": 72.6,
-   "secondaryPct": 25.2,
-   "gap": 47.4,
-   "confidence": 0.73,
+   "primary": "C",
+   "secondary": null,
+   "primaryPct": 100,
+   "secondaryPct": 0,
+   "gap": 100,
+   "confidence": 1,
    "basis": "window",
    "windowGames": 15,
-   "windowFrom": "2026-11-24",
+   "windowFrom": "2026-11-27",
    "distribution": {
     "PG": 0,
     "SG": 0,
-    "SF": 25.2,
-    "PF": 72.6,
-    "C": 2.2
+    "SF": 0,
+    "PF": 0,
+    "C": 100
    },
    "minutesByPosition": {
     "PG": 0,
     "SG": 0,
-    "SF": 64,
-    "PF": 185,
-    "C": 6
+    "SF": 0,
+    "PF": 0,
+    "C": 304
    },
    "seasonDistribution": {
     "PG": 0,
     "SG": 0,
-    "SF": 22,
-    "PF": 78,
-    "C": 1
+    "SF": 0,
+    "PF": 0,
+    "C": 100
    }
   },
   {
@@ -8221,48 +8305,6 @@
    }
   },
   {
-   "nameEn": "Jamison Battle",
-   "nameCn": "杰米森·巴特尔",
-   "bao5Id": 1642419,
-   "onRoster": true,
-   "brSlug": "battlja01",
-   "team": "TOR",
-   "brPosLabel": "SF",
-   "games": 27,
-   "gamesStarted": 3,
-   "minutes": 553,
-   "primary": "SF",
-   "secondary": "PF",
-   "primaryPct": 64.5,
-   "secondaryPct": 24.3,
-   "gap": 40.2,
-   "confidence": 0.65,
-   "basis": "window",
-   "windowGames": 15,
-   "windowFrom": "2026-11-14",
-   "distribution": {
-    "PG": 0,
-    "SG": 11.2,
-    "SF": 64.5,
-    "PF": 24.3,
-    "C": 0
-   },
-   "minutesByPosition": {
-    "PG": 0,
-    "SG": 36,
-    "SF": 207,
-    "PF": 78,
-    "C": 0
-   },
-   "seasonDistribution": {
-    "PG": 0,
-    "SG": 9,
-    "SF": 58,
-    "PF": 33,
-    "C": 0
-   }
-  },
-  {
    "nameEn": "A.J. Green",
    "nameCn": "AJ·格林",
    "bao5Id": 1631260,
@@ -8343,6 +8385,48 @@
     "SG": 54,
     "SF": 14,
     "PF": 1,
+    "C": 0
+   }
+  },
+  {
+   "nameEn": "Ryan Dunn",
+   "nameCn": "瑞安·邓恩",
+   "bao5Id": 1642346,
+   "onRoster": true,
+   "brSlug": "dunnry01",
+   "team": "PHO",
+   "brPosLabel": "SF",
+   "games": 32,
+   "gamesStarted": 5,
+   "minutes": 544,
+   "primary": "SF",
+   "secondary": "PF",
+   "primaryPct": 58.4,
+   "secondaryPct": 38.6,
+   "gap": 19.8,
+   "confidence": 0.39,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-27",
+   "distribution": {
+    "PG": 0,
+    "SG": 2.9,
+    "SF": 58.4,
+    "PF": 38.6,
+    "C": 0
+   },
+   "minutesByPosition": {
+    "PG": 0,
+    "SG": 8,
+    "SF": 167,
+    "PF": 111,
+    "C": 0
+   },
+   "seasonDistribution": {
+    "PG": 0,
+    "SG": 3,
+    "SF": 53,
+    "PF": 45,
     "C": 0
    }
   },
@@ -8725,45 +8809,45 @@
    }
   },
   {
-   "nameEn": "Charles Bassey",
-   "nameCn": "查尔斯·巴锡",
-   "bao5Id": 1629646,
+   "nameEn": "Will Richard",
+   "nameCn": "威尔·理查德",
+   "bao5Id": 1642954,
    "onRoster": true,
-   "brSlug": "bassech01",
+   "brSlug": "richawi02",
    "team": "GSW",
-   "brPosLabel": "C",
+   "brPosLabel": "SG",
    "games": 30,
-   "gamesStarted": 14,
-   "minutes": 530,
-   "primary": "C",
-   "secondary": null,
-   "primaryPct": 100,
-   "secondaryPct": 0,
-   "gap": 100,
-   "confidence": 1,
+   "gamesStarted": 5,
+   "minutes": 529,
+   "primary": "SG",
+   "secondary": "SF",
+   "primaryPct": 48.9,
+   "secondaryPct": 33.7,
+   "gap": 15.2,
+   "confidence": 0.25,
    "basis": "window",
    "windowGames": 15,
-   "windowFrom": "2026-11-24",
+   "windowFrom": "2026-11-21",
    "distribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
+    "PG": 17.5,
+    "SG": 48.9,
+    "SF": 33.7,
     "PF": 0,
-    "C": 100
+    "C": 0
    },
    "minutesByPosition": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
+    "PG": 41,
+    "SG": 115,
+    "SF": 80,
     "PF": 0,
-    "C": 296
+    "C": 0
    },
    "seasonDistribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
+    "PG": 14,
+    "SG": 59,
+    "SF": 28,
     "PF": 0,
-    "C": 100
+    "C": 0
    }
   },
   {
@@ -8972,90 +9056,6 @@
     "PG": 100,
     "SG": 0,
     "SF": 0,
-    "PF": 0,
-    "C": 0
-   }
-  },
-  {
-   "nameEn": "Ryan Dunn",
-   "nameCn": "瑞安·邓恩",
-   "bao5Id": 1642346,
-   "onRoster": true,
-   "brSlug": "dunnry01",
-   "team": "PHO",
-   "brPosLabel": "SF",
-   "games": 31,
-   "gamesStarted": 4,
-   "minutes": 515,
-   "primary": "SF",
-   "secondary": "PF",
-   "primaryPct": 54.3,
-   "secondaryPct": 42.7,
-   "gap": 11.6,
-   "confidence": 0.21,
-   "basis": "window",
-   "windowGames": 15,
-   "windowFrom": "2026-11-25",
-   "distribution": {
-    "PG": 0,
-    "SG": 3,
-    "SF": 54.3,
-    "PF": 42.7,
-    "C": 0
-   },
-   "minutesByPosition": {
-    "PG": 0,
-    "SG": 8,
-    "SF": 144,
-    "PF": 113,
-    "C": 0
-   },
-   "seasonDistribution": {
-    "PG": 0,
-    "SG": 3,
-    "SF": 51,
-    "PF": 46,
-    "C": 0
-   }
-  },
-  {
-   "nameEn": "Will Richard",
-   "nameCn": "威尔·理查德",
-   "bao5Id": 1642954,
-   "onRoster": true,
-   "brSlug": "richawi02",
-   "team": "GSW",
-   "brPosLabel": "SG",
-   "games": 29,
-   "gamesStarted": 4,
-   "minutes": 514,
-   "primary": "SG",
-   "secondary": "SF",
-   "primaryPct": 47.8,
-   "secondaryPct": 35.9,
-   "gap": 11.9,
-   "confidence": 0.19,
-   "basis": "window",
-   "windowGames": 15,
-   "windowFrom": "2026-11-20",
-   "distribution": {
-    "PG": 16.4,
-    "SG": 47.8,
-    "SF": 35.9,
-    "PF": 0,
-    "C": 0
-   },
-   "minutesByPosition": {
-    "PG": 40,
-    "SG": 116,
-    "SF": 87,
-    "PF": 0,
-    "C": 0
-   },
-   "seasonDistribution": {
-    "PG": 13,
-    "SG": 59,
-    "SF": 28,
     "PF": 0,
     "C": 0
    }
@@ -9397,6 +9397,48 @@
    }
   },
   {
+   "nameEn": "Tyrese Proctor",
+   "nameCn": "泰瑞斯·普洛克特",
+   "bao5Id": 1642878,
+   "onRoster": true,
+   "brSlug": "proctty01",
+   "team": "CLE",
+   "brPosLabel": "PG",
+   "games": 28,
+   "gamesStarted": 5,
+   "minutes": 496,
+   "primary": "PG",
+   "secondary": "SG",
+   "primaryPct": 94.1,
+   "secondaryPct": 5.9,
+   "gap": 88.2,
+   "confidence": 0.94,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-16",
+   "distribution": {
+    "PG": 94.1,
+    "SG": 5.9,
+    "SF": 0,
+    "PF": 0,
+    "C": 0
+   },
+   "minutesByPosition": {
+    "PG": 232,
+    "SG": 15,
+    "SF": 0,
+    "PF": 0,
+    "C": 0
+   },
+   "seasonDistribution": {
+    "PG": 84,
+    "SG": 16,
+    "SF": 0,
+    "PF": 0,
+    "C": 0
+   }
+  },
+  {
    "nameEn": "Ja Morant",
    "nameCn": "贾·莫兰特",
    "bao5Id": 1629630,
@@ -9433,48 +9475,6 @@
    "seasonDistribution": {
     "PG": 100,
     "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   }
-  },
-  {
-   "nameEn": "Tyrese Proctor",
-   "nameCn": "泰瑞斯·普洛克特",
-   "bao5Id": 1642878,
-   "onRoster": true,
-   "brSlug": "proctty01",
-   "team": "CLE",
-   "brPosLabel": "PG",
-   "games": 27,
-   "gamesStarted": 5,
-   "minutes": 484,
-   "primary": "PG",
-   "secondary": "SG",
-   "primaryPct": 90.4,
-   "secondaryPct": 9.6,
-   "gap": 80.8,
-   "confidence": 0.9,
-   "basis": "window",
-   "windowGames": 15,
-   "windowFrom": "2026-11-15",
-   "distribution": {
-    "PG": 90.4,
-    "SG": 9.6,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   },
-   "minutesByPosition": {
-    "PG": 243,
-    "SG": 26,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   },
-   "seasonDistribution": {
-    "PG": 84,
-    "SG": 16,
     "SF": 0,
     "PF": 0,
     "C": 0
@@ -9523,6 +9523,48 @@
    }
   },
   {
+   "nameEn": "Mitchell Robinson",
+   "nameCn": "米切尔·罗宾逊",
+   "bao5Id": 1629011,
+   "onRoster": true,
+   "brSlug": "robinmi01",
+   "team": "BOS",
+   "brPosLabel": "C",
+   "games": 25,
+   "gamesStarted": 6,
+   "minutes": 477,
+   "primary": "C",
+   "secondary": null,
+   "primaryPct": 99.9,
+   "secondaryPct": 0.1,
+   "gap": 99.8,
+   "confidence": 1,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-12",
+   "distribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0.1,
+    "C": 99.9
+   },
+   "minutesByPosition": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 291
+   },
+   "seasonDistribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 2,
+    "C": 98
+   }
+  },
+  {
    "nameEn": "Goga Bitadze",
    "nameCn": "戈加·比塔泽",
    "bao5Id": 1629048,
@@ -9562,6 +9604,48 @@
     "SF": 0,
     "PF": 0,
     "C": 100
+   }
+  },
+  {
+   "nameEn": "Jordan Walsh",
+   "nameCn": "乔丹·沃尔什",
+   "bao5Id": 1641775,
+   "onRoster": true,
+   "brSlug": "walshjo01",
+   "team": "BOS",
+   "brPosLabel": "PF",
+   "games": 30,
+   "gamesStarted": 22,
+   "minutes": 470,
+   "primary": "SF",
+   "secondary": "PF",
+   "primaryPct": 69,
+   "secondaryPct": 25,
+   "gap": 44,
+   "confidence": 0.69,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-20",
+   "distribution": {
+    "PG": 0,
+    "SG": 6,
+    "SF": 69,
+    "PF": 25,
+    "C": 0
+   },
+   "minutesByPosition": {
+    "PG": 0,
+    "SG": 14,
+    "SF": 161,
+    "PF": 59,
+    "C": 0
+   },
+   "seasonDistribution": {
+    "PG": 0,
+    "SG": 4,
+    "SF": 72,
+    "PF": 24,
+    "C": 0
    }
   },
   {
@@ -9859,48 +9943,6 @@
    }
   },
   {
-   "nameEn": "Mitchell Robinson",
-   "nameCn": "米切尔·罗宾逊",
-   "bao5Id": 1629011,
-   "onRoster": true,
-   "brSlug": "robinmi01",
-   "team": "BOS",
-   "brPosLabel": "C",
-   "games": 24,
-   "gamesStarted": 6,
-   "minutes": 457,
-   "primary": "C",
-   "secondary": null,
-   "primaryPct": 99.8,
-   "secondaryPct": 0.2,
-   "gap": 99.5,
-   "confidence": 1,
-   "basis": "window",
-   "windowGames": 15,
-   "windowFrom": "2026-11-09",
-   "distribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0.2,
-    "C": 99.8
-   },
-   "minutesByPosition": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 1,
-    "C": 287
-   },
-   "seasonDistribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 2,
-    "C": 98
-   }
-  },
-  {
    "nameEn": "Javonte Green",
    "nameCn": "贾文特·格林",
    "bao5Id": 1629750,
@@ -9939,48 +9981,6 @@
     "SG": 62,
     "SF": 34,
     "PF": 5,
-    "C": 0
-   }
-  },
-  {
-   "nameEn": "Jordan Walsh",
-   "nameCn": "乔丹·沃尔什",
-   "bao5Id": 1641775,
-   "onRoster": true,
-   "brSlug": "walshjo01",
-   "team": "BOS",
-   "brPosLabel": "PF",
-   "games": 29,
-   "gamesStarted": 21,
-   "minutes": 452,
-   "primary": "SF",
-   "secondary": "PF",
-   "primaryPct": 69.3,
-   "secondaryPct": 25.6,
-   "gap": 43.7,
-   "confidence": 0.69,
-   "basis": "window",
-   "windowGames": 15,
-   "windowFrom": "2026-11-18",
-   "distribution": {
-    "PG": 0,
-    "SG": 5.2,
-    "SF": 69.3,
-    "PF": 25.6,
-    "C": 0
-   },
-   "minutesByPosition": {
-    "PG": 0,
-    "SG": 11,
-    "SF": 150,
-    "PF": 55,
-    "C": 0
-   },
-   "seasonDistribution": {
-    "PG": 0,
-    "SG": 4,
-    "SF": 71,
-    "PF": 24,
     "C": 0
    }
   },
@@ -10034,36 +10034,36 @@
    "brSlug": "gonzahu01",
    "team": "BOS",
    "brPosLabel": "SG",
-   "games": 31,
+   "games": 32,
    "gamesStarted": 7,
-   "minutes": 443,
+   "minutes": 448,
    "primary": "SG",
    "secondary": "SF",
-   "primaryPct": 73.2,
-   "secondaryPct": 23.6,
-   "gap": 49.6,
-   "confidence": 0.73,
+   "primaryPct": 70.8,
+   "secondaryPct": 25.3,
+   "gap": 45.5,
+   "confidence": 0.71,
    "basis": "window",
    "windowGames": 15,
-   "windowFrom": "2026-11-23",
+   "windowFrom": "2026-11-24",
    "distribution": {
-    "PG": 3.2,
-    "SG": 73.2,
-    "SF": 23.6,
+    "PG": 3.9,
+    "SG": 70.8,
+    "SF": 25.3,
     "PF": 0,
     "C": 0
    },
    "minutesByPosition": {
-    "PG": 7,
-    "SG": 171,
+    "PG": 9,
+    "SG": 154,
     "SF": 55,
     "PF": 0,
     "C": 0
    },
    "seasonDistribution": {
     "PG": 5,
-    "SG": 75,
-    "SF": 20,
+    "SG": 74,
+    "SF": 21,
     "PF": 0,
     "C": 0
    }
@@ -10195,6 +10195,48 @@
    }
   },
   {
+   "nameEn": "Gary Payton II",
+   "nameCn": "加里·佩顿二世",
+   "bao5Id": 1627780,
+   "onRoster": true,
+   "brSlug": "paytoga02",
+   "team": "GSW",
+   "brPosLabel": "SG",
+   "games": 30,
+   "gamesStarted": 0,
+   "minutes": 441,
+   "primary": "SG",
+   "secondary": "PG",
+   "primaryPct": 76.6,
+   "secondaryPct": 23.4,
+   "gap": 53.3,
+   "confidence": 0.77,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-24",
+   "distribution": {
+    "PG": 23.4,
+    "SG": 76.6,
+    "SF": 0,
+    "PF": 0,
+    "C": 0
+   },
+   "minutesByPosition": {
+    "PG": 55,
+    "SG": 180,
+    "SF": 0,
+    "PF": 0,
+    "C": 0
+   },
+   "seasonDistribution": {
+    "PG": 26,
+    "SG": 74,
+    "SF": 0,
+    "PF": 0,
+    "C": 0
+   }
+  },
+  {
    "nameEn": "Joan Beringer",
    "nameCn": "若昂·贝兰热",
    "bao5Id": 1642866,
@@ -10279,90 +10321,6 @@
    }
   },
   {
-   "nameEn": "Yves Missi",
-   "nameCn": "伊夫·米西",
-   "bao5Id": 1642274,
-   "onRoster": true,
-   "brSlug": "missiyv01",
-   "team": "NOP",
-   "brPosLabel": "C",
-   "games": 21,
-   "gamesStarted": 20,
-   "minutes": 426,
-   "primary": "C",
-   "secondary": null,
-   "primaryPct": 100,
-   "secondaryPct": 0,
-   "gap": 100,
-   "confidence": 1,
-   "basis": "window",
-   "windowGames": 16,
-   "windowFrom": "2026-11-20",
-   "distribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 100
-   },
-   "minutesByPosition": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 325
-   },
-   "seasonDistribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 100
-   }
-  },
-  {
-   "nameEn": "Gary Payton II",
-   "nameCn": "加里·佩顿二世",
-   "bao5Id": 1627780,
-   "onRoster": true,
-   "brSlug": "paytoga02",
-   "team": "GSW",
-   "brPosLabel": "SG",
-   "games": 29,
-   "gamesStarted": 0,
-   "minutes": 425,
-   "primary": "SG",
-   "secondary": "PG",
-   "primaryPct": 75.6,
-   "secondaryPct": 24.4,
-   "gap": 51.1,
-   "confidence": 0.76,
-   "basis": "window",
-   "windowGames": 15,
-   "windowFrom": "2026-11-21",
-   "distribution": {
-    "PG": 24.4,
-    "SG": 75.6,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   },
-   "minutesByPosition": {
-    "PG": 56,
-    "SG": 172,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   },
-   "seasonDistribution": {
-    "PG": 24,
-    "SG": 75,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   }
-  },
-  {
    "nameEn": "Luke Kennard",
    "nameCn": "卢克·肯纳德",
    "bao5Id": 1628379,
@@ -10370,37 +10328,121 @@
    "brSlug": "kennalu01",
    "team": "PHO",
    "brPosLabel": "SG",
-   "games": 25,
+   "games": 26,
    "gamesStarted": 0,
-   "minutes": 421,
+   "minutes": 436,
    "primary": "SF",
    "secondary": "SG",
-   "primaryPct": 68.3,
-   "secondaryPct": 26.4,
-   "gap": 42,
-   "confidence": 0.68,
+   "primaryPct": 67.4,
+   "secondaryPct": 24.8,
+   "gap": 42.6,
+   "confidence": 0.67,
    "basis": "window",
    "windowGames": 15,
-   "windowFrom": "2026-11-14",
+   "windowFrom": "2026-11-16",
    "distribution": {
     "PG": 0,
-    "SG": 26.4,
-    "SF": 68.3,
-    "PF": 5.3,
+    "SG": 24.8,
+    "SF": 67.4,
+    "PF": 7.8,
     "C": 0
    },
    "minutesByPosition": {
     "PG": 0,
-    "SG": 66,
-    "SF": 171,
-    "PF": 13,
+    "SG": 60,
+    "SF": 164,
+    "PF": 19,
     "C": 0
    },
    "seasonDistribution": {
     "PG": 0,
-    "SG": 25,
+    "SG": 24,
     "SF": 69,
-    "PF": 6,
+    "PF": 7,
+    "C": 0
+   }
+  },
+  {
+   "nameEn": "Yves Missi",
+   "nameCn": "伊夫·米西",
+   "bao5Id": 1642274,
+   "onRoster": true,
+   "brSlug": "missiyv01",
+   "team": "NOP",
+   "brPosLabel": "C",
+   "games": 22,
+   "gamesStarted": 20,
+   "minutes": 433,
+   "primary": "C",
+   "secondary": null,
+   "primaryPct": 100,
+   "secondaryPct": 0,
+   "gap": 100,
+   "confidence": 1,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-23",
+   "distribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 100
+   },
+   "minutesByPosition": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 273
+   },
+   "seasonDistribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 100
+   }
+  },
+  {
+   "nameEn": "Brandon Williams",
+   "nameCn": "布兰登·威廉姆斯",
+   "bao5Id": 1630314,
+   "onRoster": true,
+   "brSlug": "willibr03",
+   "team": "GSW",
+   "brPosLabel": "PG",
+   "games": 26,
+   "gamesStarted": 1,
+   "minutes": 423,
+   "primary": "PG",
+   "secondary": null,
+   "primaryPct": 100,
+   "secondaryPct": 0,
+   "gap": 100,
+   "confidence": 1,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-27",
+   "distribution": {
+    "PG": 100,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 0
+   },
+   "minutesByPosition": {
+    "PG": 249,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 0
+   },
+   "seasonDistribution": {
+    "PG": 100,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
     "C": 0
    }
   },
@@ -10531,6 +10573,48 @@
    }
   },
   {
+   "nameEn": "Alijah Martin",
+   "nameCn": "阿利贾·马丁",
+   "bao5Id": 1642918,
+   "onRoster": true,
+   "brSlug": "martial01",
+   "team": "TOR",
+   "brPosLabel": "SG",
+   "games": 30,
+   "gamesStarted": 0,
+   "minutes": 414,
+   "primary": "SG",
+   "secondary": "SF",
+   "primaryPct": 59.5,
+   "secondaryPct": 38.5,
+   "gap": 21,
+   "confidence": 0.42,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-23",
+   "distribution": {
+    "PG": 2,
+    "SG": 59.5,
+    "SF": 38.5,
+    "PF": 0,
+    "C": 0
+   },
+   "minutesByPosition": {
+    "PG": 5,
+    "SG": 133,
+    "SF": 86,
+    "PF": 0,
+    "C": 0
+   },
+   "seasonDistribution": {
+    "PG": 2,
+    "SG": 64,
+    "SF": 34,
+    "PF": 0,
+    "C": 0
+   }
+  },
+  {
    "nameEn": "Robert Williams",
    "nameCn": "罗伯特·威廉姆斯三世",
    "bao5Id": 1629057,
@@ -10657,6 +10741,48 @@
    }
   },
   {
+   "nameEn": "Marvin Bagley III",
+   "nameCn": "马文·巴格利三世",
+   "bao5Id": 1628963,
+   "onRoster": true,
+   "brSlug": "baglema01",
+   "team": "DEN",
+   "brPosLabel": "PF",
+   "games": 31,
+   "gamesStarted": 0,
+   "minutes": 406,
+   "primary": "C",
+   "secondary": "PF",
+   "primaryPct": 81.8,
+   "secondaryPct": 18.2,
+   "gap": 63.5,
+   "confidence": 0.82,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-26",
+   "distribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 18.2,
+    "C": 81.8
+   },
+   "minutesByPosition": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 40,
+    "C": 177
+   },
+   "seasonDistribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 13,
+    "C": 87
+   }
+  },
+  {
    "nameEn": "Zuby Ejiofor",
    "nameCn": "祖比·埃乔弗",
    "bao5Id": 1643544,
@@ -10741,48 +10867,6 @@
    }
   },
   {
-   "nameEn": "Brandon Williams",
-   "nameCn": "布兰登·威廉姆斯",
-   "bao5Id": 1630314,
-   "onRoster": true,
-   "brSlug": "willibr03",
-   "team": "GSW",
-   "brPosLabel": "PG",
-   "games": 25,
-   "gamesStarted": 1,
-   "minutes": 401,
-   "primary": "PG",
-   "secondary": null,
-   "primaryPct": 100,
-   "secondaryPct": 0,
-   "gap": 100,
-   "confidence": 1,
-   "basis": "window",
-   "windowGames": 15,
-   "windowFrom": "2026-11-11",
-   "distribution": {
-    "PG": 100,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   },
-   "minutesByPosition": {
-    "PG": 240,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   },
-   "seasonDistribution": {
-    "PG": 100,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   }
-  },
-  {
    "nameEn": "Harrison Barnes",
    "nameCn": "哈里森·巴恩斯",
    "bao5Id": 203084,
@@ -10862,48 +10946,6 @@
     "PG": 11,
     "SG": 77,
     "SF": 12,
-    "PF": 0,
-    "C": 0
-   }
-  },
-  {
-   "nameEn": "Alijah Martin",
-   "nameCn": "阿利贾·马丁",
-   "bao5Id": 1642918,
-   "onRoster": true,
-   "brSlug": "martial01",
-   "team": "TOR",
-   "brPosLabel": "SG",
-   "games": 29,
-   "gamesStarted": 0,
-   "minutes": 397,
-   "primary": "SG",
-   "secondary": "SF",
-   "primaryPct": 61,
-   "secondaryPct": 36.9,
-   "gap": 24.1,
-   "confidence": 0.49,
-   "basis": "window",
-   "windowGames": 15,
-   "windowFrom": "2026-11-20",
-   "distribution": {
-    "PG": 2,
-    "SG": 61,
-    "SF": 36.9,
-    "PF": 0,
-    "C": 0
-   },
-   "minutesByPosition": {
-    "PG": 5,
-    "SG": 135,
-    "SF": 82,
-    "PF": 0,
-    "C": 0
-   },
-   "seasonDistribution": {
-    "PG": 2,
-    "SG": 63,
-    "SF": 34,
     "PF": 0,
     "C": 0
    }
@@ -11032,48 +11074,6 @@
     "SF": 73,
     "PF": 15,
     "C": 0
-   }
-  },
-  {
-   "nameEn": "Marvin Bagley III",
-   "nameCn": "马文·巴格利三世",
-   "bao5Id": 1628963,
-   "onRoster": true,
-   "brSlug": "baglema01",
-   "team": "DEN",
-   "brPosLabel": "PF",
-   "games": 30,
-   "gamesStarted": 0,
-   "minutes": 389,
-   "primary": "C",
-   "secondary": "PF",
-   "primaryPct": 84.7,
-   "secondaryPct": 15.3,
-   "gap": 69.3,
-   "confidence": 0.85,
-   "basis": "window",
-   "windowGames": 15,
-   "windowFrom": "2026-11-24",
-   "distribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 15.3,
-    "C": 84.7
-   },
-   "minutesByPosition": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 33,
-    "C": 179
-   },
-   "seasonDistribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 12,
-    "C": 88
    }
   },
   {
@@ -11287,6 +11287,48 @@
    }
   },
   {
+   "nameEn": "Luka Garza",
+   "nameCn": "卢卡·加尔扎",
+   "bao5Id": 1630568,
+   "onRoster": true,
+   "brSlug": "garzalu01",
+   "team": "BOS",
+   "brPosLabel": "C",
+   "games": 29,
+   "gamesStarted": 3,
+   "minutes": 370,
+   "primary": "C",
+   "secondary": null,
+   "primaryPct": 99.5,
+   "secondaryPct": 0.5,
+   "gap": 99,
+   "confidence": 0.99,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-18",
+   "distribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0.5,
+    "C": 99.5
+   },
+   "minutesByPosition": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 1,
+    "C": 190
+   },
+   "seasonDistribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 8,
+    "C": 92
+   }
+  },
+  {
    "nameEn": "Gradey Dick",
    "nameCn": "格雷迪·迪克",
    "bao5Id": 1641711,
@@ -11452,48 +11494,6 @@
     "SF": 3,
     "PF": 81,
     "C": 15
-   }
-  },
-  {
-   "nameEn": "Luka Garza",
-   "nameCn": "卢卡·加尔扎",
-   "bao5Id": 1630568,
-   "onRoster": true,
-   "brSlug": "garzalu01",
-   "team": "BOS",
-   "brPosLabel": "C",
-   "games": 28,
-   "gamesStarted": 3,
-   "minutes": 365,
-   "primary": "C",
-   "secondary": null,
-   "primaryPct": 99.2,
-   "secondaryPct": 0.8,
-   "gap": 98.4,
-   "confidence": 0.99,
-   "basis": "window",
-   "windowGames": 15,
-   "windowFrom": "2026-11-16",
-   "distribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0.8,
-    "C": 99.2
-   },
-   "minutesByPosition": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 2,
-    "C": 201
-   },
-   "seasonDistribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 8,
-    "C": 92
    }
   },
   {
@@ -11833,6 +11833,90 @@
    }
   },
   {
+   "nameEn": "Thomas Bryant",
+   "nameCn": "托马斯·布莱恩特",
+   "bao5Id": 1628418,
+   "onRoster": true,
+   "brSlug": "bryanth01",
+   "team": "CLE",
+   "brPosLabel": "C",
+   "games": 24,
+   "gamesStarted": 1,
+   "minutes": 344,
+   "primary": "C",
+   "secondary": null,
+   "primaryPct": 98.3,
+   "secondaryPct": 1.7,
+   "gap": 96.7,
+   "confidence": 0.98,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-18",
+   "distribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 1.7,
+    "C": 98.3
+   },
+   "minutesByPosition": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 3,
+    "C": 205
+   },
+   "seasonDistribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 1,
+    "C": 99
+   }
+  },
+  {
+   "nameEn": "Trendon Watford",
+   "nameCn": "特伦登·沃特福特",
+   "bao5Id": 1630570,
+   "onRoster": true,
+   "brSlug": "watfotr01",
+   "team": "NOP",
+   "brPosLabel": "PF",
+   "games": 20,
+   "gamesStarted": 1,
+   "minutes": 341,
+   "primary": "PF",
+   "secondary": "C",
+   "primaryPct": 86,
+   "secondaryPct": 15,
+   "gap": 71,
+   "confidence": 0.86,
+   "basis": "season",
+   "windowGames": null,
+   "windowFrom": null,
+   "distribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 86,
+    "C": 15
+   },
+   "minutesByPosition": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 293,
+    "C": 51
+   },
+   "seasonDistribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 86,
+    "C": 15
+   }
+  },
+  {
    "nameEn": "Jay Huff",
    "nameCn": "杰·胡夫",
    "bao5Id": 1630643,
@@ -12001,48 +12085,6 @@
    }
   },
   {
-   "nameEn": "Thomas Bryant",
-   "nameCn": "托马斯·布莱恩特",
-   "bao5Id": 1628418,
-   "onRoster": true,
-   "brSlug": "bryanth01",
-   "team": "CLE",
-   "brPosLabel": "C",
-   "games": 23,
-   "gamesStarted": 1,
-   "minutes": 333,
-   "primary": "C",
-   "secondary": null,
-   "primaryPct": 98.4,
-   "secondaryPct": 1.6,
-   "gap": 96.9,
-   "confidence": 0.98,
-   "basis": "window",
-   "windowGames": 15,
-   "windowFrom": "2026-11-16",
-   "distribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 1.6,
-    "C": 98.4
-   },
-   "minutesByPosition": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 3,
-    "C": 211
-   },
-   "seasonDistribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 1,
-    "C": 99
-   }
-  },
-  {
    "nameEn": "Isaiah Collier",
    "nameCn": "以赛亚·科利尔",
    "bao5Id": 1642268,
@@ -12127,45 +12169,45 @@
    }
   },
   {
-   "nameEn": "Trendon Watford",
-   "nameCn": "特伦登·沃特福特",
-   "bao5Id": 1630570,
+   "nameEn": "Jalen Green",
+   "nameCn": "杰伦·格林",
+   "bao5Id": 1630224,
    "onRoster": true,
-   "brSlug": "watfotr01",
+   "brSlug": "greenja05",
    "team": "NOP",
-   "brPosLabel": "PF",
-   "games": 19,
-   "gamesStarted": 1,
-   "minutes": 325,
-   "primary": "PF",
-   "secondary": "C",
-   "primaryPct": 86,
-   "secondaryPct": 14,
-   "gap": 72,
-   "confidence": 0.86,
+   "brPosLabel": "SG",
+   "games": 11,
+   "gamesStarted": 9,
+   "minutes": 326,
+   "primary": "SG",
+   "secondary": "PG",
+   "primaryPct": 67,
+   "secondaryPct": 33,
+   "gap": 34,
+   "confidence": 0.67,
    "basis": "season",
    "windowGames": null,
    "windowFrom": null,
    "distribution": {
-    "PG": 0,
-    "SG": 0,
+    "PG": 33,
+    "SG": 67,
     "SF": 0,
-    "PF": 86,
-    "C": 14
+    "PF": 0,
+    "C": 0
    },
    "minutesByPosition": {
-    "PG": 0,
-    "SG": 0,
+    "PG": 108,
+    "SG": 218,
     "SF": 0,
-    "PF": 280,
-    "C": 46
+    "PF": 0,
+    "C": 0
    },
    "seasonDistribution": {
-    "PG": 0,
-    "SG": 0,
+    "PG": 33,
+    "SG": 67,
     "SF": 0,
-    "PF": 86,
-    "C": 14
+    "PF": 0,
+    "C": 0
    }
   },
   {
@@ -12344,14 +12386,14 @@
    "brSlug": "matkoka01",
    "team": "NOP",
    "brPosLabel": "PF",
-   "games": 20,
+   "games": 21,
    "gamesStarted": 8,
-   "minutes": 320,
+   "minutes": 322,
    "primary": "C",
    "secondary": "PF",
    "primaryPct": 69,
-   "secondaryPct": 31,
-   "gap": 38,
+   "secondaryPct": 32,
+   "gap": 37,
    "confidence": 0.69,
    "basis": "season",
    "windowGames": null,
@@ -12360,21 +12402,21 @@
     "PG": 0,
     "SG": 0,
     "SF": 0,
-    "PF": 31,
+    "PF": 32,
     "C": 69
    },
    "minutesByPosition": {
     "PG": 0,
     "SG": 0,
     "SF": 0,
-    "PF": 99,
-    "C": 221
+    "PF": 103,
+    "C": 222
    },
    "seasonDistribution": {
     "PG": 0,
     "SG": 0,
     "SF": 0,
-    "PF": 31,
+    "PF": 32,
     "C": 69
    }
   },
@@ -12547,6 +12589,48 @@
    }
   },
   {
+   "nameEn": "Craig Porter Jr.",
+   "nameCn": "小克雷格·波特",
+   "bao5Id": 1641854,
+   "onRoster": true,
+   "brSlug": "portecr01",
+   "team": "CLE",
+   "brPosLabel": "PG",
+   "games": 23,
+   "gamesStarted": 0,
+   "minutes": 308,
+   "primary": "PG",
+   "secondary": null,
+   "primaryPct": 100,
+   "secondaryPct": 0,
+   "gap": 100,
+   "confidence": 1,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-09",
+   "distribution": {
+    "PG": 100,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 0
+   },
+   "minutesByPosition": {
+    "PG": 235,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 0
+   },
+   "seasonDistribution": {
+    "PG": 100,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 0
+   }
+  },
+  {
    "nameEn": "Jayson Kent",
    "nameCn": "杰森·肯特",
    "bao5Id": 1643257,
@@ -12589,48 +12673,6 @@
    }
   },
   {
-   "nameEn": "Jalen Green",
-   "nameCn": "杰伦·格林",
-   "bao5Id": 1630224,
-   "onRoster": true,
-   "brSlug": "greenja05",
-   "team": "NOP",
-   "brPosLabel": "SG",
-   "games": 10,
-   "gamesStarted": 8,
-   "minutes": 299,
-   "primary": "SG",
-   "secondary": "PG",
-   "primaryPct": 65,
-   "secondaryPct": 35,
-   "gap": 30,
-   "confidence": 0.65,
-   "basis": "season",
-   "windowGames": null,
-   "windowFrom": null,
-   "distribution": {
-    "PG": 35,
-    "SG": 65,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   },
-   "minutesByPosition": {
-    "PG": 105,
-    "SG": 194,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   },
-   "seasonDistribution": {
-    "PG": 35,
-    "SG": 65,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   }
-  },
-  {
    "nameEn": "Bryce McGowens",
    "nameCn": "布莱斯·麦高文斯",
    "bao5Id": 1631121,
@@ -12638,78 +12680,78 @@
    "brSlug": "mcgowbr01",
    "team": "NOP",
    "brPosLabel": "SG",
-   "games": 19,
+   "games": 20,
    "gamesStarted": 3,
-   "minutes": 296,
+   "minutes": 303,
    "primary": "SG",
    "secondary": "SF",
-   "primaryPct": 55,
-   "secondaryPct": 24,
-   "gap": 31,
-   "confidence": 0.55,
-   "basis": "season",
-   "windowGames": null,
-   "windowFrom": null,
+   "primaryPct": 47.6,
+   "secondaryPct": 27,
+   "gap": 20.5,
+   "confidence": 0.33,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-09",
    "distribution": {
-    "PG": 21,
-    "SG": 55,
-    "SF": 24,
+    "PG": 25.4,
+    "SG": 47.6,
+    "SF": 27,
     "PF": 0,
     "C": 0
    },
    "minutesByPosition": {
-    "PG": 62,
-    "SG": 163,
-    "SF": 71,
+    "PG": 68,
+    "SG": 128,
+    "SF": 73,
     "PF": 0,
     "C": 0
    },
    "seasonDistribution": {
-    "PG": 21,
-    "SG": 55,
+    "PG": 23,
+    "SG": 53,
     "SF": 24,
     "PF": 0,
     "C": 0
    }
   },
   {
-   "nameEn": "Craig Porter Jr.",
-   "nameCn": "小克雷格·波特",
-   "bao5Id": 1641854,
+   "nameEn": "Julian Strawther",
+   "nameCn": "朱利安·斯特劳瑟",
+   "bao5Id": 1631124,
    "onRoster": true,
-   "brSlug": "portecr01",
-   "team": "CLE",
-   "brPosLabel": "PG",
-   "games": 22,
-   "gamesStarted": 0,
-   "minutes": 290,
-   "primary": "PG",
-   "secondary": null,
-   "primaryPct": 100,
-   "secondaryPct": 0,
-   "gap": 100,
-   "confidence": 1,
+   "brSlug": "strawju01",
+   "team": "DEN",
+   "brPosLabel": "SG",
+   "games": 15,
+   "gamesStarted": 1,
+   "minutes": 289,
+   "primary": "SG",
+   "secondary": "SF",
+   "primaryPct": 87,
+   "secondaryPct": 10,
+   "gap": 77,
+   "confidence": 0.87,
    "basis": "season",
    "windowGames": null,
    "windowFrom": null,
    "distribution": {
-    "PG": 100,
-    "SG": 0,
-    "SF": 0,
+    "PG": 3,
+    "SG": 87,
+    "SF": 10,
     "PF": 0,
     "C": 0
    },
    "minutesByPosition": {
-    "PG": 290,
-    "SG": 0,
-    "SF": 0,
+    "PG": 9,
+    "SG": 251,
+    "SF": 29,
     "PF": 0,
     "C": 0
    },
    "seasonDistribution": {
-    "PG": 100,
-    "SG": 0,
-    "SF": 0,
+    "PG": 3,
+    "SG": 87,
+    "SF": 10,
     "PF": 0,
     "C": 0
    }
@@ -12883,6 +12925,48 @@
    }
   },
   {
+   "nameEn": "Michael Porter Jr.",
+   "nameCn": "小迈克尔·波特",
+   "bao5Id": 1629008,
+   "onRoster": true,
+   "brSlug": "portemi01",
+   "team": "NOP",
+   "brPosLabel": "SF",
+   "games": 9,
+   "gamesStarted": 9,
+   "minutes": 276,
+   "primary": "SF",
+   "secondary": "PF",
+   "primaryPct": 78,
+   "secondaryPct": 22,
+   "gap": 56,
+   "confidence": 0.78,
+   "basis": "season",
+   "windowGames": null,
+   "windowFrom": null,
+   "distribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 78,
+    "PF": 22,
+    "C": 1
+   },
+   "minutesByPosition": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 215,
+    "PF": 61,
+    "C": 3
+   },
+   "seasonDistribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 78,
+    "PF": 22,
+    "C": 1
+   }
+  },
+  {
    "nameEn": "T.J. McConnell",
    "nameCn": "TJ·麦康奈尔",
    "bao5Id": 204456,
@@ -13009,48 +13093,6 @@
    }
   },
   {
-   "nameEn": "Julian Strawther",
-   "nameCn": "朱利安·斯特劳瑟",
-   "bao5Id": 1631124,
-   "onRoster": true,
-   "brSlug": "strawju01",
-   "team": "DEN",
-   "brPosLabel": "SG",
-   "games": 14,
-   "gamesStarted": 1,
-   "minutes": 263,
-   "primary": "SG",
-   "secondary": "SF",
-   "primaryPct": 89,
-   "secondaryPct": 8,
-   "gap": 81,
-   "confidence": 0.89,
-   "basis": "season",
-   "windowGames": null,
-   "windowFrom": null,
-   "distribution": {
-    "PG": 3,
-    "SG": 89,
-    "SF": 8,
-    "PF": 0,
-    "C": 0
-   },
-   "minutesByPosition": {
-    "PG": 8,
-    "SG": 234,
-    "SF": 21,
-    "PF": 0,
-    "C": 0
-   },
-   "seasonDistribution": {
-    "PG": 3,
-    "SG": 89,
-    "SF": 8,
-    "PF": 0,
-    "C": 0
-   }
-  },
-  {
    "nameEn": "Dominick Barlow",
    "nameCn": "多米尼克·巴洛",
    "bao5Id": 1631230,
@@ -13132,48 +13174,6 @@
     "SF": 0,
     "PF": 0,
     "C": 100
-   }
-  },
-  {
-   "nameEn": "Michael Porter Jr.",
-   "nameCn": "小迈克尔·波特",
-   "bao5Id": 1629008,
-   "onRoster": true,
-   "brSlug": "portemi01",
-   "team": "NOP",
-   "brPosLabel": "SF",
-   "games": 8,
-   "gamesStarted": 8,
-   "minutes": 250,
-   "primary": "SF",
-   "secondary": "PF",
-   "primaryPct": 75,
-   "secondaryPct": 24,
-   "gap": 51,
-   "confidence": 0.75,
-   "basis": "season",
-   "windowGames": null,
-   "windowFrom": null,
-   "distribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 75,
-    "PF": 24,
-    "C": 1
-   },
-   "minutesByPosition": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 188,
-    "PF": 60,
-    "C": 3
-   },
-   "seasonDistribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 75,
-    "PF": 24,
-    "C": 1
    }
   },
   {
@@ -13639,6 +13639,48 @@
    }
   },
   {
+   "nameEn": "Dejounte Murray",
+   "nameCn": "德章泰·穆雷",
+   "bao5Id": 1627749,
+   "onRoster": true,
+   "brSlug": "murrade01",
+   "team": "PHO",
+   "brPosLabel": "PG",
+   "games": 10,
+   "gamesStarted": 7,
+   "minutes": 239,
+   "primary": "PG",
+   "secondary": "SG",
+   "primaryPct": 95,
+   "secondaryPct": 5,
+   "gap": 90,
+   "confidence": 0.95,
+   "basis": "season",
+   "windowGames": null,
+   "windowFrom": null,
+   "distribution": {
+    "PG": 95,
+    "SG": 5,
+    "SF": 0,
+    "PF": 0,
+    "C": 0
+   },
+   "minutesByPosition": {
+    "PG": 227,
+    "SG": 12,
+    "SF": 0,
+    "PF": 0,
+    "C": 0
+   },
+   "seasonDistribution": {
+    "PG": 95,
+    "SG": 5,
+    "SF": 0,
+    "PF": 0,
+    "C": 0
+   }
+  },
+  {
    "nameEn": "Jaren Jackson Jr.",
    "nameCn": "小贾伦·杰克逊",
    "bao5Id": 1628991,
@@ -13678,6 +13720,48 @@
     "SF": 0,
     "PF": 43,
     "C": 57
+   }
+  },
+  {
+   "nameEn": "Zyon Pullin",
+   "nameCn": "锡恩·普林",
+   "bao5Id": 1642389,
+   "onRoster": true,
+   "brSlug": "pullizy01",
+   "team": "MIN",
+   "brPosLabel": "SG",
+   "games": 19,
+   "gamesStarted": 0,
+   "minutes": 235,
+   "primary": "SG",
+   "secondary": "SF",
+   "primaryPct": 70.7,
+   "secondaryPct": 17.9,
+   "gap": 52.8,
+   "confidence": 0.71,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-25",
+   "distribution": {
+    "PG": 11.4,
+    "SG": 70.7,
+    "SF": 17.9,
+    "PF": 0,
+    "C": 0
+   },
+   "minutesByPosition": {
+    "PG": 25,
+    "SG": 158,
+    "SF": 40,
+    "PF": 0,
+    "C": 0
+   },
+   "seasonDistribution": {
+    "PG": 14,
+    "SG": 69,
+    "SF": 17,
+    "PF": 0,
+    "C": 0
    }
   },
   {
@@ -13846,48 +13930,6 @@
     "SF": 0,
     "PF": 1,
     "C": 99
-   }
-  },
-  {
-   "nameEn": "Zyon Pullin",
-   "nameCn": "锡恩·普林",
-   "bao5Id": 1642389,
-   "onRoster": true,
-   "brSlug": "pullizy01",
-   "team": "MIN",
-   "brPosLabel": "SG",
-   "games": 18,
-   "gamesStarted": 0,
-   "minutes": 218,
-   "primary": "SG",
-   "secondary": "SF",
-   "primaryPct": 69.8,
-   "secondaryPct": 16.9,
-   "gap": 52.8,
-   "confidence": 0.7,
-   "basis": "window",
-   "windowGames": 15,
-   "windowFrom": "2026-11-18",
-   "distribution": {
-    "PG": 13.3,
-    "SG": 69.8,
-    "SF": 16.9,
-    "PF": 0,
-    "C": 0
-   },
-   "minutesByPosition": {
-    "PG": 27,
-    "SG": 144,
-    "SF": 35,
-    "PF": 0,
-    "C": 0
-   },
-   "seasonDistribution": {
-    "PG": 15,
-    "SG": 68,
-    "SF": 16,
-    "PF": 0,
-    "C": 0
    }
   },
   {
@@ -14101,48 +14143,6 @@
    }
   },
   {
-   "nameEn": "Dejounte Murray",
-   "nameCn": "德章泰·穆雷",
-   "bao5Id": 1627749,
-   "onRoster": true,
-   "brSlug": "murrade01",
-   "team": "PHO",
-   "brPosLabel": "PG",
-   "games": 9,
-   "gamesStarted": 6,
-   "minutes": 210,
-   "primary": "PG",
-   "secondary": "SG",
-   "primaryPct": 95,
-   "secondaryPct": 5,
-   "gap": 90,
-   "confidence": 0.95,
-   "basis": "season",
-   "windowGames": null,
-   "windowFrom": null,
-   "distribution": {
-    "PG": 95,
-    "SG": 5,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   },
-   "minutesByPosition": {
-    "PG": 200,
-    "SG": 11,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   },
-   "seasonDistribution": {
-    "PG": 95,
-    "SG": 5,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   }
-  },
-  {
    "nameEn": "Kyle Filipowski",
    "nameCn": "凯尔·菲利波夫斯基",
    "bao5Id": 1642271,
@@ -14311,6 +14311,90 @@
    }
   },
   {
+   "nameEn": "Tyus Jones",
+   "nameCn": "泰厄斯·琼斯",
+   "bao5Id": 1626145,
+   "onRoster": true,
+   "brSlug": "jonesty01",
+   "team": "DEN",
+   "brPosLabel": "PG",
+   "games": 23,
+   "gamesStarted": 0,
+   "minutes": 200,
+   "primary": "PG",
+   "secondary": "SG",
+   "primaryPct": 82,
+   "secondaryPct": 18,
+   "gap": 64,
+   "confidence": 0.82,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-09",
+   "distribution": {
+    "PG": 82,
+    "SG": 18,
+    "SF": 0,
+    "PF": 0,
+    "C": 0
+   },
+   "minutesByPosition": {
+    "PG": 91,
+    "SG": 20,
+    "SF": 0,
+    "PF": 0,
+    "C": 0
+   },
+   "seasonDistribution": {
+    "PG": 90,
+    "SG": 10,
+    "SF": 0,
+    "PF": 0,
+    "C": 0
+   }
+  },
+  {
+   "nameEn": "Bennedict Mathurin",
+   "nameCn": "本尼迪克特·马瑟林",
+   "bao5Id": 1631097,
+   "onRoster": true,
+   "brSlug": "mathube01",
+   "team": "NOP",
+   "brPosLabel": "SF",
+   "games": 14,
+   "gamesStarted": 0,
+   "minutes": 200,
+   "primary": "SG",
+   "secondary": "PG",
+   "primaryPct": 53,
+   "secondaryPct": 25,
+   "gap": 28,
+   "confidence": 0.49,
+   "basis": "season",
+   "windowGames": null,
+   "windowFrom": null,
+   "distribution": {
+    "PG": 25,
+    "SG": 53,
+    "SF": 11,
+    "PF": 11,
+    "C": 0
+   },
+   "minutesByPosition": {
+    "PG": 50,
+    "SG": 106,
+    "SF": 22,
+    "PF": 22,
+    "C": 0
+   },
+   "seasonDistribution": {
+    "PG": 25,
+    "SG": 53,
+    "SF": 11,
+    "PF": 11,
+    "C": 0
+   }
+  },
+  {
    "nameEn": "Cam Thomas",
    "nameCn": "卡梅隆·托马斯",
    "bao5Id": 4432174,
@@ -14353,42 +14437,42 @@
    }
   },
   {
-   "nameEn": "Tyus Jones",
-   "nameCn": "泰厄斯·琼斯",
-   "bao5Id": 1626145,
+   "nameEn": "LJ Cryer",
+   "nameCn": "LJ·克赖尔",
+   "bao5Id": 1643018,
    "onRoster": true,
-   "brSlug": "jonesty01",
-   "team": "DEN",
+   "brSlug": "cryerlj01",
+   "team": "GSW",
    "brPosLabel": "PG",
-   "games": 22,
-   "gamesStarted": 0,
-   "minutes": 197,
+   "games": 19,
+   "gamesStarted": 2,
+   "minutes": 199,
    "primary": "PG",
-   "secondary": "SG",
-   "primaryPct": 91,
-   "secondaryPct": 9,
-   "gap": 82,
-   "confidence": 0.91,
+   "secondary": null,
+   "primaryPct": 97,
+   "secondaryPct": 3,
+   "gap": 94,
+   "confidence": 0.97,
    "basis": "season",
    "windowGames": null,
    "windowFrom": null,
    "distribution": {
-    "PG": 91,
-    "SG": 9,
+    "PG": 97,
+    "SG": 3,
     "SF": 0,
     "PF": 0,
     "C": 0
    },
    "minutesByPosition": {
-    "PG": 179,
-    "SG": 18,
+    "PG": 193,
+    "SG": 6,
     "SF": 0,
     "PF": 0,
     "C": 0
    },
    "seasonDistribution": {
-    "PG": 91,
-    "SG": 9,
+    "PG": 97,
+    "SG": 3,
     "SF": 0,
     "PF": 0,
     "C": 0
@@ -14475,90 +14559,6 @@
     "SG": 0,
     "SF": 0,
     "PF": 0,
-    "C": 0
-   }
-  },
-  {
-   "nameEn": "LJ Cryer",
-   "nameCn": "LJ·克赖尔",
-   "bao5Id": 1643018,
-   "onRoster": true,
-   "brSlug": "cryerlj01",
-   "team": "GSW",
-   "brPosLabel": "PG",
-   "games": 18,
-   "gamesStarted": 2,
-   "minutes": 193,
-   "primary": "PG",
-   "secondary": null,
-   "primaryPct": 98,
-   "secondaryPct": 2,
-   "gap": 96,
-   "confidence": 0.98,
-   "basis": "season",
-   "windowGames": null,
-   "windowFrom": null,
-   "distribution": {
-    "PG": 98,
-    "SG": 2,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   },
-   "minutesByPosition": {
-    "PG": 189,
-    "SG": 4,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   },
-   "seasonDistribution": {
-    "PG": 98,
-    "SG": 2,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   }
-  },
-  {
-   "nameEn": "Bennedict Mathurin",
-   "nameCn": "本尼迪克特·马瑟林",
-   "bao5Id": 1631097,
-   "onRoster": true,
-   "brSlug": "mathube01",
-   "team": "NOP",
-   "brPosLabel": "SF",
-   "games": 13,
-   "gamesStarted": 0,
-   "minutes": 189,
-   "primary": "SG",
-   "secondary": "PG",
-   "primaryPct": 51,
-   "secondaryPct": 25,
-   "gap": 26,
-   "confidence": 0.44,
-   "basis": "season",
-   "windowGames": null,
-   "windowFrom": null,
-   "distribution": {
-    "PG": 25,
-    "SG": 51,
-    "SF": 12,
-    "PF": 12,
-    "C": 0
-   },
-   "minutesByPosition": {
-    "PG": 47,
-    "SG": 96,
-    "SF": 23,
-    "PF": 23,
-    "C": 0
-   },
-   "seasonDistribution": {
-    "PG": 25,
-    "SG": 51,
-    "SF": 12,
-    "PF": 12,
     "C": 0
    }
   },
@@ -14815,6 +14815,90 @@
    }
   },
   {
+   "nameEn": "Ryan Nembhard",
+   "nameCn": "瑞安·内姆布哈德",
+   "bao5Id": 1642948,
+   "onRoster": true,
+   "brSlug": "nembhry01",
+   "team": "DEN",
+   "brPosLabel": "PG",
+   "games": 16,
+   "gamesStarted": 1,
+   "minutes": 169,
+   "primary": "PG",
+   "secondary": null,
+   "primaryPct": 100,
+   "secondaryPct": 0,
+   "gap": 100,
+   "confidence": 1,
+   "basis": "season",
+   "windowGames": null,
+   "windowFrom": null,
+   "distribution": {
+    "PG": 100,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 0
+   },
+   "minutesByPosition": {
+    "PG": 169,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 0
+   },
+   "seasonDistribution": {
+    "PG": 100,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 0
+   }
+  },
+  {
+   "nameEn": "Graham Ike",
+   "nameCn": "格雷厄姆·艾克",
+   "bao5Id": 1643633,
+   "onRoster": true,
+   "brSlug": "ikegr01",
+   "team": "GSW",
+   "brPosLabel": "C",
+   "games": 18,
+   "gamesStarted": 2,
+   "minutes": 168,
+   "primary": "C",
+   "secondary": "PF",
+   "primaryPct": 88,
+   "secondaryPct": 12,
+   "gap": 76,
+   "confidence": 0.88,
+   "basis": "season",
+   "windowGames": null,
+   "windowFrom": null,
+   "distribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 12,
+    "C": 88
+   },
+   "minutesByPosition": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 20,
+    "C": 148
+   },
+   "seasonDistribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 12,
+    "C": 88
+   }
+  },
+  {
    "nameEn": "Labaron Philon Jr.",
    "nameCn": "拉巴伦·菲隆二世",
    "bao5Id": 1642889,
@@ -14899,48 +14983,6 @@
    }
   },
   {
-   "nameEn": "Ryan Nembhard",
-   "nameCn": "瑞安·内姆布哈德",
-   "bao5Id": 1642948,
-   "onRoster": true,
-   "brSlug": "nembhry01",
-   "team": "DEN",
-   "brPosLabel": "PG",
-   "games": 15,
-   "gamesStarted": 1,
-   "minutes": 166,
-   "primary": "PG",
-   "secondary": null,
-   "primaryPct": 100,
-   "secondaryPct": 0,
-   "gap": 100,
-   "confidence": 1,
-   "basis": "season",
-   "windowGames": null,
-   "windowFrom": null,
-   "distribution": {
-    "PG": 100,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   },
-   "minutesByPosition": {
-    "PG": 166,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   },
-   "seasonDistribution": {
-    "PG": 100,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   }
-  },
-  {
    "nameEn": "Steven Adams",
    "nameCn": "史蒂文·亚当斯",
    "bao5Id": 203500,
@@ -14983,6 +15025,48 @@
    }
   },
   {
+   "nameEn": "Jamaree Bouyea",
+   "nameCn": "贾马雷·布耶",
+   "bao5Id": 1631123,
+   "onRoster": true,
+   "brSlug": "bouyeja01",
+   "team": "PHO",
+   "brPosLabel": "PG",
+   "games": 18,
+   "gamesStarted": 0,
+   "minutes": 165,
+   "primary": "PG",
+   "secondary": null,
+   "primaryPct": 100,
+   "secondaryPct": 0,
+   "gap": 100,
+   "confidence": 1,
+   "basis": "season",
+   "windowGames": null,
+   "windowFrom": null,
+   "distribution": {
+    "PG": 100,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 0
+   },
+   "minutesByPosition": {
+    "PG": 165,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 0
+   },
+   "seasonDistribution": {
+    "PG": 100,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 0
+   }
+  },
+  {
    "nameEn": "Maxime Raynaud",
    "nameCn": "马克西姆·雷诺",
    "bao5Id": 1642875,
@@ -15022,48 +15106,6 @@
     "SF": 0,
     "PF": 0,
     "C": 100
-   }
-  },
-  {
-   "nameEn": "Jamaree Bouyea",
-   "nameCn": "贾马雷·布耶",
-   "bao5Id": 1631123,
-   "onRoster": true,
-   "brSlug": "bouyeja01",
-   "team": "PHO",
-   "brPosLabel": "PG",
-   "games": 17,
-   "gamesStarted": 0,
-   "minutes": 163,
-   "primary": "PG",
-   "secondary": null,
-   "primaryPct": 100,
-   "secondaryPct": 0,
-   "gap": 100,
-   "confidence": 1,
-   "basis": "season",
-   "windowGames": null,
-   "windowFrom": null,
-   "distribution": {
-    "PG": 100,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   },
-   "minutesByPosition": {
-    "PG": 163,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   },
-   "seasonDistribution": {
-    "PG": 100,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
    }
   },
   {
@@ -15235,6 +15277,48 @@
    }
   },
   {
+   "nameEn": "Bryce Hopkins",
+   "nameCn": "布莱斯·霍普金斯",
+   "bao5Id": 1643624,
+   "onRoster": true,
+   "brSlug": "hopkibr01",
+   "team": "DEN",
+   "brPosLabel": "SF",
+   "games": 12,
+   "gamesStarted": 2,
+   "minutes": 158,
+   "primary": "SF",
+   "secondary": "SG",
+   "primaryPct": 69,
+   "secondaryPct": 16,
+   "gap": 53,
+   "confidence": 0.69,
+   "basis": "season",
+   "windowGames": null,
+   "windowFrom": null,
+   "distribution": {
+    "PG": 0,
+    "SG": 16,
+    "SF": 69,
+    "PF": 14,
+    "C": 0
+   },
+   "minutesByPosition": {
+    "PG": 0,
+    "SG": 25,
+    "SF": 109,
+    "PF": 22,
+    "C": 0
+   },
+   "seasonDistribution": {
+    "PG": 0,
+    "SG": 16,
+    "SF": 69,
+    "PF": 14,
+    "C": 0
+   }
+  },
+  {
    "nameEn": "Branden Carlson",
    "nameCn": "布兰登·卡尔森",
    "bao5Id": 1642382,
@@ -15358,48 +15442,6 @@
     "SF": 50,
     "PF": 0,
     "C": 0
-   }
-  },
-  {
-   "nameEn": "Graham Ike",
-   "nameCn": "格雷厄姆·艾克",
-   "bao5Id": 1643633,
-   "onRoster": true,
-   "brSlug": "ikegr01",
-   "team": "GSW",
-   "brPosLabel": "C",
-   "games": 17,
-   "gamesStarted": 2,
-   "minutes": 152,
-   "primary": "C",
-   "secondary": "PF",
-   "primaryPct": 87,
-   "secondaryPct": 14,
-   "gap": 73,
-   "confidence": 0.87,
-   "basis": "season",
-   "windowGames": null,
-   "windowFrom": null,
-   "distribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 14,
-    "C": 87
-   },
-   "minutesByPosition": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 21,
-    "C": 132
-   },
-   "seasonDistribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 14,
-    "C": 87
    }
   },
   {
@@ -15571,48 +15613,6 @@
    }
   },
   {
-   "nameEn": "Bryce Hopkins",
-   "nameCn": "布莱斯·霍普金斯",
-   "bao5Id": 1643624,
-   "onRoster": true,
-   "brSlug": "hopkibr01",
-   "team": "DEN",
-   "brPosLabel": "SF",
-   "games": 11,
-   "gamesStarted": 2,
-   "minutes": 143,
-   "primary": "SF",
-   "secondary": "SG",
-   "primaryPct": 71,
-   "secondaryPct": 18,
-   "gap": 53,
-   "confidence": 0.71,
-   "basis": "season",
-   "windowGames": null,
-   "windowFrom": null,
-   "distribution": {
-    "PG": 0,
-    "SG": 18,
-    "SF": 71,
-    "PF": 11,
-    "C": 0
-   },
-   "minutesByPosition": {
-    "PG": 0,
-    "SG": 26,
-    "SF": 102,
-    "PF": 16,
-    "C": 0
-   },
-   "seasonDistribution": {
-    "PG": 0,
-    "SG": 18,
-    "SF": 71,
-    "PF": 11,
-    "C": 0
-   }
-  },
-  {
    "nameEn": "Hannes Steinbach",
    "nameCn": "汉内斯·施泰因巴赫",
    "bao5Id": 1643419,
@@ -15736,6 +15736,90 @@
     "SF": 0,
     "PF": 63,
     "C": 37
+   }
+  },
+  {
+   "nameEn": "Kris Dunn",
+   "nameCn": "克里斯·邓恩",
+   "bao5Id": 1627739,
+   "onRoster": true,
+   "brSlug": "dunnkr01",
+   "team": "DEN",
+   "brPosLabel": "PG",
+   "games": 6,
+   "gamesStarted": 0,
+   "minutes": 138,
+   "primary": "PG",
+   "secondary": null,
+   "primaryPct": 100,
+   "secondaryPct": 0,
+   "gap": 100,
+   "confidence": 1,
+   "basis": "season",
+   "windowGames": null,
+   "windowFrom": null,
+   "distribution": {
+    "PG": 100,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 0
+   },
+   "minutesByPosition": {
+    "PG": 138,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 0
+   },
+   "seasonDistribution": {
+    "PG": 100,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 0
+   }
+  },
+  {
+   "nameEn": "DeAndre Jordan",
+   "nameCn": "德安德烈·乔丹",
+   "bao5Id": 201599,
+   "onRoster": true,
+   "brSlug": "jordade01",
+   "team": "NOP",
+   "brPosLabel": "C",
+   "games": 11,
+   "gamesStarted": 6,
+   "minutes": 137,
+   "primary": "C",
+   "secondary": null,
+   "primaryPct": 100,
+   "secondaryPct": 0,
+   "gap": 100,
+   "confidence": 1,
+   "basis": "season",
+   "windowGames": null,
+   "windowFrom": null,
+   "distribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 100
+   },
+   "minutesByPosition": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 137
+   },
+   "seasonDistribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 100
    }
   },
   {
@@ -15949,6 +16033,90 @@
    }
   },
   {
+   "nameEn": "Derrick Jones Jr.",
+   "nameCn": "小德里克·琼斯",
+   "bao5Id": 1627884,
+   "onRoster": true,
+   "brSlug": "jonesde02",
+   "team": "DEN",
+   "brPosLabel": "SF",
+   "games": 6,
+   "gamesStarted": 3,
+   "minutes": 129,
+   "primary": "SF",
+   "secondary": "PF",
+   "primaryPct": 84,
+   "secondaryPct": 14,
+   "gap": 70,
+   "confidence": 0.84,
+   "basis": "season",
+   "windowGames": null,
+   "windowFrom": null,
+   "distribution": {
+    "PG": 0,
+    "SG": 2,
+    "SF": 84,
+    "PF": 14,
+    "C": 0
+   },
+   "minutesByPosition": {
+    "PG": 0,
+    "SG": 3,
+    "SF": 108,
+    "PF": 18,
+    "C": 0
+   },
+   "seasonDistribution": {
+    "PG": 0,
+    "SG": 2,
+    "SF": 84,
+    "PF": 14,
+    "C": 0
+   }
+  },
+  {
+   "nameEn": "Rasheer Fleming",
+   "nameCn": "拉希尔·弗莱明",
+   "bao5Id": 1642853,
+   "onRoster": true,
+   "brSlug": "flemira01",
+   "team": "PHO",
+   "brPosLabel": "PF",
+   "games": 17,
+   "gamesStarted": 0,
+   "minutes": 127,
+   "primary": "PF",
+   "secondary": "C",
+   "primaryPct": 87.4,
+   "secondaryPct": 12.6,
+   "gap": 74.8,
+   "confidence": 0.87,
+   "basis": "window",
+   "windowGames": 15,
+   "windowFrom": "2026-11-09",
+   "distribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 87.4,
+    "C": 12.6
+   },
+   "minutesByPosition": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 98,
+    "C": 14
+   },
+   "seasonDistribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 83,
+    "C": 17
+   }
+  },
+  {
    "nameEn": "Jalen Pickett",
    "nameCn": "杰伦·皮克特",
    "bao5Id": 1629618,
@@ -16030,132 +16198,6 @@
     "SF": 0,
     "PF": 0,
     "C": 0
-   }
-  },
-  {
-   "nameEn": "Derrick Jones Jr.",
-   "nameCn": "小德里克·琼斯",
-   "bao5Id": 1627884,
-   "onRoster": true,
-   "brSlug": "jonesde02",
-   "team": "DEN",
-   "brPosLabel": "SF",
-   "games": 5,
-   "gamesStarted": 2,
-   "minutes": 123,
-   "primary": "SF",
-   "secondary": "PF",
-   "primaryPct": 84,
-   "secondaryPct": 15,
-   "gap": 69,
-   "confidence": 0.84,
-   "basis": "season",
-   "windowGames": null,
-   "windowFrom": null,
-   "distribution": {
-    "PG": 0,
-    "SG": 2,
-    "SF": 84,
-    "PF": 15,
-    "C": 0
-   },
-   "minutesByPosition": {
-    "PG": 0,
-    "SG": 2,
-    "SF": 103,
-    "PF": 18,
-    "C": 0
-   },
-   "seasonDistribution": {
-    "PG": 0,
-    "SG": 2,
-    "SF": 84,
-    "PF": 15,
-    "C": 0
-   }
-  },
-  {
-   "nameEn": "Rasheer Fleming",
-   "nameCn": "拉希尔·弗莱明",
-   "bao5Id": 1642853,
-   "onRoster": true,
-   "brSlug": "flemira01",
-   "team": "PHO",
-   "brPosLabel": "PF",
-   "games": 16,
-   "gamesStarted": 0,
-   "minutes": 122,
-   "primary": "PF",
-   "secondary": "C",
-   "primaryPct": 83,
-   "secondaryPct": 18,
-   "gap": 65,
-   "confidence": 0.83,
-   "basis": "season",
-   "windowGames": null,
-   "windowFrom": null,
-   "distribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 83,
-    "C": 18
-   },
-   "minutesByPosition": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 101,
-    "C": 22
-   },
-   "seasonDistribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 83,
-    "C": 18
-   }
-  },
-  {
-   "nameEn": "DeAndre Jordan",
-   "nameCn": "德安德烈·乔丹",
-   "bao5Id": 201599,
-   "onRoster": true,
-   "brSlug": "jordade01",
-   "team": "NOP",
-   "brPosLabel": "C",
-   "games": 10,
-   "gamesStarted": 5,
-   "minutes": 122,
-   "primary": "C",
-   "secondary": null,
-   "primaryPct": 100,
-   "secondaryPct": 0,
-   "gap": 100,
-   "confidence": 1,
-   "basis": "season",
-   "windowGames": null,
-   "windowFrom": null,
-   "distribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 100
-   },
-   "minutesByPosition": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 122
-   },
-   "seasonDistribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 100
    }
   },
   {
@@ -16453,6 +16495,90 @@
    }
   },
   {
+   "nameEn": "Malevy Leons",
+   "nameCn": "马莱维·莱昂斯",
+   "bao5Id": 1642502,
+   "onRoster": true,
+   "brSlug": "leonsma01",
+   "team": "GSW",
+   "brPosLabel": "SF",
+   "games": 16,
+   "gamesStarted": 1,
+   "minutes": 112,
+   "primary": "SF",
+   "secondary": "PF",
+   "primaryPct": 44,
+   "secondaryPct": 30,
+   "gap": 14,
+   "confidence": 0.21,
+   "basis": "season",
+   "windowGames": null,
+   "windowFrom": null,
+   "distribution": {
+    "PG": 0,
+    "SG": 27,
+    "SF": 44,
+    "PF": 30,
+    "C": 0
+   },
+   "minutesByPosition": {
+    "PG": 0,
+    "SG": 30,
+    "SF": 49,
+    "PF": 34,
+    "C": 0
+   },
+   "seasonDistribution": {
+    "PG": 0,
+    "SG": 27,
+    "SF": 44,
+    "PF": 30,
+    "C": 0
+   }
+  },
+  {
+   "nameEn": "Cody Williams",
+   "nameCn": "科迪·威廉姆斯",
+   "bao5Id": 1642262,
+   "onRoster": true,
+   "brSlug": "willico04",
+   "team": "MIN",
+   "brPosLabel": "SG",
+   "games": 16,
+   "gamesStarted": 2,
+   "minutes": 111,
+   "primary": "SF",
+   "secondary": "PF",
+   "primaryPct": 64,
+   "secondaryPct": 22,
+   "gap": 42,
+   "confidence": 0.64,
+   "basis": "season",
+   "windowGames": null,
+   "windowFrom": null,
+   "distribution": {
+    "PG": 0,
+    "SG": 9,
+    "SF": 64,
+    "PF": 22,
+    "C": 6
+   },
+   "minutesByPosition": {
+    "PG": 0,
+    "SG": 10,
+    "SF": 71,
+    "PF": 24,
+    "C": 7
+   },
+   "seasonDistribution": {
+    "PG": 0,
+    "SG": 9,
+    "SF": 64,
+    "PF": 22,
+    "C": 6
+   }
+  },
+  {
    "nameEn": "Kobe Brown",
    "nameCn": "科比·布朗",
    "bao5Id": 1641738,
@@ -16579,48 +16705,6 @@
    }
   },
   {
-   "nameEn": "Kris Dunn",
-   "nameCn": "克里斯·邓恩",
-   "bao5Id": 1627739,
-   "onRoster": true,
-   "brSlug": "dunnkr01",
-   "team": "DEN",
-   "brPosLabel": "PG",
-   "games": 5,
-   "gamesStarted": 0,
-   "minutes": 108,
-   "primary": "PG",
-   "secondary": null,
-   "primaryPct": 100,
-   "secondaryPct": 0,
-   "gap": 100,
-   "confidence": 1,
-   "basis": "season",
-   "windowGames": null,
-   "windowFrom": null,
-   "distribution": {
-    "PG": 100,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   },
-   "minutesByPosition": {
-    "PG": 108,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   },
-   "seasonDistribution": {
-    "PG": 100,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 0
-   }
-  },
-  {
    "nameEn": "Kyle Anderson",
    "nameCn": "凯尔·安德森",
    "bao5Id": 203937,
@@ -16628,15 +16712,15 @@
    "brSlug": "anderky01",
    "team": "TOR",
    "brPosLabel": "SF",
-   "games": 15,
+   "games": 16,
    "gamesStarted": 1,
-   "minutes": 105,
+   "minutes": 107,
    "primary": "PF",
    "secondary": "SF",
-   "primaryPct": 81,
+   "primaryPct": 80,
    "secondaryPct": 28,
-   "gap": 53,
-   "confidence": 0.81,
+   "gap": 52,
+   "confidence": 0.8,
    "basis": "season",
    "windowGames": null,
    "windowFrom": null,
@@ -16644,22 +16728,22 @@
     "PG": 0,
     "SG": 0,
     "SF": 28,
-    "PF": 81,
-    "C": -10
+    "PF": 80,
+    "C": -8
    },
    "minutesByPosition": {
     "PG": 0,
     "SG": 0,
-    "SF": 29,
-    "PF": 85,
-    "C": -10
+    "SF": 30,
+    "PF": 86,
+    "C": -9
    },
    "seasonDistribution": {
     "PG": 0,
     "SG": 0,
     "SF": 28,
-    "PF": 81,
-    "C": -10
+    "PF": 80,
+    "C": -8
    }
   },
   {
@@ -16670,9 +16754,9 @@
    "brSlug": "smithma02",
    "team": "TOR",
    "brPosLabel": "SG",
-   "games": 12,
+   "games": 13,
    "gamesStarted": 0,
-   "minutes": 104,
+   "minutes": 106,
    "primary": "SF",
    "secondary": "SG",
    "primaryPct": 79,
@@ -16686,21 +16770,21 @@
     "PG": 0,
     "SG": 13,
     "SF": 79,
-    "PF": 8,
+    "PF": 9,
     "C": 0
    },
    "minutesByPosition": {
     "PG": 0,
     "SG": 14,
-    "SF": 82,
-    "PF": 8,
+    "SF": 84,
+    "PF": 10,
     "C": 0
    },
    "seasonDistribution": {
     "PG": 0,
     "SG": 13,
     "SF": 79,
-    "PF": 8,
+    "PF": 9,
     "C": 0
    }
   },
@@ -16999,48 +17083,6 @@
    }
   },
   {
-   "nameEn": "Malevy Leons",
-   "nameCn": "马莱维·莱昂斯",
-   "bao5Id": 1642502,
-   "onRoster": true,
-   "brSlug": "leonsma01",
-   "team": "GSW",
-   "brPosLabel": "SF",
-   "games": 15,
-   "gamesStarted": 1,
-   "minutes": 90,
-   "primary": "SF",
-   "secondary": "PF",
-   "primaryPct": 49,
-   "secondaryPct": 37,
-   "gap": 12,
-   "confidence": 0.2,
-   "basis": "season",
-   "windowGames": null,
-   "windowFrom": null,
-   "distribution": {
-    "PG": 0,
-    "SG": 14,
-    "SF": 49,
-    "PF": 37,
-    "C": 0
-   },
-   "minutesByPosition": {
-    "PG": 0,
-    "SG": 13,
-    "SF": 44,
-    "PF": 33,
-    "C": 0
-   },
-   "seasonDistribution": {
-    "PG": 0,
-    "SG": 14,
-    "SF": 49,
-    "PF": 37,
-    "C": 0
-   }
-  },
-  {
    "nameEn": "Chet Holmgren",
    "nameCn": "切特·霍姆格伦",
    "bao5Id": 1631096,
@@ -17125,48 +17167,6 @@
    }
   },
   {
-   "nameEn": "Cody Williams",
-   "nameCn": "科迪·威廉姆斯",
-   "bao5Id": 1642262,
-   "onRoster": true,
-   "brSlug": "willico04",
-   "team": "MIN",
-   "brPosLabel": "SG",
-   "games": 15,
-   "gamesStarted": 1,
-   "minutes": 88,
-   "primary": "SF",
-   "secondary": "PF",
-   "primaryPct": 58,
-   "secondaryPct": 24,
-   "gap": 34,
-   "confidence": 0.58,
-   "basis": "season",
-   "windowGames": null,
-   "windowFrom": null,
-   "distribution": {
-    "PG": 0,
-    "SG": 11,
-    "SF": 58,
-    "PF": 24,
-    "C": 7
-   },
-   "minutesByPosition": {
-    "PG": 0,
-    "SG": 10,
-    "SF": 51,
-    "PF": 21,
-    "C": 6
-   },
-   "seasonDistribution": {
-    "PG": 0,
-    "SG": 11,
-    "SF": 58,
-    "PF": 24,
-    "C": 7
-   }
-  },
-  {
    "nameEn": "Alex Karaban",
    "nameCn": "亚历克斯·卡拉班",
    "bao5Id": 1642284,
@@ -17206,6 +17206,48 @@
     "SF": 18,
     "PF": 82,
     "C": 0
+   }
+  },
+  {
+   "nameEn": "Nate Bittle",
+   "nameCn": "内特·比特尔",
+   "bao5Id": 1642927,
+   "onRoster": true,
+   "brSlug": "bittlna01",
+   "team": "TOR",
+   "brPosLabel": "C",
+   "games": 9,
+   "gamesStarted": 0,
+   "minutes": 88,
+   "primary": "C",
+   "secondary": null,
+   "primaryPct": 100,
+   "secondaryPct": 0,
+   "gap": 100,
+   "confidence": 1,
+   "basis": "season",
+   "windowGames": null,
+   "windowFrom": null,
+   "distribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 100
+   },
+   "minutesByPosition": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 88
+   },
+   "seasonDistribution": {
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 100
    }
   },
   {
@@ -17419,48 +17461,6 @@
    }
   },
   {
-   "nameEn": "Nate Bittle",
-   "nameCn": "内特·比特尔",
-   "bao5Id": 1642927,
-   "onRoster": true,
-   "brSlug": "bittlna01",
-   "team": "TOR",
-   "brPosLabel": "C",
-   "games": 8,
-   "gamesStarted": 0,
-   "minutes": 83,
-   "primary": "C",
-   "secondary": null,
-   "primaryPct": 100,
-   "secondaryPct": 0,
-   "gap": 100,
-   "confidence": 1,
-   "basis": "season",
-   "windowGames": null,
-   "windowFrom": null,
-   "distribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 100
-   },
-   "minutesByPosition": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 83
-   },
-   "seasonDistribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 100
-   }
-  },
-  {
    "nameEn": "Liam McNeeley",
    "nameCn": "利亚姆·麦克尼利",
    "bao5Id": 1642862,
@@ -17499,6 +17499,48 @@
     "SG": 12,
     "SF": 72,
     "PF": 11,
+    "C": 0
+   }
+  },
+  {
+   "nameEn": "Alpha Diallo",
+   "nameCn": "阿尔法·迪亚洛",
+   "bao5Id": 1643813,
+   "onRoster": true,
+   "brSlug": "diallal01",
+   "team": "DEN",
+   "brPosLabel": "SF",
+   "games": 13,
+   "gamesStarted": 0,
+   "minutes": 80,
+   "primary": "SF",
+   "secondary": "SG",
+   "primaryPct": 77,
+   "secondaryPct": 14,
+   "gap": 63,
+   "confidence": 0.77,
+   "basis": "season",
+   "windowGames": null,
+   "windowFrom": null,
+   "distribution": {
+    "PG": 4,
+    "SG": 14,
+    "SF": 77,
+    "PF": 5,
+    "C": 0
+   },
+   "minutesByPosition": {
+    "PG": 3,
+    "SG": 11,
+    "SF": 62,
+    "PF": 4,
+    "C": 0
+   },
+   "seasonDistribution": {
+    "PG": 4,
+    "SG": 14,
+    "SF": 77,
+    "PF": 5,
     "C": 0
    }
   },
@@ -17545,45 +17587,45 @@
    }
   },
   {
-   "nameEn": "Alpha Diallo",
-   "nameCn": "阿尔法·迪亚洛",
-   "bao5Id": 1643813,
+   "nameEn": "Johni Broome",
+   "nameCn": "约翰尼·布鲁姆",
+   "bao5Id": 1641780,
    "onRoster": true,
-   "brSlug": "diallal01",
-   "team": "DEN",
-   "brPosLabel": "SF",
-   "games": 12,
+   "brSlug": "broomjo01",
+   "team": "MIN",
+   "brPosLabel": "PF",
+   "games": 10,
    "gamesStarted": 0,
-   "minutes": 78,
-   "primary": "SF",
-   "secondary": "SG",
-   "primaryPct": 76,
-   "secondaryPct": 15,
-   "gap": 61,
-   "confidence": 0.76,
+   "minutes": 76,
+   "primary": "C",
+   "secondary": null,
+   "primaryPct": 100,
+   "secondaryPct": 0,
+   "gap": 100,
+   "confidence": 1,
    "basis": "season",
    "windowGames": null,
    "windowFrom": null,
    "distribution": {
-    "PG": 4,
-    "SG": 15,
-    "SF": 76,
-    "PF": 5,
-    "C": 0
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 100
    },
    "minutesByPosition": {
-    "PG": 3,
-    "SG": 12,
-    "SF": 59,
-    "PF": 4,
-    "C": 0
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 76
    },
    "seasonDistribution": {
-    "PG": 4,
-    "SG": 15,
-    "SF": 76,
-    "PF": 5,
-    "C": 0
+    "PG": 0,
+    "SG": 0,
+    "SF": 0,
+    "PF": 0,
+    "C": 100
    }
   },
   {
@@ -17881,48 +17923,6 @@
    }
   },
   {
-   "nameEn": "Johni Broome",
-   "nameCn": "约翰尼·布鲁姆",
-   "bao5Id": 1641780,
-   "onRoster": true,
-   "brSlug": "broomjo01",
-   "team": "MIN",
-   "brPosLabel": "PF",
-   "games": 9,
-   "gamesStarted": 0,
-   "minutes": 64,
-   "primary": "C",
-   "secondary": null,
-   "primaryPct": 100,
-   "secondaryPct": 0,
-   "gap": 100,
-   "confidence": 1,
-   "basis": "season",
-   "windowGames": null,
-   "windowFrom": null,
-   "distribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 100
-   },
-   "minutesByPosition": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 64
-   },
-   "seasonDistribution": {
-    "PG": 0,
-    "SG": 0,
-    "SF": 0,
-    "PF": 0,
-    "C": 100
-   }
-  },
-  {
    "nameEn": "Sergio de Larrea",
    "nameCn": "塞尔吉奥·德·拉雷亚",
    "bao5Id": 1643547,
@@ -18091,6 +18091,48 @@
    }
   },
   {
+   "nameEn": "Jaden Bradley",
+   "nameCn": "杰登·布拉德利",
+   "bao5Id": 1643558,
+   "onRoster": true,
+   "brSlug": "bradlja02",
+   "team": "TOR",
+   "brPosLabel": "PG",
+   "games": 12,
+   "gamesStarted": 0,
+   "minutes": 60,
+   "primary": "PG",
+   "secondary": "SG",
+   "primaryPct": 92,
+   "secondaryPct": 8,
+   "gap": 84,
+   "confidence": 0.92,
+   "basis": "season",
+   "windowGames": null,
+   "windowFrom": null,
+   "distribution": {
+    "PG": 92,
+    "SG": 8,
+    "SF": 0,
+    "PF": 0,
+    "C": 0
+   },
+   "minutesByPosition": {
+    "PG": 55,
+    "SG": 5,
+    "SF": 0,
+    "PF": 0,
+    "C": 0
+   },
+   "seasonDistribution": {
+    "PG": 92,
+    "SG": 8,
+    "SF": 0,
+    "PF": 0,
+    "C": 0
+   }
+  },
+  {
    "nameEn": "Kevon Looney",
    "nameCn": "凯文·卢尼",
    "bao5Id": 1626172,
@@ -18133,43 +18175,43 @@
    }
   },
   {
-   "nameEn": "Jaden Bradley",
-   "nameCn": "杰登·布拉德利",
-   "bao5Id": 1643558,
+   "nameEn": "Isaiah Evans",
+   "nameCn": "以赛亚·埃文斯",
+   "bao5Id": 1642912,
    "onRoster": true,
-   "brSlug": "bradlja02",
-   "team": "TOR",
-   "brPosLabel": "PG",
+   "brSlug": "evansis01",
+   "team": "MIN",
+   "brPosLabel": "SG",
    "games": 11,
    "gamesStarted": 0,
    "minutes": 57,
-   "primary": "PG",
-   "secondary": null,
-   "primaryPct": 96,
-   "secondaryPct": 4,
-   "gap": 92,
-   "confidence": 0.96,
+   "primary": "SG",
+   "secondary": "SF",
+   "primaryPct": 60,
+   "secondaryPct": 40,
+   "gap": 20,
+   "confidence": 0.4,
    "basis": "season",
    "windowGames": null,
    "windowFrom": null,
    "distribution": {
-    "PG": 96,
-    "SG": 4,
-    "SF": 0,
+    "PG": 0,
+    "SG": 60,
+    "SF": 40,
     "PF": 0,
     "C": 0
    },
    "minutesByPosition": {
-    "PG": 55,
-    "SG": 2,
-    "SF": 0,
+    "PG": 0,
+    "SG": 34,
+    "SF": 23,
     "PF": 0,
     "C": 0
    },
    "seasonDistribution": {
-    "PG": 96,
-    "SG": 4,
-    "SF": 0,
+    "PG": 0,
+    "SG": 60,
+    "SF": 40,
     "PF": 0,
     "C": 0
    }
@@ -18637,43 +18679,43 @@
    }
   },
   {
-   "nameEn": "Isaiah Evans",
-   "nameCn": "以赛亚·埃文斯",
-   "bao5Id": 1642912,
+   "nameEn": "Donte DiVincenzo",
+   "nameCn": "唐特·迪温琴佐",
+   "bao5Id": 1628978,
    "onRoster": true,
-   "brSlug": "evansis01",
+   "brSlug": "divindo01",
    "team": "MIN",
    "brPosLabel": "SG",
-   "games": 10,
+   "games": 2,
    "gamesStarted": 0,
    "minutes": 45,
    "primary": "SG",
-   "secondary": "SF",
-   "primaryPct": 70,
-   "secondaryPct": 30,
-   "gap": 40,
-   "confidence": 0.7,
+   "secondary": "PG",
+   "primaryPct": 57,
+   "secondaryPct": 31,
+   "gap": 26,
+   "confidence": 0.49,
    "basis": "season",
    "windowGames": null,
    "windowFrom": null,
    "distribution": {
-    "PG": 0,
-    "SG": 70,
-    "SF": 30,
+    "PG": 31,
+    "SG": 57,
+    "SF": 12,
     "PF": 0,
     "C": 0
    },
    "minutesByPosition": {
-    "PG": 0,
-    "SG": 31,
-    "SF": 14,
+    "PG": 14,
+    "SG": 26,
+    "SF": 5,
     "PF": 0,
     "C": 0
    },
    "seasonDistribution": {
-    "PG": 0,
-    "SG": 70,
-    "SF": 30,
+    "PG": 31,
+    "SG": 57,
+    "SF": 12,
     "PF": 0,
     "C": 0
    }
@@ -19477,6 +19519,48 @@
    }
   },
   {
+   "nameEn": "Cam Whitmore",
+   "nameCn": "卡姆·惠特摩尔",
+   "bao5Id": 1641715,
+   "onRoster": true,
+   "brSlug": "whitmca01",
+   "team": "DEN",
+   "brPosLabel": "SF",
+   "games": 5,
+   "gamesStarted": 0,
+   "minutes": 30,
+   "primary": "SF",
+   "secondary": "SG",
+   "primaryPct": 48,
+   "secondaryPct": 33,
+   "gap": 15,
+   "confidence": 0.24,
+   "basis": "season",
+   "windowGames": null,
+   "windowFrom": null,
+   "distribution": {
+    "PG": 0,
+    "SG": 33,
+    "SF": 48,
+    "PF": 19,
+    "C": 0
+   },
+   "minutesByPosition": {
+    "PG": 0,
+    "SG": 10,
+    "SF": 14,
+    "PF": 6,
+    "C": 0
+   },
+   "seasonDistribution": {
+    "PG": 0,
+    "SG": 33,
+    "SF": 48,
+    "PF": 19,
+    "C": 0
+   }
+  },
+  {
    "nameEn": "Tristan Enaruna",
    "nameCn": "特里斯坦·埃纳鲁纳",
    "bao5Id": 1642400,
@@ -19645,48 +19729,6 @@
    }
   },
   {
-   "nameEn": "Cam Whitmore",
-   "nameCn": "卡姆·惠特摩尔",
-   "bao5Id": 1641715,
-   "onRoster": true,
-   "brSlug": "whitmca01",
-   "team": "DEN",
-   "brPosLabel": "SF",
-   "games": 4,
-   "gamesStarted": 0,
-   "minutes": 27,
-   "primary": "SF",
-   "secondary": "SG",
-   "primaryPct": 53,
-   "secondaryPct": 36,
-   "gap": 17,
-   "confidence": 0.3,
-   "basis": "season",
-   "windowGames": null,
-   "windowFrom": null,
-   "distribution": {
-    "PG": 0,
-    "SG": 36,
-    "SF": 53,
-    "PF": 11,
-    "C": 0
-   },
-   "minutesByPosition": {
-    "PG": 0,
-    "SG": 10,
-    "SF": 14,
-    "PF": 3,
-    "C": 0
-   },
-   "seasonDistribution": {
-    "PG": 0,
-    "SG": 36,
-    "SF": 53,
-    "PF": 11,
-    "C": 0
-   }
-  },
-  {
    "nameEn": "Devin Carter",
    "nameCn": "德文·卡特",
    "bao5Id": 1642269,
@@ -19729,48 +19771,6 @@
    }
   },
   {
-   "nameEn": "Donte DiVincenzo",
-   "nameCn": "唐特·迪温琴佐",
-   "bao5Id": 1628978,
-   "onRoster": true,
-   "brSlug": "divindo01",
-   "team": "MIN",
-   "brPosLabel": "SG",
-   "games": 1,
-   "gamesStarted": 0,
-   "minutes": 24,
-   "primary": "SG",
-   "secondary": "SF",
-   "primaryPct": 57,
-   "secondaryPct": 23,
-   "gap": 34,
-   "confidence": 0.57,
-   "basis": "season",
-   "windowGames": null,
-   "windowFrom": null,
-   "distribution": {
-    "PG": 20,
-    "SG": 57,
-    "SF": 23,
-    "PF": 0,
-    "C": 0
-   },
-   "minutesByPosition": {
-    "PG": 5,
-    "SG": 14,
-    "SF": 6,
-    "PF": 0,
-    "C": 0
-   },
-   "seasonDistribution": {
-    "PG": 20,
-    "SG": 57,
-    "SF": 23,
-    "PF": 0,
-    "C": 0
-   }
-  },
-  {
    "nameEn": "DaRon Holmes",
    "nameCn": "达龙·霍姆斯二世",
    "bao5Id": 1641747,
@@ -19778,38 +19778,80 @@
    "brSlug": "holmeda01",
    "team": "DEN",
    "brPosLabel": "PF",
-   "games": 8,
+   "games": 9,
    "gamesStarted": 0,
-   "minutes": 22,
+   "minutes": 25,
    "primary": "PF",
    "secondary": "C",
-   "primaryPct": 56,
-   "secondaryPct": 30,
-   "gap": 26,
-   "confidence": 0.49,
+   "primaryPct": 50,
+   "secondaryPct": 37,
+   "gap": 13,
+   "confidence": 0.22,
    "basis": "season",
    "windowGames": null,
    "windowFrom": null,
    "distribution": {
     "PG": 0,
     "SG": 0,
-    "SF": 14,
-    "PF": 56,
-    "C": 30
+    "SF": 13,
+    "PF": 50,
+    "C": 37
    },
    "minutesByPosition": {
     "PG": 0,
     "SG": 0,
     "SF": 3,
-    "PF": 12,
-    "C": 7
+    "PF": 13,
+    "C": 9
    },
    "seasonDistribution": {
     "PG": 0,
     "SG": 0,
-    "SF": 14,
-    "PF": 56,
-    "C": 30
+    "SF": 13,
+    "PF": 50,
+    "C": 37
+   }
+  },
+  {
+   "nameEn": "Terance Mann",
+   "nameCn": "特伦斯·曼",
+   "bao5Id": 1629611,
+   "onRoster": true,
+   "brSlug": "mannte01",
+   "team": "NOP",
+   "brPosLabel": "SG",
+   "games": 3,
+   "gamesStarted": 0,
+   "minutes": 24,
+   "primary": "PG",
+   "secondary": "SG",
+   "primaryPct": 54,
+   "secondaryPct": 34,
+   "gap": 20,
+   "confidence": 0.36,
+   "basis": "season",
+   "windowGames": null,
+   "windowFrom": null,
+   "distribution": {
+    "PG": 54,
+    "SG": 34,
+    "SF": 0,
+    "PF": 12,
+    "C": 0
+   },
+   "minutesByPosition": {
+    "PG": 13,
+    "SG": 8,
+    "SF": 0,
+    "PF": 3,
+    "C": 0
+   },
+   "seasonDistribution": {
+    "PG": 54,
+    "SG": 34,
+    "SF": 0,
+    "PF": 12,
+    "C": 0
    }
   },
   {
@@ -20019,48 +20061,6 @@
     "SG": 0,
     "SF": 16,
     "PF": 85,
-    "C": 0
-   }
-  },
-  {
-   "nameEn": "Terance Mann",
-   "nameCn": "特伦斯·曼",
-   "bao5Id": 1629611,
-   "onRoster": true,
-   "brSlug": "mannte01",
-   "team": "NOP",
-   "brPosLabel": "SG",
-   "games": 2,
-   "gamesStarted": 0,
-   "minutes": 16,
-   "primary": "SG",
-   "secondary": "PG",
-   "primaryPct": 51,
-   "secondaryPct": 30,
-   "gap": 21,
-   "confidence": 0.36,
-   "basis": "season",
-   "windowGames": null,
-   "windowFrom": null,
-   "distribution": {
-    "PG": 30,
-    "SG": 51,
-    "SF": 0,
-    "PF": 19,
-    "C": 0
-   },
-   "minutesByPosition": {
-    "PG": 5,
-    "SG": 8,
-    "SF": 0,
-    "PF": 3,
-    "C": 0
-   },
-   "seasonDistribution": {
-    "PG": 30,
-    "SG": 51,
-    "SF": 0,
-    "PF": 19,
     "C": 0
    }
   },

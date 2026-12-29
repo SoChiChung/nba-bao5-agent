@@ -1,0 +1,35 @@
+{
+  "fetchedAt": "2026-12-29T18:36:50.029Z",
+  "updatedAt": "2026-12-29T18:36:50.029Z",
+  "date": "2026-12-30",
+  "userId": "00a5610a-08c9-4a02-b394-df3266cbf588",
+  "displayName": "ZCJenius",
+  "mine": {
+    "day": {
+      "rank": 161,
+      "score": 0,
+      "total": 354,
+      "settled": false
+    },
+    "week": {
+      "rank": 216,
+      "score": 311.9,
+      "total": 389,
+      "settled": true
+    },
+    "season": {
+      "rank": 76,
+      "score": 10714.9,
+      "total": 566,
+      "settled": true
+    }
+  },
+  "boardCount": 0,
+  "board": [],
+  "boardError": "2026-12-30 尚未结算（全 0 分）",
+  "boardSource": "/api/rankings?period=day&date=2026-12-30",
+  "source": {
+    "mine": "/api/rankings?mine=1&date=2026-12-30",
+    "board": "/api/rankings?period=day&date=2026-12-30"
+  }
+}
