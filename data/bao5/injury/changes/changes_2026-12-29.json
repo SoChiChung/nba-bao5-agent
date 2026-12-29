@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T18:36:51.257Z",
+  "generatedAt": "2026-12-29T21:03:59.713Z",
   "serverDate": "2026-12-29",
   "requestedDate": "2026-12-30",
   "available": false,
@@ -9,20 +9,20 @@
   "updatedAt": null,
   "counts": {
     "total": 734,
-    "questionable": 33,
-    "available": 613,
-    "out": 88
+    "questionable": 35,
+    "available": 612,
+    "out": 87
   },
   "provenance": {
     "officialCount": 0,
-    "projectedCount": 613,
-    "filledCount": 119,
+    "projectedCount": 612,
+    "filledCount": 120,
     "fallbackSource": "mixed"
   },
-  "message": "暂无官方伤病报告（当天还没发布），当前以ESPN、RotoWire、Sleeper名单为准：列出119人，其余613人未被列入（视为可出战）。",
+  "message": "暂无官方伤病报告（当天还没发布），当前以ESPN、RotoWire、Sleeper名单为准：列出120人，其余612人未被列入（视为可出战）。",
   "baseline": false,
   "previousDate": "2026-12-28",
-  "changeCount": 20,
+  "changeCount": 23,
   "changes": [
     {
       "kind": "newInjury",
@@ -71,6 +71,21 @@
     },
     {
       "kind": "newInjury",
+      "id": "1631106",
+      "from": "available",
+      "to": "questionable",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：出战成疑",
+      "source": "ESPN",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
+      "kind": "newInjury",
       "id": "1631157",
       "from": "available",
       "to": "out",
@@ -87,6 +102,21 @@
     {
       "kind": "newInjury",
       "id": "1642954",
+      "from": "available",
+      "to": "questionable",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：出战成疑",
+      "source": "ESPN",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
+      "kind": "newInjury",
+      "id": "203076",
       "from": "available",
       "to": "questionable",
       "probability": "50%",
@@ -251,6 +281,21 @@
     },
     {
       "kind": "cleared",
+      "id": "1642859",
+      "from": "out",
+      "to": "available",
+      "probability": "100%",
+      "detail": "未出现在伤病名单中",
+      "source": "公开名单",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
+      "kind": "cleared",
       "id": "1642927",
       "from": "questionable",
       "to": "available",
@@ -325,5 +370,16 @@
       "energy": null
     }
   ],
-  "meta": []
+  "meta": [
+    {
+      "field": "projectedCount",
+      "from": 613,
+      "to": 612
+    },
+    {
+      "field": "filledCount",
+      "from": 119,
+      "to": 120
+    }
+  ]
 }
