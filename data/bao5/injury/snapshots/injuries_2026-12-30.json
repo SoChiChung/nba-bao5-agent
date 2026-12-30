@@ -1303,12 +1303,11 @@
       "t": "爵士"
     },
     "1629008": {
-      "key": "available",
-      "label": "可以出战",
-      "probability": "100%",
-      "detail": "未出现在NBA官方伤病报告中",
+      "key": "questionable",
+      "label": "出战成疑",
+      "probability": "50%",
+      "detail": "NBA官方伤病报告：出战成疑",
       "source": "NBA官方",
-      "asOf": "2026-12-30",
       "n": "小迈克尔·波特",
       "t": "篮网"
     },
@@ -1334,10 +1333,10 @@
       "t": "湖人"
     },
     "1629013": {
-      "key": "probable",
-      "label": "大概率出战",
-      "probability": "75%",
-      "detail": "NBA官方伤病报告：大概率出战（右小腿肚拉伤）",
+      "key": "available",
+      "label": "可以出战",
+      "probability": "100%",
+      "detail": "NBA官方伤病报告：可以出战（右小腿肚拉伤）",
       "source": "NBA官方",
       "n": "兰德里·沙梅特",
       "t": "尼克斯"
@@ -2078,10 +2077,10 @@
       "t": "76人"
     },
     "1630180": {
-      "key": "questionable",
-      "label": "出战成疑",
-      "probability": "50%",
-      "detail": "NBA官方伤病报告：出战成疑 · 疾病",
+      "key": "out",
+      "label": "缺阵",
+      "probability": "0%",
+      "detail": "NBA官方伤病报告：缺阵 · 疾病",
       "source": "NBA官方",
       "n": "萨迪克·贝",
       "t": "鹈鹕"
@@ -4503,9 +4502,8 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "未出现在NBA官方伤病报告中",
+      "detail": "NBA官方伤病报告：可以出战 · 发展联盟双向合同",
       "source": "NBA官方",
-      "asOf": "2026-12-30",
       "n": "马拉奇·史密斯",
       "t": "猛龙"
     },
@@ -4742,10 +4740,10 @@
       "t": "爵士"
     },
     "1642269": {
-      "key": "questionable",
-      "label": "出战成疑",
-      "probability": "50%",
-      "detail": "NBA官方伤病报告：出战成疑（右手腕扭伤）",
+      "key": "out",
+      "label": "缺阵",
+      "probability": "0%",
+      "detail": "NBA官方伤病报告：缺阵（右手腕扭伤）",
       "source": "NBA官方",
       "n": "德文·卡特",
       "t": "凯尔特人"
@@ -4783,10 +4781,10 @@
       "t": "雷霆"
     },
     "1642273": {
-      "key": "questionable",
-      "label": "出战成疑",
-      "probability": "50%",
-      "detail": "NBA官方伤病报告：出战成疑（右腹股沟酸痛）",
+      "key": "out",
+      "label": "缺阵",
+      "probability": "0%",
+      "detail": "NBA官方伤病报告：缺阵（右腹股沟拉伤）",
       "source": "NBA官方",
       "n": "凯肖恩·乔治",
       "t": "奇才"
@@ -5452,9 +5450,8 @@
       "key": "available",
       "label": "可以出战",
       "probability": "100%",
-      "detail": "未出现在NBA官方伤病报告中",
+      "detail": "NBA官方伤病报告：可以出战 · 发展联盟双向合同",
       "source": "NBA官方",
-      "asOf": "2026-12-30",
       "n": "泰瑞克·基",
       "t": "猛龙"
     },
@@ -5469,13 +5466,13 @@
       "t": "爵士"
     },
     "1642843": {
-      "key": "available",
-      "label": "可以出战",
-      "probability": "100%",
-      "detail": "上次官方报告 12月29日：今天已经上场（实时技术统计）",
-      "source": "NBA官方",
-      "asOf": "2026-12-29",
-      "carry": true,
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：Flagg racked up 39 points (13-29 FG, 5-8 3Pt, 8-8 FT), 11 rebounds, 10 assists, three steals and three blocks across 37 minutes during Tuesday's 115-99 win over Miami.",
+      "source": "ESPN",
+      "asOf": "2026-12-30",
+      "carry": false,
       "n": "库珀·弗拉格",
       "t": "独行侠"
     },
@@ -5640,10 +5637,10 @@
       "t": "魔术"
     },
     "1642860": {
-      "key": "questionable",
-      "label": "出战成疑",
-      "probability": "50%",
-      "detail": "NBA官方伤病报告：出战成疑",
+      "key": "out",
+      "label": "缺阵",
+      "probability": "0%",
+      "detail": "NBA官方伤病报告：缺阵",
       "source": "NBA官方",
       "n": "威尔·莱利",
       "t": "奇才"
@@ -7090,12 +7087,13 @@
       "t": "尼克斯"
     },
     "1643590": {
-      "key": "available",
-      "label": "可以出战",
-      "probability": "100%",
-      "detail": "未出现在NBA官方伤病报告中",
-      "source": "NBA官方",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：Okpara (illness) is available for Friday's game against Toronto.",
+      "source": "ESPN",
       "asOf": "2026-12-30",
+      "carry": false,
       "n": "费利克斯·奥克帕拉",
       "t": "奇才"
     },
@@ -7831,19 +7829,19 @@
       "t": "爵士"
     }
   },
-  "officialCount": 42,
-  "projectedCount": 175,
+  "officialCount": 45,
+  "projectedCount": 172,
   "filledCount": 0,
-  "espnCount": 8,
+  "espnCount": 10,
   "manualCount": 0,
   "fallbackSource": "none",
   "officialOnly": true,
   "carriedCount": 516,
-  "updatedAt": "2026-12-30T02:45:00",
-  "updatedAtLabel": "12月30日 02:45",
+  "updatedAt": "2026-12-30T13:15:00",
+  "updatedAtLabel": "12月30日 13:15",
   "source": "ak-static.cms.nba.com",
   "sourceLabel": "NBA官方伤病报告",
-  "reportUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_02_45AM.pdf",
-  "message": "已读取官方伤病报告（12月30日 02:45 发布）：列出42人，今日出战的另外175人未被列入（视为可出战）；其余球队按各自最近一次官方结论显示。",
+  "reportUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_01_15PM.pdf",
+  "message": "已读取官方伤病报告（12月30日 13:15 发布）：列出45人，今日出战的另外172人未被列入（视为可出战）；其余球队按各自最近一次官方结论显示。",
   "requestedDate": "2026-12-31"
 }

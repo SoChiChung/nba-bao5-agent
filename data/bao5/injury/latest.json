@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T14:47:53.845Z",
+  "updatedAt": "2026-12-30T18:19:20.359Z",
   "serverDate": "2026-12-30",
   "requestedDate": "2026-12-31",
   "available": true,
@@ -8,22 +8,21 @@
   "sourceLabel": "NBA官方伤病报告",
   "counts": {
     "total": 735,
-    "available": 609,
-    "out": 110,
-    "questionable": 15,
-    "probable": 1
+    "available": 607,
+    "out": 114,
+    "questionable": 14
   },
   "provenance": {
-    "officialCount": 42,
-    "projectedCount": 175,
+    "officialCount": 45,
+    "projectedCount": 172,
     "filledCount": 0,
     "fallbackSource": "none"
   },
   "snapshotFile": "snapshots/injuries_2026-12-30.json",
   "changesFile": "changes/changes_2026-12-30.json",
   "previousDate": "2026-12-29",
-  "changeCount": 149,
-  "restrictedCount": 126,
+  "changeCount": 151,
+  "restrictedCount": 128,
   "restricted": [
     {
       "id": "201939",
@@ -409,6 +408,20 @@
       "label": "缺阵",
       "probability": "0%",
       "detail": "上次官方报告 12月27日：缺阵（左腿筋拉伤）",
+      "source": "NBA官方",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
+      "id": "1630180",
+      "key": "out",
+      "label": "缺阵",
+      "probability": "0%",
+      "detail": "NBA官方伤病报告：缺阵 · 疾病",
       "source": "NBA官方",
       "name": null,
       "englishName": null,
@@ -992,6 +1005,34 @@
       "energy": null
     },
     {
+      "id": "1642269",
+      "key": "out",
+      "label": "缺阵",
+      "probability": "0%",
+      "detail": "NBA官方伤病报告：缺阵（右手腕扭伤）",
+      "source": "NBA官方",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
+      "id": "1642273",
+      "key": "out",
+      "label": "缺阵",
+      "probability": "0%",
+      "detail": "NBA官方伤病报告：缺阵（右腹股沟拉伤）",
+      "source": "NBA官方",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
       "id": "1642281",
       "key": "out",
       "label": "缺阵",
@@ -1165,6 +1206,20 @@
       "label": "缺阵",
       "probability": "0%",
       "detail": "上次官方报告 12月27日：缺阵（左脚趾手术）",
+      "source": "NBA官方",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
+      "id": "1642860",
+      "key": "out",
+      "label": "缺阵",
+      "probability": "0%",
+      "detail": "NBA官方伤病报告：缺阵",
       "source": "NBA官方",
       "name": null,
       "englishName": null,
@@ -1594,12 +1649,12 @@
       "energy": null
     },
     {
-      "id": "1629216",
+      "id": "1629008",
       "key": "questionable",
-      "label": "每日观察",
+      "label": "出战成疑",
       "probability": "50%",
-      "detail": "ESPN伤病名单：Vincent (knee) won't return to Tuesday's game against the Sixers after injuring his right knee, Sean Cunningham of Fox 40 Sacramento reports.",
-      "source": "ESPN",
+      "detail": "NBA官方伤病报告：出战成疑",
+      "source": "NBA官方",
       "name": null,
       "englishName": null,
       "team": null,
@@ -1608,12 +1663,12 @@
       "energy": null
     },
     {
-      "id": "1630180",
+      "id": "1629216",
       "key": "questionable",
-      "label": "出战成疑",
+      "label": "每日观察",
       "probability": "50%",
-      "detail": "NBA官方伤病报告：出战成疑 · 疾病",
-      "source": "NBA官方",
+      "detail": "ESPN伤病名单：Vincent (knee) won't return to Tuesday's game against the Sixers after injuring his right knee, Sean Cunningham of Fox 40 Sacramento reports.",
+      "source": "ESPN",
       "name": null,
       "englishName": null,
       "team": null,
@@ -1678,34 +1733,6 @@
       "energy": null
     },
     {
-      "id": "1642269",
-      "key": "questionable",
-      "label": "出战成疑",
-      "probability": "50%",
-      "detail": "NBA官方伤病报告：出战成疑（右手腕扭伤）",
-      "source": "NBA官方",
-      "name": null,
-      "englishName": null,
-      "team": null,
-      "teamName": null,
-      "position": null,
-      "energy": null
-    },
-    {
-      "id": "1642273",
-      "key": "questionable",
-      "label": "出战成疑",
-      "probability": "50%",
-      "detail": "NBA官方伤病报告：出战成疑（右腹股沟酸痛）",
-      "source": "NBA官方",
-      "name": null,
-      "englishName": null,
-      "team": null,
-      "teamName": null,
-      "position": null,
-      "energy": null
-    },
-    {
       "id": "1642449",
       "key": "questionable",
       "label": "出战成疑",
@@ -1720,12 +1747,12 @@
       "energy": null
     },
     {
-      "id": "1642860",
+      "id": "1642843",
       "key": "questionable",
-      "label": "出战成疑",
+      "label": "每日观察",
       "probability": "50%",
-      "detail": "NBA官方伤病报告：出战成疑",
-      "source": "NBA官方",
+      "detail": "ESPN伤病名单：Flagg racked up 39 points (13-29 FG, 5-8 3Pt, 8-8 FT), 11 rebounds, 10 assists, three steals and three blocks across 37 minutes during Tuesday's 115-99 win over Miami.",
+      "source": "ESPN",
       "name": null,
       "englishName": null,
       "team": null,
@@ -1776,12 +1803,12 @@
       "energy": null
     },
     {
-      "id": "1629013",
-      "key": "probable",
-      "label": "大概率出战",
-      "probability": "75%",
-      "detail": "NBA官方伤病报告：大概率出战（右小腿肚拉伤）",
-      "source": "NBA官方",
+      "id": "1643590",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：Okpara (illness) is available for Friday's game against Toronto.",
+      "source": "ESPN",
       "name": null,
       "englishName": null,
       "team": null,
@@ -1790,5 +1817,5 @@
       "energy": null
     }
   ],
-  "message": "已读取官方伤病报告（12月30日 02:45 发布）：列出42人，今日出战的另外175人未被列入（视为可出战）；其余球队按各自最近一次官方结论显示。"
+  "message": "已读取官方伤病报告（12月30日 13:15 发布）：列出45人，今日出战的另外172人未被列入（视为可出战）；其余球队按各自最近一次官方结论显示。"
 }
