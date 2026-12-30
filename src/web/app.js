@@ -761,18 +761,19 @@ function playerHeadshot(player){
  if(ids.length)return `/api/player-headshot?ids=${[...new Set(ids)].slice(0,4).join(',')}`;
  return existing||null;
 }function loadShareAvatar(source){return new Promise(resolve=>{if(!source)return resolve(null);const image=new Image(),timeout=setTimeout(()=>resolve(null),20000);image.crossOrigin='anonymous';image.onload=()=>{clearTimeout(timeout);resolve(image);};image.onerror=()=>{clearTimeout(timeout);resolve(null);};image.src=source;});}
-async function buildShareCanvas({kind,badgeLabel,tagline,dateKey,gameCount=0,rows,summary,metrics=[]}){
- const FONT_SANS='"DM Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif';
+async function buildShareCanvas({kind,titlePrefix='',titleAccent='',titleSuffix='',tagline='助你冲刺每日前 50',subBadge='',dateKey,gameCount=0,rows,metrics=[]}){
+ const FONT_SANS='"DM Sans", "Nunito", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif';
  const isLineup=kind==='lineup',isValue=kind==='value',showEnergy=isLineup||kind==='top20'||isValue,showValue=isValue;
  const dpr=2,width=1080;
- const cardX=36,cardY=36,cardW=1008;
- const headerH=258;
+ const cardX=28,cardY=28,cardW=1024;
+ const innerX=56,innerW=cardW-56;
+ const headerH=200;
  const metricsY=cardY+headerH+22,metricsH=metrics.length?104:0;
- const tableHeadY=cardY+headerH+(metrics.length?metricsH+42:24),tableHeadH=42;
+ const tableHeadY=cardY+headerH+(metrics.length?metricsH+42:24),tableHeadH=44;
  const rowStart=tableHeadY+tableHeadH+12;
- const rowHeight=isLineup?92:80;
- const footerY=rowStart+rows.length*rowHeight+20,footerH=166;
- const cardH=(footerY+footerH+32)-cardY;
+ const rowHeight=isLineup?94:84;
+ const footerY=rowStart+rows.length*rowHeight+22,footerH=156;
+ const cardH=(footerY+footerH+28)-cardY;
  const height=cardY+cardH+36;
 
  const canvas=document.createElement('canvas');
@@ -787,316 +788,298 @@ async function buildShareCanvas({kind,badgeLabel,tagline,dateKey,gameCount=0,row
   loadShareAvatar('/brand-logo.png'),
  ]);
 
- // 1. 网页同款暖米色纸感底纹 + 建筑细网格 + 右上角柔光
- ctx.fillStyle='#F3EEE3';
+ // 1. Sakuga 暖奶油纸底 + 淡紫圆点底纹 + 右上粉紫柔光（与持有率预测图统一配色）
+ ctx.fillStyle='#FFFDF7';
  ctx.fillRect(0,0,width,height);
- const glow=ctx.createRadialGradient(width*0.86,40,20,width*0.86,40,460);
- glow.addColorStop(0,'rgba(217,84,30,0.11)');
- glow.addColorStop(1,'rgba(217,84,30,0)');
- ctx.fillStyle=glow;
- ctx.fillRect(0,0,width,520);
- ctx.strokeStyle='rgba(17,17,17,0.028)';
- ctx.lineWidth=1;
- for(let gx=0;gx<width;gx+=56){ctx.beginPath();ctx.moveTo(gx,0);ctx.lineTo(gx,height);ctx.stroke();}
- for(let gy=0;gy<height;gy+=56){ctx.beginPath();ctx.moveTo(0,gy);ctx.lineTo(width,gy);ctx.stroke();}
+ const glowPink=ctx.createRadialGradient(width*0.86,60,20,width*0.86,60,460);
+ glowPink.addColorStop(0,'rgba(255,95,168,0.16)');
+ glowPink.addColorStop(0.55,'rgba(184,179,255,0.14)');
+ glowPink.addColorStop(1,'rgba(184,179,255,0)');
+ ctx.fillStyle=glowPink;
+ ctx.fillRect(0,0,width,540);
+ ctx.fillStyle='rgba(184,179,255,0.34)';
+ for(let gx=24;gx<width;gx+=32){
+  for(let gy=24;gy<height;gy+=32){
+   ctx.beginPath();
+   ctx.arc(gx,gy,1.6,0,Math.PI*2);
+   ctx.fill();
+  }
+ }
 
- // 2. 主画布卡片（象牙白 #FAF7F0 + 暖砂描边 #DFD7C6）
- ctx.save();
- ctx.shadowColor='rgba(17,17,17,0.065)';
- ctx.shadowBlur=30;
- ctx.shadowOffsetY=10;
- roundedRect(ctx,cardX,cardY,cardW,cardH,26,'#FAF7F0');
- ctx.restore();
- roundedRect(ctx,cardX,cardY,cardW,cardH,26,null,'#DFD7C6',1.5);
+ // 2. 主画布卡片（硬偏移阴影 + #1D1A4A 墨蓝描边）
+ roundedRect(ctx,cardX+10,cardY+10,cardW,cardH,28,'#B8B3FF');
+ roundedRect(ctx,cardX,cardY,cardW,cardH,28,'#FFFFFF','#1D1A4A',2.8);
 
- // 3. 头部题头区（编辑部暖砂渐变 + 顶部焦橙光轨）
+ // 3. 顶部 Sakuga 彩条 + 柔紫渐变头区
  ctx.save();
- roundedRectPath(ctx,cardX,cardY,cardW,cardH,26);
+ roundedRectPath(ctx,cardX,cardY,cardW,cardH,28);
  ctx.clip();
  const headGrad=ctx.createLinearGradient(cardX,cardY,cardX+cardW,cardY+headerH);
- headGrad.addColorStop(0,'#EFE9DB');
- headGrad.addColorStop(0.68,'#FAF7F0');
- headGrad.addColorStop(1,'#F7EFE6');
+ headGrad.addColorStop(0,'#F5F3FF');
+ headGrad.addColorStop(0.65,'#FFFDF7');
+ headGrad.addColorStop(1,'#FFF0F7');
  ctx.fillStyle=headGrad;
  ctx.fillRect(cardX,cardY,cardW,headerH);
- const topBarGrad=ctx.createLinearGradient(cardX,0,cardX+cardW,0);
- topBarGrad.addColorStop(0,'#111111');
- topBarGrad.addColorStop(0.42,'#D9541E');
- topBarGrad.addColorStop(0.72,'#F27944');
- topBarGrad.addColorStop(1,'#111111');
- ctx.fillStyle=topBarGrad;
- ctx.fillRect(cardX,cardY,cardW,5);
+ const topBar=ctx.createLinearGradient(cardX,0,cardX+cardW,0);
+ topBar.addColorStop(0,'#1D1A4A');
+ topBar.addColorStop(0.45,'#B8B3FF');
+ topBar.addColorStop(0.75,'#FF5FA8');
+ topBar.addColorStop(1,'#1D1A4A');
+ ctx.fillStyle=topBar;
+ ctx.fillRect(cardX,cardY,cardW,8);
  ctx.restore();
 
- // 头部分割线（焦橙引导段 + 细线）
- ctx.fillStyle='#DFD7C6';
- ctx.fillRect(cardX+36,cardY+headerH,cardW-72,1);
- ctx.fillStyle='#D9541E';
- ctx.fillRect(cardX+36,cardY+headerH-1,132,2.5);
+ // 头部分割虚线
+ ctx.save();
+ ctx.strokeStyle='#B8B3FF';
+ ctx.lineWidth=2;
+ ctx.setLineDash([8,6]);
+ ctx.beginPath();
+ ctx.moveTo(cardX+32,cardY+headerH);
+ ctx.lineTo(cardX+cardW-32,cardY+headerH);
+ ctx.stroke();
+ ctx.restore();
 
- // 左侧题头排版
- const leftX=76;
- roundedRect(ctx,leftX,74,22,3,1.5,'#D9541E');
- ctx.fillStyle='#867F74';
- ctx.font=`700 14px ${FONT_SANS}`;
- ctx.fillText('ZICONGJIANG  ·  NBA SIGNAL ENGINE  ·  BAO5 严选模型',leftX+32,80);
+ // 左侧精简大标题 + 冲刺前50胶囊（去除冗长副标题与说明文案）
+ const leftX=innerX+4;
+ roundedRect(ctx,leftX,cardY+32,36,6,3,'#FF5FA8');
 
- // 主标题：「紫葱酱 · 每日 NBA BAO5 球员严选」（BAO5 用品牌焦橙高亮）
- ctx.font=`800 40px ${FONT_SANS}`;
- const titlePrefix='紫葱酱 · 每日 NBA ';
- const titleAccent='BAO5';
- const titleSuffix=' 球员严选';
- ctx.fillStyle='#111111';
- ctx.fillText(titlePrefix,leftX,138);
- const prefixW=ctx.measureText(titlePrefix).width;
- ctx.fillStyle='#D9541E';
- ctx.fillText(titleAccent,leftX+prefixW,138);
- const accentW=ctx.measureText(titleAccent).width;
- ctx.fillStyle='#111111';
- ctx.fillText(titleSuffix,leftX+prefixW+accentW,138);
+ ctx.font=`900 50px ${FONT_SANS}`;
+ let tx=leftX;
+ const titleY=cardY+104;
+ if(titlePrefix){
+  ctx.fillStyle='#1D1A4A';
+  ctx.fillText(titlePrefix,tx,titleY);
+  tx+=ctx.measureText(titlePrefix).width;
+ }
+ if(titleAccent){
+  ctx.fillStyle='#FF5FA8';
+  ctx.fillText(titleAccent,tx,titleY);
+  tx+=ctx.measureText(titleAccent).width;
+ }
+ if(titleSuffix){
+  ctx.fillStyle='#1D1A4A';
+  ctx.fillText(titleSuffix,tx,titleY);
+ }
 
- // 副标题胶囊（如「每日高分榜 · TOP 20」/「高性价比榜 · TOP 10」）+ 「冲刺每日前 50」导语
- ctx.font=`700 18px ${FONT_SANS}`;
- const pillPadX=18,pillH=38,pillY=162;
- const pillW=Math.ceil(ctx.measureText(badgeLabel).width)+pillPadX*2;
- roundedRect(ctx,leftX,pillY,pillW,pillH,19,'#D9541E');
- ctx.fillStyle='#FAF7F0';
+ // 核心口号胶囊：「助你冲刺每日前 50」
+ ctx.font=`900 22px ${FONT_SANS}`;
+ const pillPadX=22,pillH=44,pillY=cardY+130;
+ const pillW=Math.ceil(ctx.measureText(tagline).width)+pillPadX*2;
+ roundedRect(ctx,leftX+4,pillY+4,pillW,pillH,14,'#1D1A4A');
+ roundedRect(ctx,leftX,pillY,pillW,pillH,14,'#B8B3FF','#1D1A4A',2.2);
+ ctx.fillStyle='#1D1A4A';
  ctx.textAlign='center';
- ctx.fillText(badgeLabel,leftX+pillW/2,pillY+25.5);
+ ctx.fillText(tagline,leftX+pillW/2,pillY+30);
  ctx.textAlign='left';
 
- ctx.fillStyle='#111111';
- ctx.font=`700 20px ${FONT_SANS}`;
- ctx.fillText(fitCanvasText(ctx,tagline,688-pillW-16),leftX+pillW+16,pillY+26);
+ if(subBadge){
+  ctx.font=`800 18px ${FONT_SANS}`;
+  const sbW=Math.ceil(ctx.measureText(subBadge).width)+28;
+  const sbX=leftX+pillW+16,sbY=pillY+4;
+  roundedRect(ctx,sbX,sbY,sbW,36,11,'#FFF0F7','#FF5FA8',1.8);
+  ctx.fillStyle='#E03884';
+  ctx.textAlign='center';
+  ctx.fillText(subBadge,sbX+sbW/2,sbY+24.5);
+  ctx.textAlign='left';
+ }
 
- // 说明摘要行
- ctx.fillStyle='#5E5950';
- ctx.font=`500 16.5px ${FONT_SANS}`;
- ctx.fillText(fitCanvasText(ctx,summary,688),leftX,240);
-
- // 右侧高醒目日历牌（焦黑底 #111111 + 焦橙眉条 #D9541E + 超大号日期）
+ // 右侧醒目日期牌（与持有率预测图统一）
  const dateInfo=shareDateParts(dateKey);
- const dateX=786,dateY=68,dateW=218,dateH=194;
+ const calW=216,calH=146,calX=cardX+cardW-calW-30,calY=cardY+26;
+ roundedRect(ctx,calX+5,calY+5,calW,calH,22,'#B8B3FF');
+ roundedRect(ctx,calX,calY,calW,calH,22,'#1D1A4A','#1D1A4A',2);
  ctx.save();
- ctx.shadowColor='rgba(17,17,17,0.14)';
- ctx.shadowBlur=18;
- ctx.shadowOffsetY=6;
- roundedRect(ctx,dateX,dateY,dateW,dateH,20,'#111111');
- ctx.restore();
- ctx.save();
- roundedRectPath(ctx,dateX,dateY,dateW,dateH,20);
+ roundedRectPath(ctx,calX,calY,calW,calH,22);
  ctx.clip();
- ctx.fillStyle='#D9541E';
- ctx.fillRect(dateX,dateY,dateW,44);
+ ctx.fillStyle='#FF5FA8';
+ ctx.fillRect(calX,calY,calW,38);
  ctx.restore();
- roundedRect(ctx,dateX,dateY,dateW,dateH,20,null,'rgba(217,84,30,0.45)',1.5);
-
+ ctx.fillStyle='#FFFFFF';
+ ctx.font=`800 17px ${FONT_SANS}`;
  ctx.textAlign='center';
- ctx.fillStyle='#FAF7F0';
- ctx.font=`700 15.5px ${FONT_SANS}`;
- ctx.fillText(`NBA 比赛日 · ${dateInfo.weekday}`,dateX+dateW/2,dateY+28);
-
- ctx.fillStyle='#FAF7F0';
- ctx.font=`800 50px ${FONT_SANS}`;
- ctx.fillText(dateInfo.mmdd,dateX+dateW/2,dateY+112);
-
- ctx.fillStyle='#F29B76';
- ctx.font=`600 15.5px ${FONT_SANS}`;
- ctx.fillText(dateInfo.full,dateX+dateW/2,dateY+146);
-
- roundedRect(ctx,dateX+34,dateY+158,dateW-68,24,12,'rgba(243,238,227,0.10)');
- ctx.fillStyle='#D8D0C2';
- ctx.font=`600 13px ${FONT_SANS}`;
- ctx.fillText(gameCount>0?`当日共 ${gameCount} 场对决`:'美东赛程日严选',dateX+dateW/2,dateY+175);
+ ctx.fillText(gameCount>0?`${dateInfo.weekday} · 共 ${gameCount} 场`:dateInfo.weekday,calX+calW/2,calY+25);
+ ctx.font=`900 50px ${FONT_SANS}`;
+ ctx.fillText(dateInfo.mmdd,calX+calW/2,calY+96);
+ ctx.fillStyle='#DCD8FF';
+ ctx.font=`700 16px ${FONT_SANS}`;
+ ctx.fillText(dateInfo.full,calX+calW/2,calY+128);
  ctx.textAlign='left';
 
  // 4. 阵容核心指标栏（仅阵容图展示）
  if(metrics.length){
-  const gap=14,boxWidth=(936-gap*2)/3;
+  const gap=16,boxWidth=(innerW-gap*2)/3;
   metrics.forEach((metric,index)=>{
-   const x=72+index*(boxWidth+gap);
-   roundedRect(ctx,x,metricsY,boxWidth,metricsH,15,'#EFE9DB','#DFD7C6',1);
-   ctx.fillStyle='#5E5950';
-   ctx.font=`600 15.5px ${FONT_SANS}`;
+   const x=innerX+index*(boxWidth+gap);
+   roundedRect(ctx,x+4,metricsY+4,boxWidth,metricsH,16,'rgba(184,179,255,0.45)');
+   roundedRect(ctx,x,metricsY,boxWidth,metricsH,16,index===0?'#FFF0F7':'#F5F3FF',index===0?'#FF5FA8':'#1D1A4A',2);
+   ctx.fillStyle='#6E6A8A';
+   ctx.font=`700 16px ${FONT_SANS}`;
    ctx.fillText(metric.label,x+20,metricsY+34);
-   ctx.fillStyle=index===0?'#D9541E':'#111111';
-   ctx.font=`800 28px ${FONT_SANS}`;
-   ctx.fillText(fitCanvasText(ctx,metric.value,boxWidth-40),x+20,metricsY+75);
+   ctx.fillStyle=index===0?'#FF5FA8':'#1D1A4A';
+   ctx.font=`900 29px ${FONT_SANS}`;
+   ctx.fillText(fitCanvasText(ctx,metric.value,boxWidth-40),x+20,metricsY+77);
   });
  }
 
  // 5. 表头栏
- const projectedX=isValue?724:842,energyX=isValue?838:976,valueCenterX=944;
- roundedRect(ctx,72,tableHeadY,936,tableHeadH,11,'#EFE9DB','#DFD7C6',1);
- ctx.fillStyle='#5E5950';
- ctx.font=`700 15px ${FONT_SANS}`;
- ctx.fillText('排名',90,tableHeadY+26.5);
- ctx.fillText('球员 / 球队 · 位置 · 对手',210,tableHeadY+26.5);
+ const projectedX=isValue?730:864,energyX=isValue?846:996,valueCenterX=954;
+ roundedRect(ctx,innerX,tableHeadY,innerW,tableHeadH,12,'#F2F0FF','#1D1A4A',1.8);
+ ctx.fillStyle='#1D1A4A';
+ ctx.font=`800 17px ${FONT_SANS}`;
+ ctx.fillText('排名',innerX+22,tableHeadY+28);
+ ctx.fillText('球员',innerX+146,tableHeadY+28);
  ctx.textAlign='right';
- ctx.fillText('模型预计分',projectedX,tableHeadY+26.5);
- if(showEnergy)ctx.fillText('能量',energyX,tableHeadY+26.5);
+ ctx.fillText('预计分',projectedX,tableHeadY+28);
+ if(showEnergy)ctx.fillText('能量',energyX,tableHeadY+28);
  if(showValue){
   ctx.textAlign='center';
-  ctx.fillText('分 / 能量',valueCenterX,tableHeadY+26.5);
+  ctx.fillText('分 / 能量',valueCenterX,tableHeadY+28);
  }
  ctx.textAlign='left';
 
  // 6. 球员数据行
  shareRows.forEach((player,index)=>{
-  const y=rowStart+index*rowHeight,rowCardH=rowHeight-8;
-  const isTop3=index<3;
-  const rowFill=isTop3?'#FBF1EA':(index%2===0?'#FFFFFF':'#F5F0E4');
-  const rowBorder=isTop3?'rgba(217,84,30,0.30)':'#E5DEC9';
-  roundedRect(ctx,72,y,936,rowCardH,14,rowFill,rowBorder,1);
-
-  if(isTop3){
-   ctx.save();
-   roundedRectPath(ctx,72,y,936,rowCardH,14);
-   ctx.clip();
-   ctx.fillStyle=index===0?'#D9541E':'#111111';
-   ctx.fillRect(72,y,5,rowCardH);
-   ctx.restore();
-  }
+  const y=rowStart+index*rowHeight,rowCardH=rowHeight-10;
+  const isFirst=index===0,isTop3=index<3;
+  const rowFill=isFirst?'#FFF0F7':isTop3?'#F8F6FF':'#FFFFFF';
+  const rowBorder=isFirst?'#FF5FA8':'#1D1A4A';
+  roundedRect(ctx,innerX,y,innerW,rowCardH,15,rowFill,rowBorder,isTop3?2.2:1.6);
+  if(isFirst)roundedRect(ctx,innerX,y+12,6,rowCardH-24,3,'#FF5FA8');
 
   // 排名徽章
   const rankStr=String(index+1).padStart(2,'0');
-  const rankCenterX=107,rankCenterY=y+rowCardH/2;
-  if(isTop3){
-   roundedRect(ctx,rankCenterX-19,rankCenterY-18,38,36,10,index===0?'#D9541E':'#111111');
-   ctx.fillStyle='#FAF7F0';
-   ctx.font=`800 18px ${FONT_SANS}`;
-   ctx.textAlign='center';
-   ctx.fillText(rankStr,rankCenterX,rankCenterY+6.5);
-   ctx.textAlign='left';
-  }else{
-   ctx.fillStyle='#867F74';
-   ctx.font=`700 19px ${FONT_SANS}`;
-   ctx.textAlign='center';
-   ctx.fillText(rankStr,rankCenterX,rankCenterY+7);
-   ctx.textAlign='left';
-  }
+  const rankX=innerX+20,rankY=y+(rowCardH-38)/2;
+  roundedRect(ctx,rankX,rankY,44,38,11,isFirst?'#FF5FA8':isTop3?'#1D1A4A':'#ECE9FF','#1D1A4A',1.8);
+  ctx.fillStyle=isTop3?'#FFFFFF':'#1D1A4A';
+  ctx.font=`900 19px ${FONT_SANS}`;
+  ctx.textAlign='center';
+  ctx.fillText(rankStr,rankX+22,rankY+26);
+  ctx.textAlign='left';
 
   // 球员圆形头像
-  const avatarSize=52,avatarX=142,avatarY=y+(rowCardH-avatarSize)/2;
+  const avatarSize=54,avatarX=innerX+78,avatarY=y+(rowCardH-avatarSize)/2;
   ctx.save();
   ctx.beginPath();
   ctx.arc(avatarX+avatarSize/2,avatarY+avatarSize/2,avatarSize/2,0,Math.PI*2);
+  ctx.closePath();
+  ctx.fillStyle='#F2F0FF';
+  ctx.fill();
   ctx.clip();
-  ctx.fillStyle='#EFE9DB';
-  ctx.fillRect(avatarX,avatarY,avatarSize,avatarSize);
   if(player.avatarImage){
-   const image=player.avatarImage,scale=Math.max(avatarSize/image.width,avatarSize/image.height);
+   const image=player.avatarImage,scale=Math.max(avatarSize/Math.max(1,image.width),avatarSize/Math.max(1,image.height));
    const drawW=image.width*scale,drawH=image.height*scale;
    ctx.drawImage(image,avatarX+(avatarSize-drawW)/2,avatarY+(avatarSize-drawH)/2,drawW,drawH);
   }
   ctx.restore();
   ctx.beginPath();
   ctx.arc(avatarX+avatarSize/2,avatarY+avatarSize/2,avatarSize/2,0,Math.PI*2);
-  ctx.strokeStyle='#DFD7C6';
-  ctx.lineWidth=1.5;
+  ctx.strokeStyle='#1D1A4A';
+  ctx.lineWidth=2;
   ctx.stroke();
   if(!player.avatarImage){
-   ctx.fillStyle='#5E5950';
-   ctx.font=`700 21px ${FONT_SANS}`;
+   ctx.fillStyle='#1D1A4A';
+   ctx.font=`800 22px ${FONT_SANS}`;
    ctx.textAlign='center';
-   ctx.fillText(String(player.name??'球').slice(0,1),avatarX+avatarSize/2,avatarY+34);
+   ctx.fillText(String(player.name??'球').slice(0,1),avatarX+avatarSize/2,avatarY+35);
    ctx.textAlign='left';
   }
 
   // 姓名与对阵副标题
-  const textX=210,maxTextW=isValue?405:505;
-  ctx.fillStyle='#111111';
-  ctx.font=`700 21px ${FONT_SANS}`;
-  ctx.fillText(fitCanvasText(ctx,player.name,maxTextW),textX,y+rowCardH/2-5);
+  const textX=innerX+146,maxTextW=isValue?420:530;
+  ctx.fillStyle='#1D1A4A';
+  ctx.font=`900 22.5px ${FONT_SANS}`;
+  ctx.fillText(fitCanvasText(ctx,player.name,maxTextW),textX,y+rowCardH/2-4);
 
   const metaParts=[player.team,player.position,player.opponent?`vs ${player.opponent}`:null].filter(Boolean);
-  ctx.fillStyle='#6E685E';
-  ctx.font=`500 15px ${FONT_SANS}`;
-  ctx.fillText(fitCanvasText(ctx,metaParts.join('  ·  ')||'—',maxTextW),textX,y+rowCardH/2+20);
+  ctx.fillStyle='#6E6A8A';
+  ctx.font=`700 15.5px ${FONT_SANS}`;
+  ctx.fillText(fitCanvasText(ctx,metaParts.join('  ·  ')||'—',maxTextW),textX,y+rowCardH/2+21);
 
   // 预计分 / 能量 / 性价比胶囊
   ctx.textAlign='right';
-  ctx.fillStyle='#D9541E';
-  ctx.font=`800 24px ${FONT_SANS}`;
-  ctx.fillText(player.projected==null||!Number.isFinite(Number(player.projected))?'—':Number(player.projected).toFixed(1),projectedX,y+rowCardH/2+8);
+  ctx.fillStyle='#FF5FA8';
+  ctx.font=`900 26px ${FONT_SANS}`;
+  ctx.fillText(player.projected==null||!Number.isFinite(Number(player.projected))?'—':Number(player.projected).toFixed(1),projectedX,y+rowCardH/2+9);
 
   if(showEnergy){
-   ctx.fillStyle='#111111';
-   ctx.font=`700 20px ${FONT_SANS}`;
-   ctx.fillText(player.energy==null?'—':String(player.energy),energyX,y+rowCardH/2+8);
+   ctx.fillStyle='#1D1A4A';
+   ctx.font=`800 22px ${FONT_SANS}`;
+   ctx.fillText(player.energy==null?'—':String(player.energy),energyX,y+rowCardH/2+9);
   }
   if(showValue){
    const ratioText=Number.isFinite(Number(player.valueRatio))?Number(player.valueRatio).toFixed(2):'—';
-   roundedRect(ctx,valueCenterX-43,y+(rowCardH-34)/2,86,34,10,'rgba(24,134,75,0.11)','rgba(24,134,75,0.28)',1);
-   ctx.fillStyle='#18864B';
-   ctx.font=`800 19.5px ${FONT_SANS}`;
+   roundedRect(ctx,valueCenterX-46,y+(rowCardH-36)/2,92,36,11,'#EBFBF2','#168049',1.8);
+   ctx.fillStyle='#168049';
+   ctx.font=`900 21px ${FONT_SANS}`;
    ctx.textAlign='center';
-   ctx.fillText(ratioText,valueCenterX,y+rowCardH/2+7);
+   ctx.fillText(ratioText,valueCenterX,y+rowCardH/2+8);
   }
   ctx.textAlign='left';
  });
 
- // 7. 底部创作者签名卡（Slogan + 紫葱酱品牌字标 + 各平台关注胶囊 + 像素小人形象）
- roundedRect(ctx,72,footerY,936,footerH,20,'#FFFFFF','#DFD7C6',1.5);
- roundedRect(ctx,72,footerY+26,5,footerH-52,2.5,'#D9541E');
+ // 7. 底部创作者签名卡（与持有率预测图统一）
+ roundedRect(ctx,innerX+4,footerY+5,innerW,footerH,22,'#B8B3FF');
+ roundedRect(ctx,innerX,footerY,innerW,footerH,22,'#FFFDF7','#1D1A4A',2.4);
+ roundedRect(ctx,innerX,footerY+24,6,footerH-48,3,'#FF5FA8');
 
- let sloganX=100;
+ let sloganX=innerX+30;
  if(brandLogo){
   ctx.save();
   ctx.globalCompositeOperation='multiply';
-  const logoH=68,logoW=Math.round(logoH*(brandLogo.width/Math.max(1,brandLogo.height)));
-  ctx.drawImage(brandLogo,94,footerY+18,logoW,logoH);
+  const logoH=64,logoW=Math.round(logoH*(brandLogo.width/Math.max(1,brandLogo.height)));
+  ctx.drawImage(brandLogo,innerX+22,footerY+16,logoW,logoH);
   ctx.restore();
-  ctx.fillStyle='#DFD7C6';
-  ctx.fillRect(94+logoW+14,footerY+26,1.5,52);
-  sloganX=94+logoW+32;
+  ctx.fillStyle='#B8B3FF';
+  ctx.fillRect(innerX+22+logoW+14,footerY+24,2,48);
+  sloganX=innerX+22+logoW+32;
  }
 
- ctx.fillStyle='#111111';
- ctx.font=`800 28px ${FONT_SANS}`;
- ctx.fillText('跟着紫葱酱，每日选好将',sloganX,footerY+62);
+ ctx.fillStyle='#1D1A4A';
+ ctx.font=`900 30px ${FONT_SANS}`;
+ ctx.fillText('跟着紫葱酱，每日选好将',sloganX,footerY+58);
 
- // 平台徽章行
- ctx.fillStyle='#EFE9DB';
- ctx.fillRect(96,footerY+97,732,1);
+ ctx.fillStyle='#E6E3FF';
+ ctx.fillRect(innerX+24,footerY+92,756,1.5);
  const badges=[
-  {label:'小红书',fill:'#FDECEC',border:'rgba(200,62,75,0.26)',text:'#C83E4B'},
-  {label:'公众号',fill:'#E8F5EE',border:'rgba(24,134,75,0.26)',text:'#18864B'},
-  {label:'B站',fill:'#FFF0E8',border:'rgba(217,84,30,0.30)',text:'#D9541E'},
+  {label:'小红书',fill:'#FFF0F7',border:'#FF5FA8',text:'#E03884'},
+  {label:'公众号',fill:'#F2F0FF',border:'#1D1A4A',text:'#1D1A4A'},
+  {label:'B站',fill:'#FFF9DB',border:'#1D1A4A',text:'#1D1A4A'},
  ];
- let badgeX=96;
- const badgeY=footerY+112,badgeH=34;
- ctx.font=`700 15px ${FONT_SANS}`;
+ let badgeX=innerX+24;
+ const badgeY=footerY+106,badgeH=34;
+ ctx.font=`800 16px ${FONT_SANS}`;
  badges.forEach(badge=>{
   const bw=Math.ceil(ctx.measureText(badge.label).width)+30;
-  roundedRect(ctx,badgeX,badgeY,bw,badgeH,10,badge.fill,badge.border,1);
+  roundedRect(ctx,badgeX,badgeY,bw,badgeH,10,badge.fill,badge.border,1.6);
   ctx.fillStyle=badge.text;
   ctx.textAlign='center';
-  ctx.fillText(badge.label,badgeX+bw/2,badgeY+22.5);
+  ctx.fillText(badge.label,badgeX+bw/2,badgeY+23);
   ctx.textAlign='left';
   badgeX+=bw+10;
  });
- ctx.fillStyle='#5E5950';
- ctx.font=`600 16px ${FONT_SANS}`;
- ctx.fillText('全平台同名「紫葱酱」· 欢迎关注',badgeX+6,badgeY+23);
+ ctx.fillStyle='#6E6A8A';
+ ctx.font=`700 17px ${FONT_SANS}`;
+ ctx.fillText('全平台同名「紫葱酱」',badgeX+8,badgeY+23.5);
 
  if(mascot){
   ctx.save();
   ctx.globalCompositeOperation='multiply';
-  ctx.drawImage(mascot,848,footerY+10,144,144);
+  ctx.drawImage(mascot,innerX+innerW-154,footerY+10,136,136);
   ctx.restore();
  }
  return canvas;
 }
-async function buildHot5ShareCanvas({dateKey,gameCount=0,frontRows=[],backRows=[],cutoffs=null}){
+async function buildHot5ShareCanvas({dateKey,gameCount=0,frontRows=[],backRows=[],cutoffs=null,prevRecord=null}){
  const FONT_SANS='"DM Sans", "Nunito", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif';
  const dpr=2,width=1080;
- const cardX=36,cardY=36,cardW=1008;
- const headerH=222;
+ const cardX=24,cardY=24,cardW=1032;
+ const innerX=48,innerW=cardW-48;
+ const headerH=186;
  const hasCutoffs=Boolean(cutoffs?.top50?.point!=null&&cutoffs?.top100?.point!=null);
- const cutoffY=cardY+headerH+22,cutoffH=hasCutoffs?88:0;
+ const cutoffY=cardY+headerH+20,cutoffH=hasCutoffs?104:0;
 
- const secTitleH=44,tableHeadH=40,rowHeight=84,secGap=28;
+ const secTitleH=52,tableHeadH=46,rowHeight=104,secGap=28;
  const frontSecY=cardY+headerH+(hasCutoffs?cutoffH+38:24);
  const frontHeadY=frontSecY+secTitleH+10;
  const frontRowStart=frontHeadY+tableHeadH+10;
@@ -1104,9 +1087,9 @@ async function buildHot5ShareCanvas({dateKey,gameCount=0,frontRows=[],backRows=[
  const backHeadY=backSecY+secTitleH+10;
  const backRowStart=backHeadY+tableHeadH+10;
 
- const footerY=backRowStart+backRows.length*rowHeight+26,footerH=166;
- const cardH=(footerY+footerH+30)-cardY;
- const height=cardY+cardH+40;
+ const footerY=backRowStart+backRows.length*rowHeight+24,footerH=156;
+ const cardH=(footerY+footerH+26)-cardY;
+ const height=cardY+cardH+34;
 
  const canvas=document.createElement('canvas');
  canvas.width=width*dpr;
@@ -1168,147 +1151,141 @@ async function buildHot5ShareCanvas({dateKey,gameCount=0,frontRows=[],backRows=[
  ctx.lineWidth=2;
  ctx.setLineDash([8,6]);
  ctx.beginPath();
- ctx.moveTo(cardX+36,cardY+headerH);
- ctx.lineTo(cardX+cardW-36,cardY+headerH);
+ ctx.moveTo(cardX+28,cardY+headerH);
+ ctx.lineTo(cardX+cardW-28,cardY+headerH);
  ctx.stroke();
  ctx.restore();
 
- // 左侧极简主标题（不放“前场/后场”位置名，留给下方各自小标题）
- const leftX=76;
- roundedRect(ctx,leftX,74,24,4,2,'#FF5FA8');
- ctx.fillStyle='#6E6A8A';
- ctx.font=`800 14px ${FONT_SANS}`;
- ctx.fillText('ZICONGJIANG  ·  BAO5',leftX+34,81);
-
- ctx.font=`900 42px ${FONT_SANS}`;
- const p1='紫葱酱 · 每日 NBA ',p2='BAO5',p3=' 预测';
- ctx.fillStyle='#1D1A4A';
- ctx.fillText(p1,leftX,140);
- const w1=ctx.measureText(p1).width;
+ // 左侧大标题：「Bao5 持有率预测」（超大号精简，去公式化）
+ const leftX=innerX+4;
+ roundedRect(ctx,leftX,cardY+42,42,6,3,'#FF5FA8');
+ ctx.font=`900 58px ${FONT_SANS}`;
+ const p1='Bao5',p2=' 持有率预测';
  ctx.fillStyle='#FF5FA8';
- ctx.fillText(p2,leftX+w1,140);
- const w2=ctx.measureText(p2).width;
+ ctx.fillText(p1,leftX,cardY+132);
+ const w1=ctx.measureText(p1).width;
  ctx.fillStyle='#1D1A4A';
- ctx.fillText(p3,leftX+w1+w2,140);
+ ctx.fillText(p2,leftX+w1,cardY+132);
 
- // 通用副标胶囊：每日 HOT 5 预测
- const mainPill='每日 HOT 5 预测';
- ctx.font=`900 21px ${FONT_SANS}`;
- const pillW=Math.ceil(ctx.measureText(mainPill).width)+44,pillH=44,pillY=164;
- roundedRect(ctx,leftX+4,pillY+4,pillW,pillH,14,'#1D1A4A');
- roundedRect(ctx,leftX,pillY,pillW,pillH,14,'#B8B3FF','#1D1A4A',2.4);
- ctx.fillStyle='#1D1A4A';
- ctx.textAlign='center';
- ctx.fillText(mainPill,leftX+pillW/2,pillY+30);
- ctx.textAlign='left';
-
- // 右侧醒目日期牌（Sakuga 深墨蓝 + 粉顶条）
+ // 右侧醒目日期牌
  const parsedDate=new Date(`${dateKey}T12:00:00Z`);
  const mm=String(parsedDate.getUTCMonth()+1).padStart(2,'0');
  const dd=String(parsedDate.getUTCDate()).padStart(2,'0');
  const wk=['周日','周一','周二','周三','周四','周五','周六'][parsedDate.getUTCDay()]??'';
- const calW=218,calH=166,calX=cardX+cardW-calW-42,calY=cardY+30;
+ const calW=216,calH=142,calX=cardX+cardW-calW-28,calY=cardY+22;
  roundedRect(ctx,calX+5,calY+5,calW,calH,22,'#B8B3FF');
  roundedRect(ctx,calX,calY,calW,calH,22,'#1D1A4A','#1D1A4A',2);
  ctx.save();
  roundedRectPath(ctx,calX,calY,calW,calH,22);
  ctx.clip();
  ctx.fillStyle='#FF5FA8';
- ctx.fillRect(calX,calY,calW,40);
+ ctx.fillRect(calX,calY,calW,38);
  ctx.restore();
  ctx.fillStyle='#FFFFFF';
- ctx.font=`800 16px ${FONT_SANS}`;
+ ctx.font=`800 18px ${FONT_SANS}`;
  ctx.textAlign='center';
- ctx.fillText(`NBA 比赛日 · ${wk}`,calX+calW/2,calY+26);
- ctx.font=`900 44px ${FONT_SANS}`;
- ctx.fillText(`${mm} / ${dd}`,calX+calW/2,calY+96);
+ ctx.fillText(gameCount>0?`${wk} · 共 ${gameCount} 场`:wk,calX+calW/2,calY+25.5);
+ ctx.font=`900 52px ${FONT_SANS}`;
+ ctx.fillText(`${mm} / ${dd}`,calX+calW/2,calY+95);
  ctx.fillStyle='#DCD8FF';
- ctx.font=`700 15px ${FONT_SANS}`;
- ctx.fillText(`${parsedDate.getUTCFullYear()}年${parsedDate.getUTCMonth()+1}月${parsedDate.getUTCDate()}日`,calX+calW/2,calY+124);
- if(gameCount>0){
-  roundedRect(ctx,calX+44,calY+134,calW-88,24,12,'rgba(184,179,255,0.22)');
-  ctx.fillStyle='#FFFFFF';
-  ctx.font=`700 13px ${FONT_SANS}`;
-  ctx.fillText(`当日共 ${gameCount} 场`,calX+calW/2,calY+151);
- }
+ ctx.font=`700 16.5px ${FONT_SANS}`;
+ ctx.fillText(`${parsedDate.getUTCFullYear()}年${parsedDate.getUTCMonth()+1}月${parsedDate.getUTCDate()}日`,calX+calW/2,calY+126);
  ctx.textAlign='left';
 
- // 4. 明日分数线双卡（极简：前 50 / 前 100）
+ // 4. 明日分数线双卡（大字号精简：预计前 50 / 预计前 100）
  if(hasCutoffs){
-  const gap=20,boxW=(936-gap)/2,boxX1=72,boxX2=72+boxW+gap;
+  const gap=18,boxW=(innerW-gap)/2,boxX1=innerX,boxX2=innerX+boxW+gap;
   roundedRect(ctx,boxX1+4,cutoffY+4,boxW,cutoffH,18,'rgba(255,95,168,0.28)');
   roundedRect(ctx,boxX1,cutoffY,boxW,cutoffH,18,'#FFF0F7','#FF5FA8',2.2);
   ctx.fillStyle='#1D1A4A';
-  ctx.font=`800 18px ${FONT_SANS}`;
-  ctx.fillText('预计前 50 分数线',boxX1+24,cutoffY+38);
+  ctx.font=`900 23px ${FONT_SANS}`;
+  ctx.fillText('预计前 50 分数线',boxX1+24,cutoffY+42);
   ctx.fillStyle='#6E6A8A';
-  ctx.font=`700 15px ${FONT_SANS}`;
-  ctx.fillText(`参考区间 ${Math.round(cutoffs.top50.low)} ~ ${Math.round(cutoffs.top50.high)} 分`,boxX1+24,cutoffY+66);
+  ctx.font=`700 18.5px ${FONT_SANS}`;
+  ctx.fillText(`区间 ${Math.round(cutoffs.top50.low)} ~ ${Math.round(cutoffs.top50.high)} 分`,boxX1+24,cutoffY+78);
   ctx.textAlign='right';
   ctx.fillStyle='#FF5FA8';
-  ctx.font=`900 40px ${FONT_SANS}`;
-  ctx.fillText(`${Number(cutoffs.top50.point).toFixed(1)}`,boxX1+boxW-24,cutoffY+58);
+  ctx.font=`900 48px ${FONT_SANS}`;
+  ctx.fillText(`${Number(cutoffs.top50.point).toFixed(1)}`,boxX1+boxW-24,cutoffY+68);
   ctx.textAlign='left';
 
   roundedRect(ctx,boxX2+4,cutoffY+4,boxW,cutoffH,18,'rgba(184,179,255,0.55)');
   roundedRect(ctx,boxX2,cutoffY,boxW,cutoffH,18,'#F5F3FF','#1D1A4A',2.2);
   ctx.fillStyle='#1D1A4A';
-  ctx.font=`800 18px ${FONT_SANS}`;
-  ctx.fillText('预计前 100 分数线',boxX2+24,cutoffY+38);
+  ctx.font=`900 23px ${FONT_SANS}`;
+  ctx.fillText('预计前 100 分数线',boxX2+24,cutoffY+42);
   ctx.fillStyle='#6E6A8A';
-  ctx.font=`700 15px ${FONT_SANS}`;
-  ctx.fillText(`参考区间 ${Math.round(cutoffs.top100.low)} ~ ${Math.round(cutoffs.top100.high)} 分`,boxX2+24,cutoffY+66);
+  ctx.font=`700 18.5px ${FONT_SANS}`;
+  ctx.fillText(`区间 ${Math.round(cutoffs.top100.low)} ~ ${Math.round(cutoffs.top100.high)} 分`,boxX2+24,cutoffY+78);
   ctx.textAlign='right';
   ctx.fillStyle='#1D1A4A';
-  ctx.font=`900 40px ${FONT_SANS}`;
-  ctx.fillText(`${Number(cutoffs.top100.point).toFixed(1)}`,boxX2+boxW-24,cutoffY+58);
+  ctx.font=`900 48px ${FONT_SANS}`;
+  ctx.fillText(`${Number(cutoffs.top100.point).toFixed(1)}`,boxX2+boxW-24,cutoffY+68);
   ctx.textAlign='left';
  }
 
- // 5. 上下两段绘制器（Part 1 前场 HOT 5 + Part 2 后场 HOT 5，位置名放在各自小标题里）
- const drawHot5Section=({secY,headY,rowStartY,label,enTag,accentBg,accentText,rows})=>{
-  // 小标题行
-  ctx.font=`900 20px ${FONT_SANS}`;
-  const sw=Math.ceil(ctx.measureText(label).width)+36;
-  roundedRect(ctx,72+3,secY+3,sw,secTitleH-4,12,'#1D1A4A');
-  roundedRect(ctx,72,secY,sw,secTitleH-4,12,accentBg,'#1D1A4A',2.2);
+ // 5. 上下两段绘制器（前场 + 后场，旁边附上一比赛日预测战绩，整体大字号）
+ const drawHot5Section=({secY,headY,rowStartY,label,sideRecord,accentBg,accentText,rows})=>{
+  // 小标题胶囊
+  ctx.font=`900 25px ${FONT_SANS}`;
+  const sw=Math.ceil(ctx.measureText(label).width)+40;
+  roundedRect(ctx,innerX+3,secY+3,sw,secTitleH-4,13,'#1D1A4A');
+  roundedRect(ctx,innerX,secY,sw,secTitleH-4,13,accentBg,'#1D1A4A',2.2);
   ctx.fillStyle=accentText;
   ctx.textAlign='center';
-  ctx.fillText(label,72+sw/2,secY+27);
+  ctx.fillText(label,innerX+sw/2,secY+33);
   ctx.textAlign='left';
-  ctx.fillStyle='#8D88A8';
-  ctx.font=`800 14px ${FONT_SANS}`;
-  ctx.fillText(enTag,72+sw+16,secY+27);
 
-  // 表头（不显示持有率 %）
-  roundedRect(ctx,72,headY,936,tableHeadH,12,'#F2F0FF','#1D1A4A',1.8);
+  // 上一比赛日预测战绩徽章（仅显示命中数，如 3/5）
+  if(prevRecord?.dateKey&&sideRecord&&sideRecord.total>0){
+   const pm=Number(prevRecord.dateKey.slice(5,7)),pd=Number(prevRecord.dateKey.slice(8,10));
+   const dayPrefix=prevRecord.isYesterday?`昨日(${pm}/${pd}) 命中 `:`${pm}/${pd} 命中 `;
+   const ratioStr=`${sideRecord.hits}/${sideRecord.total}`;
+   ctx.font=`800 20px ${FONT_SANS}`;
+   const wPre=ctx.measureText(dayPrefix).width;
+   ctx.font=`900 21px ${FONT_SANS}`;
+   const wRatio=ctx.measureText(ratioStr).width;
+   const badgeW=Math.ceil(wPre+wRatio)+32;
+   const badgeX=innerX+sw+16,badgeY=secY+4,badgeH=secTitleH-10;
+   roundedRect(ctx,badgeX,badgeY,badgeW,badgeH,12,'#FFFDF7','#1D1A4A',1.8);
+   const ry=badgeY+28;
+   ctx.font=`800 20px ${FONT_SANS}`;
+   ctx.fillStyle='#1D1A4A';
+   ctx.fillText(dayPrefix,badgeX+16,ry);
+   ctx.font=`900 21px ${FONT_SANS}`;
+   ctx.fillStyle='#168049';
+   ctx.fillText(ratioStr,badgeX+16+wPre,ry);
+  }
+
+  // 表头（大字号精简列名，不显示持有率 %）
+  roundedRect(ctx,innerX,headY,innerW,tableHeadH,12,'#F2F0FF','#1D1A4A',1.8);
   ctx.fillStyle='#1D1A4A';
-  ctx.font=`800 15px ${FONT_SANS}`;
-  ctx.fillText('排名',96,headY+25.5);
-  ctx.fillText('球员 / 球队 · 对手',210,headY+25.5);
+  ctx.font=`800 19px ${FONT_SANS}`;
+  ctx.fillText('排名',innerX+22,headY+29.5);
+  ctx.fillText('球员',innerX+164,headY+29.5);
   ctx.textAlign='right';
-  const projectedX=840,energyX=974;
-  ctx.fillText('预计分',projectedX,headY+25.5);
-  ctx.fillText('能量',energyX,headY+25.5);
+  const projectedX=innerX+innerW-152,energyX=innerX+innerW-28;
+  ctx.fillText('预计分',projectedX,headY+29.5);
+  ctx.fillText('能量',energyX,headY+29.5);
   ctx.textAlign='left';
 
   rows.forEach((player,index)=>{
-   const y=rowStartY+index*rowHeight,rowCardH=rowHeight-10;
+   const y=rowStartY+index*rowHeight,rowCardH=rowHeight-12;
    const isFirst=index===0,isTop3=index<3;
    const rowBg=isFirst?'#FFF0F7':isTop3?'#F8F6FF':'#FFFFFF';
    const rowBorder=isFirst?'#FF5FA8':'#1D1A4A';
-   roundedRect(ctx,72,y,936,rowCardH,15,rowBg,rowBorder,isTop3?2.2:1.6);
-   if(isFirst)roundedRect(ctx,72,y+12,6,rowCardH-24,3,'#FF5FA8');
+   roundedRect(ctx,innerX,y,innerW,rowCardH,16,rowBg,rowBorder,isTop3?2.2:1.6);
+   if(isFirst)roundedRect(ctx,innerX,y+14,6,rowCardH-28,3,'#FF5FA8');
 
-   const rankX=92,rankY=y+(rowCardH-38)/2;
-   roundedRect(ctx,rankX,rankY,42,38,11,isFirst?'#FF5FA8':isTop3?'#1D1A4A':'#ECE9FF','#1D1A4A',1.8);
+   const rankX=innerX+18,rankY=y+(rowCardH-44)/2;
+   roundedRect(ctx,rankX,rankY,50,44,12,isFirst?'#FF5FA8':isTop3?'#1D1A4A':'#ECE9FF','#1D1A4A',1.8);
    ctx.fillStyle=isTop3?'#FFFFFF':'#1D1A4A';
-   ctx.font=`900 18px ${FONT_SANS}`;
+   ctx.font=`900 23px ${FONT_SANS}`;
    ctx.textAlign='center';
-   ctx.fillText(String(index+1).padStart(2,'0'),rankX+21,rankY+25.5);
+   ctx.fillText(String(index+1).padStart(2,'0'),rankX+25,rankY+30);
    ctx.textAlign='left';
 
-   const avatarSize=50,avatarX=148,avatarY=y+(rowCardH-avatarSize)/2;
+   const avatarSize=64,avatarX=innerX+84,avatarY=y+(rowCardH-avatarSize)/2;
    ctx.save();
    ctx.beginPath();
    ctx.arc(avatarX+avatarSize/2,avatarY+avatarSize/2,avatarSize/2,0,Math.PI*2);
@@ -1326,87 +1303,87 @@ async function buildHot5ShareCanvas({dateKey,gameCount=0,frontRows=[],backRows=[
    ctx.beginPath();
    ctx.arc(avatarX+avatarSize/2,avatarY+avatarSize/2,avatarSize/2,0,Math.PI*2);
    ctx.strokeStyle='#1D1A4A';
-   ctx.lineWidth=2;
+   ctx.lineWidth=2.2;
    ctx.stroke();
    if(!player.avatarImage){
     ctx.fillStyle='#1D1A4A';
-    ctx.font=`800 21px ${FONT_SANS}`;
+    ctx.font=`800 26px ${FONT_SANS}`;
     ctx.textAlign='center';
-    ctx.fillText(String(player.name??'球').slice(0,1),avatarX+avatarSize/2,avatarY+33);
+    ctx.fillText(String(player.name??'球').slice(0,1),avatarX+avatarSize/2,avatarY+41);
     ctx.textAlign='left';
    }
 
-   const textX=214,maxTextW=500;
+   const textX=innerX+164,maxTextW=530;
    ctx.fillStyle='#1D1A4A';
-   ctx.font=`900 21.5px ${FONT_SANS}`;
-   ctx.fillText(fitCanvasText(ctx,player.name,maxTextW),textX,y+rowCardH/2-4);
+   ctx.font=`900 29px ${FONT_SANS}`;
+   ctx.fillText(fitCanvasText(ctx,player.name,maxTextW),textX,y+rowCardH/2-5);
    const metaParts=[player.team,player.opponent?`vs ${player.opponent}`:null].filter(Boolean);
    ctx.fillStyle='#6E6A8A';
-   ctx.font=`700 15px ${FONT_SANS}`;
-   ctx.fillText(fitCanvasText(ctx,metaParts.join('  ·  ')||'—',maxTextW),textX,y+rowCardH/2+20);
+   ctx.font=`700 20px ${FONT_SANS}`;
+   ctx.fillText(fitCanvasText(ctx,metaParts.join('  ·  ')||'—',maxTextW),textX,y+rowCardH/2+26);
 
    ctx.textAlign='right';
    ctx.fillStyle='#FF5FA8';
-   ctx.font=`900 25px ${FONT_SANS}`;
-   ctx.fillText(player.projected==null||!Number.isFinite(Number(player.projected))?'—':Number(player.projected).toFixed(1),projectedX,y+rowCardH/2+9);
+   ctx.font=`900 34px ${FONT_SANS}`;
+   ctx.fillText(player.projected==null||!Number.isFinite(Number(player.projected))?'—':Number(player.projected).toFixed(1),projectedX,y+rowCardH/2+12);
    ctx.fillStyle='#1D1A4A';
-   ctx.font=`800 21px ${FONT_SANS}`;
-   ctx.fillText(player.energy==null?'—':String(player.energy),energyX,y+rowCardH/2+9);
+   ctx.font=`800 28px ${FONT_SANS}`;
+   ctx.fillText(player.energy==null?'—':String(player.energy),energyX,y+rowCardH/2+12);
    ctx.textAlign='left';
   });
  };
 
- drawHot5Section({secY:frontSecY,headY:frontHeadY,rowStartY:frontRowStart,label:'前场 Hot 5 预测',enTag:'FRONTCOURT · TOP 5',accentBg:'#B8B3FF',accentText:'#1D1A4A',rows:shareFront});
- drawHot5Section({secY:backSecY,headY:backHeadY,rowStartY:backRowStart,label:'后场 Hot 5 预测',enTag:'BACKCOURT · TOP 5',accentBg:'#FF5FA8',accentText:'#FFFFFF',rows:shareBack});
+ drawHot5Section({secY:frontSecY,headY:frontHeadY,rowStartY:frontRowStart,label:'前场持有率前五',sideRecord:prevRecord?.front??null,accentBg:'#B8B3FF',accentText:'#1D1A4A',rows:shareFront});
+ drawHot5Section({secY:backSecY,headY:backHeadY,rowStartY:backRowStart,label:'后场持有率前五',sideRecord:prevRecord?.back??null,accentBg:'#FF5FA8',accentText:'#FFFFFF',rows:shareBack});
 
- // 6. 底部创作者签名卡
- roundedRect(ctx,76,footerY+5,936,footerH,22,'#B8B3FF');
- roundedRect(ctx,72,footerY,936,footerH,22,'#FFFDF7','#1D1A4A',2.4);
- roundedRect(ctx,72,footerY+26,6,footerH-52,3,'#FF5FA8');
+ // 6. 底部创作者签名卡（大字号精简）
+ roundedRect(ctx,innerX+4,footerY+5,innerW,footerH,22,'#B8B3FF');
+ roundedRect(ctx,innerX,footerY,innerW,footerH,22,'#FFFDF7','#1D1A4A',2.4);
+ roundedRect(ctx,innerX,footerY+24,6,footerH-48,3,'#FF5FA8');
 
- let sloganX=102;
+ let sloganX=innerX+30;
  if(brandLogo){
   ctx.save();
   ctx.globalCompositeOperation='multiply';
-  const logoH=68,logoW=Math.round(logoH*(brandLogo.width/Math.max(1,brandLogo.height)));
-  ctx.drawImage(brandLogo,94,footerY+18,logoW,logoH);
+  const logoH=64,logoW=Math.round(logoH*(brandLogo.width/Math.max(1,brandLogo.height)));
+  ctx.drawImage(brandLogo,innerX+22,footerY+16,logoW,logoH);
   ctx.restore();
   ctx.fillStyle='#B8B3FF';
-  ctx.fillRect(94+logoW+14,footerY+26,2,52);
-  sloganX=94+logoW+32;
+  ctx.fillRect(innerX+22+logoW+14,footerY+24,2,48);
+  sloganX=innerX+22+logoW+32;
  }
 
  ctx.fillStyle='#1D1A4A';
- ctx.font=`900 28px ${FONT_SANS}`;
- ctx.fillText('跟着紫葱酱，每日选好将',sloganX,footerY+62);
+ ctx.font=`900 32px ${FONT_SANS}`;
+ ctx.fillText('跟着紫葱酱，每日选好将',sloganX,footerY+58);
 
  ctx.fillStyle='#E6E3FF';
- ctx.fillRect(96,footerY+97,732,1.5);
+ ctx.fillRect(innerX+24,footerY+92,780,1.5);
  const badges=[
   {label:'小红书',fill:'#FFF0F7',border:'#FF5FA8',text:'#E03884'},
   {label:'公众号',fill:'#F2F0FF',border:'#1D1A4A',text:'#1D1A4A'},
   {label:'B站',fill:'#FFF9DB',border:'#1D1A4A',text:'#1D1A4A'},
  ];
- let badgeX=96;
- const badgeY=footerY+112,badgeH=34;
- ctx.font=`800 15px ${FONT_SANS}`;
+ let badgeX=innerX+24;
+ const badgeY=footerY+106,badgeH=36;
+ ctx.font=`800 18px ${FONT_SANS}`;
  badges.forEach(badge=>{
-  const bw=Math.ceil(ctx.measureText(badge.label).width)+30;
+  const bw=Math.ceil(ctx.measureText(badge.label).width)+32;
   roundedRect(ctx,badgeX,badgeY,bw,badgeH,10,badge.fill,badge.border,1.6);
   ctx.fillStyle=badge.text;
   ctx.textAlign='center';
-  ctx.fillText(badge.label,badgeX+bw/2,badgeY+22.5);
+  ctx.fillText(badge.label,badgeX+bw/2,badgeY+24.5);
   ctx.textAlign='left';
   badgeX+=bw+10;
  });
  ctx.fillStyle='#6E6A8A';
- ctx.font=`700 16px ${FONT_SANS}`;
- ctx.fillText('全平台同名「紫葱酱」· 欢迎关注',badgeX+6,badgeY+23);
+ ctx.font=`700 19px ${FONT_SANS}`;
+ ctx.fillText('全平台同名「紫葱酱」',badgeX+8,badgeY+25);
 
  if(mascot){
   ctx.save();
   ctx.globalCompositeOperation='multiply';
-  ctx.drawImage(mascot,848,footerY+10,144,144);
+  ctx.drawImage(mascot,innerX+innerW-154,footerY+10,136,136);
   ctx.restore();
  }
  return canvas;
@@ -1437,26 +1414,27 @@ async function copyShareImage(kind,forceFileDownload=false,triggerButton=null){
   if(kind==='hot5'){
    const hf=slate.hotForecast;
    const fList=hf?.front??[],bList=hf?.back??[];
-   if(!fList.length&&!bList.length)throw new Error('当前比赛日暂无 Hot 5 预测数据');
+   if(!fList.length&&!bList.length)throw new Error('当前比赛日暂无持有率预测数据');
    const playerMap=new Map((slate.players??[]).map(p=>[String(p.id),p]));
    const mapRows=list=>list.map(item=>{
     const full=playerMap.get(String(item.id))??item;
     return {name:item.name??full.name??item.id,team:team(item.team??full.team),opponent:(item.opponent??full.opponent)?team(item.opponent??full.opponent):'',projected:item.projected,energy:item.energy,avatar:playerHeadshot(full)};
    });
-   canvas=await buildHot5ShareCanvas({dateKey:slate.dateKey,gameCount,frontRows:mapRows(fList),backRows:mapRows(bList),cutoffs:hf.cutoffs??null});
-   fileName=`紫葱酱BAO5预测-每日Hot5-${slate.dateKey}.png`;
+   canvas=await buildHot5ShareCanvas({dateKey:slate.dateKey,gameCount,frontRows:mapRows(fList),backRows:mapRows(bList),cutoffs:hf.cutoffs??null,prevRecord:hf.prevRecord??null});
+   fileName=`紫葱酱-Bao5持有率预测-${slate.dateKey}.png`;
   }else if(kind==='top20'||kind==='value'){
    const isValue=kind==='value',players=isValue?valueCandidatesForSlate(slate):(slate.players??[]).filter(player=>!player.injury?.hardExclude).slice(0,20);if(!players.length)throw new Error(isValue?'当前比赛日暂无能量 20 及以下的有效球员':'当天暂无可推荐候选球员');
    const rows=players.map(player=>({name:player.name??player.englishName??player.id,team:team(player.team),opponent:player.opponent?team(player.opponent):'',position:player.position==='front'?'前场':'后场',projected:isValue?player.projectedValue:player.projected,energy:isValue?player.energyValue:player.energy,valueRatio:player.valueRatio,avatar:playerHeadshot(player)}));
    const imageKind=isValue?'value':'top20';
-   const badgeLabel=isValue?'每日 BAO5 性价比球员推荐':'每日 BAO5 候选前 20';
-   const tagline='祝你冲刺每日前 50';
-   const summary=isValue?'今日性价比球员 · 预计分 ÷ 能量 · 能量 20 及以下':'结合本季状态、首发球权、五位置对位等有关数据 · 按预计分排序';
-   canvas=await buildShareCanvas({kind:imageKind,badgeLabel,tagline,dateKey:slate.dateKey,gameCount,summary,rows,metrics:[]});fileName=`紫葱酱BAO5严选-${isValue?'性价比前十':'候选前二十'}-${slate.dateKey}.png`;
+   const titleParts=isValue
+    ?{titlePrefix:'',titleAccent:'Bao5',titleSuffix:' 性价比球员',subBadge:'能量 ≤ 20'}
+    :{titlePrefix:'预测得分总积分',titleAccent:'前 20',titleSuffix:'',subBadge:''};
+   canvas=await buildShareCanvas({kind:imageKind,...titleParts,tagline:'助你冲刺每日前 50',dateKey:slate.dateKey,gameCount,rows,metrics:[]});
+   fileName=`紫葱酱-Bao5-${isValue?'性价比球员':'预测得分前二十'}-${slate.dateKey}.png`;
   }else{
    const data=getLineupShareData(slate);if(!data)return toast(lineupView==='submitted'?'已提交阵容暂不可用，请稍后再试':'当前没有可导出的推荐阵容');
    const rows=data.players.map(player=>({name:player.name??player.englishName??`球员 ${player.id??''}`,team:team(player.team),opponent:player.opponent?team(player.opponent):'',position:player.position==='front'?'前场':player.position==='back'?'后场':'',projected:player.projected!=null&&Number.isFinite(Number(player.projected))?player.projected:null,energy:player.energy!=null&&Number.isFinite(Number(player.energy))?player.energy:null,avatar:playerHeadshot(player)}));
-   canvas=await buildShareCanvas({kind,badgeLabel:data.title,tagline:'祝你冲刺每日前 50',dateKey:slate.dateKey,gameCount,summary:data.summary,rows,metrics:[{label:'预计总分',value:data.expected==null?'—':`${Number(data.expected).toFixed(1)} 分`},{label:'能量消耗',value:data.energy==null?'—':`${data.energy} / 150`},{label:'阵容结构',value:data.formation}]});fileName=`紫葱酱BAO5严选-推荐阵容-${slate.dateKey}.png`;
+   canvas=await buildShareCanvas({kind,titlePrefix:'',titleAccent:'Bao5',titleSuffix:` ${data.title}`,tagline:'助你冲刺每日前 50',dateKey:slate.dateKey,gameCount,rows,metrics:[{label:'预计总分',value:data.expected==null?'—':`${Number(data.expected).toFixed(1)} 分`},{label:'能量消耗',value:data.energy==null?'—':`${data.energy} / 150`},{label:'阵容结构',value:data.formation}]});fileName=`紫葱酱-Bao5-推荐阵容-${slate.dateKey}.png`;
   }
   const forceDownload=Boolean(forceFileDownload)||new URLSearchParams(window.location.search).get('downloadShare')==='1';
   const blob=await canvasPng(canvas);if(!forceDownload&&navigator.clipboard?.write&&window.ClipboardItem){try{await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);toast('图片已复制，可直接粘贴到群聊');return;}catch(error){downloadShareImage(blob,fileName);toast('浏览器未允许直接复制，图片已下载到本地');return;}}downloadShareImage(blob,fileName);toast(`高清图片已开始下载：${fileName}`);

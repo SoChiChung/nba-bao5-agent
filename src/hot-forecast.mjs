@@ -530,3 +530,74 @@ export function loadDefaultHeatHistory(baseDir = ROOT) {
     return {};
   }
 }
+
+/**
+ * 查找严格早于 dateKey 的最近一个有真实 /api/nba/heat 数据且有赛前预测记录的比赛日，
+ * 统计前场 / 后场各自 Hot 5 的命中数与未命中数。
+ */
+export function evaluateHot5PrevRecord({
+  dateKey,
+  heatDatesMap = {},
+  forecastByDate = new Map(),
+  logsByPlayer = null,
+  evalCache = null,
+}) {
+  if (!dateKey || !heatDatesMap || typeof heatDatesMap !== 'object') return null;
+  const yesterdayKey = shiftDateKey(dateKey, -1);
+  const priorHeatKeys = Object.keys(heatDatesMap)
+    .filter(dk => /^\d{4}-\d{2}-\d{2}$/.test(dk) && dk < dateKey)
+    .filter(dk => {
+      const hot = heatDatesMap[dk]?.hot;
+      return Array.isArray(hot?.front) && hot.front.length > 0 && Array.isArray(hot?.back) && hot.back.length > 0;
+    })
+    .sort()
+    .reverse();
+
+  const scoreSide = (predList = [], actualList = []) => {
+    const actualIds = new Set(actualList.slice(0, 5).map(p => String(p?.id ?? '')).filter(Boolean));
+    const actualNames = new Set(actualList.slice(0, 5).map(p => String(p?.name ?? '').trim()).filter(Boolean));
+    const total = Math.min(5, predList.length);
+    let hits = 0;
+    for (const p of predList.slice(0, 5)) {
+      const pid = String(p?.id ?? '');
+      const pname = String(p?.name ?? '').trim();
+      if ((pid && actualIds.has(pid)) || (pname && actualNames.has(pname))) hits += 1;
+    }
+    return { hits, misses: Math.max(0, total - hits), total };
+  };
+
+  for (const dk of priorHeatKeys) {
+    if (evalCache?.has(dk)) {
+      const cached = evalCache.get(dk);
+      if (cached) return { ...cached, isYesterday: dk === yesterdayKey };
+      continue;
+    }
+    const entry = forecastByDate instanceof Map ? forecastByDate.get(dk) : forecastByDate?.[dk];
+    const players = Array.isArray(entry?.players) ? entry.players : (Array.isArray(entry) ? entry : null);
+    if (!players || players.length < 10) {
+      evalCache?.set(dk, null);
+      continue;
+    }
+    try {
+      const pred = predictSlateHot5({
+        dateKey: dk,
+        players,
+        logsByPlayer,
+        heatDatesMap,
+        gamesCount: entry?.gamesCount ?? null,
+      });
+      const actualHot = heatDatesMap[dk].hot;
+      const front = scoreSide(pred.hot5?.front ?? [], actualHot.front ?? []);
+      const back = scoreSide(pred.hot5?.back ?? [], actualHot.back ?? []);
+      if (front.total > 0 || back.total > 0) {
+        const result = { dateKey: dk, front, back };
+        evalCache?.set(dk, result);
+        return { ...result, isYesterday: dk === yesterdayKey };
+      }
+    } catch {
+      // skip broken historical day
+    }
+    evalCache?.set(dk, null);
+  }
+  return null;
+}
