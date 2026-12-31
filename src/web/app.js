@@ -1070,7 +1070,7 @@ async function buildShareCanvas({kind,titlePrefix='',titleAccent='',titleSuffix=
  }
  return canvas;
 }
-async function buildHot5ShareCanvas({dateKey,gameCount=0,frontRows=[],backRows=[],cutoffs=null,prevRecord=null}){
+async function buildHot5ShareCanvas({dateKey,gameCount=0,frontRows=[],backRows=[],cutoffs=null}){
  const FONT_SANS='"DM Sans", "Nunito", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif';
  const dpr=2,width=1080;
  const cardX=24,cardY=24,cardW=1032;
@@ -1224,8 +1224,8 @@ async function buildHot5ShareCanvas({dateKey,gameCount=0,frontRows=[],backRows=[
   ctx.textAlign='left';
  }
 
- // 5. 上下两段绘制器（前场 + 后场，旁边附上一比赛日预测战绩，整体大字号）
- const drawHot5Section=({secY,headY,rowStartY,label,sideRecord,accentBg,accentText,rows})=>{
+ // 5. 上下两段绘制器（前场 + 后场，整体大字号）
+ const drawHot5Section=({secY,headY,rowStartY,label,accentBg,accentText,rows})=>{
   // 小标题胶囊
   ctx.font=`900 25px ${FONT_SANS}`;
   const sw=Math.ceil(ctx.measureText(label).width)+40;
@@ -1235,27 +1235,6 @@ async function buildHot5ShareCanvas({dateKey,gameCount=0,frontRows=[],backRows=[
   ctx.textAlign='center';
   ctx.fillText(label,innerX+sw/2,secY+33);
   ctx.textAlign='left';
-
-  // 上一比赛日预测战绩徽章（仅显示命中数，如 3/5）
-  if(prevRecord?.dateKey&&sideRecord&&sideRecord.total>0){
-   const pm=Number(prevRecord.dateKey.slice(5,7)),pd=Number(prevRecord.dateKey.slice(8,10));
-   const dayPrefix=prevRecord.isYesterday?`昨日(${pm}/${pd}) 命中 `:`${pm}/${pd} 命中 `;
-   const ratioStr=`${sideRecord.hits}/${sideRecord.total}`;
-   ctx.font=`800 20px ${FONT_SANS}`;
-   const wPre=ctx.measureText(dayPrefix).width;
-   ctx.font=`900 21px ${FONT_SANS}`;
-   const wRatio=ctx.measureText(ratioStr).width;
-   const badgeW=Math.ceil(wPre+wRatio)+32;
-   const badgeX=innerX+sw+16,badgeY=secY+4,badgeH=secTitleH-10;
-   roundedRect(ctx,badgeX,badgeY,badgeW,badgeH,12,'#FFFDF7','#1D1A4A',1.8);
-   const ry=badgeY+28;
-   ctx.font=`800 20px ${FONT_SANS}`;
-   ctx.fillStyle='#1D1A4A';
-   ctx.fillText(dayPrefix,badgeX+16,ry);
-   ctx.font=`900 21px ${FONT_SANS}`;
-   ctx.fillStyle='#168049';
-   ctx.fillText(ratioStr,badgeX+16+wPre,ry);
-  }
 
   // 表头（大字号精简列名，不显示持有率 %）
   roundedRect(ctx,innerX,headY,innerW,tableHeadH,12,'#F2F0FF','#1D1A4A',1.8);
@@ -1333,8 +1312,8 @@ async function buildHot5ShareCanvas({dateKey,gameCount=0,frontRows=[],backRows=[
   });
  };
 
- drawHot5Section({secY:frontSecY,headY:frontHeadY,rowStartY:frontRowStart,label:'前场持有率前五',sideRecord:prevRecord?.front??null,accentBg:'#B8B3FF',accentText:'#1D1A4A',rows:shareFront});
- drawHot5Section({secY:backSecY,headY:backHeadY,rowStartY:backRowStart,label:'后场持有率前五',sideRecord:prevRecord?.back??null,accentBg:'#FF5FA8',accentText:'#FFFFFF',rows:shareBack});
+ drawHot5Section({secY:frontSecY,headY:frontHeadY,rowStartY:frontRowStart,label:'前场持有率前五',accentBg:'#B8B3FF',accentText:'#1D1A4A',rows:shareFront});
+ drawHot5Section({secY:backSecY,headY:backHeadY,rowStartY:backRowStart,label:'后场持有率前五',accentBg:'#FF5FA8',accentText:'#FFFFFF',rows:shareBack});
 
  // 6. 底部创作者签名卡（大字号精简）
  roundedRect(ctx,innerX+4,footerY+5,innerW,footerH,22,'#B8B3FF');
@@ -1420,7 +1399,7 @@ async function copyShareImage(kind,forceFileDownload=false,triggerButton=null){
     const full=playerMap.get(String(item.id))??item;
     return {name:item.name??full.name??item.id,team:team(item.team??full.team),opponent:(item.opponent??full.opponent)?team(item.opponent??full.opponent):'',projected:item.projected,energy:item.energy,avatar:playerHeadshot(full)};
    });
-   canvas=await buildHot5ShareCanvas({dateKey:slate.dateKey,gameCount,frontRows:mapRows(fList),backRows:mapRows(bList),cutoffs:hf.cutoffs??null,prevRecord:hf.prevRecord??null});
+   canvas=await buildHot5ShareCanvas({dateKey:slate.dateKey,gameCount,frontRows:mapRows(fList),backRows:mapRows(bList),cutoffs:hf.cutoffs??null});
    fileName=`紫葱酱-Bao5持有率预测-${slate.dateKey}.png`;
   }else if(kind==='top20'||kind==='value'){
    const isValue=kind==='value',players=isValue?valueCandidatesForSlate(slate):(slate.players??[]).filter(player=>!player.injury?.hardExclude).slice(0,20);if(!players.length)throw new Error(isValue?'当前比赛日暂无能量 20 及以下的有效球员':'当天暂无可推荐候选球员');
