@@ -286,7 +286,8 @@
       "source": "NBA官方",
       "asOf": "2026-12-31",
       "n": "丹尼斯·施罗德",
-      "t": "黄蜂"
+      "t": "黄蜂",
+      "st": "c:2027-01-01:nba"
     },
     "203484": {
       "key": "available",
@@ -1105,7 +1106,8 @@
       "source": "NBA官方",
       "asOf": "2026-12-31",
       "n": "格雷森·阿伦",
-      "t": "黄蜂"
+      "t": "黄蜂",
+      "st": "c:2027-01-01:nba"
     },
     "1628963": {
       "key": "available",
@@ -1833,7 +1835,8 @@
       "source": "NBA官方",
       "asOf": "2026-12-31",
       "n": "纳兹·里德",
-      "t": "黄蜂"
+      "t": "黄蜂",
+      "st": "c:2027-01-01:nba"
     },
     "1629680": {
       "key": "available",
@@ -1846,12 +1849,13 @@
       "t": "湖人"
     },
     "1629684": {
-      "key": "available",
-      "label": "可以出战",
-      "probability": "100%",
-      "detail": "未出现在NBA官方伤病报告中",
-      "source": "NBA官方",
+      "key": "out",
+      "label": "缺阵",
+      "probability": "0%",
+      "detail": "ESPN伤病名单：Williams (personal) has been ruled out for Thursday's game against the Spurs.",
+      "source": "ESPN",
       "asOf": "2026-12-31",
+      "carry": false,
       "n": "格兰特·威廉姆斯",
       "t": "黄蜂"
     },
@@ -1975,7 +1979,8 @@
       "source": "NBA官方",
       "asOf": "2026-12-31",
       "n": "德文·瓦塞尔",
-      "t": "马刺"
+      "t": "马刺",
+      "st": "c:2027-01-01:nba"
     },
     "1630171": {
       "key": "available",
@@ -2594,7 +2599,8 @@
       "source": "NBA官方",
       "asOf": "2026-12-31",
       "n": "朱利安·尚帕尼",
-      "t": "马刺"
+      "t": "马刺",
+      "st": "c:2027-01-01:nba"
     },
     "1630578": {
       "key": "available",
@@ -3385,7 +3391,8 @@
       "source": "NBA官方",
       "asOf": "2026-12-31",
       "n": "穆萨·迪亚巴特",
-      "t": "黄蜂"
+      "t": "黄蜂",
+      "st": "c:2027-01-01:nba"
     },
     "1631218": {
       "key": "out",
@@ -3610,7 +3617,8 @@
       "source": "NBA官方",
       "asOf": "2026-12-31",
       "n": "维克托·文班亚马",
-      "t": "马刺"
+      "t": "马刺",
+      "st": "c:2027-01-01:nba"
     },
     "1641706": {
       "key": "available",
@@ -3620,7 +3628,8 @@
       "source": "NBA官方",
       "asOf": "2026-12-31",
       "n": "布兰登·米勒",
-      "t": "黄蜂"
+      "t": "黄蜂",
+      "st": "c:2027-01-01:nba"
     },
     "1641707": {
       "key": "available",
@@ -4592,7 +4601,8 @@
       "source": "NBA官方",
       "asOf": "2026-12-31",
       "n": "斯蒂芬·卡斯尔",
-      "t": "马刺"
+      "t": "马刺",
+      "st": "c:2027-01-01:nba"
     },
     "1642265": {
       "key": "available",
@@ -5361,9 +5371,9 @@
       "key": "questionable",
       "label": "每日观察",
       "probability": "50%",
-      "detail": "ESPN伤病名单：Flagg racked up 39 points (13-29 FG, 5-8 3Pt, 8-8 FT), 11 rebounds, 10 assists, three steals and three blocks across 37 minutes during Tuesday's 115-99 win over Miami.",
+      "detail": "ESPN伤病名单：Flagg is expected to \"miss the start of 2027\" due to a muscle strain/deep bruise in his right arm, per NBA reporter Marc Stein.",
       "source": "ESPN",
-      "asOf": "2026-12-30",
+      "asOf": "2026-12-31",
       "carry": false,
       "n": "库珀·弗拉格",
       "t": "独行侠"
@@ -5376,7 +5386,8 @@
       "source": "NBA官方",
       "asOf": "2026-12-31",
       "n": "迪伦·哈珀",
-      "t": "马刺"
+      "t": "马刺",
+      "st": "c:2027-01-01:nba"
     },
     "1642845": {
       "key": "questionable",
@@ -6194,12 +6205,13 @@
       "t": "尼克斯"
     },
     "1643024": {
-      "key": "available",
-      "label": "可以出战",
-      "probability": "100%",
-      "detail": "未出现在NBA官方伤病报告中",
-      "source": "NBA官方",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：Manon recorded 12 points (2-3 FG, 8-10 FT), five rebounds, one assist, one steal and one block in 12 minutes during Monday's 127-103 preseason win over Sacramento.",
+      "source": "ESPN",
       "asOf": "2026-12-31",
+      "carry": false,
       "n": "克里斯·马尼翁",
       "t": "湖人"
     },
@@ -6931,13 +6943,13 @@
       "t": "尼克斯"
     },
     "1643590": {
-      "key": "questionable",
-      "label": "每日观察",
-      "probability": "50%",
-      "detail": "ESPN伤病名单：Okpara (illness) is available for Friday's game against Toronto.",
-      "source": "ESPN",
-      "asOf": "2026-12-30",
-      "carry": false,
+      "key": "available",
+      "label": "可以出战",
+      "probability": "100%",
+      "detail": "上次官方报告 12月27日：名单里没有他，视为可以出战",
+      "source": "NBA官方",
+      "asOf": "2026-12-27",
+      "carry": true,
       "n": "费利克斯·奥克帕拉",
       "t": "奇才"
     },
@@ -7653,16 +7665,16 @@
   "officialCount": 70,
   "projectedCount": 301,
   "filledCount": 0,
-  "espnCount": 9,
+  "espnCount": 10,
   "manualCount": 0,
   "fallbackSource": "none",
   "officialOnly": true,
   "carriedCount": 362,
-  "updatedAt": "2026-12-31T07:00:00",
-  "updatedAtLabel": "12月31日 07:00",
+  "updatedAt": "2026-12-31T04:15:00",
+  "updatedAtLabel": "12月31日 04:15",
   "source": "ak-static.cms.nba.com",
   "sourceLabel": "NBA官方伤病报告",
-  "reportUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-31_07_00AM.pdf",
-  "message": "已读取官方伤病报告（12月31日 07:00 发布）：列出70人，今日出战的另外301人未被列入（视为可出战）；其余球队按各自最近一次官方结论显示。",
+  "reportUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-31_04_15AM.pdf",
+  "message": "已读取官方伤病报告（12月31日 04:15 发布）：列出70人，今日出战的另外301人未被列入（视为可出战）；其余球队按各自最近一次官方结论显示。",
   "requestedDate": "2027-01-01"
 }

@@ -1,26 +1,26 @@
 {
-  "generatedAt": "2026-12-31T15:00:26.120Z",
+  "generatedAt": "2026-12-31T18:29:31.330Z",
   "modelVersion": "2026.12.fantasy.2",
-  "samples": 9782,
-  "events": 46,
-  "global": 0.9734,
+  "samples": 10037,
+  "events": 47,
+  "global": 0.9523,
   "groups": {
     "1": {
-      "all": 0.9769,
-      "top": 1.034,
-      "rest": 0.9696
+      "all": 0.9548,
+      "top": 1.0161,
+      "rest": 0.9482
     },
     "2": {
-      "all": 0.9709,
-      "top": 1.0134,
-      "rest": 0.9664
+      "all": 0.951,
+      "top": 0.9983,
+      "rest": 0.9471
     }
   },
   "metrics": {
-    "mae": 8.203,
-    "rmse": 10.681,
-    "bias": -0.34,
-    "corr": 0.7637
+    "mae": 8.402,
+    "rmse": 11.029,
+    "bias": -0.713,
+    "corr": 0.7459
   },
   "byEvent": [
     {
@@ -482,6 +482,16 @@
       "rmse": 9.688,
       "bias": -1.13,
       "corr": 0.7956457426012582
+    },
+    {
+      "eventId": 68,
+      "name": "Gameweek 11 - Day 4",
+      "coverage": 1,
+      "n": 255,
+      "mae": 16.063,
+      "rmse": 20.268,
+      "bias": -15.016,
+      "corr": 0.21103212536953556
     }
   ],
   "note": "由 evaluate-predictions.mjs 生成；基于 rawPredicted 的贝叶斯收缩期望值均值比校准，未出场按 0 分计入。"

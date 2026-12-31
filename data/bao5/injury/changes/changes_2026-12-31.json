@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-31T14:59:31.918Z",
+  "generatedAt": "2026-12-31T18:29:11.121Z",
   "serverDate": "2026-12-31",
   "requestedDate": "2027-01-01",
   "available": true,
   "season": "2026-27",
   "source": "ak-static.cms.nba.com",
   "sourceLabel": "NBA官方伤病报告",
-  "updatedAt": "2026-12-31T07:00:00",
+  "updatedAt": "2026-12-31T04:15:00",
   "counts": {
     "total": 735,
-    "out": 126,
-    "available": 593,
+    "out": 127,
+    "available": 592,
     "questionable": 15,
     "probable": 1
   },
@@ -20,10 +20,10 @@
     "filledCount": 0,
     "fallbackSource": "none"
   },
-  "message": "已读取官方伤病报告（12月31日 07:00 发布）：列出70人，今日出战的另外301人未被列入（视为可出战）；其余球队按各自最近一次官方结论显示。",
+  "message": "已读取官方伤病报告（12月31日 04:15 发布）：列出70人，今日出战的另外301人未被列入（视为可出战）；其余球队按各自最近一次官方结论显示。",
   "baseline": false,
   "previousDate": "2026-12-30",
-  "changeCount": 154,
+  "changeCount": 156,
   "changes": [
     {
       "kind": "newInjury",
@@ -63,6 +63,21 @@
       "probability": "50%",
       "detail": "NBA官方伤病报告：出战成疑（右髋部紧张/酸痛）",
       "source": "NBA官方",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
+      "kind": "newInjury",
+      "id": "1629684",
+      "from": "available",
+      "to": "out",
+      "probability": "0%",
+      "detail": "ESPN伤病名单：Williams (personal) has been ruled out for Thursday's game against the Spurs.",
+      "source": "ESPN",
       "name": null,
       "englishName": null,
       "team": null,
@@ -348,6 +363,21 @@
       "probability": "0%",
       "detail": "NBA官方伤病报告：缺阵 · 发展联盟双向合同",
       "source": "NBA官方",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
+      "kind": "newInjury",
+      "id": "1643024",
+      "from": "available",
+      "to": "questionable",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：Manon recorded 12 points (2-3 FG, 8-10 FT), five rebounds, one assist, one steal and one block in 12 minutes during Monday's 127-103 preseason win over Sacramento.",
+      "source": "ESPN",
       "name": null,
       "englishName": null,
       "team": null,
@@ -947,6 +977,21 @@
       "to": "available",
       "probability": "100%",
       "detail": "未出现在NBA官方伤病报告中",
+      "source": "NBA官方",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
+      "kind": "cleared",
+      "id": "1643590",
+      "from": "questionable",
+      "to": "available",
+      "probability": "100%",
+      "detail": "上次官方报告 12月27日：名单里没有他，视为可以出战",
       "source": "NBA官方",
       "name": null,
       "englishName": null,
@@ -1772,7 +1817,7 @@
       "id": "1642843",
       "from": "questionable",
       "to": "questionable",
-      "note": "ESPN伤病名单：Flagg racked up 39 points (13-29 FG, 5-8 3Pt, 8-8 FT), 11 rebounds, 10 assists, three steals and three blocks across 37 minutes during Tuesday's 115-99 win over Miami.",
+      "note": "ESPN伤病名单：Flagg is expected to \"miss the start of 2027\" due to a muscle strain/deep bruise in his right arm, per NBA reporter Marc Stein.",
       "name": null,
       "englishName": null,
       "team": null,
@@ -1990,19 +2035,6 @@
     },
     {
       "kind": "detailChanged",
-      "id": "1643590",
-      "from": "questionable",
-      "to": "questionable",
-      "note": "ESPN伤病名单：Okpara (illness) is available for Friday's game against Toronto.",
-      "name": null,
-      "englishName": null,
-      "team": null,
-      "teamName": null,
-      "position": null,
-      "energy": null
-    },
-    {
-      "kind": "detailChanged",
       "id": "1643593",
       "from": "out",
       "to": "out",
@@ -2172,7 +2204,7 @@
     {
       "field": "updatedAt",
       "from": null,
-      "to": "2026-12-31T07:00:00"
+      "to": "2026-12-31T04:15:00"
     },
     {
       "field": "officialCount",
