@@ -4,7 +4,7 @@
   "league": "NBA",
   "scheduleDate": "2027-01-01",
   "scheduleTimezone": "Asia/Shanghai",
-  "capturedAt": "2027-01-01T00:38:59.448Z",
+  "capturedAt": "2027-01-01T08:22:50.606Z",
   "marketLabel": "ActionNetwork + ESPN / DraftKings 实时盘口",
   "games": [
     {
@@ -16,14 +16,14 @@
       "awayName": "San Antonio Spurs",
       "homeName": "Charlotte Hornets",
       "statusAtCapture": "finished",
-      "provider": "ActionNetwork (Consensus)",
+      "provider": "ActionNetwork (DraftKings)",
       "international": {
         "spreadFavorite": "away",
         "spread": 8.5,
         "spreadFromHome": 8.5,
         "spreadText": "SAS -8.5",
-        "total": 205.5,
-        "totalText": "O/U 205.5"
+        "total": 204.5,
+        "totalText": "O/U 204.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     },
@@ -115,15 +115,15 @@
       "home": "SAC",
       "awayName": "Brooklyn Nets",
       "homeName": "Sacramento Kings",
-      "statusAtCapture": "live",
+      "statusAtCapture": "finished",
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "away",
         "spread": 5.5,
         "spreadFromHome": 5.5,
         "spreadText": "BKN -5.5",
-        "total": 225.5,
-        "totalText": "O/U 225.5"
+        "total": 224.5,
+        "totalText": "O/U 224.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     },
@@ -135,15 +135,15 @@
       "home": "OKC",
       "awayName": "Miami Heat",
       "homeName": "Oklahoma City Thunder",
-      "statusAtCapture": "upcoming",
+      "statusAtCapture": "finished",
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "home",
         "spread": 2.5,
         "spreadFromHome": -2.5,
         "spreadText": "OKC -2.5",
-        "total": 226.5,
-        "totalText": "O/U 226.5"
+        "total": 224.5,
+        "totalText": "O/U 224.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     },
@@ -155,13 +155,13 @@
       "home": "NOP",
       "awayName": "Los Angeles Lakers",
       "homeName": "New Orleans Pelicans",
-      "statusAtCapture": "upcoming",
+      "statusAtCapture": "finished",
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "away",
-        "spread": 10.5,
-        "spreadFromHome": 10.5,
-        "spreadText": "LAL -10.5",
+        "spread": 11.5,
+        "spreadFromHome": 11.5,
+        "spreadText": "LAL -11.5",
         "total": 225.5,
         "totalText": "O/U 225.5"
       },
@@ -175,15 +175,15 @@
       "home": "PHX",
       "awayName": "New York Knicks",
       "homeName": "Phoenix Suns",
-      "statusAtCapture": "upcoming",
+      "statusAtCapture": "finished",
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "away",
         "spread": 1.5,
         "spreadFromHome": 1.5,
         "spreadText": "NYK -1.5",
-        "total": 214.5,
-        "totalText": "O/U 214.5"
+        "total": 215.5,
+        "totalText": "O/U 215.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     }
