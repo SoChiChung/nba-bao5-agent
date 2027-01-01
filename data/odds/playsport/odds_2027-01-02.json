@@ -1,0 +1,31 @@
+{
+  "source": "playsport",
+  "upstream": "actionnetwork+espn",
+  "league": "NBA",
+  "scheduleDate": "2027-01-02",
+  "scheduleTimezone": "Asia/Shanghai",
+  "capturedAt": "2027-01-01T00:38:59.448Z",
+  "marketLabel": "ActionNetwork + ESPN / DraftKings 实时盘口",
+  "games": [
+    {
+      "gameId": "an-295691",
+      "startTimeLocal": "2027-01-02T09:30:00+08:00",
+      "startTime": "2027-01-02T01:30:00.000Z",
+      "away": "DAL",
+      "home": "HOU",
+      "awayName": "Dallas Mavericks",
+      "homeName": "Houston Rockets",
+      "statusAtCapture": "upcoming",
+      "provider": "ActionNetwork (Consensus)",
+      "international": {
+        "spreadFavorite": "home",
+        "spread": 16.5,
+        "spreadFromHome": -16.5,
+        "spreadText": "HOU -16.5",
+        "total": 222.5,
+        "totalText": "O/U 222.5"
+      },
+      "url": "https://www.actionnetwork.com/nba/odds"
+    }
+  ]
+}
