@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T15:29:19.432Z",
+  "updatedAt": "2027-01-01T21:10:04.726Z",
   "serverDate": "2027-01-01",
   "requestedDate": "2027-01-02",
   "available": true,
@@ -8,9 +8,9 @@
   "sourceLabel": "NBA官方伤病报告",
   "counts": {
     "total": 735,
-    "available": 591,
-    "out": 124,
-    "questionable": 16,
+    "available": 587,
+    "out": 127,
+    "questionable": 17,
     "doubtful": 4
   },
   "provenance": {
@@ -22,8 +22,8 @@
   "snapshotFile": "snapshots/injuries_2027-01-01.json",
   "changesFile": "changes/changes_2027-01-01.json",
   "previousDate": "2026-12-31",
-  "changeCount": 139,
-  "restrictedCount": 144,
+  "changeCount": 142,
+  "restrictedCount": 148,
   "restricted": [
     {
       "id": "201939",
@@ -488,6 +488,20 @@
       "energy": null
     },
     {
+      "id": "1629636",
+      "key": "out",
+      "label": "缺阵",
+      "probability": "0%",
+      "detail": "ESPN伤病名单：Garland has been ruled out for Friday's game against the Raptors due to a left ankle sprain, Ohm Youngmisuk of ESPN reports.",
+      "source": "ESPN",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
       "id": "1629637",
       "key": "out",
       "label": "缺阵",
@@ -760,6 +774,20 @@
       "probability": "0%",
       "detail": "NBA官方伤病报告：缺阵（右跟腱断裂/撕裂）",
       "source": "NBA官方",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
+      "id": "1630577",
+      "key": "out",
+      "label": "缺阵",
+      "probability": "0%",
+      "detail": "ESPN伤病名单：Champagnie is out for Friday's game against the Wizards due to rest.",
+      "source": "ESPN",
       "name": null,
       "englishName": null,
       "team": null,
@@ -1152,6 +1180,20 @@
       "probability": "0%",
       "detail": "上次官方报告 12月31日：缺阵 · 发展联盟双向合同",
       "source": "NBA官方",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
+      "id": "1642264",
+      "key": "out",
+      "label": "缺阵",
+      "probability": "0%",
+      "detail": "ESPN伤病名单：Castle is out for Friday's game against the Wizards due to rest.",
+      "source": "ESPN",
       "name": null,
       "englishName": null,
       "team": null,
@@ -1846,6 +1888,20 @@
       "energy": null
     },
     {
+      "id": "203935",
+      "key": "questionable",
+      "label": "每日观察",
+      "probability": "50%",
+      "detail": "ESPN伤病名单：Smart is questionable for Friday's game against the Mavericks due to an illness.",
+      "source": "ESPN",
+      "name": null,
+      "englishName": null,
+      "team": null,
+      "teamName": null,
+      "position": null,
+      "energy": null
+    },
+    {
       "id": "1627751",
       "key": "questionable",
       "label": "出战成疑",
@@ -2042,5 +2098,5 @@
       "energy": null
     }
   ],
-  "message": "已读取官方伤病报告（1月1日 09:45 发布）：列出41人，今日出战的另外154人未被列入（视为可出战）；其余球队按各自最近一次官方结论显示。"
+  "message": "已读取官方伤病报告（1月1日 01:45 发布）：列出41人，今日出战的另外154人未被列入（视为可出战）；其余球队按各自最近一次官方结论显示。"
 }
