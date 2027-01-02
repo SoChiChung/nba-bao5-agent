@@ -4,7 +4,7 @@
   "league": "NBA",
   "scheduleDate": "2027-01-02",
   "scheduleTimezone": "Asia/Shanghai",
-  "capturedAt": "2027-01-02T00:44:47.590Z",
+  "capturedAt": "2027-01-02T07:45:34.699Z",
   "marketLabel": "ActionNetwork + ESPN / DraftKings 实时盘口",
   "games": [
     {
@@ -35,15 +35,15 @@
       "home": "DET",
       "awayName": "Orlando Magic",
       "homeName": "Detroit Pistons",
-      "statusAtCapture": "live",
+      "statusAtCapture": "finished",
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "home",
         "spread": 6.5,
         "spreadFromHome": -6.5,
         "spreadText": "DET -6.5",
-        "total": 213,
-        "totalText": "O/U 213"
+        "total": 213.5,
+        "totalText": "O/U 213.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     },
@@ -55,13 +55,13 @@
       "home": "TOR",
       "awayName": "Los Angeles Clippers",
       "homeName": "Toronto Raptors",
-      "statusAtCapture": "live",
+      "statusAtCapture": "finished",
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "home",
-        "spread": 9.5,
-        "spreadFromHome": -9.5,
-        "spreadText": "TOR -9.5",
+        "spread": 10.5,
+        "spreadFromHome": -10.5,
+        "spreadText": "TOR -10.5",
         "total": 219.5,
         "totalText": "O/U 219.5"
       },
@@ -75,7 +75,7 @@
       "home": "MIL",
       "awayName": "Philadelphia 76ers",
       "homeName": "Milwaukee Bucks",
-      "statusAtCapture": "upcoming",
+      "statusAtCapture": "finished",
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "away",
@@ -95,7 +95,7 @@
       "home": "HOU",
       "awayName": "Dallas Mavericks",
       "homeName": "Houston Rockets",
-      "statusAtCapture": "upcoming",
+      "statusAtCapture": "finished",
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "home",
@@ -115,15 +115,15 @@
       "home": "UTA",
       "awayName": "Boston Celtics",
       "homeName": "Utah Jazz",
-      "statusAtCapture": "upcoming",
+      "statusAtCapture": "finished",
       "provider": "ActionNetwork (Consensus)",
       "international": {
         "spreadFavorite": "away",
-        "spread": 8.5,
-        "spreadFromHome": 8.5,
-        "spreadText": "BOS -8.5",
-        "total": 223.5,
-        "totalText": "O/U 223.5"
+        "spread": 9.5,
+        "spreadFromHome": 9.5,
+        "spreadText": "BOS -9.5",
+        "total": 224.5,
+        "totalText": "O/U 224.5"
       },
       "url": "https://www.actionnetwork.com/nba/odds"
     }
